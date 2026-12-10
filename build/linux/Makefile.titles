@@ -46,121 +46,525 @@ uninstall: titles_uninstall
 # Targets for Magic Lantern SDK Titles
 
 # HelloWorld title wich dispalys the string "Hello World!".
-helloWorld: check_env
-	@echo ""
-	@echo "***** Running Makefile target helloWorld *****"
-	@echo ""
-	cd $(MLE_HOME)/Titles/helloWorld/rehearsal/build/linux/LabelWidget; make;
 
-helloWorld_clean: check_env
+$(MLE_HOME)/Titles/helloWorld/rehearsal/build/linux/LabelWidget_release/Makefile:
 	@echo ""
-	@echo "***** Running Makefile target helloWorld_clean *****"
+	@echo "***** Running Makefile target helloWorld cmake - Release *****"
 	@echo ""
-	cd $(MLE_HOME)/Titles/helloWorld/rehearsal/build/linux/LabelWidget; make clean;
+	cd $(MLE_HOME)/Titles/helloWorld/rehearsal/build/linux; cmake -HLabelWidget -BLabelWidget_release -G "Unix Makefiles" -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=$(MLE_ROOT) -DCMAKE_PREFIX_PATH="$(MLE_ROOT)";
 
-helloWorld_install: check_env
-	@echo ""
-	@echo "***** Running Makefile target helloWorld_install *****"
-	@echo ""
-	cd $(MLE_HOME)/Titles/helloWorld/rehearsal/build/linux/LabelWidget; MLE_ROOT=$(MLE_ROOT) make install;
+helloWorld_stage_release: check_env $(MLE_HOME)/Titles/helloWorld/rehearsal/build/linux/LabelWidget_release/Makefile
 
-helloWorld_uninstall: check_env
+helloWorld_release: check_env helloWorld_stage_release
 	@echo ""
-	@echo "***** Running Makefile target helloWorld_uninstall *****"
+	@echo "***** Running Makefile target helloWorld_release *****"
 	@echo ""
-	cd $(MLE_HOME)/Titles/helloWorld/rehearsal/build/linux/LabelWidget; MLE_ROOT=$(MLE_ROOT) make uninstall;
-	
+	cd $(MLE_HOME)/Titles/helloWorld/rehearsal/build/linux/LabelWidget_release; make;
+
+helloWorld_clean_release: check_env
+	@echo ""
+	@echo "***** Running Makefile target helloWorld_clean_release *****"
+	@echo ""
+	if test -f $(MLE_HOME)/Titles/helloWorld/rehearsal/build/linux/LabelWidget_release/Makefile; then cd $(MLE_HOME)/Titles/helloWorld/rehearsal/build/linux/LabelWidget_release; make clean; fi
+
+helloWorld_clobber_release: check_env
+	@echo ""
+	@echo "***** Running Makefile target helloWorld_clobber_release *****"
+	@echo ""
+	cd $(MLE_HOME)/Titles/helloWorld/rehearsal/build/linux; rm -rf LabelWidget_release;
+
+helloWorld_install_release: helloWorld_release
+	@echo ""
+	@echo "***** Running Makefile target helloWorld_install_release *****"
+	@echo ""
+	cd $(MLE_HOME)/Titles/helloWorld/rehearsal/build/linux/LabelWidget_release; make install;
+
+helloWorld_uninstall_release: check_env
+	@echo ""
+	@echo "***** Running Makefile target helloWorld_uninstall_release *****"
+	@echo ""
+	if test -f $(MLE_HOME)/Titles/helloWorld/rehearsal/build/linux/LabelWidget_release/install_manifest.txt; then cd $(MLE_HOME)/Titles/helloWorld/rehearsal/build/linux/LabelWidget_release; make uninstall; fi
+
+$(MLE_HOME)/Titles/helloWorld/rehearsal/build/linux/LabelWidget_debug/Makefile:
+	@echo ""
+	@echo "***** Running Makefile target helloWorld cmake - Debug *****"
+	@echo ""
+	cd $(MLE_HOME)/Titles/helloWorld/rehearsal/build/linux; cmake -HLabelWidget -BLabelWidget_debug -G "Unix Makefiles" -DCMAKE_BUILD_TYPE=Debug -DCMAKE_INSTALL_PREFIX=$(MLE_ROOT) -DCMAKE_PREFIX_PATH="$(MLE_ROOT)";
+
+helloWorld_stage_debug: check_env $(MLE_HOME)/Titles/helloWorld/rehearsal/build/linux/LabelWidget_debug/Makefile
+
+helloWorld_debug: check_env helloWorld_stage_debug
+	@echo ""
+	@echo "***** Running Makefile target helloWorld_debug *****"
+	@echo ""
+	cd $(MLE_HOME)/Titles/helloWorld/rehearsal/build/linux/LabelWidget_debug; make;
+
+helloWorld_clean_debug: check_env
+	@echo ""
+	@echo "***** Running Makefile target helloWorld_clean_debug *****"
+	@echo ""
+	if test -f $(MLE_HOME)/Titles/helloWorld/rehearsal/build/linux/LabelWidget_debug/Makefile; then cd $(MLE_HOME)/Titles/helloWorld/rehearsal/build/linux/LabelWidget_debug; make clean; fi
+
+helloWorld_clobber_debug: check_env
+	@echo ""
+	@echo "***** Running Makefile target helloWorld_clobber_debug *****"
+	@echo ""
+	cd $(MLE_HOME)/Titles/helloWorld/rehearsal/build/linux; rm -rf LabelWidget_debug;
+
+helloWorld_install_debug: helloWorld_debug
+	@echo ""
+	@echo "***** Running Makefile target helloWorld_install_debug *****"
+	@echo ""
+	cd $(MLE_HOME)/Titles/helloWorld/rehearsal/build/linux/LabelWidget_debug; make install;
+
+helloWorld_uninstall_debug: check_env
+	@echo ""
+	@echo "***** Running Makefile target helloWorld_uninstall_debug *****"
+	@echo ""
+	if test -f $(MLE_HOME)/Titles/helloWorld/rehearsal/build/linux/LabelWidget_debug/install_manifest.txt; then cd $(MLE_HOME)/Titles/helloWorld/rehearsal/build/linux/LabelWidget_debug; make uninstall; fi
+
+helloWorld_stage: helloWorld_stage_release helloWorld_stage_debug
+helloWorld: helloWorld_release helloWorld_debug
+helloWorld_clean: helloWorld_clean_release helloWorld_clean_debug
+helloWorld_clobber: helloWorld_clobber_release helloWorld_clobber_debug
+helloWorld_install: helloWorld_install_debug helloWorld_install_release
+helloWorld_uninstall: helloWorld_uninstall_release helloWorld_uninstall_debug
+
+# The HelloWorld program, which plays the HelloWorld title.
+
+$(MLE_HOME)/Titles/helloWorld/rehearsal/build/linux/HelloWorld_release/Makefile:
+	@echo ""
+	@echo "***** Running Makefile target helloWorldProgram cmake - Release *****"
+	@echo ""
+	cd $(MLE_HOME)/Titles/helloWorld/rehearsal/build/linux; cmake -HHelloWorld -BHelloWorld_release -G "Unix Makefiles" -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=$(MLE_ROOT) -DCMAKE_PREFIX_PATH="$(MLE_ROOT)";
+
+helloWorldProgram_stage_release: check_env $(MLE_HOME)/Titles/helloWorld/rehearsal/build/linux/HelloWorld_release/Makefile
+
+helloWorldProgram_release: check_env helloWorldProgram_stage_release
+	@echo ""
+	@echo "***** Running Makefile target helloWorldProgram_release *****"
+	@echo ""
+	cd $(MLE_HOME)/Titles/helloWorld/rehearsal/build/linux/HelloWorld_release; make;
+
+helloWorldProgram_clean_release: check_env
+	@echo ""
+	@echo "***** Running Makefile target helloWorldProgram_clean_release *****"
+	@echo ""
+	if test -f $(MLE_HOME)/Titles/helloWorld/rehearsal/build/linux/HelloWorld_release/Makefile; then cd $(MLE_HOME)/Titles/helloWorld/rehearsal/build/linux/HelloWorld_release; make clean; fi
+
+helloWorldProgram_clobber_release: check_env
+	@echo ""
+	@echo "***** Running Makefile target helloWorldProgram_clobber_release *****"
+	@echo ""
+	cd $(MLE_HOME)/Titles/helloWorld/rehearsal/build/linux; rm -rf HelloWorld_release;
+
+helloWorldProgram_install_release: helloWorldProgram_release
+	@echo ""
+	@echo "***** Running Makefile target helloWorldProgram_install_release *****"
+	@echo ""
+	cd $(MLE_HOME)/Titles/helloWorld/rehearsal/build/linux/HelloWorld_release; make install;
+
+helloWorldProgram_uninstall_release: check_env
+	@echo ""
+	@echo "***** Running Makefile target helloWorldProgram_uninstall_release *****"
+	@echo ""
+	if test -f $(MLE_HOME)/Titles/helloWorld/rehearsal/build/linux/HelloWorld_release/install_manifest.txt; then cd $(MLE_HOME)/Titles/helloWorld/rehearsal/build/linux/HelloWorld_release; xargs rm -vf < install_manifest.txt; fi
+
+$(MLE_HOME)/Titles/helloWorld/rehearsal/build/linux/HelloWorld_debug/Makefile:
+	@echo ""
+	@echo "***** Running Makefile target helloWorldProgram cmake - Debug *****"
+	@echo ""
+	cd $(MLE_HOME)/Titles/helloWorld/rehearsal/build/linux; cmake -HHelloWorld -BHelloWorld_debug -G "Unix Makefiles" -DCMAKE_BUILD_TYPE=Debug -DCMAKE_INSTALL_PREFIX=$(MLE_ROOT) -DCMAKE_PREFIX_PATH="$(MLE_ROOT)";
+
+helloWorldProgram_stage_debug: check_env $(MLE_HOME)/Titles/helloWorld/rehearsal/build/linux/HelloWorld_debug/Makefile
+
+helloWorldProgram_debug: check_env helloWorldProgram_stage_debug
+	@echo ""
+	@echo "***** Running Makefile target helloWorldProgram_debug *****"
+	@echo ""
+	cd $(MLE_HOME)/Titles/helloWorld/rehearsal/build/linux/HelloWorld_debug; make;
+
+helloWorldProgram_clean_debug: check_env
+	@echo ""
+	@echo "***** Running Makefile target helloWorldProgram_clean_debug *****"
+	@echo ""
+	if test -f $(MLE_HOME)/Titles/helloWorld/rehearsal/build/linux/HelloWorld_debug/Makefile; then cd $(MLE_HOME)/Titles/helloWorld/rehearsal/build/linux/HelloWorld_debug; make clean; fi
+
+helloWorldProgram_clobber_debug: check_env
+	@echo ""
+	@echo "***** Running Makefile target helloWorldProgram_clobber_debug *****"
+	@echo ""
+	cd $(MLE_HOME)/Titles/helloWorld/rehearsal/build/linux; rm -rf HelloWorld_debug;
+
+helloWorldProgram_install_debug: helloWorldProgram_debug
+	@echo ""
+	@echo "***** Running Makefile target helloWorldProgram_install_debug *****"
+	@echo ""
+	cd $(MLE_HOME)/Titles/helloWorld/rehearsal/build/linux/HelloWorld_debug; make install;
+
+helloWorldProgram_uninstall_debug: check_env
+	@echo ""
+	@echo "***** Running Makefile target helloWorldProgram_uninstall_debug *****"
+	@echo ""
+	if test -f $(MLE_HOME)/Titles/helloWorld/rehearsal/build/linux/HelloWorld_debug/install_manifest.txt; then cd $(MLE_HOME)/Titles/helloWorld/rehearsal/build/linux/HelloWorld_debug; xargs rm -vf < install_manifest.txt; fi
+
+helloWorldProgram_stage: helloWorldProgram_stage_release helloWorldProgram_stage_debug
+helloWorldProgram: helloWorldProgram_release helloWorldProgram_debug
+helloWorldProgram_clean: helloWorldProgram_clean_release helloWorldProgram_clean_debug
+helloWorldProgram_clobber: helloWorldProgram_clobber_release helloWorldProgram_clobber_debug
+helloWorldProgram_install: helloWorldProgram_install_debug helloWorldProgram_install_release
+helloWorldProgram_uninstall: helloWorldProgram_uninstall_release helloWorldProgram_uninstall_debug
+
 # The HelloCube title which displays a simple cube.
 
-helloCube: check_env
+$(MLE_HOME)/Titles/helloCube/rehearsal/build/helloCube_release/Makefile:
 	@echo ""
-	@echo "***** Running Makefile target helloCube *****"
+	@echo "***** Running Makefile target helloCube cmake - Release *****"
 	@echo ""
-	cd $(MLE_HOME)/Titles/helloCube/rehearsal/build/linux/CubeActor; make;
-	cd $(MLE_HOME)/Titles/helloCube/rehearsal/build/linux/CubeRole; make;
-	cd $(MLE_HOME)/Titles/helloCube/rehearsal/build/linux/CubeSet; make;
-	cd $(MLE_HOME)/Titles/helloCube/rehearsal/build/linux/CubeStage; make;
-	cd $(MLE_HOME)/Titles/helloCube/rehearsal/build/linux/HelloCube; make;
+	cd $(MLE_HOME)/Titles/helloCube/rehearsal/build; cmake -Hlinux -BhelloCube_release -G "Unix Makefiles" -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=$(MLE_ROOT) -DCMAKE_PREFIX_PATH="$(MLE_ROOT)";
 
-helloCube_clean: check_env
-	@echo ""
-	@echo "***** Running Makefile target helloCube_clean *****"
-	@echo ""
-	cd $(MLE_HOME)/Titles/helloCube/rehearsal/build/linux/CubeActor; make clean;
-	cd $(MLE_HOME)/Titles/helloCube/rehearsal/build/linux/CubeRole; make clean;
-	cd $(MLE_HOME)/Titles/helloCube/rehearsal/build/linux/CubeSet; make clean;
-	cd $(MLE_HOME)/Titles/helloCube/rehearsal/build/linux/CubeStage; make clean;
-#	cd $(MLE_HOME)/Titles/helloCube/rehearsal/build/linux/HelloCube; make clean;
+helloCube_stage_release: check_env $(MLE_HOME)/Titles/helloCube/rehearsal/build/helloCube_release/Makefile
 
-helloCube_install: check_env
+helloCube_release: check_env helloCube_stage_release
 	@echo ""
-	@echo "***** Running Makefile target helloCube_install *****"
+	@echo "***** Running Makefile target helloCube_release *****"
 	@echo ""
-	cd $(MLE_HOME)/Titles/helloCube/rehearsal/build/linux/CubeActor; MLE_ROOT=$(MLE_ROOT) make install;
-	cd $(MLE_HOME)/Titles/helloCube/rehearsal/build/linux/CubeRole; MLE_ROOT=$(MLE_ROOT) make install;
-	cd $(MLE_HOME)/Titles/helloCube/rehearsal/build/linux/CubeSet; MLE_ROOT=$(MLE_ROOT) make install;
-	cd $(MLE_HOME)/Titles/helloCube/rehearsal/build/linux/CubeStage; MLE_ROOT=$(MLE_ROOT) make install;
-#	cd $(MLE_HOME)/Titles/helloCube/rehearsal/build/linux/HelloCube; MLE_ROOT=$(MLE_ROOT) make install;
+	cd $(MLE_HOME)/Titles/helloCube/rehearsal/build/helloCube_release; make;
 
-helloCube_uninstall: check_env
+helloCube_clean_release: check_env
 	@echo ""
-	@echo "***** Running Makefile target helloWorld_uninstall *****"
+	@echo "***** Running Makefile target helloCube_clean_release *****"
 	@echo ""
-	cd $(MLE_HOME)/Titles/helloCube/rehearsal/build/linux/CubeActor; MLE_ROOT=$(MLE_ROOT) make uninstall;
-	cd $(MLE_HOME)/Titles/helloCube/rehearsal/build/linux/CubeRole; MLE_ROOT=$(MLE_ROOT) make uninstall;
-	cd $(MLE_HOME)/Titles/helloCube/rehearsal/build/linux/CubeSet; MLE_ROOT=$(MLE_ROOT) make uninstall;
-	cd $(MLE_HOME)/Titles/helloCube/rehearsal/build/linux/CubeStage; MLE_ROOT=$(MLE_ROOT) make uninstall;
-#	cd $(MLE_HOME)/Titles/helloCube/rehearsal/build/linux/HelloCube; MLE_ROOT=$(MLE_ROOT) make uninstall;
+	if test -f $(MLE_HOME)/Titles/helloCube/rehearsal/build/helloCube_release/Makefile; then cd $(MLE_HOME)/Titles/helloCube/rehearsal/build/helloCube_release; make clean; fi
+
+helloCube_clobber_release: check_env
+	@echo ""
+	@echo "***** Running Makefile target helloCube_clobber_release *****"
+	@echo ""
+	cd $(MLE_HOME)/Titles/helloCube/rehearsal/build; rm -rf helloCube_release;
+
+helloCube_install_release: helloCube_release
+	@echo ""
+	@echo "***** Running Makefile target helloCube_install_release *****"
+	@echo ""
+	cd $(MLE_HOME)/Titles/helloCube/rehearsal/build/helloCube_release; make install;
+
+helloCube_uninstall_release: check_env
+	@echo ""
+	@echo "***** Running Makefile target helloCube_uninstall_release *****"
+	@echo ""
+	if test -f $(MLE_HOME)/Titles/helloCube/rehearsal/build/helloCube_release/install_manifest.txt; then cd $(MLE_HOME)/Titles/helloCube/rehearsal/build/helloCube_release; make uninstall; fi
+
+$(MLE_HOME)/Titles/helloCube/rehearsal/build/helloCube_debug/Makefile:
+	@echo ""
+	@echo "***** Running Makefile target helloCube cmake - Debug *****"
+	@echo ""
+	cd $(MLE_HOME)/Titles/helloCube/rehearsal/build; cmake -Hlinux -BhelloCube_debug -G "Unix Makefiles" -DCMAKE_BUILD_TYPE=Debug -DCMAKE_INSTALL_PREFIX=$(MLE_ROOT) -DCMAKE_PREFIX_PATH="$(MLE_ROOT)";
+
+helloCube_stage_debug: check_env $(MLE_HOME)/Titles/helloCube/rehearsal/build/helloCube_debug/Makefile
+
+helloCube_debug: check_env helloCube_stage_debug
+	@echo ""
+	@echo "***** Running Makefile target helloCube_debug *****"
+	@echo ""
+	cd $(MLE_HOME)/Titles/helloCube/rehearsal/build/helloCube_debug; make;
+
+helloCube_clean_debug: check_env
+	@echo ""
+	@echo "***** Running Makefile target helloCube_clean_debug *****"
+	@echo ""
+	if test -f $(MLE_HOME)/Titles/helloCube/rehearsal/build/helloCube_debug/Makefile; then cd $(MLE_HOME)/Titles/helloCube/rehearsal/build/helloCube_debug; make clean; fi
+
+helloCube_clobber_debug: check_env
+	@echo ""
+	@echo "***** Running Makefile target helloCube_clobber_debug *****"
+	@echo ""
+	cd $(MLE_HOME)/Titles/helloCube/rehearsal/build; rm -rf helloCube_debug;
+
+helloCube_install_debug: helloCube_debug
+	@echo ""
+	@echo "***** Running Makefile target helloCube_install_debug *****"
+	@echo ""
+	cd $(MLE_HOME)/Titles/helloCube/rehearsal/build/helloCube_debug; make install;
+
+helloCube_uninstall_debug: check_env
+	@echo ""
+	@echo "***** Running Makefile target helloCube_uninstall_debug *****"
+	@echo ""
+	if test -f $(MLE_HOME)/Titles/helloCube/rehearsal/build/helloCube_debug/install_manifest.txt; then cd $(MLE_HOME)/Titles/helloCube/rehearsal/build/helloCube_debug; make uninstall; fi
+
+helloCube_stage: helloCube_stage_release helloCube_stage_debug
+helloCube: helloCube_release helloCube_debug
+helloCube_clean: helloCube_clean_release helloCube_clean_debug
+helloCube_clobber: helloCube_clobber_release helloCube_clobber_debug
+helloCube_install: helloCube_install_debug helloCube_install_release
+helloCube_uninstall: helloCube_uninstall_release helloCube_uninstall_debug
 
 # The mtea title which displays a moving teapot.
 
-$(MLE_HOME)/Titles/mtea/build/linux/Makefile:
+$(MLE_HOME)/Titles/mtea/build/mtea_release/Makefile:
 	@echo ""
-	@echo "***** Running Makefile target mtea configure *****"
+	@echo "***** Running Makefile target mtea cmake - Release *****"
 	@echo ""
-	cd $(MLE_HOME)/Titles/mtea/build/linux; libtoolize; aclocal; automake --add-missing --ignore-deps; autoconf; ./configure;
+	cd $(MLE_HOME)/Titles/mtea/build; cmake -Hlinux -Bmtea_release -G "Unix Makefiles" -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=$(MLE_ROOT) -DCMAKE_PREFIX_PATH="$(MLE_ROOT)";
 
-mtea_stage: $(MLE_HOME)/Titles/mtea/build/linux/Makefile
+mtea_stage_release: check_env $(MLE_HOME)/Titles/mtea/build/mtea_release/Makefile
 
-mtea: check_env mtea_stage
+mtea_release: check_env mtea_stage_release
 	@echo ""
-	@echo "***** Running Makefile target mtea *****"
+	@echo "***** Running Makefile target mtea_release *****"
 	@echo ""
-	cd $(MLE_HOME)/Titles/mtea/build/linux; make;
+	cd $(MLE_HOME)/Titles/mtea/build/mtea_release; make;
 
-mtea_clean: check_env mtea_stage
+mtea_clean_release: check_env
 	@echo ""
-	@echo "***** Running Makefile target mtea_clean *****"
+	@echo "***** Running Makefile target mtea_clean_release *****"
 	@echo ""
-	cd $(MLE_HOME)/Titles/mtea/build/linux; make clean;
+	if test -f $(MLE_HOME)/Titles/mtea/build/mtea_release/Makefile; then cd $(MLE_HOME)/Titles/mtea/build/mtea_release; make clean; fi
 
-mtea_clobber: check_env mtea_stage
+mtea_clobber_release: check_env
 	@echo ""
-	@echo "***** Running Makefile target mtea_clobber *****"
+	@echo "***** Running Makefile target mtea_clobber_release *****"
 	@echo ""
-	cd $(MLE_HOME)/Titles/mtea/build/linux; make maintainer-clean;
+	cd $(MLE_HOME)/Titles/mtea/build; rm -rf mtea_release;
 
-mtea_install: check_env mtea_stage
+mtea_install_release: mtea_release
 	@echo ""
-	@echo "***** Running Makefile target mtea_install *****"
+	@echo "***** Running Makefile target mtea_install_release *****"
 	@echo ""
-	cd $(MLE_HOME)/Titles/mtea/build/linux; MLE_ROOT=$(MLE_ROOT) make install;
+	cd $(MLE_HOME)/Titles/mtea/build/mtea_release; make install;
 
-mtea_uninstall: check_env mtea_stage
+mtea_uninstall_release: check_env
 	@echo ""
-	@echo "***** Running Makefile target mtea_uninstall *****"
+	@echo "***** Running Makefile target mtea_uninstall_release *****"
 	@echo ""
-	cd $(MLE_HOME)/Titles/mtea/build/linux; MLE_ROOT=$(MLE_ROOT) make uninstall;
+	if test -f $(MLE_HOME)/Titles/mtea/build/mtea_release/install_manifest.txt; then cd $(MLE_HOME)/Titles/mtea/build/mtea_release; make uninstall; fi
+
+$(MLE_HOME)/Titles/mtea/build/mtea_debug/Makefile:
+	@echo ""
+	@echo "***** Running Makefile target mtea cmake - Debug *****"
+	@echo ""
+	cd $(MLE_HOME)/Titles/mtea/build; cmake -Hlinux -Bmtea_debug -G "Unix Makefiles" -DCMAKE_BUILD_TYPE=Debug -DCMAKE_INSTALL_PREFIX=$(MLE_ROOT) -DCMAKE_PREFIX_PATH="$(MLE_ROOT)";
+
+mtea_stage_debug: check_env $(MLE_HOME)/Titles/mtea/build/mtea_debug/Makefile
+
+mtea_debug: check_env mtea_stage_debug
+	@echo ""
+	@echo "***** Running Makefile target mtea_debug *****"
+	@echo ""
+	cd $(MLE_HOME)/Titles/mtea/build/mtea_debug; make;
+
+mtea_clean_debug: check_env
+	@echo ""
+	@echo "***** Running Makefile target mtea_clean_debug *****"
+	@echo ""
+	if test -f $(MLE_HOME)/Titles/mtea/build/mtea_debug/Makefile; then cd $(MLE_HOME)/Titles/mtea/build/mtea_debug; make clean; fi
+
+mtea_clobber_debug: check_env
+	@echo ""
+	@echo "***** Running Makefile target mtea_clobber_debug *****"
+	@echo ""
+	cd $(MLE_HOME)/Titles/mtea/build; rm -rf mtea_debug;
+
+mtea_install_debug: mtea_debug
+	@echo ""
+	@echo "***** Running Makefile target mtea_install_debug *****"
+	@echo ""
+	cd $(MLE_HOME)/Titles/mtea/build/mtea_debug; make install;
+
+mtea_uninstall_debug: check_env
+	@echo ""
+	@echo "***** Running Makefile target mtea_uninstall_debug *****"
+	@echo ""
+	if test -f $(MLE_HOME)/Titles/mtea/build/mtea_debug/install_manifest.txt; then cd $(MLE_HOME)/Titles/mtea/build/mtea_debug; make uninstall; fi
+
+mtea_stage: mtea_stage_release mtea_stage_debug
+mtea: mtea_release mtea_debug
+mtea_clean: mtea_clean_release mtea_clean_debug
+mtea_clobber: mtea_clobber_release mtea_clobber_debug
+mtea_install: mtea_install_debug mtea_install_release
+mtea_uninstall: mtea_uninstall_release mtea_uninstall_debug
+
+# The mtea runtime title, mastered from its workprint, which needs the
+# SpinnerActor workprints that mtea installs.
+
+$(MLE_HOME)/Titles/mtea/mteaRuntime_release/Makefile:
+	@echo ""
+	@echo "***** Running Makefile target mteaRuntime cmake - Release *****"
+	@echo ""
+	cd $(MLE_HOME)/Titles/mtea; cmake -Hlinux -BmteaRuntime_release -G "Unix Makefiles" -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=$(MLE_ROOT) -DCMAKE_PREFIX_PATH="$(MLE_ROOT)";
+
+mteaRuntime_stage_release: check_env $(MLE_HOME)/Titles/mtea/mteaRuntime_release/Makefile
+
+mteaRuntime_release: check_env mtea_install_release mteaRuntime_stage_release
+	@echo ""
+	@echo "***** Running Makefile target mteaRuntime_release *****"
+	@echo ""
+	cd $(MLE_HOME)/Titles/mtea/mteaRuntime_release; make;
+
+mteaRuntime_clean_release: check_env
+	@echo ""
+	@echo "***** Running Makefile target mteaRuntime_clean_release *****"
+	@echo ""
+	if test -f $(MLE_HOME)/Titles/mtea/mteaRuntime_release/Makefile; then cd $(MLE_HOME)/Titles/mtea/mteaRuntime_release; make clean; fi
+
+mteaRuntime_clobber_release: check_env
+	@echo ""
+	@echo "***** Running Makefile target mteaRuntime_clobber_release *****"
+	@echo ""
+	cd $(MLE_HOME)/Titles/mtea; rm -rf mteaRuntime_release;
+
+mteaRuntime_install_release: mteaRuntime_release
+	@echo ""
+	@echo "***** Running Makefile target mteaRuntime_install_release *****"
+	@echo ""
+	cd $(MLE_HOME)/Titles/mtea/mteaRuntime_release; make install;
+
+mteaRuntime_uninstall_release: check_env
+	@echo ""
+	@echo "***** Running Makefile target mteaRuntime_uninstall_release *****"
+	@echo ""
+	if test -f $(MLE_HOME)/Titles/mtea/mteaRuntime_release/install_manifest.txt; then cd $(MLE_HOME)/Titles/mtea/mteaRuntime_release; xargs rm -vf < install_manifest.txt; fi
+
+$(MLE_HOME)/Titles/mtea/mteaRuntime_debug/Makefile:
+	@echo ""
+	@echo "***** Running Makefile target mteaRuntime cmake - Debug *****"
+	@echo ""
+	cd $(MLE_HOME)/Titles/mtea; cmake -Hlinux -BmteaRuntime_debug -G "Unix Makefiles" -DCMAKE_BUILD_TYPE=Debug -DCMAKE_INSTALL_PREFIX=$(MLE_ROOT) -DCMAKE_PREFIX_PATH="$(MLE_ROOT)";
+
+mteaRuntime_stage_debug: check_env $(MLE_HOME)/Titles/mtea/mteaRuntime_debug/Makefile
+
+mteaRuntime_debug: check_env mtea_install_debug mteaRuntime_stage_debug
+	@echo ""
+	@echo "***** Running Makefile target mteaRuntime_debug *****"
+	@echo ""
+	cd $(MLE_HOME)/Titles/mtea/mteaRuntime_debug; make;
+
+mteaRuntime_clean_debug: check_env
+	@echo ""
+	@echo "***** Running Makefile target mteaRuntime_clean_debug *****"
+	@echo ""
+	if test -f $(MLE_HOME)/Titles/mtea/mteaRuntime_debug/Makefile; then cd $(MLE_HOME)/Titles/mtea/mteaRuntime_debug; make clean; fi
+
+mteaRuntime_clobber_debug: check_env
+	@echo ""
+	@echo "***** Running Makefile target mteaRuntime_clobber_debug *****"
+	@echo ""
+	cd $(MLE_HOME)/Titles/mtea; rm -rf mteaRuntime_debug;
+
+mteaRuntime_install_debug: mteaRuntime_debug
+	@echo ""
+	@echo "***** Running Makefile target mteaRuntime_install_debug *****"
+	@echo ""
+	cd $(MLE_HOME)/Titles/mtea/mteaRuntime_debug; make install;
+
+mteaRuntime_uninstall_debug: check_env
+	@echo ""
+	@echo "***** Running Makefile target mteaRuntime_uninstall_debug *****"
+	@echo ""
+	if test -f $(MLE_HOME)/Titles/mtea/mteaRuntime_debug/install_manifest.txt; then cd $(MLE_HOME)/Titles/mtea/mteaRuntime_debug; xargs rm -vf < install_manifest.txt; fi
+
+mteaRuntime_stage: mteaRuntime_stage_release mteaRuntime_stage_debug
+mteaRuntime: mteaRuntime_release mteaRuntime_debug
+mteaRuntime_clean: mteaRuntime_clean_release mteaRuntime_clean_debug
+mteaRuntime_clobber: mteaRuntime_clobber_release mteaRuntime_clobber_debug
+mteaRuntime_install: mteaRuntime_install_debug mteaRuntime_install_release
+mteaRuntime_uninstall: mteaRuntime_uninstall_release mteaRuntime_uninstall_debug
+
+# The Null runtime title, which displays an empty window.
+
+$(MLE_HOME)/Titles/null/linux/null_release/Makefile:
+	@echo ""
+	@echo "***** Running Makefile target null cmake - Release *****"
+	@echo ""
+	cd $(MLE_HOME)/Titles/null/linux; cmake -Hnull -Bnull_release -G "Unix Makefiles" -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=$(MLE_ROOT) -DCMAKE_PREFIX_PATH="$(MLE_ROOT)";
+
+null_stage_release: check_env $(MLE_HOME)/Titles/null/linux/null_release/Makefile
+
+null_release: check_env null_stage_release
+	@echo ""
+	@echo "***** Running Makefile target null_release *****"
+	@echo ""
+	cd $(MLE_HOME)/Titles/null/linux/null_release; make;
+
+null_clean_release: check_env
+	@echo ""
+	@echo "***** Running Makefile target null_clean_release *****"
+	@echo ""
+	if test -f $(MLE_HOME)/Titles/null/linux/null_release/Makefile; then cd $(MLE_HOME)/Titles/null/linux/null_release; make clean; fi
+
+null_clobber_release: check_env
+	@echo ""
+	@echo "***** Running Makefile target null_clobber_release *****"
+	@echo ""
+	cd $(MLE_HOME)/Titles/null/linux; rm -rf null_release;
+
+null_install_release: null_release
+	@echo ""
+	@echo "***** Running Makefile target null_install_release *****"
+	@echo ""
+	cd $(MLE_HOME)/Titles/null/linux/null_release; make install;
+
+null_uninstall_release: check_env
+	@echo ""
+	@echo "***** Running Makefile target null_uninstall_release *****"
+	@echo ""
+	if test -f $(MLE_HOME)/Titles/null/linux/null_release/install_manifest.txt; then cd $(MLE_HOME)/Titles/null/linux/null_release; xargs rm -vf < install_manifest.txt; fi
+
+$(MLE_HOME)/Titles/null/linux/null_debug/Makefile:
+	@echo ""
+	@echo "***** Running Makefile target null cmake - Debug *****"
+	@echo ""
+	cd $(MLE_HOME)/Titles/null/linux; cmake -Hnull -Bnull_debug -G "Unix Makefiles" -DCMAKE_BUILD_TYPE=Debug -DCMAKE_INSTALL_PREFIX=$(MLE_ROOT) -DCMAKE_PREFIX_PATH="$(MLE_ROOT)";
+
+null_stage_debug: check_env $(MLE_HOME)/Titles/null/linux/null_debug/Makefile
+
+null_debug: check_env null_stage_debug
+	@echo ""
+	@echo "***** Running Makefile target null_debug *****"
+	@echo ""
+	cd $(MLE_HOME)/Titles/null/linux/null_debug; make;
+
+null_clean_debug: check_env
+	@echo ""
+	@echo "***** Running Makefile target null_clean_debug *****"
+	@echo ""
+	if test -f $(MLE_HOME)/Titles/null/linux/null_debug/Makefile; then cd $(MLE_HOME)/Titles/null/linux/null_debug; make clean; fi
+
+null_clobber_debug: check_env
+	@echo ""
+	@echo "***** Running Makefile target null_clobber_debug *****"
+	@echo ""
+	cd $(MLE_HOME)/Titles/null/linux; rm -rf null_debug;
+
+null_install_debug: null_debug
+	@echo ""
+	@echo "***** Running Makefile target null_install_debug *****"
+	@echo ""
+	cd $(MLE_HOME)/Titles/null/linux/null_debug; make install;
+
+null_uninstall_debug: check_env
+	@echo ""
+	@echo "***** Running Makefile target null_uninstall_debug *****"
+	@echo ""
+	if test -f $(MLE_HOME)/Titles/null/linux/null_debug/install_manifest.txt; then cd $(MLE_HOME)/Titles/null/linux/null_debug; xargs rm -vf < install_manifest.txt; fi
+
+null_stage: null_stage_release null_stage_debug
+null: null_release null_debug
+null_clean: null_clean_release null_clean_debug
+null_clobber: null_clobber_release null_clobber_debug
+null_install: null_install_debug null_install_release
+null_uninstall: null_uninstall_release null_uninstall_debug
 
 # Magic Lantern Titles
 
-titles: helloCube mtea helloWorld
+titles: helloCube mtea mteaRuntime helloWorld helloWorldProgram null
 
-titles_clean: helloCube_clean mtea_clean helloWorld_clean
+titles_clean: helloCube_clean mtea_clean mteaRuntime_clean helloWorld_clean helloWorldProgram_clean null_clean
 
-titles_install: helloCube_install mtea_install helloWorld_install
+titles_install: helloCube_install mtea_install mteaRuntime_install helloWorld_install helloWorldProgram_install null_install
 
-titles_uninstall: helloCube_uninstall mtea_uninstall helloWorld_uninstall
+titles_uninstall: helloCube_uninstall mtea_uninstall mteaRuntime_uninstall helloWorld_uninstall helloWorldProgram_uninstall null_uninstall
 
 .PHONY: check_MLE_HOME check_MLE_ROOT check_MLE_WORKPRINTS
 

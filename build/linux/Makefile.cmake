@@ -4,7 +4,7 @@
 #
 # The MIT License (MIT)
 #
-# Copyright (c) 2020-2025 Wizzer Works
+# Copyright (c) 2020-2026 Wizzer Works
 #
 # Permission is hereby granted, free of charge, to any person obtaining a copy
 # of this software and associated documentation files (the "Software"), to deal
@@ -50,7 +50,7 @@ $(MLE_HOME)/Core/util/linux/mlutil_release/Makefile:
 	@echo ""
 	@echo "***** Running Makefile target libmlutil cmake - Release *****"
 	@echo ""
-	cd $(MLE_HOME)/Core/util/linux; cmake -Hbuild -Bmlutil_release -G "Unix Makefiles" -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=/opt/MagicLantern -DCMAKE_PREFIX_PATH="/opt/MagicLantern";
+	cd $(MLE_HOME)/Core/util/linux; cmake -Hbuild -Bmlutil_release -G "Unix Makefiles" -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=$(MLE_ROOT) -DCMAKE_PREFIX_PATH="$(MLE_ROOT)";
 
 libmlutil_stage_release: check_env $(MLE_HOME)/Core/util/linux/mlutil_release/Makefile
 
@@ -60,13 +60,13 @@ libmlutil_release: check_env libmlutil_stage_release
 	@echo ""
 	cd $(MLE_HOME)/Core/util/linux/mlutil_release; make;
 
-libmlutil_clean_release: check_env libmlutil_stage_release
+libmlutil_clean_release: check_env
 	@echo ""
 	@echo "***** Running Makefile target libmlutil_clean_release *****"
 	@echo ""
-	cd $(MLE_HOME)/Core/util/linux/mlutil_release; make clean;
+	if test -f $(MLE_HOME)/Core/util/linux/mlutil_release/Makefile; then cd $(MLE_HOME)/Core/util/linux/mlutil_release; make clean; fi
 
-libmlutil_clobber_release: check_env libmlutil_stage_release libmlutil_clean_release
+libmlutil_clobber_release: check_env
 	@echo ""
 	@echo "***** Running Makefile target libmlutil_clobber_release *****"
 	@echo ""
@@ -78,17 +78,17 @@ libmlutil_install_release: libmlutil_release
 	@echo ""
 	cd $(MLE_HOME)/Core/util/linux/mlutil_release; make install;
 
-libmlutil_uninstall_release: check_env libmlutil_stage_release
+libmlutil_uninstall_release: check_env
 	@echo ""
 	@echo "***** Running Makefile target libmlutil_uninstall_release *****"
 	@echo ""
-	cd $(MLE_HOME)/Core/util/linux/mlutil_release; make uninstall;
+	if test -f $(MLE_HOME)/Core/util/linux/mlutil_release/install_manifest.txt; then cd $(MLE_HOME)/Core/util/linux/mlutil_release; make uninstall; fi
 
 $(MLE_HOME)/Core/util/linux/mlutil_debug/Makefile:
 	@echo ""
 	@echo "***** Running Makefile target libmlutil cmake - Debug *****"
 	@echo ""
-	cd $(MLE_HOME)/Core/util/linux; cmake -Hbuild -Bmlutil_debug -G "Unix Makefiles" -DCMAKE_BUILD_TYPE=Debug -DCMAKE_INSTALL_PREFIX=/opt/MagicLantern -DCMAKE_PREFIX_PATH="/opt/MagicLantern";
+	cd $(MLE_HOME)/Core/util/linux; cmake -Hbuild -Bmlutil_debug -G "Unix Makefiles" -DCMAKE_BUILD_TYPE=Debug -DCMAKE_INSTALL_PREFIX=$(MLE_ROOT) -DCMAKE_PREFIX_PATH="$(MLE_ROOT)";
 
 libmlutil_stage_debug: check_env $(MLE_HOME)/Core/util/linux/mlutil_debug/Makefile
 
@@ -98,13 +98,13 @@ libmlutil_debug: check_env libmlutil_stage_debug
 	@echo ""
 	cd $(MLE_HOME)/Core/util/linux/mlutil_debug; make;
 
-libmlutil_clean_debug: check_env libmlutil_stage_debug
+libmlutil_clean_debug: check_env
 	@echo ""
 	@echo "***** Running Makefile target libmlutil_clean_debug *****"
 	@echo ""
-	cd $(MLE_HOME)/Core/util/linux/mlutil_debug; make clean;
+	if test -f $(MLE_HOME)/Core/util/linux/mlutil_debug/Makefile; then cd $(MLE_HOME)/Core/util/linux/mlutil_debug; make clean; fi
 
-libmlutil_clobber_debug: check_env libmlutil_stage_debug libmlutil_clean_debug
+libmlutil_clobber_debug: check_env
 	@echo ""
 	@echo "***** Running Makefile target libmlutil_clobber_debug *****"
 	@echo ""
@@ -116,17 +116,17 @@ libmlutil_install_debug: libmlutil_debug
 	@echo ""
 	cd $(MLE_HOME)/Core/util/linux/mlutil_debug; make install;
 
-libmlutil_uninstall_debug: check_env libmlutil_stage_debug
+libmlutil_uninstall_debug: check_env
 	@echo ""
 	@echo "***** Running Makefile target libmlutil_uninstall_debug *****"
 	@echo ""
-	cd $(MLE_HOME)/Core/util/linux/mlutil_debug; make uninstall;
+	if test -f $(MLE_HOME)/Core/util/linux/mlutil_debug/install_manifest.txt; then cd $(MLE_HOME)/Core/util/linux/mlutil_debug; make uninstall; fi
 
 libmlutil_stage: libmlutil_stage_release libmlutil_stage_debug
 libmlutil: libmlutil_release libmlutil_debug
 libmlutil_clean: libmlutil_clean_release libmlutil_clean_debug
 libmlutil_clobber: libmlutil_clobber_release libmlutil_clobber_debug
-libmlutil_install: libmlutil_install_release libmlutil_install_debug
+libmlutil_install: libmlutil_install_debug libmlutil_install_release
 libmlutil_uninstall: libmlutil_uninstall_release libmlutil_uninstall_debug
 
 # Targets for Magic Lantern math library.
@@ -135,23 +135,23 @@ $(MLE_HOME)/Core/math/linux/libmlmath_release/Makefile:
 	@echo ""
 	@echo "***** Running Makefile target libmlmath cmake - Release *****"
 	@echo ""
-	cd $(MLE_HOME)/Core/math/linux; cmake -Hlibmlmath -Blibmlmath_release -G "Unix Makefiles" -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=/opt/MagicLantern -DCMAKE_PREFIX_PATH="/opt/MagicLantern";
+	cd $(MLE_HOME)/Core/math/linux; cmake -Hlibmlmath -Blibmlmath_release -G "Unix Makefiles" -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=$(MLE_ROOT) -DCMAKE_PREFIX_PATH="$(MLE_ROOT)";
 
 libmlmath_stage_release: check_env $(MLE_HOME)/Core/math/linux/libmlmath_release/Makefile
 
-libmlmath_release: check_env libmlmath_stage_release libmlutil_install_release
+libmlmath_release: check_env libmlutil_install_release libmlmath_stage_release
 	@echo ""
 	@echo "***** Running Makefile target libmlmath_release *****"
 	@echo ""
 	cd $(MLE_HOME)/Core/math/linux/libmlmath_release; make;
 
-libmlmath_clean_release: check_env libmlmath_stage_release
+libmlmath_clean_release: check_env
 	@echo ""
 	@echo "***** Running Makefile target libmlmath_clean_release *****"
 	@echo ""
-	cd $(MLE_HOME)/Core/math/linux/libmlmath_release; make clean;
+	if test -f $(MLE_HOME)/Core/math/linux/libmlmath_release/Makefile; then cd $(MLE_HOME)/Core/math/linux/libmlmath_release; make clean; fi
 
-libmlmath_clobber_release: check_env libmlmath_stage_release libmlmath_clean_release
+libmlmath_clobber_release: check_env
 	@echo ""
 	@echo "***** Running Makefile target libmlmath_clobber_release *****"
 	@echo ""
@@ -163,33 +163,33 @@ libmlmath_install_release: libmlmath_release
 	@echo ""
 	cd $(MLE_HOME)/Core/math/linux/libmlmath_release; make install;
 
-libmlmath_uninstall_release: check_env libmlmath_stage_release
+libmlmath_uninstall_release: check_env
 	@echo ""
 	@echo "***** Running Makefile target libmlmath_uninstall_release *****"
 	@echo ""
-	cd $(MLE_HOME)/Core/math/linux/libmlmath_release; make uninstall;
+	if test -f $(MLE_HOME)/Core/math/linux/libmlmath_release/install_manifest.txt; then cd $(MLE_HOME)/Core/math/linux/libmlmath_release; make uninstall; fi
 
 $(MLE_HOME)/Core/math/linux/libmlmath_debug/Makefile:
 	@echo ""
 	@echo "***** Running Makefile target libmlmath cmake - Debug *****"
 	@echo ""
-	cd $(MLE_HOME)/Core/math/linux; cmake -Hlibmlmath -Blibmlmath_debug -G "Unix Makefiles" -DCMAKE_BUILD_TYPE=Debug -DCMAKE_INSTALL_PREFIX=/opt/MagicLantern -DCMAKE_PREFIX_PATH="/opt/MagicLantern";
+	cd $(MLE_HOME)/Core/math/linux; cmake -Hlibmlmath -Blibmlmath_debug -G "Unix Makefiles" -DCMAKE_BUILD_TYPE=Debug -DCMAKE_INSTALL_PREFIX=$(MLE_ROOT) -DCMAKE_PREFIX_PATH="$(MLE_ROOT)";
 
 libmlmath_stage_debug: check_env $(MLE_HOME)/Core/math/linux/libmlmath_debug/Makefile
 
-libmlmath_debug: check_env libmlmath_stage_debug libmlutil_install_debug
+libmlmath_debug: check_env libmlutil_install_debug libmlmath_stage_debug
 	@echo ""
 	@echo "***** Running Makefile target libmlmath_debug *****"
 	@echo ""
 	cd $(MLE_HOME)/Core/math/linux/libmlmath_debug; make;
 
-libmlmath_clean_debug: check_env libmlmath_stage_debug
+libmlmath_clean_debug: check_env
 	@echo ""
 	@echo "***** Running Makefile target libmlmath_clean_debug *****"
 	@echo ""
-	cd $(MLE_HOME)/Core/math/linux/libmlmath_debug; make clean;
+	if test -f $(MLE_HOME)/Core/math/linux/libmlmath_debug/Makefile; then cd $(MLE_HOME)/Core/math/linux/libmlmath_debug; make clean; fi
 
-libmlmath_clobber_debug: check_env libmlmath_stage_debug libmlmath_clean_debug
+libmlmath_clobber_debug: check_env
 	@echo ""
 	@echo "***** Running Makefile target libmlmath_clobber_debug *****"
 	@echo ""
@@ -201,17 +201,17 @@ libmlmath_install_debug: libmlmath_debug
 	@echo ""
 	cd $(MLE_HOME)/Core/math/linux/libmlmath_debug; make install;
 
-libmlmath_uninstall_debug: check_env libmlmath_stage_debug
+libmlmath_uninstall_debug: check_env
 	@echo ""
 	@echo "***** Running Makefile target libmlmath_uninstall_debug *****"
 	@echo ""
-	cd $(MLE_HOME)/Core/math/linux/libmlmath_debug; make uninstall;
+	if test -f $(MLE_HOME)/Core/math/linux/libmlmath_debug/install_manifest.txt; then cd $(MLE_HOME)/Core/math/linux/libmlmath_debug; make uninstall; fi
 
 libmlmath_stage: libmlmath_stage_release libmlmath_stage_debug
 libmlmath: libmlmath_release libmlmath_debug
 libmlmath_clean: libmlmath_clean_release libmlmath_clean_debug
 libmlmath_clobber: libmlmath_clobber_release libmlmath_clobber_debug
-libmlmath_install: libmlmath_install_release libmlmath_install_debug
+libmlmath_install: libmlmath_install_debug libmlmath_install_release
 libmlmath_uninstall: libmlmath_uninstall_release libmlmath_uninstall_debug
 
 # Targets for Magic Lantern DigitalWorkprint library.
@@ -220,23 +220,23 @@ $(MLE_HOME)/DigitalWorkprint/lib/dwp_release/Makefile:
 	@echo ""
 	@echo "***** Running Makefile target libDWP cmake - Release *****"
 	@echo ""
-	cd $(MLE_HOME)/DigitalWorkprint/lib; cmake -Hlinux -Bdwp_release -G "Unix Makefiles" -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=/opt/MagicLantern -DCMAKE_PREFIX_PATH="/opt/MagicLantern";
+	cd $(MLE_HOME)/DigitalWorkprint/lib; cmake -Hlinux -Bdwp_release -G "Unix Makefiles" -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=$(MLE_ROOT) -DCMAKE_PREFIX_PATH="$(MLE_ROOT)";
 
-libDWP_stage_release: $(MLE_HOME)/DigitalWorkprint/lib/dwp_release/Makefile
+libDWP_stage_release: check_env $(MLE_HOME)/DigitalWorkprint/lib/dwp_release/Makefile
 
-libDWP_release: check_env libDWP_stage_release libmlutil_install_release libmlmath_install_release
+libDWP_release: check_env libmlutil_install_release libmlmath_install_release libDWP_stage_release
 	@echo ""
 	@echo "***** Running Makefile target libDWP_release *****"
 	@echo ""
 	cd $(MLE_HOME)/DigitalWorkprint/lib/dwp_release; make;
 
-libDWP_clean_release: check_env libDWP_stage_release
+libDWP_clean_release: check_env
 	@echo ""
 	@echo "***** Running Makefile target libDWP_clean_release *****"
 	@echo ""
-	cd $(MLE_HOME)/DigitalWorkprint/lib/dwp_release; make clean;
+	if test -f $(MLE_HOME)/DigitalWorkprint/lib/dwp_release/Makefile; then cd $(MLE_HOME)/DigitalWorkprint/lib/dwp_release; make clean; fi
 
-libDWP_clobber_release: check_env libDWP_stage_release libDWP_clean_release
+libDWP_clobber_release: check_env
 	@echo ""
 	@echo "***** Running Makefile target libDWP_clobber_release *****"
 	@echo ""
@@ -248,33 +248,33 @@ libDWP_install_release: libDWP_release
 	@echo ""
 	cd $(MLE_HOME)/DigitalWorkprint/lib/dwp_release; make install;
 
-libDWP_uninstall_release: check_env libDWP_stage_release
+libDWP_uninstall_release: check_env
 	@echo ""
 	@echo "***** Running Makefile target libDWP_uninstall_release *****"
 	@echo ""
-	cd $(MLE_HOME)/DigitalWorkprint/lib/dwp_release; make uninstall;
+	if test -f $(MLE_HOME)/DigitalWorkprint/lib/dwp_release/install_manifest.txt; then cd $(MLE_HOME)/DigitalWorkprint/lib/dwp_release; make uninstall; fi
 
 $(MLE_HOME)/DigitalWorkprint/lib/dwp_debug/Makefile:
 	@echo ""
 	@echo "***** Running Makefile target libDWP cmake - Debug *****"
 	@echo ""
-	cd $(MLE_HOME)/DigitalWorkprint/lib; cmake -Hlinux -Bdwp_debug -G "Unix Makefiles" -DCMAKE_BUILD_TYPE=Debug -DCMAKE_INSTALL_PREFIX=/opt/MagicLantern -DCMAKE_PREFIX_PATH="/opt/MagicLantern";
+	cd $(MLE_HOME)/DigitalWorkprint/lib; cmake -Hlinux -Bdwp_debug -G "Unix Makefiles" -DCMAKE_BUILD_TYPE=Debug -DCMAKE_INSTALL_PREFIX=$(MLE_ROOT) -DCMAKE_PREFIX_PATH="$(MLE_ROOT)";
 
-libDWP_stage_debug: $(MLE_HOME)/DigitalWorkprint/lib/dwp_debug/Makefile
+libDWP_stage_debug: check_env $(MLE_HOME)/DigitalWorkprint/lib/dwp_debug/Makefile
 
-libDWP_debug: check_env libDWP_stage_debug libmlutil_install_debug libmlmath_install_debug
+libDWP_debug: check_env libmlutil_install_debug libmlmath_install_debug libDWP_stage_debug
 	@echo ""
 	@echo "***** Running Makefile target libDWP_debug *****"
 	@echo ""
 	cd $(MLE_HOME)/DigitalWorkprint/lib/dwp_debug; make;
 
-libDWP_clean_debug: check_env libDWP_stage_debug
+libDWP_clean_debug: check_env
 	@echo ""
 	@echo "***** Running Makefile target libDWP_clean_debug *****"
 	@echo ""
-	cd $(MLE_HOME)/DigitalWorkprint/lib/dwp_debug; make clean;
+	if test -f $(MLE_HOME)/DigitalWorkprint/lib/dwp_debug/Makefile; then cd $(MLE_HOME)/DigitalWorkprint/lib/dwp_debug; make clean; fi
 
-libDWP_clobber_debug: check_env libDWP_stage_debug libDWP_clean_debug
+libDWP_clobber_debug: check_env
 	@echo ""
 	@echo "***** Running Makefile target libDWP_clobber_debug *****"
 	@echo ""
@@ -286,582 +286,1210 @@ libDWP_install_debug: libDWP_debug
 	@echo ""
 	cd $(MLE_HOME)/DigitalWorkprint/lib/dwp_debug; make install;
 
-libDWP_uninstall_debug: check_env libDWP_stage_debug
+libDWP_uninstall_debug: check_env
 	@echo ""
 	@echo "***** Running Makefile target libDWP_uninstall_debug *****"
 	@echo ""
-	cd $(MLE_HOME)/DigitalWorkprint/lib/dwp_debug; make uninstall;
+	if test -f $(MLE_HOME)/DigitalWorkprint/lib/dwp_debug/install_manifest.txt; then cd $(MLE_HOME)/DigitalWorkprint/lib/dwp_debug; make uninstall; fi
 
 libDWP_stage: libDWP_stage_release libDWP_stage_debug
 libDWP: libDWP_release libDWP_debug
 libDWP_clean: libDWP_clean_release libDWP_clean_debug
 libDWP_clobber: libDWP_clobber_release libDWP_clobber_debug
-libDWP_install: libDWP_install_release libDWP_install_debug
+libDWP_install: libDWP_install_debug libDWP_install_release
 libDWP_uninstall: libDWP_uninstall_release libDWP_uninstall_debug
 
 # Targets for Magic Lantern DigitalPlayprint library.
 
-$(MLE_HOME)/DigitalPlayprint/lib/linux/Makefile:
+$(MLE_HOME)/DigitalPlayprint/lib/dpp_release/Makefile:
 	@echo ""
-	@echo "***** Running Makefile target libDPP configure *****"
+	@echo "***** Running Makefile target libDPP cmake - Release *****"
 	@echo ""
-	cd $(MLE_HOME)/DigitalPlayprint/lib/linux; libtoolize; aclocal; automake --add-missing --ignore-deps; autoconf; ./configure;
+	cd $(MLE_HOME)/DigitalPlayprint/lib; cmake -Hlinux -Bdpp_release -G "Unix Makefiles" -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=$(MLE_ROOT) -DCMAKE_PREFIX_PATH="$(MLE_ROOT)";
 
-libDPP_stage: $(MLE_HOME)/DigitalPlayprint/lib/linux/Makefile
+libDPP_stage_release: check_env $(MLE_HOME)/DigitalPlayprint/lib/dpp_release/Makefile
 
-libDPP: check_env libDPP_stage libDWP_install
+libDPP_release: check_env libDWP_install_release libDPP_stage_release
 	@echo ""
-	@echo "***** Running Makefile target libDPP *****"
+	@echo "***** Running Makefile target libDPP_release *****"
 	@echo ""
-	cd $(MLE_HOME)/DigitalPlayprint/lib/linux; MLE_ROOT=$(MLE_ROOT) make;
+	cd $(MLE_HOME)/DigitalPlayprint/lib/dpp_release; make;
 
-libDPP_clean: check_env libDPP_stage
+libDPP_clean_release: check_env
 	@echo ""
-	@echo "***** Running Makefile target libDPP_clean *****"
+	@echo "***** Running Makefile target libDPP_clean_release *****"
 	@echo ""
-	cd $(MLE_HOME)/DigitalPlayprint/lib/linux; make clean;
+	if test -f $(MLE_HOME)/DigitalPlayprint/lib/dpp_release/Makefile; then cd $(MLE_HOME)/DigitalPlayprint/lib/dpp_release; make clean; fi
 
-libDPP_clobber: check_env libDPP_stage libDPP_clean
+libDPP_clobber_release: check_env
 	@echo ""
-	@echo "***** Running Makefile target libDPP_clobber *****"
+	@echo "***** Running Makefile target libDPP_clobber_release *****"
 	@echo ""
-	cd $(MLE_HOME)/DigitalPlayprint/lib/linux; make maintainer-clean;
+	cd $(MLE_HOME)/DigitalPlayprint/lib; rm -rf dpp_release;
 
-libDPP_install: libDPP
+libDPP_install_release: libDPP_release
 	@echo ""
-	@echo "***** Running Makefile target libDPP_install *****"
+	@echo "***** Running Makefile target libDPP_install_release *****"
 	@echo ""
-	cd $(MLE_HOME)/DigitalPlayprint/lib/linux; MLE_ROOT=$(MLE_ROOT) make install;
+	cd $(MLE_HOME)/DigitalPlayprint/lib/dpp_release; make install;
 
-libDPP_uninstall: check_env libDPP_stage
+libDPP_uninstall_release: check_env
 	@echo ""
-	@echo "***** Running Makefile target libDPP_uninstall *****"
+	@echo "***** Running Makefile target libDPP_uninstall_release *****"
 	@echo ""
-	cd $(MLE_HOME)/DigitalPlayprint/lib/linux; MLE_ROOT=$(MLE_ROOT) make uninstall;
+	if test -f $(MLE_HOME)/DigitalPlayprint/lib/dpp_release/install_manifest.txt; then cd $(MLE_HOME)/DigitalPlayprint/lib/dpp_release; make uninstall; fi
+
+$(MLE_HOME)/DigitalPlayprint/lib/dpp_debug/Makefile:
+	@echo ""
+	@echo "***** Running Makefile target libDPP cmake - Debug *****"
+	@echo ""
+	cd $(MLE_HOME)/DigitalPlayprint/lib; cmake -Hlinux -Bdpp_debug -G "Unix Makefiles" -DCMAKE_BUILD_TYPE=Debug -DCMAKE_INSTALL_PREFIX=$(MLE_ROOT) -DCMAKE_PREFIX_PATH="$(MLE_ROOT)";
+
+libDPP_stage_debug: check_env $(MLE_HOME)/DigitalPlayprint/lib/dpp_debug/Makefile
+
+libDPP_debug: check_env libDWP_install_debug libDPP_stage_debug
+	@echo ""
+	@echo "***** Running Makefile target libDPP_debug *****"
+	@echo ""
+	cd $(MLE_HOME)/DigitalPlayprint/lib/dpp_debug; make;
+
+libDPP_clean_debug: check_env
+	@echo ""
+	@echo "***** Running Makefile target libDPP_clean_debug *****"
+	@echo ""
+	if test -f $(MLE_HOME)/DigitalPlayprint/lib/dpp_debug/Makefile; then cd $(MLE_HOME)/DigitalPlayprint/lib/dpp_debug; make clean; fi
+
+libDPP_clobber_debug: check_env
+	@echo ""
+	@echo "***** Running Makefile target libDPP_clobber_debug *****"
+	@echo ""
+	cd $(MLE_HOME)/DigitalPlayprint/lib; rm -rf dpp_debug;
+
+libDPP_install_debug: libDPP_debug
+	@echo ""
+	@echo "***** Running Makefile target libDPP_install_debug *****"
+	@echo ""
+	cd $(MLE_HOME)/DigitalPlayprint/lib/dpp_debug; make install;
+
+libDPP_uninstall_debug: check_env
+	@echo ""
+	@echo "***** Running Makefile target libDPP_uninstall_debug *****"
+	@echo ""
+	if test -f $(MLE_HOME)/DigitalPlayprint/lib/dpp_debug/install_manifest.txt; then cd $(MLE_HOME)/DigitalPlayprint/lib/dpp_debug; make uninstall; fi
+
+libDPP_stage: libDPP_stage_release libDPP_stage_debug
+libDPP: libDPP_release libDPP_debug
+libDPP_clean: libDPP_clean_release libDPP_clean_debug
+libDPP_clobber: libDPP_clobber_release libDPP_clobber_debug
+libDPP_install: libDPP_install_debug libDPP_install_release
+libDPP_uninstall: libDPP_uninstall_release libDPP_uninstall_debug
 
 # Targets for Magic Lantern DigitalPlayprint Runtime Library.
 
-$(MLE_HOME)/DigitalPlayprint/runtime/linux/Makefile:
+$(MLE_HOME)/DigitalPlayprint/runtime/playprint_release/Makefile:
 	@echo ""
-	@echo "***** Running Makefile target libplayprint configure *****"
+	@echo "***** Running Makefile target libplayprint cmake - Release *****"
 	@echo ""
-	cd $(MLE_HOME)/DigitalPlayprint/runtime/linux; libtoolize; aclocal; automake --add-missing --ignore-deps; autoconf; ./configure;
+	cd $(MLE_HOME)/DigitalPlayprint/runtime; cmake -Hlinux -Bplayprint_release -G "Unix Makefiles" -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=$(MLE_ROOT) -DCMAKE_PREFIX_PATH="$(MLE_ROOT)";
 
-libplayprint_stage: $(MLE_HOME)/DigitalPlayprint/runtime/linux/Makefile
+libplayprint_stage_release: check_env $(MLE_HOME)/DigitalPlayprint/runtime/playprint_release/Makefile
 
-libplayprint: check_env libplayprint_stage
+libplayprint_release: check_env libplayprint_stage_release
 	@echo ""
-	@echo "***** Running Makefile target libplayprint *****"
+	@echo "***** Running Makefile target libplayprint_release *****"
 	@echo ""
-	cd $(MLE_HOME)/DigitalPlayprint/runtime/linux; MLE_ROOT=$(MLE_ROOT) make;
+	cd $(MLE_HOME)/DigitalPlayprint/runtime/playprint_release; make;
 
-libplayprint_clean: check_env libplayprint_stage
+libplayprint_clean_release: check_env
 	@echo ""
-	@echo "***** Running Makefile target libplayprint_clean *****"
+	@echo "***** Running Makefile target libplayprint_clean_release *****"
 	@echo ""
-	cd $(MLE_HOME)/DigitalPlayprint/runtime/linux; make clean;
+	if test -f $(MLE_HOME)/DigitalPlayprint/runtime/playprint_release/Makefile; then cd $(MLE_HOME)/DigitalPlayprint/runtime/playprint_release; make clean; fi
 
-libplayprint_clobber: check_env libplayprint_stage libplayprint_clean
+libplayprint_clobber_release: check_env
 	@echo ""
-	@echo "***** Running Makefile target libplayprint_clobber *****"
+	@echo "***** Running Makefile target libplayprint_clobber_release *****"
 	@echo ""
-	cd $(MLE_HOME)/DigitalPlayprint/runtime/linux; make maintainer-clean;
+	cd $(MLE_HOME)/DigitalPlayprint/runtime; rm -rf playprint_release;
 
-libplayprint_install: libplayprint
+libplayprint_install_release: libplayprint_release
 	@echo ""
-	@echo "***** Running Makefile target libplayprint_install *****"
+	@echo "***** Running Makefile target libplayprint_install_release *****"
 	@echo ""
-	cd $(MLE_HOME)/DigitalPlayprint/runtime/linux; MLE_ROOT=$(MLE_ROOT) make install;
+	cd $(MLE_HOME)/DigitalPlayprint/runtime/playprint_release; make install;
 
-libplayprint_uninstall: check_env libplayprint_stage
+libplayprint_uninstall_release: check_env
 	@echo ""
-	@echo "***** Running Makefile target libplayprint_uninstall *****"
+	@echo "***** Running Makefile target libplayprint_uninstall_release *****"
 	@echo ""
-	cd $(MLE_HOME)/DigitalPlayprint/runtime/linux; MLE_ROOT=$(MLE_ROOT) make uninstall;
+	if test -f $(MLE_HOME)/DigitalPlayprint/runtime/playprint_release/install_manifest.txt; then cd $(MLE_HOME)/DigitalPlayprint/runtime/playprint_release; make uninstall; fi
 
-#
+$(MLE_HOME)/DigitalPlayprint/runtime/playprint_debug/Makefile:
+	@echo ""
+	@echo "***** Running Makefile target libplayprint cmake - Debug *****"
+	@echo ""
+	cd $(MLE_HOME)/DigitalPlayprint/runtime; cmake -Hlinux -Bplayprint_debug -G "Unix Makefiles" -DCMAKE_BUILD_TYPE=Debug -DCMAKE_INSTALL_PREFIX=$(MLE_ROOT) -DCMAKE_PREFIX_PATH="$(MLE_ROOT)";
+
+libplayprint_stage_debug: check_env $(MLE_HOME)/DigitalPlayprint/runtime/playprint_debug/Makefile
+
+libplayprint_debug: check_env libplayprint_stage_debug
+	@echo ""
+	@echo "***** Running Makefile target libplayprint_debug *****"
+	@echo ""
+	cd $(MLE_HOME)/DigitalPlayprint/runtime/playprint_debug; make;
+
+libplayprint_clean_debug: check_env
+	@echo ""
+	@echo "***** Running Makefile target libplayprint_clean_debug *****"
+	@echo ""
+	if test -f $(MLE_HOME)/DigitalPlayprint/runtime/playprint_debug/Makefile; then cd $(MLE_HOME)/DigitalPlayprint/runtime/playprint_debug; make clean; fi
+
+libplayprint_clobber_debug: check_env
+	@echo ""
+	@echo "***** Running Makefile target libplayprint_clobber_debug *****"
+	@echo ""
+	cd $(MLE_HOME)/DigitalPlayprint/runtime; rm -rf playprint_debug;
+
+libplayprint_install_debug: libplayprint_debug
+	@echo ""
+	@echo "***** Running Makefile target libplayprint_install_debug *****"
+	@echo ""
+	cd $(MLE_HOME)/DigitalPlayprint/runtime/playprint_debug; make install;
+
+libplayprint_uninstall_debug: check_env
+	@echo ""
+	@echo "***** Running Makefile target libplayprint_uninstall_debug *****"
+	@echo ""
+	if test -f $(MLE_HOME)/DigitalPlayprint/runtime/playprint_debug/install_manifest.txt; then cd $(MLE_HOME)/DigitalPlayprint/runtime/playprint_debug; make uninstall; fi
+
+libplayprint_stage: libplayprint_stage_release libplayprint_stage_debug
+libplayprint: libplayprint_release libplayprint_debug
+libplayprint_clean: libplayprint_clean_release libplayprint_clean_debug
+libplayprint_clobber: libplayprint_clobber_release libplayprint_clobber_debug
+libplayprint_install: libplayprint_install_debug libplayprint_install_release
+libplayprint_uninstall: libplayprint_uninstall_release libplayprint_uninstall_debug
+
 # Targets for Magic Lantern mastering tools.
-#
 
 # Build rules for DPPGen mastering library.
 
-$(MLE_HOME)/DigitalPlayprint/master/linux/libDPPGen/Makefile:
+$(MLE_HOME)/DigitalPlayprint/master/master_release/Makefile:
 	@echo ""
-	@echo "***** Running Makefile target libDPPGen configure *****"
+	@echo "***** Running Makefile target libDPPGen cmake - Release *****"
 	@echo ""
-	cd $(MLE_HOME)/DigitalPlayprint/master/linux/libDPPGen; libtoolize; aclocal; automake --add-missing --ignore-deps; autoconf; ./configure;
+	cd $(MLE_HOME)/DigitalPlayprint/master; cmake -Hlinux -Bmaster_release -G "Unix Makefiles" -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=$(MLE_ROOT) -DCMAKE_PREFIX_PATH="$(MLE_ROOT)";
 
-libDPPGen_stage: $(MLE_HOME)/DigitalPlayprint/master/linux/libDPPGen/Makefile
+libDPPGen_stage_release: check_env $(MLE_HOME)/DigitalPlayprint/master/master_release/Makefile
 
-libDPPGen: check_env libDPPGen_stage libDPP_install
+libDPPGen_release: check_env libDPP_install_release libDPPGen_stage_release
 	@echo ""
-	@echo "***** Running Makefile target libDPPGen *****"
+	@echo "***** Running Makefile target libDPPGen_release *****"
 	@echo ""
-	cd $(MLE_HOME)/DigitalPlayprint/master/linux/libDPPGen; MLE_ROOT=$(MLE_ROOT) make;
+	cd $(MLE_HOME)/DigitalPlayprint/master/master_release; make;
 
-libDPPGen_clean: check_env libDPPGen_stage
+libDPPGen_clean_release: check_env
 	@echo ""
-	@echo "***** Running Makefile target libDPPGen_clean *****"
+	@echo "***** Running Makefile target libDPPGen_clean_release *****"
 	@echo ""
-	cd $(MLE_HOME)/DigitalPlayprint/master/linux/libDPPGen; make clean;
+	if test -f $(MLE_HOME)/DigitalPlayprint/master/master_release/Makefile; then cd $(MLE_HOME)/DigitalPlayprint/master/master_release; make clean; fi
 
-libDPPGen_clobber: check_env libDPPGen_stage libDPPGen_clean
+libDPPGen_clobber_release: check_env
 	@echo ""
-	@echo "***** Running Makefile target libDPPGen_clobber *****"
+	@echo "***** Running Makefile target libDPPGen_clobber_release *****"
 	@echo ""
-	cd $(MLE_HOME)/DigitalPlayprint/master/linux/libDPPGen; make maintainer-clean;
+	cd $(MLE_HOME)/DigitalPlayprint/master; rm -rf master_release;
 
-libDPPGen_install: libDPPGen
+libDPPGen_install_release: libDPPGen_release
 	@echo ""
-	@echo "***** Running Makefile target libDPPGen_install *****"
+	@echo "***** Running Makefile target libDPPGen_install_release *****"
 	@echo ""
-	cd $(MLE_HOME)/DigitalPlayprint/master/linux/libDPPGen; MLE_ROOT=$(MLE_ROOT) make install;
+	cd $(MLE_HOME)/DigitalPlayprint/master/master_release; make install;
 
-libDPPGen_uninstall: check_env libDPPGen_stage
+libDPPGen_uninstall_release: check_env
 	@echo ""
-	@echo "***** Running Makefile target libDPPGen_uninstall *****"
+	@echo "***** Running Makefile target libDPPGen_uninstall_release *****"
 	@echo ""
-	cd $(MLE_HOME)/DigitalPlayprint/master/linux/libDPPGen; MLE_ROOT=$(MLE_ROOT) make uninstall;
+	if test -f $(MLE_HOME)/DigitalPlayprint/master/master_release/install_manifest.txt; then cd $(MLE_HOME)/DigitalPlayprint/master/master_release; make uninstall; fi
+
+$(MLE_HOME)/DigitalPlayprint/master/master_debug/Makefile:
+	@echo ""
+	@echo "***** Running Makefile target libDPPGen cmake - Debug *****"
+	@echo ""
+	cd $(MLE_HOME)/DigitalPlayprint/master; cmake -Hlinux -Bmaster_debug -G "Unix Makefiles" -DCMAKE_BUILD_TYPE=Debug -DCMAKE_INSTALL_PREFIX=$(MLE_ROOT) -DCMAKE_PREFIX_PATH="$(MLE_ROOT)";
+
+libDPPGen_stage_debug: check_env $(MLE_HOME)/DigitalPlayprint/master/master_debug/Makefile
+
+libDPPGen_debug: check_env libDPP_install_debug libDPPGen_stage_debug
+	@echo ""
+	@echo "***** Running Makefile target libDPPGen_debug *****"
+	@echo ""
+	cd $(MLE_HOME)/DigitalPlayprint/master/master_debug; make;
+
+libDPPGen_clean_debug: check_env
+	@echo ""
+	@echo "***** Running Makefile target libDPPGen_clean_debug *****"
+	@echo ""
+	if test -f $(MLE_HOME)/DigitalPlayprint/master/master_debug/Makefile; then cd $(MLE_HOME)/DigitalPlayprint/master/master_debug; make clean; fi
+
+libDPPGen_clobber_debug: check_env
+	@echo ""
+	@echo "***** Running Makefile target libDPPGen_clobber_debug *****"
+	@echo ""
+	cd $(MLE_HOME)/DigitalPlayprint/master; rm -rf master_debug;
+
+libDPPGen_install_debug: libDPPGen_debug
+	@echo ""
+	@echo "***** Running Makefile target libDPPGen_install_debug *****"
+	@echo ""
+	cd $(MLE_HOME)/DigitalPlayprint/master/master_debug; make install;
+
+libDPPGen_uninstall_debug: check_env
+	@echo ""
+	@echo "***** Running Makefile target libDPPGen_uninstall_debug *****"
+	@echo ""
+	if test -f $(MLE_HOME)/DigitalPlayprint/master/master_debug/install_manifest.txt; then cd $(MLE_HOME)/DigitalPlayprint/master/master_debug; make uninstall; fi
+
+libDPPGen_stage: libDPPGen_stage_release libDPPGen_stage_debug
+libDPPGen: libDPPGen_release libDPPGen_debug
+libDPPGen_clean: libDPPGen_clean_release libDPPGen_clean_debug
+libDPPGen_clobber: libDPPGen_clobber_release libDPPGen_clobber_debug
+libDPPGen_install: libDPPGen_install_debug libDPPGen_install_release
+libDPPGen_uninstall: libDPPGen_uninstall_release libDPPGen_uninstall_debug
 
 # Build rules for gentables mastering tool.
 
-$(MLE_HOME)/DigitalPlayprint/master/linux/gentables/Makefile:
+$(MLE_HOME)/DigitalPlayprint/master/linux/gentables_release/Makefile:
 	@echo ""
-	@echo "***** Running Makefile target gentables configure *****"
+	@echo "***** Running Makefile target gentables cmake - Release *****"
 	@echo ""
-	cd $(MLE_HOME)/DigitalPlayprint/master/linux/gentables; libtoolize; aclocal; automake --add-missing --ignore-deps; autoconf; ./configure --with-log4cxx=yes;
+	cd $(MLE_HOME)/DigitalPlayprint/master/linux; cmake -Hgentables -Bgentables_release -G "Unix Makefiles" -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=$(MLE_ROOT) -DCMAKE_PREFIX_PATH="$(MLE_ROOT)";
 
-gentables_stage: $(MLE_HOME)/DigitalPlayprint/master/linux/gentables/Makefile
+gentables_stage_release: check_env $(MLE_HOME)/DigitalPlayprint/master/linux/gentables_release/Makefile
 
-gentables: check_env gentables_stage libDPP_install libDPPGen_install
+gentables_release: check_env libDPP_install_release libDPPGen_install_release gentables_stage_release
 	@echo ""
-	@echo "***** Running Makefile target gentables *****"
+	@echo "***** Running Makefile target gentables_release *****"
 	@echo ""
-	cd $(MLE_HOME)/DigitalPlayprint/master/linux/gentables; MLE_ROOT=$(MLE_ROOT) make;
+	cd $(MLE_HOME)/DigitalPlayprint/master/linux/gentables_release; make;
 
-gentables_clean: check_env gentables_stage libDPPGen_clean 
+gentables_clean_release: check_env
 	@echo ""
-	@echo "***** Running Makefile target gemtables_clean *****"
+	@echo "***** Running Makefile target gentables_clean_release *****"
 	@echo ""
-	cd $(MLE_HOME)/DigitalPlayprint/master/linux/gentables; make clean;
+	if test -f $(MLE_HOME)/DigitalPlayprint/master/linux/gentables_release/Makefile; then cd $(MLE_HOME)/DigitalPlayprint/master/linux/gentables_release; make clean; fi
 
-gentables_clobber: check_env gentables_stage gentables_clean
+gentables_clobber_release: check_env
 	@echo ""
-	@echo "***** Running Makefile target gemtables_clobber *****"
+	@echo "***** Running Makefile target gentables_clobber_release *****"
 	@echo ""
-	cd $(MLE_HOME)/DigitalPlayprint/master/linux/gentables; make maintainer-clean;
+	cd $(MLE_HOME)/DigitalPlayprint/master/linux; rm -rf gentables_release;
 
-gentables_install: gentables
+gentables_install_release: gentables_release
 	@echo ""
-	@echo "***** Running Makefile target gentables_install *****"
+	@echo "***** Running Makefile target gentables_install_release *****"
 	@echo ""
-	cd $(MLE_HOME)/DigitalPlayprint/master/linux/gentables; MLE_ROOT=$(MLE_ROOT) make install;
+	cd $(MLE_HOME)/DigitalPlayprint/master/linux/gentables_release; make install;
 
-gentables_uninstall: check_env gentables_stage
+gentables_uninstall_release: check_env
 	@echo ""
-	@echo "***** Running Makefile target gentables_uninstall *****"
+	@echo "***** Running Makefile target gentables_uninstall_release *****"
 	@echo ""
-	cd $(MLE_HOME)/DigitalPlayprint/master/linux/gentables; MLE_ROOT=$(MLE_ROOT) make uninstall;
+	if test -f $(MLE_HOME)/DigitalPlayprint/master/linux/gentables_release/install_manifest.txt; then cd $(MLE_HOME)/DigitalPlayprint/master/linux/gentables_release; xargs rm -vf < install_manifest.txt; fi
+
+$(MLE_HOME)/DigitalPlayprint/master/linux/gentables_debug/Makefile:
+	@echo ""
+	@echo "***** Running Makefile target gentables cmake - Debug *****"
+	@echo ""
+	cd $(MLE_HOME)/DigitalPlayprint/master/linux; cmake -Hgentables -Bgentables_debug -G "Unix Makefiles" -DCMAKE_BUILD_TYPE=Debug -DCMAKE_INSTALL_PREFIX=$(MLE_ROOT) -DCMAKE_PREFIX_PATH="$(MLE_ROOT)";
+
+gentables_stage_debug: check_env $(MLE_HOME)/DigitalPlayprint/master/linux/gentables_debug/Makefile
+
+gentables_debug: check_env libDPP_install_debug libDPPGen_install_debug gentables_stage_debug
+	@echo ""
+	@echo "***** Running Makefile target gentables_debug *****"
+	@echo ""
+	cd $(MLE_HOME)/DigitalPlayprint/master/linux/gentables_debug; make;
+
+gentables_clean_debug: check_env
+	@echo ""
+	@echo "***** Running Makefile target gentables_clean_debug *****"
+	@echo ""
+	if test -f $(MLE_HOME)/DigitalPlayprint/master/linux/gentables_debug/Makefile; then cd $(MLE_HOME)/DigitalPlayprint/master/linux/gentables_debug; make clean; fi
+
+gentables_clobber_debug: check_env
+	@echo ""
+	@echo "***** Running Makefile target gentables_clobber_debug *****"
+	@echo ""
+	cd $(MLE_HOME)/DigitalPlayprint/master/linux; rm -rf gentables_debug;
+
+gentables_install_debug: gentables_debug
+	@echo ""
+	@echo "***** Running Makefile target gentables_install_debug *****"
+	@echo ""
+	cd $(MLE_HOME)/DigitalPlayprint/master/linux/gentables_debug; make install;
+
+gentables_uninstall_debug: check_env
+	@echo ""
+	@echo "***** Running Makefile target gentables_uninstall_debug *****"
+	@echo ""
+	if test -f $(MLE_HOME)/DigitalPlayprint/master/linux/gentables_debug/install_manifest.txt; then cd $(MLE_HOME)/DigitalPlayprint/master/linux/gentables_debug; xargs rm -vf < install_manifest.txt; fi
+
+gentables_stage: gentables_stage_release gentables_stage_debug
+gentables: gentables_release gentables_debug
+gentables_clean: gentables_clean_release gentables_clean_debug
+gentables_clobber: gentables_clobber_release gentables_clobber_debug
+gentables_install: gentables_install_debug gentables_install_release
+gentables_uninstall: gentables_uninstall_release gentables_uninstall_debug
 
 # Build rules for gengroup mastering tool.
 
-$(MLE_HOME)/DigitalPlayprint/master/linux/gengroup/Makefile:
+$(MLE_HOME)/DigitalPlayprint/master/linux/gengroup_release/Makefile:
 	@echo ""
-	@echo "***** Running Makefile target gengroup configure *****"
+	@echo "***** Running Makefile target gengroup cmake - Release *****"
 	@echo ""
-	cd $(MLE_HOME)/DigitalPlayprint/master/linux/gengroup; libtoolize; aclocal; automake --add-missing --ignore-deps; autoconf; ./configure --with-log4cxx=yes;
+	cd $(MLE_HOME)/DigitalPlayprint/master/linux; cmake -Hgengroup -Bgengroup_release -G "Unix Makefiles" -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=$(MLE_ROOT) -DCMAKE_PREFIX_PATH="$(MLE_ROOT)";
 
-gengroup_stage: $(MLE_HOME)/DigitalPlayprint/master/linux/gengroup/Makefile
+gengroup_stage_release: check_env $(MLE_HOME)/DigitalPlayprint/master/linux/gengroup_release/Makefile
 
-gengroup: check_env gengroup_stage libplayprint_install libDPP_install libDPPGen_install
+gengroup_release: check_env libplayprint_install_release libDPP_install_release libDPPGen_install_release gengroup_stage_release
 	@echo ""
-	@echo "***** Running Makefile target gengroup *****"
+	@echo "***** Running Makefile target gengroup_release *****"
 	@echo ""
-	cd $(MLE_HOME)/DigitalPlayprint/master/linux/gengroup; MLE_ROOT=$(MLE_ROOT) make;
+	cd $(MLE_HOME)/DigitalPlayprint/master/linux/gengroup_release; make;
 
-gengroup_clean: check_env gengroup_stage libDPPGen_clean
+gengroup_clean_release: check_env
 	@echo ""
-	@echo "***** Running Makefile target gengroup_clean *****"
+	@echo "***** Running Makefile target gengroup_clean_release *****"
 	@echo ""
-	cd $(MLE_HOME)/DigitalPlayprint/master/linux/gengroup; make clean;
+	if test -f $(MLE_HOME)/DigitalPlayprint/master/linux/gengroup_release/Makefile; then cd $(MLE_HOME)/DigitalPlayprint/master/linux/gengroup_release; make clean; fi
 
-gengroup_clobber: check_env gengroup_stage gengroup_clean
+gengroup_clobber_release: check_env
 	@echo ""
-	@echo "***** Running Makefile target gengroup_clobber *****"
+	@echo "***** Running Makefile target gengroup_clobber_release *****"
 	@echo ""
-	cd $(MLE_HOME)/DigitalPlayprint/master/linux/gengroup; make maintainer-clean;
+	cd $(MLE_HOME)/DigitalPlayprint/master/linux; rm -rf gengroup_release;
 
-gengroup_install: gengroup
+gengroup_install_release: gengroup_release
 	@echo ""
-	@echo "***** Running Makefile target gengroup_install *****"
+	@echo "***** Running Makefile target gengroup_install_release *****"
 	@echo ""
-	cd $(MLE_HOME)/DigitalPlayprint/master/linux/gengroup; MLE_ROOT=$(MLE_ROOT) make install;
+	cd $(MLE_HOME)/DigitalPlayprint/master/linux/gengroup_release; make install;
 
-gengroup_uninstall: check_env gengroup_stage
+gengroup_uninstall_release: check_env
 	@echo ""
-	@echo "***** Running Makefile target gengroup_uninstall *****"
+	@echo "***** Running Makefile target gengroup_uninstall_release *****"
 	@echo ""
-	cd $(MLE_HOME)/DigitalPlayprint/master/linux/gengroup; MLE_ROOT=$(MLE_ROOT) make uninstall;
+	if test -f $(MLE_HOME)/DigitalPlayprint/master/linux/gengroup_release/install_manifest.txt; then cd $(MLE_HOME)/DigitalPlayprint/master/linux/gengroup_release; xargs rm -vf < install_manifest.txt; fi
+
+$(MLE_HOME)/DigitalPlayprint/master/linux/gengroup_debug/Makefile:
+	@echo ""
+	@echo "***** Running Makefile target gengroup cmake - Debug *****"
+	@echo ""
+	cd $(MLE_HOME)/DigitalPlayprint/master/linux; cmake -Hgengroup -Bgengroup_debug -G "Unix Makefiles" -DCMAKE_BUILD_TYPE=Debug -DCMAKE_INSTALL_PREFIX=$(MLE_ROOT) -DCMAKE_PREFIX_PATH="$(MLE_ROOT)";
+
+gengroup_stage_debug: check_env $(MLE_HOME)/DigitalPlayprint/master/linux/gengroup_debug/Makefile
+
+gengroup_debug: check_env libplayprint_install_debug libDPP_install_debug libDPPGen_install_debug gengroup_stage_debug
+	@echo ""
+	@echo "***** Running Makefile target gengroup_debug *****"
+	@echo ""
+	cd $(MLE_HOME)/DigitalPlayprint/master/linux/gengroup_debug; make;
+
+gengroup_clean_debug: check_env
+	@echo ""
+	@echo "***** Running Makefile target gengroup_clean_debug *****"
+	@echo ""
+	if test -f $(MLE_HOME)/DigitalPlayprint/master/linux/gengroup_debug/Makefile; then cd $(MLE_HOME)/DigitalPlayprint/master/linux/gengroup_debug; make clean; fi
+
+gengroup_clobber_debug: check_env
+	@echo ""
+	@echo "***** Running Makefile target gengroup_clobber_debug *****"
+	@echo ""
+	cd $(MLE_HOME)/DigitalPlayprint/master/linux; rm -rf gengroup_debug;
+
+gengroup_install_debug: gengroup_debug
+	@echo ""
+	@echo "***** Running Makefile target gengroup_install_debug *****"
+	@echo ""
+	cd $(MLE_HOME)/DigitalPlayprint/master/linux/gengroup_debug; make install;
+
+gengroup_uninstall_debug: check_env
+	@echo ""
+	@echo "***** Running Makefile target gengroup_uninstall_debug *****"
+	@echo ""
+	if test -f $(MLE_HOME)/DigitalPlayprint/master/linux/gengroup_debug/install_manifest.txt; then cd $(MLE_HOME)/DigitalPlayprint/master/linux/gengroup_debug; xargs rm -vf < install_manifest.txt; fi
+
+gengroup_stage: gengroup_stage_release gengroup_stage_debug
+gengroup: gengroup_release gengroup_debug
+gengroup_clean: gengroup_clean_release gengroup_clean_debug
+gengroup_clobber: gengroup_clobber_release gengroup_clobber_debug
+gengroup_install: gengroup_install_debug gengroup_install_release
+gengroup_uninstall: gengroup_uninstall_release gengroup_uninstall_debug
 
 # Build rules for genscene mastering tool.
 
-$(MLE_HOME)/DigitalPlayprint/master/linux/genscene/Makefile:
+$(MLE_HOME)/DigitalPlayprint/master/linux/genscene_release/Makefile:
 	@echo ""
-	@echo "***** Running Makefile target genscene configure *****"
+	@echo "***** Running Makefile target genscene cmake - Release *****"
 	@echo ""
-	cd $(MLE_HOME)/DigitalPlayprint/master/linux/genscene; libtoolize; aclocal; automake --add-missing --ignore-deps; autoconf; ./configure --with-log4cxx=yes;
+	cd $(MLE_HOME)/DigitalPlayprint/master/linux; cmake -Hgenscene -Bgenscene_release -G "Unix Makefiles" -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=$(MLE_ROOT) -DCMAKE_PREFIX_PATH="$(MLE_ROOT)";
 
-genscene_stage: $(MLE_HOME)/DigitalPlayprint/master/linux/genscene/Makefile
+genscene_stage_release: check_env $(MLE_HOME)/DigitalPlayprint/master/linux/genscene_release/Makefile
 
-genscene: check_env genscene_stage libDPPGen_install
+genscene_release: check_env libDPPGen_install_release genscene_stage_release
 	@echo ""
-	@echo "***** Running Makefile target genscene *****"
+	@echo "***** Running Makefile target genscene_release *****"
 	@echo ""
-	cd $(MLE_HOME)/DigitalPlayprint/master/linux/genscene; MLE_ROOT=$(MLE_ROOT) make;
+	cd $(MLE_HOME)/DigitalPlayprint/master/linux/genscene_release; make;
 
-genscene_clean: check_env genscene_stage genscene_clean
+genscene_clean_release: check_env
 	@echo ""
-	@echo "***** Running Makefile target genscene_clean *****"
+	@echo "***** Running Makefile target genscene_clean_release *****"
 	@echo ""
-	cd $(MLE_HOME)/DigitalPlayprint/master/linux/genscene; make clean;
+	if test -f $(MLE_HOME)/DigitalPlayprint/master/linux/genscene_release/Makefile; then cd $(MLE_HOME)/DigitalPlayprint/master/linux/genscene_release; make clean; fi
 
-genscene_clobber: check_env genscene_stage libDPPGen_clean
+genscene_clobber_release: check_env
 	@echo ""
-	@echo "***** Running Makefile target genscene_clobber *****"
+	@echo "***** Running Makefile target genscene_clobber_release *****"
 	@echo ""
-	cd $(MLE_HOME)/DigitalPlayprint/master/linux/genscene; make maintainer-clean;
+	cd $(MLE_HOME)/DigitalPlayprint/master/linux; rm -rf genscene_release;
 
-genscene_install: genscene
+genscene_install_release: genscene_release
 	@echo ""
-	@echo "***** Running Makefile target genscene_install *****"
+	@echo "***** Running Makefile target genscene_install_release *****"
 	@echo ""
-	cd $(MLE_HOME)/DigitalPlayprint/master/linux/genscene; MLE_ROOT=$(MLE_ROOT) make install;
+	cd $(MLE_HOME)/DigitalPlayprint/master/linux/genscene_release; make install;
 
-genscene_uninstall: check_env genscene_stage
+genscene_uninstall_release: check_env
 	@echo ""
-	@echo "***** Running Makefile target genscene_uninstall *****"
+	@echo "***** Running Makefile target genscene_uninstall_release *****"
 	@echo ""
-	cd $(MLE_HOME)/DigitalPlayprint/master/linux/genscene; MLE_ROOT=$(MLE_ROOT) make uninstall;
+	if test -f $(MLE_HOME)/DigitalPlayprint/master/linux/genscene_release/install_manifest.txt; then cd $(MLE_HOME)/DigitalPlayprint/master/linux/genscene_release; xargs rm -vf < install_manifest.txt; fi
+
+$(MLE_HOME)/DigitalPlayprint/master/linux/genscene_debug/Makefile:
+	@echo ""
+	@echo "***** Running Makefile target genscene cmake - Debug *****"
+	@echo ""
+	cd $(MLE_HOME)/DigitalPlayprint/master/linux; cmake -Hgenscene -Bgenscene_debug -G "Unix Makefiles" -DCMAKE_BUILD_TYPE=Debug -DCMAKE_INSTALL_PREFIX=$(MLE_ROOT) -DCMAKE_PREFIX_PATH="$(MLE_ROOT)";
+
+genscene_stage_debug: check_env $(MLE_HOME)/DigitalPlayprint/master/linux/genscene_debug/Makefile
+
+genscene_debug: check_env libDPPGen_install_debug genscene_stage_debug
+	@echo ""
+	@echo "***** Running Makefile target genscene_debug *****"
+	@echo ""
+	cd $(MLE_HOME)/DigitalPlayprint/master/linux/genscene_debug; make;
+
+genscene_clean_debug: check_env
+	@echo ""
+	@echo "***** Running Makefile target genscene_clean_debug *****"
+	@echo ""
+	if test -f $(MLE_HOME)/DigitalPlayprint/master/linux/genscene_debug/Makefile; then cd $(MLE_HOME)/DigitalPlayprint/master/linux/genscene_debug; make clean; fi
+
+genscene_clobber_debug: check_env
+	@echo ""
+	@echo "***** Running Makefile target genscene_clobber_debug *****"
+	@echo ""
+	cd $(MLE_HOME)/DigitalPlayprint/master/linux; rm -rf genscene_debug;
+
+genscene_install_debug: genscene_debug
+	@echo ""
+	@echo "***** Running Makefile target genscene_install_debug *****"
+	@echo ""
+	cd $(MLE_HOME)/DigitalPlayprint/master/linux/genscene_debug; make install;
+
+genscene_uninstall_debug: check_env
+	@echo ""
+	@echo "***** Running Makefile target genscene_uninstall_debug *****"
+	@echo ""
+	if test -f $(MLE_HOME)/DigitalPlayprint/master/linux/genscene_debug/install_manifest.txt; then cd $(MLE_HOME)/DigitalPlayprint/master/linux/genscene_debug; xargs rm -vf < install_manifest.txt; fi
+
+genscene_stage: genscene_stage_release genscene_stage_debug
+genscene: genscene_release genscene_debug
+genscene_clean: genscene_clean_release genscene_clean_debug
+genscene_clobber: genscene_clobber_release genscene_clobber_debug
+genscene_install: genscene_install_debug genscene_install_release
+genscene_uninstall: genscene_uninstall_release genscene_uninstall_debug
 
 # Build rules for genmedia mastering tool.
 
-$(MLE_HOME)/DigitalPlayprint/master/linux/genmedia/Makefile:
+$(MLE_HOME)/DigitalPlayprint/master/linux/genmedia_release/Makefile:
 	@echo ""
-	@echo "***** Running Makefile target genmedia configure *****"
+	@echo "***** Running Makefile target genmedia cmake - Release *****"
 	@echo ""
-	cd $(MLE_HOME)/DigitalPlayprint/master/linux/genmedia; libtoolize; aclocal; automake --add-missing --ignore-deps; autoconf; ./configure --with-log4cxx=yes;
+	cd $(MLE_HOME)/DigitalPlayprint/master/linux; cmake -Hgenmedia -Bgenmedia_release -G "Unix Makefiles" -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=$(MLE_ROOT) -DCMAKE_PREFIX_PATH="$(MLE_ROOT)";
 
-genmedia_stage: $(MLE_HOME)/DigitalPlayprint/master/linux/genmedia/Makefile
+genmedia_stage_release: check_env $(MLE_HOME)/DigitalPlayprint/master/linux/genmedia_release/Makefile
 
-genmedia: check_env genmedia_stage libDPPGen_install
+genmedia_release: check_env libDPPGen_install_release genmedia_stage_release
 	@echo ""
-	@echo "***** Running Makefile target genmedia *****"
+	@echo "***** Running Makefile target genmedia_release *****"
 	@echo ""
-	cd $(MLE_HOME)/DigitalPlayprint/master/linux/genmedia; MLE_ROOT=$(MLE_ROOT) make;
+	cd $(MLE_HOME)/DigitalPlayprint/master/linux/genmedia_release; make;
 
-genmedia_clean: check_env genmedia_stage libDPPGen_clean
+genmedia_clean_release: check_env
 	@echo ""
-	@echo "***** Running Makefile target genmedia_clean *****"
+	@echo "***** Running Makefile target genmedia_clean_release *****"
 	@echo ""
-	cd $(MLE_HOME)/DigitalPlayprint/master/linux/genmedia; make clean;
+	if test -f $(MLE_HOME)/DigitalPlayprint/master/linux/genmedia_release/Makefile; then cd $(MLE_HOME)/DigitalPlayprint/master/linux/genmedia_release; make clean; fi
 
-genmedia_clobber: check_env genmedia_stage genmedia_clean
+genmedia_clobber_release: check_env
 	@echo ""
-	@echo "***** Running Makefile target genmedia_clobber *****"
+	@echo "***** Running Makefile target genmedia_clobber_release *****"
 	@echo ""
-	cd $(MLE_HOME)/DigitalPlayprint/master/linux/genmedia; make maintainer-clean;
+	cd $(MLE_HOME)/DigitalPlayprint/master/linux; rm -rf genmedia_release;
 
-genmedia_install: genmedia
+genmedia_install_release: genmedia_release
 	@echo ""
-	@echo "***** Running Makefile target genmedia_install *****"
+	@echo "***** Running Makefile target genmedia_install_release *****"
 	@echo ""
-	cd $(MLE_HOME)/DigitalPlayprint/master/linux/genmedia; MLE_ROOT=$(MLE_ROOT) make install;
+	cd $(MLE_HOME)/DigitalPlayprint/master/linux/genmedia_release; make install;
 
-genmedia_uninstall: check_env genmedia_stage
+genmedia_uninstall_release: check_env
 	@echo ""
-	@echo "***** Running Makefile target genmedia_uninstall *****"
+	@echo "***** Running Makefile target genmedia_uninstall_release *****"
 	@echo ""
-	cd $(MLE_HOME)/DigitalPlayprint/master/linux/genmedia; MLE_ROOT=$(MLE_ROOT) make uninstall;
+	if test -f $(MLE_HOME)/DigitalPlayprint/master/linux/genmedia_release/install_manifest.txt; then cd $(MLE_HOME)/DigitalPlayprint/master/linux/genmedia_release; xargs rm -vf < install_manifest.txt; fi
+
+$(MLE_HOME)/DigitalPlayprint/master/linux/genmedia_debug/Makefile:
+	@echo ""
+	@echo "***** Running Makefile target genmedia cmake - Debug *****"
+	@echo ""
+	cd $(MLE_HOME)/DigitalPlayprint/master/linux; cmake -Hgenmedia -Bgenmedia_debug -G "Unix Makefiles" -DCMAKE_BUILD_TYPE=Debug -DCMAKE_INSTALL_PREFIX=$(MLE_ROOT) -DCMAKE_PREFIX_PATH="$(MLE_ROOT)";
+
+genmedia_stage_debug: check_env $(MLE_HOME)/DigitalPlayprint/master/linux/genmedia_debug/Makefile
+
+genmedia_debug: check_env libDPPGen_install_debug genmedia_stage_debug
+	@echo ""
+	@echo "***** Running Makefile target genmedia_debug *****"
+	@echo ""
+	cd $(MLE_HOME)/DigitalPlayprint/master/linux/genmedia_debug; make;
+
+genmedia_clean_debug: check_env
+	@echo ""
+	@echo "***** Running Makefile target genmedia_clean_debug *****"
+	@echo ""
+	if test -f $(MLE_HOME)/DigitalPlayprint/master/linux/genmedia_debug/Makefile; then cd $(MLE_HOME)/DigitalPlayprint/master/linux/genmedia_debug; make clean; fi
+
+genmedia_clobber_debug: check_env
+	@echo ""
+	@echo "***** Running Makefile target genmedia_clobber_debug *****"
+	@echo ""
+	cd $(MLE_HOME)/DigitalPlayprint/master/linux; rm -rf genmedia_debug;
+
+genmedia_install_debug: genmedia_debug
+	@echo ""
+	@echo "***** Running Makefile target genmedia_install_debug *****"
+	@echo ""
+	cd $(MLE_HOME)/DigitalPlayprint/master/linux/genmedia_debug; make install;
+
+genmedia_uninstall_debug: check_env
+	@echo ""
+	@echo "***** Running Makefile target genmedia_uninstall_debug *****"
+	@echo ""
+	if test -f $(MLE_HOME)/DigitalPlayprint/master/linux/genmedia_debug/install_manifest.txt; then cd $(MLE_HOME)/DigitalPlayprint/master/linux/genmedia_debug; xargs rm -vf < install_manifest.txt; fi
+
+genmedia_stage: genmedia_stage_release genmedia_stage_debug
+genmedia: genmedia_release genmedia_debug
+genmedia_clean: genmedia_clean_release genmedia_clean_debug
+genmedia_clobber: genmedia_clobber_release genmedia_clobber_debug
+genmedia_install: genmedia_install_debug genmedia_install_release
+genmedia_uninstall: genmedia_uninstall_release genmedia_uninstall_debug
 
 # Build rules for genmakefile mastering tool.
 
-$(MLE_HOME)/DigitalPlayprint/master/linux/genmakefile/Makefile:
+$(MLE_HOME)/DigitalPlayprint/master/linux/genmakefile_release/Makefile:
 	@echo ""
-	@echo "***** Running Makefile target genmakefile configure *****"
+	@echo "***** Running Makefile target genmakefile cmake - Release *****"
 	@echo ""
-	cd $(MLE_HOME)/DigitalPlayprint/master/linux/genmakefile; libtoolize; aclocal; automake --add-missing --ignore-deps; autoconf; ./configure --with-log4cxx=yes;
+	cd $(MLE_HOME)/DigitalPlayprint/master/linux; cmake -Hgenmakefile -Bgenmakefile_release -G "Unix Makefiles" -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=$(MLE_ROOT) -DCMAKE_PREFIX_PATH="$(MLE_ROOT)";
 
-genmakefile_stage: $(MLE_HOME)/DigitalPlayprint/master/linux/genmakefile/Makefile
+genmakefile_stage_release: check_env $(MLE_HOME)/DigitalPlayprint/master/linux/genmakefile_release/Makefile
 
-genmakefile: check_env genmakefile_stage libDPPGen_install
+genmakefile_release: check_env libDPPGen_install_release genmakefile_stage_release
 	@echo ""
-	@echo "***** Running Makefile target genmakefile *****"
+	@echo "***** Running Makefile target genmakefile_release *****"
 	@echo ""
-	cd $(MLE_HOME)/DigitalPlayprint/master/linux/genmakefile; MLE_ROOT=$(MLE_ROOT) make;
+	cd $(MLE_HOME)/DigitalPlayprint/master/linux/genmakefile_release; make;
 
-genmakefile_clean: check_env genmakefile_stage libDPPGen_clean
+genmakefile_clean_release: check_env
 	@echo ""
-	@echo "***** Running Makefile target genmakefile_clean *****"
+	@echo "***** Running Makefile target genmakefile_clean_release *****"
 	@echo ""
-	cd $(MLE_HOME)/DigitalPlayprint/master/linux/genmakefile; make clean;
+	if test -f $(MLE_HOME)/DigitalPlayprint/master/linux/genmakefile_release/Makefile; then cd $(MLE_HOME)/DigitalPlayprint/master/linux/genmakefile_release; make clean; fi
 
-genmakefile_clobber: check_env genmakefile_stage genmakefile_clean
+genmakefile_clobber_release: check_env
 	@echo ""
-	@echo "***** Running Makefile target genmakefile_clobber *****"
+	@echo "***** Running Makefile target genmakefile_clobber_release *****"
 	@echo ""
-	cd $(MLE_HOME)/DigitalPlayprint/master/linux/genmakefile; make maintainer-clean;
+	cd $(MLE_HOME)/DigitalPlayprint/master/linux; rm -rf genmakefile_release;
 
-genmakefile_install: genmakefile
+genmakefile_install_release: genmakefile_release
 	@echo ""
-	@echo "***** Running Makefile target genmakefile_install *****"
+	@echo "***** Running Makefile target genmakefile_install_release *****"
 	@echo ""
-	cd $(MLE_HOME)/DigitalPlayprint/master/linux/genmakefile; MLE_ROOT=$(MLE_ROOT) make install;
+	cd $(MLE_HOME)/DigitalPlayprint/master/linux/genmakefile_release; make install;
 
-genmakefile_uninstall: check_env genmakefile_stage
+genmakefile_uninstall_release: check_env
 	@echo ""
-	@echo "***** Running Makefile target genmakefile_uninstall *****"
+	@echo "***** Running Makefile target genmakefile_uninstall_release *****"
 	@echo ""
-	cd $(MLE_HOME)/DigitalPlayprint/master/linux/genmakefile; MLE_ROOT=$(MLE_ROOT) make uninstall;
+	if test -f $(MLE_HOME)/DigitalPlayprint/master/linux/genmakefile_release/install_manifest.txt; then cd $(MLE_HOME)/DigitalPlayprint/master/linux/genmakefile_release; xargs rm -vf < install_manifest.txt; fi
+
+$(MLE_HOME)/DigitalPlayprint/master/linux/genmakefile_debug/Makefile:
+	@echo ""
+	@echo "***** Running Makefile target genmakefile cmake - Debug *****"
+	@echo ""
+	cd $(MLE_HOME)/DigitalPlayprint/master/linux; cmake -Hgenmakefile -Bgenmakefile_debug -G "Unix Makefiles" -DCMAKE_BUILD_TYPE=Debug -DCMAKE_INSTALL_PREFIX=$(MLE_ROOT) -DCMAKE_PREFIX_PATH="$(MLE_ROOT)";
+
+genmakefile_stage_debug: check_env $(MLE_HOME)/DigitalPlayprint/master/linux/genmakefile_debug/Makefile
+
+genmakefile_debug: check_env libDPPGen_install_debug genmakefile_stage_debug
+	@echo ""
+	@echo "***** Running Makefile target genmakefile_debug *****"
+	@echo ""
+	cd $(MLE_HOME)/DigitalPlayprint/master/linux/genmakefile_debug; make;
+
+genmakefile_clean_debug: check_env
+	@echo ""
+	@echo "***** Running Makefile target genmakefile_clean_debug *****"
+	@echo ""
+	if test -f $(MLE_HOME)/DigitalPlayprint/master/linux/genmakefile_debug/Makefile; then cd $(MLE_HOME)/DigitalPlayprint/master/linux/genmakefile_debug; make clean; fi
+
+genmakefile_clobber_debug: check_env
+	@echo ""
+	@echo "***** Running Makefile target genmakefile_clobber_debug *****"
+	@echo ""
+	cd $(MLE_HOME)/DigitalPlayprint/master/linux; rm -rf genmakefile_debug;
+
+genmakefile_install_debug: genmakefile_debug
+	@echo ""
+	@echo "***** Running Makefile target genmakefile_install_debug *****"
+	@echo ""
+	cd $(MLE_HOME)/DigitalPlayprint/master/linux/genmakefile_debug; make install;
+
+genmakefile_uninstall_debug: check_env
+	@echo ""
+	@echo "***** Running Makefile target genmakefile_uninstall_debug *****"
+	@echo ""
+	if test -f $(MLE_HOME)/DigitalPlayprint/master/linux/genmakefile_debug/install_manifest.txt; then cd $(MLE_HOME)/DigitalPlayprint/master/linux/genmakefile_debug; xargs rm -vf < install_manifest.txt; fi
+
+genmakefile_stage: genmakefile_stage_release genmakefile_stage_debug
+genmakefile: genmakefile_release genmakefile_debug
+genmakefile_clean: genmakefile_clean_release genmakefile_clean_debug
+genmakefile_clobber: genmakefile_clobber_release genmakefile_clobber_debug
+genmakefile_install: genmakefile_install_debug genmakefile_install_release
+genmakefile_uninstall: genmakefile_uninstall_release genmakefile_uninstall_debug
 
 # Build rules for genppscript mastering tool.
 
-$(MLE_HOME)/DigitalPlayprint/master/linux/genppscript/Makefile:
+$(MLE_HOME)/DigitalPlayprint/master/linux/genppscript_release/Makefile:
 	@echo ""
-	@echo "***** Running Makefile target genppscript configure *****"
+	@echo "***** Running Makefile target genppscript cmake - Release *****"
 	@echo ""
-	cd $(MLE_HOME)/DigitalPlayprint/master/linux/genppscript; libtoolize; aclocal; automake --add-missing --ignore-deps; autoconf; ./configure --with-log4cxx=yes;
+	cd $(MLE_HOME)/DigitalPlayprint/master/linux; cmake -Hgenppscript -Bgenppscript_release -G "Unix Makefiles" -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=$(MLE_ROOT) -DCMAKE_PREFIX_PATH="$(MLE_ROOT)";
 
-genppscript_stage: $(MLE_HOME)/DigitalPlayprint/master/linux/genppscript/Makefile
+genppscript_stage_release: check_env $(MLE_HOME)/DigitalPlayprint/master/linux/genppscript_release/Makefile
 
-genppscript: check_env genppscript_stage libDPPGen_install
+genppscript_release: check_env libDPPGen_install_release genppscript_stage_release
 	@echo ""
-	@echo "***** Running Makefile target genppscript *****"
+	@echo "***** Running Makefile target genppscript_release *****"
 	@echo ""
-	cd $(MLE_HOME)/DigitalPlayprint/master/linux/genppscript; MLE_ROOT=$(MLE_ROOT) make;
+	cd $(MLE_HOME)/DigitalPlayprint/master/linux/genppscript_release; make;
 
-genppscript_clean: check_env genppscript_stage libDPPGen_clean
+genppscript_clean_release: check_env
 	@echo ""
-	@echo "***** Running Makefile target genppscript_clean *****"
+	@echo "***** Running Makefile target genppscript_clean_release *****"
 	@echo ""
-	cd $(MLE_HOME)/DigitalPlayprint/master/linux/genppscript; make clean;
+	if test -f $(MLE_HOME)/DigitalPlayprint/master/linux/genppscript_release/Makefile; then cd $(MLE_HOME)/DigitalPlayprint/master/linux/genppscript_release; make clean; fi
 
-genppscript_clobber: check_env genppscript_stage genppscript_clean
+genppscript_clobber_release: check_env
 	@echo ""
-	@echo "***** Running Makefile target genppscript_clobber *****"
+	@echo "***** Running Makefile target genppscript_clobber_release *****"
 	@echo ""
-	cd $(MLE_HOME)/DigitalPlayprint/master/linux/genppscript; make maintainer-clean;
+	cd $(MLE_HOME)/DigitalPlayprint/master/linux; rm -rf genppscript_release;
 
-genppscript_install: genppscript
+genppscript_install_release: genppscript_release
 	@echo ""
-	@echo "***** Running Makefile target genppscript_install *****"
+	@echo "***** Running Makefile target genppscript_install_release *****"
 	@echo ""
-	cd $(MLE_HOME)/DigitalPlayprint/master/linux/genppscript; MLE_ROOT=$(MLE_ROOT) make install;
+	cd $(MLE_HOME)/DigitalPlayprint/master/linux/genppscript_release; make install;
 
-genppscript_uninstall: check_env genppscript_stage
+genppscript_uninstall_release: check_env
 	@echo ""
-	@echo "***** Running Makefile target genppscript_uninstall *****"
+	@echo "***** Running Makefile target genppscript_uninstall_release *****"
 	@echo ""
-	cd $(MLE_HOME)/DigitalPlayprint/master/linux/genppscript; MLE_ROOT=$(MLE_ROOT) make uninstall;
+	if test -f $(MLE_HOME)/DigitalPlayprint/master/linux/genppscript_release/install_manifest.txt; then cd $(MLE_HOME)/DigitalPlayprint/master/linux/genppscript_release; xargs rm -vf < install_manifest.txt; fi
+
+$(MLE_HOME)/DigitalPlayprint/master/linux/genppscript_debug/Makefile:
+	@echo ""
+	@echo "***** Running Makefile target genppscript cmake - Debug *****"
+	@echo ""
+	cd $(MLE_HOME)/DigitalPlayprint/master/linux; cmake -Hgenppscript -Bgenppscript_debug -G "Unix Makefiles" -DCMAKE_BUILD_TYPE=Debug -DCMAKE_INSTALL_PREFIX=$(MLE_ROOT) -DCMAKE_PREFIX_PATH="$(MLE_ROOT)";
+
+genppscript_stage_debug: check_env $(MLE_HOME)/DigitalPlayprint/master/linux/genppscript_debug/Makefile
+
+genppscript_debug: check_env libDPPGen_install_debug genppscript_stage_debug
+	@echo ""
+	@echo "***** Running Makefile target genppscript_debug *****"
+	@echo ""
+	cd $(MLE_HOME)/DigitalPlayprint/master/linux/genppscript_debug; make;
+
+genppscript_clean_debug: check_env
+	@echo ""
+	@echo "***** Running Makefile target genppscript_clean_debug *****"
+	@echo ""
+	if test -f $(MLE_HOME)/DigitalPlayprint/master/linux/genppscript_debug/Makefile; then cd $(MLE_HOME)/DigitalPlayprint/master/linux/genppscript_debug; make clean; fi
+
+genppscript_clobber_debug: check_env
+	@echo ""
+	@echo "***** Running Makefile target genppscript_clobber_debug *****"
+	@echo ""
+	cd $(MLE_HOME)/DigitalPlayprint/master/linux; rm -rf genppscript_debug;
+
+genppscript_install_debug: genppscript_debug
+	@echo ""
+	@echo "***** Running Makefile target genppscript_install_debug *****"
+	@echo ""
+	cd $(MLE_HOME)/DigitalPlayprint/master/linux/genppscript_debug; make install;
+
+genppscript_uninstall_debug: check_env
+	@echo ""
+	@echo "***** Running Makefile target genppscript_uninstall_debug *****"
+	@echo ""
+	if test -f $(MLE_HOME)/DigitalPlayprint/master/linux/genppscript_debug/install_manifest.txt; then cd $(MLE_HOME)/DigitalPlayprint/master/linux/genppscript_debug; xargs rm -vf < install_manifest.txt; fi
+
+genppscript_stage: genppscript_stage_release genppscript_stage_debug
+genppscript: genppscript_release genppscript_debug
+genppscript_clean: genppscript_clean_release genppscript_clean_debug
+genppscript_clobber: genppscript_clobber_release genppscript_clobber_debug
+genppscript_install: genppscript_install_debug genppscript_install_release
+genppscript_uninstall: genppscript_uninstall_release genppscript_uninstall_debug
 
 # Build rules for gendpp mastering tool.
 
-$(MLE_HOME)/DigitalPlayprint/master/linux/gendpp/Makefile:
+$(MLE_HOME)/DigitalPlayprint/master/linux/gendpp_release/Makefile:
 	@echo ""
-	@echo "***** Running Makefile target gendpp configure *****"
+	@echo "***** Running Makefile target gendpp cmake - Release *****"
 	@echo ""
-	cd $(MLE_HOME)/DigitalPlayprint/master/linux/gendpp; libtoolize; aclocal; automake --add-missing --ignore-deps; autoconf; ./configure --with-log4cxx=yes --enable-python-integration;
+	cd $(MLE_HOME)/DigitalPlayprint/master/linux; cmake -Hgendpp -Bgendpp_release -G "Unix Makefiles" -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=$(MLE_ROOT) -DCMAKE_PREFIX_PATH="$(MLE_ROOT)";
 
-gendpp_stage: $(MLE_HOME)/DigitalPlayprint/master/linux/gendpp/Makefile
+gendpp_stage_release: check_env $(MLE_HOME)/DigitalPlayprint/master/linux/gendpp_release/Makefile
 
-gendpp: check_env gendpp_stage libDPPGen_install
+gendpp_release: check_env libDPPGen_install_release gendpp_stage_release
 	@echo ""
-	@echo "***** Running Makefile target gendpp *****"
+	@echo "***** Running Makefile target gendpp_release *****"
 	@echo ""
-	cd $(MLE_HOME)/DigitalPlayprint/master/linux/gendpp; MLE_ROOT=$(MLE_ROOT) make;
+	cd $(MLE_HOME)/DigitalPlayprint/master/linux/gendpp_release; make;
 
-gendpp_clean: check_env gendpp_stage libDPPGen_clean
+gendpp_clean_release: check_env
 	@echo ""
-	@echo "***** Running Makefile target gendpp_clean *****"
+	@echo "***** Running Makefile target gendpp_clean_release *****"
 	@echo ""
-	cd $(MLE_HOME)/DigitalPlayprint/master/linux/gendpp; make clean;
+	if test -f $(MLE_HOME)/DigitalPlayprint/master/linux/gendpp_release/Makefile; then cd $(MLE_HOME)/DigitalPlayprint/master/linux/gendpp_release; make clean; fi
 
-gendpp_clobber: check_env gendpp_stage gendpp_clean
+gendpp_clobber_release: check_env
 	@echo ""
-	@echo "***** Running Makefile target gendpp_clobber *****"
+	@echo "***** Running Makefile target gendpp_clobber_release *****"
 	@echo ""
-	cd $(MLE_HOME)/DigitalPlayprint/master/linux/gendpp; make maintainer-clean;
+	cd $(MLE_HOME)/DigitalPlayprint/master/linux; rm -rf gendpp_release;
 
-gendpp_install: gendpp
+gendpp_install_release: gendpp_release
 	@echo ""
-	@echo "***** Running Makefile target gendpp_install *****"
+	@echo "***** Running Makefile target gendpp_install_release *****"
 	@echo ""
-	cd $(MLE_HOME)/DigitalPlayprint/master/linux/gendpp; MLE_ROOT=$(MLE_ROOT) make install;
+	cd $(MLE_HOME)/DigitalPlayprint/master/linux/gendpp_release; make install;
 
-gendpp_uninstall: check_env gendpp_stage
+gendpp_uninstall_release: check_env
 	@echo ""
-	@echo "***** Running Makefile target gendpp_uninstall *****"
+	@echo "***** Running Makefile target gendpp_uninstall_release *****"
 	@echo ""
-	cd $(MLE_HOME)/DigitalPlayprint/master/linux/gendpp; MLE_ROOT=$(MLE_ROOT) make uninstall;
+	if test -f $(MLE_HOME)/DigitalPlayprint/master/linux/gendpp_release/install_manifest.txt; then cd $(MLE_HOME)/DigitalPlayprint/master/linux/gendpp_release; xargs rm -vf < install_manifest.txt; fi
+
+$(MLE_HOME)/DigitalPlayprint/master/linux/gendpp_debug/Makefile:
+	@echo ""
+	@echo "***** Running Makefile target gendpp cmake - Debug *****"
+	@echo ""
+	cd $(MLE_HOME)/DigitalPlayprint/master/linux; cmake -Hgendpp -Bgendpp_debug -G "Unix Makefiles" -DCMAKE_BUILD_TYPE=Debug -DCMAKE_INSTALL_PREFIX=$(MLE_ROOT) -DCMAKE_PREFIX_PATH="$(MLE_ROOT)";
+
+gendpp_stage_debug: check_env $(MLE_HOME)/DigitalPlayprint/master/linux/gendpp_debug/Makefile
+
+gendpp_debug: check_env libDPPGen_install_debug gendpp_stage_debug
+	@echo ""
+	@echo "***** Running Makefile target gendpp_debug *****"
+	@echo ""
+	cd $(MLE_HOME)/DigitalPlayprint/master/linux/gendpp_debug; make;
+
+gendpp_clean_debug: check_env
+	@echo ""
+	@echo "***** Running Makefile target gendpp_clean_debug *****"
+	@echo ""
+	if test -f $(MLE_HOME)/DigitalPlayprint/master/linux/gendpp_debug/Makefile; then cd $(MLE_HOME)/DigitalPlayprint/master/linux/gendpp_debug; make clean; fi
+
+gendpp_clobber_debug: check_env
+	@echo ""
+	@echo "***** Running Makefile target gendpp_clobber_debug *****"
+	@echo ""
+	cd $(MLE_HOME)/DigitalPlayprint/master/linux; rm -rf gendpp_debug;
+
+gendpp_install_debug: gendpp_debug
+	@echo ""
+	@echo "***** Running Makefile target gendpp_install_debug *****"
+	@echo ""
+	cd $(MLE_HOME)/DigitalPlayprint/master/linux/gendpp_debug; make install;
+
+gendpp_uninstall_debug: check_env
+	@echo ""
+	@echo "***** Running Makefile target gendpp_uninstall_debug *****"
+	@echo ""
+	if test -f $(MLE_HOME)/DigitalPlayprint/master/linux/gendpp_debug/install_manifest.txt; then cd $(MLE_HOME)/DigitalPlayprint/master/linux/gendpp_debug; xargs rm -vf < install_manifest.txt; fi
+
+gendpp_stage: gendpp_stage_release gendpp_stage_debug
+gendpp: gendpp_release gendpp_debug
+gendpp_clean: gendpp_clean_release gendpp_clean_debug
+gendpp_clobber: gendpp_clobber_release gendpp_clobber_debug
+gendpp_install: gendpp_install_debug gendpp_install_release
+gendpp_uninstall: gendpp_uninstall_release gendpp_uninstall_debug
 
 # Build rules for dumpgroup mastering tool.
 
-$(MLE_HOME)/DigitalPlayprint/master/linux/dumpgroup/Makefile:
+$(MLE_HOME)/DigitalPlayprint/master/linux/dumpgroup_release/Makefile:
 	@echo ""
-	@echo "***** Running Makefile target dumpgroup configure *****"
+	@echo "***** Running Makefile target dumpgroup cmake - Release *****"
 	@echo ""
-	cd $(MLE_HOME)/DigitalPlayprint/master/linux/dumpgroup; libtoolize; aclocal; automake --add-missing --ignore-deps; autoconf; ./configure --with-log4cxx=yes;
+	cd $(MLE_HOME)/DigitalPlayprint/master/linux; cmake -Hdumpgroup -Bdumpgroup_release -G "Unix Makefiles" -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=$(MLE_ROOT) -DCMAKE_PREFIX_PATH="$(MLE_ROOT)";
 
-dumpgroup_stage: $(MLE_HOME)/DigitalPlayprint/master/linux/dumpgroup/Makefile
+dumpgroup_stage_release: check_env $(MLE_HOME)/DigitalPlayprint/master/linux/dumpgroup_release/Makefile
 
-dumpgroup: check_env dumpgroup_stage libDPPGen_install
+dumpgroup_release: check_env libDPPGen_install_release dumpgroup_stage_release
 	@echo ""
-	@echo "***** Running Makefile target dumpgroup *****"
+	@echo "***** Running Makefile target dumpgroup_release *****"
 	@echo ""
-	cd $(MLE_HOME)/DigitalPlayprint/master/linux/dumpgroup; MLE_ROOT=$(MLE_ROOT) make;
+	cd $(MLE_HOME)/DigitalPlayprint/master/linux/dumpgroup_release; make;
 
-dumpgroup_clean: check_env dumpgroup_stage libDPPGen_clean
+dumpgroup_clean_release: check_env
 	@echo ""
-	@echo "***** Running Makefile target dumpgroup_clean *****"
+	@echo "***** Running Makefile target dumpgroup_clean_release *****"
 	@echo ""
-	cd $(MLE_HOME)/DigitalPlayprint/master/linux/dumpgroup; make clean;
+	if test -f $(MLE_HOME)/DigitalPlayprint/master/linux/dumpgroup_release/Makefile; then cd $(MLE_HOME)/DigitalPlayprint/master/linux/dumpgroup_release; make clean; fi
 
-dumpgroup_clobber: check_env dumpgroup_stage dumpgroup_clean
+dumpgroup_clobber_release: check_env
 	@echo ""
-	@echo "***** Running Makefile target dumpgroup_clobber *****"
+	@echo "***** Running Makefile target dumpgroup_clobber_release *****"
 	@echo ""
-	cd $(MLE_HOME)/DigitalPlayprint/master/linux/dumpgroup; make maintainer-clean;
+	cd $(MLE_HOME)/DigitalPlayprint/master/linux; rm -rf dumpgroup_release;
 
-dumpgroup_install: dumpgroup
+dumpgroup_install_release: dumpgroup_release
 	@echo ""
-	@echo "***** Running Makefile target dumpgroup_install *****"
+	@echo "***** Running Makefile target dumpgroup_install_release *****"
 	@echo ""
-	cd $(MLE_HOME)/DigitalPlayprint/master/linux/dumpgroup; MLE_ROOT=$(MLE_ROOT) make install;
+	cd $(MLE_HOME)/DigitalPlayprint/master/linux/dumpgroup_release; make install;
 
-dumpgroup_uninstall: check_env dumpgroup_stage
+dumpgroup_uninstall_release: check_env
 	@echo ""
-	@echo "***** Running Makefile target dumpgroup_uninstall *****"
+	@echo "***** Running Makefile target dumpgroup_uninstall_release *****"
 	@echo ""
-	cd $(MLE_HOME)/DigitalPlayprint/master/linux/dumpgroup; MLE_ROOT=$(MLE_ROOT) make uninstall;
+	if test -f $(MLE_HOME)/DigitalPlayprint/master/linux/dumpgroup_release/install_manifest.txt; then cd $(MLE_HOME)/DigitalPlayprint/master/linux/dumpgroup_release; xargs rm -vf < install_manifest.txt; fi
+
+$(MLE_HOME)/DigitalPlayprint/master/linux/dumpgroup_debug/Makefile:
+	@echo ""
+	@echo "***** Running Makefile target dumpgroup cmake - Debug *****"
+	@echo ""
+	cd $(MLE_HOME)/DigitalPlayprint/master/linux; cmake -Hdumpgroup -Bdumpgroup_debug -G "Unix Makefiles" -DCMAKE_BUILD_TYPE=Debug -DCMAKE_INSTALL_PREFIX=$(MLE_ROOT) -DCMAKE_PREFIX_PATH="$(MLE_ROOT)";
+
+dumpgroup_stage_debug: check_env $(MLE_HOME)/DigitalPlayprint/master/linux/dumpgroup_debug/Makefile
+
+dumpgroup_debug: check_env libDPPGen_install_debug dumpgroup_stage_debug
+	@echo ""
+	@echo "***** Running Makefile target dumpgroup_debug *****"
+	@echo ""
+	cd $(MLE_HOME)/DigitalPlayprint/master/linux/dumpgroup_debug; make;
+
+dumpgroup_clean_debug: check_env
+	@echo ""
+	@echo "***** Running Makefile target dumpgroup_clean_debug *****"
+	@echo ""
+	if test -f $(MLE_HOME)/DigitalPlayprint/master/linux/dumpgroup_debug/Makefile; then cd $(MLE_HOME)/DigitalPlayprint/master/linux/dumpgroup_debug; make clean; fi
+
+dumpgroup_clobber_debug: check_env
+	@echo ""
+	@echo "***** Running Makefile target dumpgroup_clobber_debug *****"
+	@echo ""
+	cd $(MLE_HOME)/DigitalPlayprint/master/linux; rm -rf dumpgroup_debug;
+
+dumpgroup_install_debug: dumpgroup_debug
+	@echo ""
+	@echo "***** Running Makefile target dumpgroup_install_debug *****"
+	@echo ""
+	cd $(MLE_HOME)/DigitalPlayprint/master/linux/dumpgroup_debug; make install;
+
+dumpgroup_uninstall_debug: check_env
+	@echo ""
+	@echo "***** Running Makefile target dumpgroup_uninstall_debug *****"
+	@echo ""
+	if test -f $(MLE_HOME)/DigitalPlayprint/master/linux/dumpgroup_debug/install_manifest.txt; then cd $(MLE_HOME)/DigitalPlayprint/master/linux/dumpgroup_debug; xargs rm -vf < install_manifest.txt; fi
+
+dumpgroup_stage: dumpgroup_stage_release dumpgroup_stage_debug
+dumpgroup: dumpgroup_release dumpgroup_debug
+dumpgroup_clean: dumpgroup_clean_release dumpgroup_clean_debug
+dumpgroup_clobber: dumpgroup_clobber_release dumpgroup_clobber_debug
+dumpgroup_install: dumpgroup_install_debug dumpgroup_install_release
+dumpgroup_uninstall: dumpgroup_uninstall_release dumpgroup_uninstall_debug
 
 # Build rules for dumpscene mastering tool.
 
-$(MLE_HOME)/DigitalPlayprint/master/linux/dumpscene/Makefile:
+$(MLE_HOME)/DigitalPlayprint/master/linux/dumpscene_release/Makefile:
 	@echo ""
-	@echo "***** Running Makefile target dumpscene configure *****"
+	@echo "***** Running Makefile target dumpscene cmake - Release *****"
 	@echo ""
-	cd $(MLE_HOME)/DigitalPlayprint/master/linux/dumpscene; libtoolize; aclocal; automake --add-missing --ignore-deps; autoconf; ./configure --with-log4cxx=yes;
+	cd $(MLE_HOME)/DigitalPlayprint/master/linux; cmake -Hdumpscene -Bdumpscene_release -G "Unix Makefiles" -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=$(MLE_ROOT) -DCMAKE_PREFIX_PATH="$(MLE_ROOT)";
 
-dumpscene_stage: $(MLE_HOME)/DigitalPlayprint/master/linux/dumpscene/Makefile
+dumpscene_stage_release: check_env $(MLE_HOME)/DigitalPlayprint/master/linux/dumpscene_release/Makefile
 
-dumpscene: check_env dumpscene_stage libDPPGen_install
+dumpscene_release: check_env libDPPGen_install_release dumpscene_stage_release
 	@echo ""
-	@echo "***** Running Makefile target dumpscene *****"
+	@echo "***** Running Makefile target dumpscene_release *****"
 	@echo ""
-	cd $(MLE_HOME)/DigitalPlayprint/master/linux/dumpscene; MLE_ROOT=$(MLE_ROOT) make;
+	cd $(MLE_HOME)/DigitalPlayprint/master/linux/dumpscene_release; make;
 
-dumpscene_clean: check_env dumpscene_stage libDPPGen_clean
+dumpscene_clean_release: check_env
 	@echo ""
-	@echo "***** Running Makefile target dumpscene_clean *****"
+	@echo "***** Running Makefile target dumpscene_clean_release *****"
 	@echo ""
-	cd $(MLE_HOME)/DigitalPlayprint/master/linux/dumpscene; make clean;
+	if test -f $(MLE_HOME)/DigitalPlayprint/master/linux/dumpscene_release/Makefile; then cd $(MLE_HOME)/DigitalPlayprint/master/linux/dumpscene_release; make clean; fi
 
-dumpscene_clobber: check_env dumpscene_stage dumpscene_clean
+dumpscene_clobber_release: check_env
 	@echo ""
-	@echo "***** Running Makefile target dumpscene_clobber *****"
+	@echo "***** Running Makefile target dumpscene_clobber_release *****"
 	@echo ""
-	cd $(MLE_HOME)/DigitalPlayprint/master/linux/dumpscene; make maintainer-clean;
+	cd $(MLE_HOME)/DigitalPlayprint/master/linux; rm -rf dumpscene_release;
 
-dumpscene_install: dumpscene
+dumpscene_install_release: dumpscene_release
 	@echo ""
-	@echo "***** Running Makefile target dumpscene_install *****"
+	@echo "***** Running Makefile target dumpscene_install_release *****"
 	@echo ""
-	cd $(MLE_HOME)/DigitalPlayprint/master/linux/dumpscene; MLE_ROOT=$(MLE_ROOT) make install;
+	cd $(MLE_HOME)/DigitalPlayprint/master/linux/dumpscene_release; make install;
 
-dumpscene_uninstall: check_env dumpscene_stage
+dumpscene_uninstall_release: check_env
 	@echo ""
-	@echo "***** Running Makefile target dumpscene_uninstall *****"
+	@echo "***** Running Makefile target dumpscene_uninstall_release *****"
 	@echo ""
-	cd $(MLE_HOME)/DigitalPlayprint/master/linux/dumpscene; MLE_ROOT=$(MLE_ROOT) make uninstall;
+	if test -f $(MLE_HOME)/DigitalPlayprint/master/linux/dumpscene_release/install_manifest.txt; then cd $(MLE_HOME)/DigitalPlayprint/master/linux/dumpscene_release; xargs rm -vf < install_manifest.txt; fi
+
+$(MLE_HOME)/DigitalPlayprint/master/linux/dumpscene_debug/Makefile:
+	@echo ""
+	@echo "***** Running Makefile target dumpscene cmake - Debug *****"
+	@echo ""
+	cd $(MLE_HOME)/DigitalPlayprint/master/linux; cmake -Hdumpscene -Bdumpscene_debug -G "Unix Makefiles" -DCMAKE_BUILD_TYPE=Debug -DCMAKE_INSTALL_PREFIX=$(MLE_ROOT) -DCMAKE_PREFIX_PATH="$(MLE_ROOT)";
+
+dumpscene_stage_debug: check_env $(MLE_HOME)/DigitalPlayprint/master/linux/dumpscene_debug/Makefile
+
+dumpscene_debug: check_env libDPPGen_install_debug dumpscene_stage_debug
+	@echo ""
+	@echo "***** Running Makefile target dumpscene_debug *****"
+	@echo ""
+	cd $(MLE_HOME)/DigitalPlayprint/master/linux/dumpscene_debug; make;
+
+dumpscene_clean_debug: check_env
+	@echo ""
+	@echo "***** Running Makefile target dumpscene_clean_debug *****"
+	@echo ""
+	if test -f $(MLE_HOME)/DigitalPlayprint/master/linux/dumpscene_debug/Makefile; then cd $(MLE_HOME)/DigitalPlayprint/master/linux/dumpscene_debug; make clean; fi
+
+dumpscene_clobber_debug: check_env
+	@echo ""
+	@echo "***** Running Makefile target dumpscene_clobber_debug *****"
+	@echo ""
+	cd $(MLE_HOME)/DigitalPlayprint/master/linux; rm -rf dumpscene_debug;
+
+dumpscene_install_debug: dumpscene_debug
+	@echo ""
+	@echo "***** Running Makefile target dumpscene_install_debug *****"
+	@echo ""
+	cd $(MLE_HOME)/DigitalPlayprint/master/linux/dumpscene_debug; make install;
+
+dumpscene_uninstall_debug: check_env
+	@echo ""
+	@echo "***** Running Makefile target dumpscene_uninstall_debug *****"
+	@echo ""
+	if test -f $(MLE_HOME)/DigitalPlayprint/master/linux/dumpscene_debug/install_manifest.txt; then cd $(MLE_HOME)/DigitalPlayprint/master/linux/dumpscene_debug; xargs rm -vf < install_manifest.txt; fi
+
+dumpscene_stage: dumpscene_stage_release dumpscene_stage_debug
+dumpscene: dumpscene_release dumpscene_debug
+dumpscene_clean: dumpscene_clean_release dumpscene_clean_debug
+dumpscene_clobber: dumpscene_clobber_release dumpscene_clobber_debug
+dumpscene_install: dumpscene_install_debug dumpscene_install_release
+dumpscene_uninstall: dumpscene_uninstall_release dumpscene_uninstall_debug
 
 # Build rules for dumpmedia mastering tool.
 
-$(MLE_HOME)/DigitalPlayprint/master/linux/dumpmedia/Makefile:
+$(MLE_HOME)/DigitalPlayprint/master/linux/dumpmedia_release/Makefile:
 	@echo ""
-	@echo "***** Running Makefile target dumpmedia configure *****"
+	@echo "***** Running Makefile target dumpmedia cmake - Release *****"
 	@echo ""
-	cd $(MLE_HOME)/DigitalPlayprint/master/linux/dumpmedia; libtoolize; aclocal; automake --add-missing --ignore-deps; autoconf; ./configure --with-log4cxx=yes;
+	cd $(MLE_HOME)/DigitalPlayprint/master/linux; cmake -Hdumpmedia -Bdumpmedia_release -G "Unix Makefiles" -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=$(MLE_ROOT) -DCMAKE_PREFIX_PATH="$(MLE_ROOT)";
 
-dumpmedia_stage: $(MLE_HOME)/DigitalPlayprint/master/linux/dumpmedia/Makefile
+dumpmedia_stage_release: check_env $(MLE_HOME)/DigitalPlayprint/master/linux/dumpmedia_release/Makefile
 
-dumpmedia: check_env dumpmedia_stage libDPPGen_install
+dumpmedia_release: check_env libDPPGen_install_release dumpmedia_stage_release
 	@echo ""
-	@echo "***** Running Makefile target dumpmedia *****"
+	@echo "***** Running Makefile target dumpmedia_release *****"
 	@echo ""
-	cd $(MLE_HOME)/DigitalPlayprint/master/linux/dumpmedia; MLE_ROOT=$(MLE_ROOT) make;
+	cd $(MLE_HOME)/DigitalPlayprint/master/linux/dumpmedia_release; make;
 
-dumpmedia_clean: check_env dumpmedia_stage libDPPGen_clean
+dumpmedia_clean_release: check_env
 	@echo ""
-	@echo "***** Running Makefile target dumpmedia_clean *****"
+	@echo "***** Running Makefile target dumpmedia_clean_release *****"
 	@echo ""
-	cd $(MLE_HOME)/DigitalPlayprint/master/linux/dumpmedia; make clean;
+	if test -f $(MLE_HOME)/DigitalPlayprint/master/linux/dumpmedia_release/Makefile; then cd $(MLE_HOME)/DigitalPlayprint/master/linux/dumpmedia_release; make clean; fi
 
-dumpmedia_clobber: check_env dumpmedia_stage dumpmedia_clean
+dumpmedia_clobber_release: check_env
 	@echo ""
-	@echo "***** Running Makefile target dumpmedia_clobber *****"
+	@echo "***** Running Makefile target dumpmedia_clobber_release *****"
 	@echo ""
-	cd $(MLE_HOME)/DigitalPlayprint/master/linux/dumpmedia; make maintainer-clean;
+	cd $(MLE_HOME)/DigitalPlayprint/master/linux; rm -rf dumpmedia_release;
 
-dumpmedia_install: dumpmedia
+dumpmedia_install_release: dumpmedia_release
 	@echo ""
-	@echo "***** Running Makefile target dumpmedia_install *****"
+	@echo "***** Running Makefile target dumpmedia_install_release *****"
 	@echo ""
-	cd $(MLE_HOME)/DigitalPlayprint/master/linux/dumpmedia; MLE_ROOT=$(MLE_ROOT) make install;
+	cd $(MLE_HOME)/DigitalPlayprint/master/linux/dumpmedia_release; make install;
 
-dumpmedia_uninstall: check_env dumpmedia_stage
+dumpmedia_uninstall_release: check_env
 	@echo ""
-	@echo "***** Running Makefile target dumpmedia_uninstall *****"
+	@echo "***** Running Makefile target dumpmedia_uninstall_release *****"
 	@echo ""
-	cd $(MLE_HOME)/DigitalPlayprint/master/linux/dumpmedia; MLE_ROOT=$(MLE_ROOT) make uninstall;
+	if test -f $(MLE_HOME)/DigitalPlayprint/master/linux/dumpmedia_release/install_manifest.txt; then cd $(MLE_HOME)/DigitalPlayprint/master/linux/dumpmedia_release; xargs rm -vf < install_manifest.txt; fi
+
+$(MLE_HOME)/DigitalPlayprint/master/linux/dumpmedia_debug/Makefile:
+	@echo ""
+	@echo "***** Running Makefile target dumpmedia cmake - Debug *****"
+	@echo ""
+	cd $(MLE_HOME)/DigitalPlayprint/master/linux; cmake -Hdumpmedia -Bdumpmedia_debug -G "Unix Makefiles" -DCMAKE_BUILD_TYPE=Debug -DCMAKE_INSTALL_PREFIX=$(MLE_ROOT) -DCMAKE_PREFIX_PATH="$(MLE_ROOT)";
+
+dumpmedia_stage_debug: check_env $(MLE_HOME)/DigitalPlayprint/master/linux/dumpmedia_debug/Makefile
+
+dumpmedia_debug: check_env libDPPGen_install_debug dumpmedia_stage_debug
+	@echo ""
+	@echo "***** Running Makefile target dumpmedia_debug *****"
+	@echo ""
+	cd $(MLE_HOME)/DigitalPlayprint/master/linux/dumpmedia_debug; make;
+
+dumpmedia_clean_debug: check_env
+	@echo ""
+	@echo "***** Running Makefile target dumpmedia_clean_debug *****"
+	@echo ""
+	if test -f $(MLE_HOME)/DigitalPlayprint/master/linux/dumpmedia_debug/Makefile; then cd $(MLE_HOME)/DigitalPlayprint/master/linux/dumpmedia_debug; make clean; fi
+
+dumpmedia_clobber_debug: check_env
+	@echo ""
+	@echo "***** Running Makefile target dumpmedia_clobber_debug *****"
+	@echo ""
+	cd $(MLE_HOME)/DigitalPlayprint/master/linux; rm -rf dumpmedia_debug;
+
+dumpmedia_install_debug: dumpmedia_debug
+	@echo ""
+	@echo "***** Running Makefile target dumpmedia_install_debug *****"
+	@echo ""
+	cd $(MLE_HOME)/DigitalPlayprint/master/linux/dumpmedia_debug; make install;
+
+dumpmedia_uninstall_debug: check_env
+	@echo ""
+	@echo "***** Running Makefile target dumpmedia_uninstall_debug *****"
+	@echo ""
+	if test -f $(MLE_HOME)/DigitalPlayprint/master/linux/dumpmedia_debug/install_manifest.txt; then cd $(MLE_HOME)/DigitalPlayprint/master/linux/dumpmedia_debug; xargs rm -vf < install_manifest.txt; fi
+
+dumpmedia_stage: dumpmedia_stage_release dumpmedia_stage_debug
+dumpmedia: dumpmedia_release dumpmedia_debug
+dumpmedia_clean: dumpmedia_clean_release dumpmedia_clean_debug
+dumpmedia_clobber: dumpmedia_clobber_release dumpmedia_clobber_debug
+dumpmedia_install: dumpmedia_install_debug dumpmedia_install_release
+dumpmedia_uninstall: dumpmedia_uninstall_release dumpmedia_uninstall_debug
 
 # Build rules for dumpdpp mastering tool.
 
-$(MLE_HOME)/DigitalPlayprint/master/linux/dumpdpp/Makefile:
+$(MLE_HOME)/DigitalPlayprint/master/linux/dumpdpp_release/Makefile:
 	@echo ""
-	@echo "***** Running Makefile target dumpdpp configure *****"
+	@echo "***** Running Makefile target dumpdpp cmake - Release *****"
 	@echo ""
-	cd $(MLE_HOME)/DigitalPlayprint/master/linux/dumpdpp; libtoolize; aclocal; automake --add-missing --ignore-deps; autoconf; ./configure --with-log4cxx=yes;
+	cd $(MLE_HOME)/DigitalPlayprint/master/linux; cmake -Hdumpdpp -Bdumpdpp_release -G "Unix Makefiles" -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=$(MLE_ROOT) -DCMAKE_PREFIX_PATH="$(MLE_ROOT)";
 
-dumpdpp_stage: $(MLE_HOME)/DigitalPlayprint/master/linux/dumpdpp/Makefile
+dumpdpp_stage_release: check_env $(MLE_HOME)/DigitalPlayprint/master/linux/dumpdpp_release/Makefile
 
-dumpdpp: check_env dumpdpp_stage libDPPGen_install
+dumpdpp_release: check_env libDPPGen_install_release dumpdpp_stage_release
 	@echo ""
-	@echo "***** Running Makefile target dumpdpp *****"
+	@echo "***** Running Makefile target dumpdpp_release *****"
 	@echo ""
-	cd $(MLE_HOME)/DigitalPlayprint/master/linux/dumpdpp; MLE_ROOT=$(MLE_ROOT) make;
+	cd $(MLE_HOME)/DigitalPlayprint/master/linux/dumpdpp_release; make;
 
-dumpdpp_clean: check_env dumpdpp_stage libDPPGen_clean
+dumpdpp_clean_release: check_env
 	@echo ""
-	@echo "***** Running Makefile target dumpdpp_clean *****"
+	@echo "***** Running Makefile target dumpdpp_clean_release *****"
 	@echo ""
-	cd $(MLE_HOME)/DigitalPlayprint/master/linux/dumpdpp; make clean;
+	if test -f $(MLE_HOME)/DigitalPlayprint/master/linux/dumpdpp_release/Makefile; then cd $(MLE_HOME)/DigitalPlayprint/master/linux/dumpdpp_release; make clean; fi
 
-dumpdpp_clobber: check_env dumpdpp_stage dumpdpp_clean
+dumpdpp_clobber_release: check_env
 	@echo ""
-	@echo "***** Running Makefile target dumpdpp_clobber *****"
+	@echo "***** Running Makefile target dumpdpp_clobber_release *****"
 	@echo ""
-	cd $(MLE_HOME)/DigitalPlayprint/master/linux/dumpdpp; make maintainer-clean;
+	cd $(MLE_HOME)/DigitalPlayprint/master/linux; rm -rf dumpdpp_release;
 
-dumpdpp_install: dumpdpp
+dumpdpp_install_release: dumpdpp_release
 	@echo ""
-	@echo "***** Running Makefile target dumpdpp_install *****"
+	@echo "***** Running Makefile target dumpdpp_install_release *****"
 	@echo ""
-	cd $(MLE_HOME)/DigitalPlayprint/master/linux/dumpdpp; MLE_ROOT=$(MLE_ROOT) make install;
+	cd $(MLE_HOME)/DigitalPlayprint/master/linux/dumpdpp_release; make install;
 
-dumpdpp_uninstall: check_env dumpdpp_stage
+dumpdpp_uninstall_release: check_env
 	@echo ""
-	@echo "***** Running Makefile target dumpdpp_uninstall *****"
+	@echo "***** Running Makefile target dumpdpp_uninstall_release *****"
 	@echo ""
-	cd $(MLE_HOME)/DigitalPlayprint/master/linux/dumpdpp; MLE_ROOT=$(MLE_ROOT) make uninstall;
+	if test -f $(MLE_HOME)/DigitalPlayprint/master/linux/dumpdpp_release/install_manifest.txt; then cd $(MLE_HOME)/DigitalPlayprint/master/linux/dumpdpp_release; xargs rm -vf < install_manifest.txt; fi
+
+$(MLE_HOME)/DigitalPlayprint/master/linux/dumpdpp_debug/Makefile:
+	@echo ""
+	@echo "***** Running Makefile target dumpdpp cmake - Debug *****"
+	@echo ""
+	cd $(MLE_HOME)/DigitalPlayprint/master/linux; cmake -Hdumpdpp -Bdumpdpp_debug -G "Unix Makefiles" -DCMAKE_BUILD_TYPE=Debug -DCMAKE_INSTALL_PREFIX=$(MLE_ROOT) -DCMAKE_PREFIX_PATH="$(MLE_ROOT)";
+
+dumpdpp_stage_debug: check_env $(MLE_HOME)/DigitalPlayprint/master/linux/dumpdpp_debug/Makefile
+
+dumpdpp_debug: check_env libDPPGen_install_debug dumpdpp_stage_debug
+	@echo ""
+	@echo "***** Running Makefile target dumpdpp_debug *****"
+	@echo ""
+	cd $(MLE_HOME)/DigitalPlayprint/master/linux/dumpdpp_debug; make;
+
+dumpdpp_clean_debug: check_env
+	@echo ""
+	@echo "***** Running Makefile target dumpdpp_clean_debug *****"
+	@echo ""
+	if test -f $(MLE_HOME)/DigitalPlayprint/master/linux/dumpdpp_debug/Makefile; then cd $(MLE_HOME)/DigitalPlayprint/master/linux/dumpdpp_debug; make clean; fi
+
+dumpdpp_clobber_debug: check_env
+	@echo ""
+	@echo "***** Running Makefile target dumpdpp_clobber_debug *****"
+	@echo ""
+	cd $(MLE_HOME)/DigitalPlayprint/master/linux; rm -rf dumpdpp_debug;
+
+dumpdpp_install_debug: dumpdpp_debug
+	@echo ""
+	@echo "***** Running Makefile target dumpdpp_install_debug *****"
+	@echo ""
+	cd $(MLE_HOME)/DigitalPlayprint/master/linux/dumpdpp_debug; make install;
+
+dumpdpp_uninstall_debug: check_env
+	@echo ""
+	@echo "***** Running Makefile target dumpdpp_uninstall_debug *****"
+	@echo ""
+	if test -f $(MLE_HOME)/DigitalPlayprint/master/linux/dumpdpp_debug/install_manifest.txt; then cd $(MLE_HOME)/DigitalPlayprint/master/linux/dumpdpp_debug; xargs rm -vf < install_manifest.txt; fi
+
+dumpdpp_stage: dumpdpp_stage_release dumpdpp_stage_debug
+dumpdpp: dumpdpp_release dumpdpp_debug
+dumpdpp_clean: dumpdpp_clean_release dumpdpp_clean_debug
+dumpdpp_clobber: dumpdpp_clobber_release dumpdpp_clobber_debug
+dumpdpp_install: dumpdpp_install_debug dumpdpp_install_release
+dumpdpp_uninstall: dumpdpp_uninstall_release dumpdpp_uninstall_debug
 
 # Build rules for all mastering components.
 
@@ -877,849 +1505,1721 @@ master_uninstall: libDPPGen_uninstall gentables_uninstall gengroup_uninstall gen
 
 # Targets for Magic Lantern Runtime Engine libraries.
 
-$(MLE_HOME)/Core/mlert/linux/rehearsal/Makefile:
+$(MLE_HOME)/Core/mlert/linux/mlert_rehearsal_release/Makefile:
 	@echo ""
-	@echo "***** Running Makefile target libmlert_rehearsal configure *****"
+	@echo "***** Running Makefile target libmlert_rehearsal cmake - Release *****"
 	@echo ""
-	cd $(MLE_HOME)/Core/mlert/linux/rehearsal; libtoolize; aclocal; automake --add-missing --ignore-deps; autoconf; ./configure --with-log4cxx=yes;
+	cd $(MLE_HOME)/Core/mlert/linux; cmake -Hrehearsal -Bmlert_rehearsal_release -G "Unix Makefiles" -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=$(MLE_ROOT) -DCMAKE_PREFIX_PATH="$(MLE_ROOT)";
 
-$(MLE_HOME)/Core/mlert/linux/runtime/Makefile:
+libmlert_rehearsal_stage_release: check_env $(MLE_HOME)/Core/mlert/linux/mlert_rehearsal_release/Makefile
+
+libmlert_rehearsal_release: check_env libDWP_install_release libDPP_install_release libmlert_rehearsal_stage_release
 	@echo ""
-	@echo "***** Running Makefile target libmlert_runtime configure *****"
+	@echo "***** Running Makefile target libmlert_rehearsal_release *****"
 	@echo ""
-	cd $(MLE_HOME)/Core/mlert/linux/runtime; libtoolize; aclocal; automake --add-missing --ignore-deps; autoconf; ./configure;
+	cd $(MLE_HOME)/Core/mlert/linux/mlert_rehearsal_release; make;
 
-$(MLE_HOME)/Core/mlert/linux/inventor/Makefile:
+libmlert_rehearsal_clean_release: check_env
 	@echo ""
-	@echo "***** Running Makefile target libmlert_inventor configure *****"
+	@echo "***** Running Makefile target libmlert_rehearsal_clean_release *****"
 	@echo ""
-	cd $(MLE_HOME)/Core/mlert/linux/inventor; libtoolize; aclocal; automake --add-missing --ignore-deps; autoconf; ./configure;
+	if test -f $(MLE_HOME)/Core/mlert/linux/mlert_rehearsal_release/Makefile; then cd $(MLE_HOME)/Core/mlert/linux/mlert_rehearsal_release; make clean; fi
 
-libmlert_rehearsal_stage: $(MLE_HOME)/Core/mlert/linux/rehearsal/Makefile
+libmlert_rehearsal_clobber_release: check_env
+	@echo ""
+	@echo "***** Running Makefile target libmlert_rehearsal_clobber_release *****"
+	@echo ""
+	cd $(MLE_HOME)/Core/mlert/linux; rm -rf mlert_rehearsal_release;
 
-libmlert_runtime_stage: $(MLE_HOME)/Core/mlert/linux/runtime/Makefile
+libmlert_rehearsal_install_release: libmlert_rehearsal_release
+	@echo ""
+	@echo "***** Running Makefile target libmlert_rehearsal_install_release *****"
+	@echo ""
+	cd $(MLE_HOME)/Core/mlert/linux/mlert_rehearsal_release; make install;
 
-libmlert_inventor_stage: $(MLE_HOME)/Core/mlert/linux/inventor/Makefile
+libmlert_rehearsal_uninstall_release: check_env
+	@echo ""
+	@echo "***** Running Makefile target libmlert_rehearsal_uninstall_release *****"
+	@echo ""
+	if test -f $(MLE_HOME)/Core/mlert/linux/mlert_rehearsal_release/install_manifest.txt; then cd $(MLE_HOME)/Core/mlert/linux/mlert_rehearsal_release; make uninstall; fi
 
+$(MLE_HOME)/Core/mlert/linux/mlert_rehearsal_debug/Makefile:
+	@echo ""
+	@echo "***** Running Makefile target libmlert_rehearsal cmake - Debug *****"
+	@echo ""
+	cd $(MLE_HOME)/Core/mlert/linux; cmake -Hrehearsal -Bmlert_rehearsal_debug -G "Unix Makefiles" -DCMAKE_BUILD_TYPE=Debug -DCMAKE_INSTALL_PREFIX=$(MLE_ROOT) -DCMAKE_PREFIX_PATH="$(MLE_ROOT)";
+
+libmlert_rehearsal_stage_debug: check_env $(MLE_HOME)/Core/mlert/linux/mlert_rehearsal_debug/Makefile
+
+libmlert_rehearsal_debug: check_env libDWP_install_debug libDPP_install_debug libmlert_rehearsal_stage_debug
+	@echo ""
+	@echo "***** Running Makefile target libmlert_rehearsal_debug *****"
+	@echo ""
+	cd $(MLE_HOME)/Core/mlert/linux/mlert_rehearsal_debug; make;
+
+libmlert_rehearsal_clean_debug: check_env
+	@echo ""
+	@echo "***** Running Makefile target libmlert_rehearsal_clean_debug *****"
+	@echo ""
+	if test -f $(MLE_HOME)/Core/mlert/linux/mlert_rehearsal_debug/Makefile; then cd $(MLE_HOME)/Core/mlert/linux/mlert_rehearsal_debug; make clean; fi
+
+libmlert_rehearsal_clobber_debug: check_env
+	@echo ""
+	@echo "***** Running Makefile target libmlert_rehearsal_clobber_debug *****"
+	@echo ""
+	cd $(MLE_HOME)/Core/mlert/linux; rm -rf mlert_rehearsal_debug;
+
+libmlert_rehearsal_install_debug: libmlert_rehearsal_debug
+	@echo ""
+	@echo "***** Running Makefile target libmlert_rehearsal_install_debug *****"
+	@echo ""
+	cd $(MLE_HOME)/Core/mlert/linux/mlert_rehearsal_debug; make install;
+
+libmlert_rehearsal_uninstall_debug: check_env
+	@echo ""
+	@echo "***** Running Makefile target libmlert_rehearsal_uninstall_debug *****"
+	@echo ""
+	if test -f $(MLE_HOME)/Core/mlert/linux/mlert_rehearsal_debug/install_manifest.txt; then cd $(MLE_HOME)/Core/mlert/linux/mlert_rehearsal_debug; make uninstall; fi
+
+libmlert_rehearsal_stage: libmlert_rehearsal_stage_release libmlert_rehearsal_stage_debug
+libmlert_rehearsal: libmlert_rehearsal_release libmlert_rehearsal_debug
+libmlert_rehearsal_clean: libmlert_rehearsal_clean_release libmlert_rehearsal_clean_debug
+libmlert_rehearsal_clobber: libmlert_rehearsal_clobber_release libmlert_rehearsal_clobber_debug
+libmlert_rehearsal_install: libmlert_rehearsal_install_debug libmlert_rehearsal_install_release
+libmlert_rehearsal_uninstall: libmlert_rehearsal_uninstall_release libmlert_rehearsal_uninstall_debug
+
+$(MLE_HOME)/Core/mlert/linux/mlert_runtime_release/Makefile:
+	@echo ""
+	@echo "***** Running Makefile target libmlert_runtime cmake - Release *****"
+	@echo ""
+	cd $(MLE_HOME)/Core/mlert/linux; cmake -Hruntime -Bmlert_runtime_release -G "Unix Makefiles" -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=$(MLE_ROOT) -DCMAKE_PREFIX_PATH="$(MLE_ROOT)";
+
+libmlert_runtime_stage_release: check_env $(MLE_HOME)/Core/mlert/linux/mlert_runtime_release/Makefile
+
+libmlert_runtime_release: check_env libDWP_install_release libDPP_install_release libplayprint_install_release libmlert_runtime_stage_release
+	@echo ""
+	@echo "***** Running Makefile target libmlert_runtime_release *****"
+	@echo ""
+	cd $(MLE_HOME)/Core/mlert/linux/mlert_runtime_release; make;
+
+libmlert_runtime_clean_release: check_env
+	@echo ""
+	@echo "***** Running Makefile target libmlert_runtime_clean_release *****"
+	@echo ""
+	if test -f $(MLE_HOME)/Core/mlert/linux/mlert_runtime_release/Makefile; then cd $(MLE_HOME)/Core/mlert/linux/mlert_runtime_release; make clean; fi
+
+libmlert_runtime_clobber_release: check_env
+	@echo ""
+	@echo "***** Running Makefile target libmlert_runtime_clobber_release *****"
+	@echo ""
+	cd $(MLE_HOME)/Core/mlert/linux; rm -rf mlert_runtime_release;
+
+libmlert_runtime_install_release: libmlert_runtime_release
+	@echo ""
+	@echo "***** Running Makefile target libmlert_runtime_install_release *****"
+	@echo ""
+	cd $(MLE_HOME)/Core/mlert/linux/mlert_runtime_release; make install;
+
+libmlert_runtime_uninstall_release: check_env
+	@echo ""
+	@echo "***** Running Makefile target libmlert_runtime_uninstall_release *****"
+	@echo ""
+	if test -f $(MLE_HOME)/Core/mlert/linux/mlert_runtime_release/install_manifest.txt; then cd $(MLE_HOME)/Core/mlert/linux/mlert_runtime_release; make uninstall; fi
+
+$(MLE_HOME)/Core/mlert/linux/mlert_runtime_debug/Makefile:
+	@echo ""
+	@echo "***** Running Makefile target libmlert_runtime cmake - Debug *****"
+	@echo ""
+	cd $(MLE_HOME)/Core/mlert/linux; cmake -Hruntime -Bmlert_runtime_debug -G "Unix Makefiles" -DCMAKE_BUILD_TYPE=Debug -DCMAKE_INSTALL_PREFIX=$(MLE_ROOT) -DCMAKE_PREFIX_PATH="$(MLE_ROOT)";
+
+libmlert_runtime_stage_debug: check_env $(MLE_HOME)/Core/mlert/linux/mlert_runtime_debug/Makefile
+
+libmlert_runtime_debug: check_env libDWP_install_debug libDPP_install_debug libplayprint_install_debug libmlert_runtime_stage_debug
+	@echo ""
+	@echo "***** Running Makefile target libmlert_runtime_debug *****"
+	@echo ""
+	cd $(MLE_HOME)/Core/mlert/linux/mlert_runtime_debug; make;
+
+libmlert_runtime_clean_debug: check_env
+	@echo ""
+	@echo "***** Running Makefile target libmlert_runtime_clean_debug *****"
+	@echo ""
+	if test -f $(MLE_HOME)/Core/mlert/linux/mlert_runtime_debug/Makefile; then cd $(MLE_HOME)/Core/mlert/linux/mlert_runtime_debug; make clean; fi
+
+libmlert_runtime_clobber_debug: check_env
+	@echo ""
+	@echo "***** Running Makefile target libmlert_runtime_clobber_debug *****"
+	@echo ""
+	cd $(MLE_HOME)/Core/mlert/linux; rm -rf mlert_runtime_debug;
+
+libmlert_runtime_install_debug: libmlert_runtime_debug
+	@echo ""
+	@echo "***** Running Makefile target libmlert_runtime_install_debug *****"
+	@echo ""
+	cd $(MLE_HOME)/Core/mlert/linux/mlert_runtime_debug; make install;
+
+libmlert_runtime_uninstall_debug: check_env
+	@echo ""
+	@echo "***** Running Makefile target libmlert_runtime_uninstall_debug *****"
+	@echo ""
+	if test -f $(MLE_HOME)/Core/mlert/linux/mlert_runtime_debug/install_manifest.txt; then cd $(MLE_HOME)/Core/mlert/linux/mlert_runtime_debug; make uninstall; fi
+
+libmlert_runtime_stage: libmlert_runtime_stage_release libmlert_runtime_stage_debug
+libmlert_runtime: libmlert_runtime_release libmlert_runtime_debug
+libmlert_runtime_clean: libmlert_runtime_clean_release libmlert_runtime_clean_debug
+libmlert_runtime_clobber: libmlert_runtime_clobber_release libmlert_runtime_clobber_debug
+libmlert_runtime_install: libmlert_runtime_install_debug libmlert_runtime_install_release
+libmlert_runtime_uninstall: libmlert_runtime_uninstall_release libmlert_runtime_uninstall_debug
+
+$(MLE_HOME)/Core/mlert/linux/mlert_inventor_release/Makefile:
+	@echo ""
+	@echo "***** Running Makefile target libmlert_inventor cmake - Release *****"
+	@echo ""
+	cd $(MLE_HOME)/Core/mlert/linux; cmake -Hinventor -Bmlert_inventor_release -G "Unix Makefiles" -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=$(MLE_ROOT) -DCMAKE_PREFIX_PATH="$(MLE_ROOT)";
+
+libmlert_inventor_stage_release: check_env $(MLE_HOME)/Core/mlert/linux/mlert_inventor_release/Makefile
+
+libmlert_inventor_release: check_env libDWP_install_release libDPP_install_release libmlert_inventor_stage_release
+	@echo ""
+	@echo "***** Running Makefile target libmlert_inventor_release *****"
+	@echo ""
+	cd $(MLE_HOME)/Core/mlert/linux/mlert_inventor_release; make;
+
+libmlert_inventor_clean_release: check_env
+	@echo ""
+	@echo "***** Running Makefile target libmlert_inventor_clean_release *****"
+	@echo ""
+	if test -f $(MLE_HOME)/Core/mlert/linux/mlert_inventor_release/Makefile; then cd $(MLE_HOME)/Core/mlert/linux/mlert_inventor_release; make clean; fi
+
+libmlert_inventor_clobber_release: check_env
+	@echo ""
+	@echo "***** Running Makefile target libmlert_inventor_clobber_release *****"
+	@echo ""
+	cd $(MLE_HOME)/Core/mlert/linux; rm -rf mlert_inventor_release;
+
+libmlert_inventor_install_release: libmlert_inventor_release
+	@echo ""
+	@echo "***** Running Makefile target libmlert_inventor_install_release *****"
+	@echo ""
+	cd $(MLE_HOME)/Core/mlert/linux/mlert_inventor_release; make install;
+
+libmlert_inventor_uninstall_release: check_env
+	@echo ""
+	@echo "***** Running Makefile target libmlert_inventor_uninstall_release *****"
+	@echo ""
+	if test -f $(MLE_HOME)/Core/mlert/linux/mlert_inventor_release/install_manifest.txt; then cd $(MLE_HOME)/Core/mlert/linux/mlert_inventor_release; make uninstall; fi
+
+$(MLE_HOME)/Core/mlert/linux/mlert_inventor_debug/Makefile:
+	@echo ""
+	@echo "***** Running Makefile target libmlert_inventor cmake - Debug *****"
+	@echo ""
+	cd $(MLE_HOME)/Core/mlert/linux; cmake -Hinventor -Bmlert_inventor_debug -G "Unix Makefiles" -DCMAKE_BUILD_TYPE=Debug -DCMAKE_INSTALL_PREFIX=$(MLE_ROOT) -DCMAKE_PREFIX_PATH="$(MLE_ROOT)";
+
+libmlert_inventor_stage_debug: check_env $(MLE_HOME)/Core/mlert/linux/mlert_inventor_debug/Makefile
+
+libmlert_inventor_debug: check_env libDWP_install_debug libDPP_install_debug libmlert_inventor_stage_debug
+	@echo ""
+	@echo "***** Running Makefile target libmlert_inventor_debug *****"
+	@echo ""
+	cd $(MLE_HOME)/Core/mlert/linux/mlert_inventor_debug; make;
+
+libmlert_inventor_clean_debug: check_env
+	@echo ""
+	@echo "***** Running Makefile target libmlert_inventor_clean_debug *****"
+	@echo ""
+	if test -f $(MLE_HOME)/Core/mlert/linux/mlert_inventor_debug/Makefile; then cd $(MLE_HOME)/Core/mlert/linux/mlert_inventor_debug; make clean; fi
+
+libmlert_inventor_clobber_debug: check_env
+	@echo ""
+	@echo "***** Running Makefile target libmlert_inventor_clobber_debug *****"
+	@echo ""
+	cd $(MLE_HOME)/Core/mlert/linux; rm -rf mlert_inventor_debug;
+
+libmlert_inventor_install_debug: libmlert_inventor_debug
+	@echo ""
+	@echo "***** Running Makefile target libmlert_inventor_install_debug *****"
+	@echo ""
+	cd $(MLE_HOME)/Core/mlert/linux/mlert_inventor_debug; make install;
+
+libmlert_inventor_uninstall_debug: check_env
+	@echo ""
+	@echo "***** Running Makefile target libmlert_inventor_uninstall_debug *****"
+	@echo ""
+	if test -f $(MLE_HOME)/Core/mlert/linux/mlert_inventor_debug/install_manifest.txt; then cd $(MLE_HOME)/Core/mlert/linux/mlert_inventor_debug; make uninstall; fi
+
+libmlert_inventor_stage: libmlert_inventor_stage_release libmlert_inventor_stage_debug
+libmlert_inventor: libmlert_inventor_release libmlert_inventor_debug
+libmlert_inventor_clean: libmlert_inventor_clean_release libmlert_inventor_clean_debug
+libmlert_inventor_clobber: libmlert_inventor_clobber_release libmlert_inventor_clobber_debug
+libmlert_inventor_install: libmlert_inventor_install_debug libmlert_inventor_install_release
+libmlert_inventor_uninstall: libmlert_inventor_uninstall_release libmlert_inventor_uninstall_debug
+
+libmlert_stage: libmlert_rehearsal_stage libmlert_runtime_stage libmlert_inventor_stage
 libmlert: libmlert_rehearsal_clean libmlert_rehearsal libmlert_runtime_clean libmlert_runtime libmlert_inventor_clean libmlert_inventor
-
-libmlert_rehearsal: check_env libmlert_rehearsal_stage libDWP_install libDPP_install
-	@echo ""
-	@echo "***** Running Makefile target libmlert_rehearsal *****"
-	@echo ""
-	cd $(MLE_HOME)/Core/mlert/linux/rehearsal; MLE_ROOT=$(MLE_ROOT) make;
-
-libmlert_runtime: check_env libmlert_runtime_stage libDWP_install libDPP_install libplayprint_install
-	@echo ""
-	@echo "***** Running Makefile target libmlert_runtime *****"
-	@echo ""
-	cd $(MLE_HOME)/Core/mlert/linux/runtime; MLE_ROOT=$(MLE_ROOT) make;
-
-libmlert_inventor: check_env libmlert_inventor_stage libDWP_install libDPP_install
-	@echo ""
-	@echo "***** Running Makefile target libmlert_inventor *****"
-	@echo ""
-	cd $(MLE_HOME)/Core/mlert/linux/inventor; MLE_ROOT=$(MLE_ROOT) make;
-
 libmlert_clean: libmlert_rehearsal_clean libmlert_runtime_clean libmlert_inventor_clean
-
-libmlert_rehearsal_clean: check_env libmlert_rehearsal_stage
-	@echo ""
-	@echo "***** Running Makefile target libmlert_rehearsal_clean *****"
-	@echo ""
-	cd $(MLE_HOME)/Core/mlert/linux/rehearsal; make clean;
-
-libmlert_runtime_clean: check_env libmlert_runtime_stage
-	@echo ""
-	@echo "***** Running Makefile target libmlert_runtime_clean *****"
-	@echo ""
-	cd $(MLE_HOME)/Core/mlert/linux/runtime; make clean;
-
-libmlert_inventor_clean: check_env libmlert_inventor_stage
-	@echo ""
-	@echo "***** Running Makefile target libmlert_inventor_clean *****"
-	@echo ""
-	cd $(MLE_HOME)/Core/mlert/linux/inventor; make clean;
-
 libmlert_clobber: libmlert_rehearsal_clobber libmlert_runtime_clobber libmlert_inventor_clobber
-
-libmlert_rehearsal_clobber: check_env libmlert_rehearsal_stage libmlert_rehearsal_clean
-	@echo ""
-	@echo "***** Running Makefile target libmlert_rehearsal_clobber *****"
-	@echo ""
-	cd $(MLE_HOME)/Core/mlert/linux/rehearsal; make maintainer-clean;
-
-libmlert_runtime_clobber: check_env libmlert_runtime_stage libmlert_runtime_clean
-	@echo ""
-	@echo "***** Running Makefile target libmlert_runtime_clobber *****"
-	@echo ""
-	cd $(MLE_HOME)/Core/mlert/linux/runtime; make maintainer-clean;
-
-libmlert_inventor_clobber: check_env libmlert_inventor_stage libmlert_inventor_clean
-	@echo ""
-	@echo "***** Running Makefile target libmlert_inventor_clobber *****"
-	@echo ""
-	cd $(MLE_HOME)/Core/mlert/linux/inventor; make maintainer-clean;
-
 libmlert_install: libmlert_rehearsal_clean libmlert_rehearsal_install libmlert_runtime_clean libmlert_runtime_install libmlert_inventor_clean libmlert_inventor_install
-
-libmlert_rehearsal_install: libmlert_rehearsal
-	@echo ""
-	@echo "***** Running Makefile target libmlert_rehearsal_install *****"
-	@echo ""
-	cd $(MLE_HOME)/Core/mlert/linux/rehearsal; MLE_ROOT=$(MLE_ROOT) make install;
-
-libmlert_runtime_install: libmlert_runtime
-	@echo ""
-	@echo "***** Running Makefile target libmlert_runtime_install *****"
-	@echo ""
-	cd $(MLE_HOME)/Core/mlert/linux/runtime; MLE_ROOT=$(MLE_ROOT) make install;
-
-libmlert_inventor_install: libmlert_inventor
-	@echo ""
-	@echo "***** Running Makefile target libmlert_inventor_install *****"
-	@echo ""
-	cd $(MLE_HOME)/Core/mlert/linux/inventor; MLE_ROOT=$(MLE_ROOT) make install;
-
 libmlert_uninstall: libmlert_rehearsal_uninstall libmlert_runtime_uninstall libmlert_inventor_uninstall
-
-libmlert_rehearsal_uninstall: check_env libmlert_rehearsal_stage
-	@echo ""
-	@echo "***** Running Makefile target libmlert_rehearsal_uninstall *****"
-	@echo ""
-	cd $(MLE_HOME)/Core/mlert/linux/rehearsal; MLE_ROOT=$(MLE_ROOT) make uninstall;
-
-libmlert_runtime_uninstall: check_env libmlert_runtime_stage
-	@echo ""
-	@echo "***** Running Makefile target libmlert_runtime_uninstall *****"
-	@echo ""
-	cd $(MLE_HOME)/Core/mlert/linux/runtime;  MLE_ROOT=$(MLE_ROOT) make uninstall;
-
-libmlert_inventor_uninstall: check_env libmlert_inventor_stage
-	@echo ""
-	@echo "***** Running Makefile target libmlert_inventor_uninstall *****"
-	@echo ""
-	cd $(MLE_HOME)/Core/mlert/linux/inventor; MLE_ROOT=$(MLE_ROOT) make uninstall;
 
 # Targets for Magic Lantern SDK Properties
 
-$(MLE_HOME)/Parts/props/linux/Makefile:
+$(MLE_HOME)/Parts/props/props_release/Makefile:
 	@echo ""
-	@echo "***** Running Makefile target props configure *****"
+	@echo "***** Running Makefile target props cmake - Release *****"
 	@echo ""
-	cd $(MLE_HOME)/Parts/props/linux; libtoolize; aclocal; automake --add-missing --ignore-deps; autoconf; ./configure;
+	cd $(MLE_HOME)/Parts/props; cmake -Hlinux -Bprops_release -G "Unix Makefiles" -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=$(MLE_ROOT) -DCMAKE_PREFIX_PATH="$(MLE_ROOT)";
 
-props_stage: $(MLE_HOME)/Parts/props/linux/Makefile
+props_stage_release: check_env $(MLE_HOME)/Parts/props/props_release/Makefile
 
-props: check_env props_stage
+props_release: check_env props_stage_release
 	@echo ""
-	@echo "***** Running Makefile target props *****"
+	@echo "***** Running Makefile target props_release *****"
 	@echo ""
-	cd $(MLE_HOME)/Parts/props/linux; MLE_ROOT=$(MLE_ROOT) make;
+	cd $(MLE_HOME)/Parts/props/props_release; make;
 
-props_clean: check_env props_stage
+props_clean_release: check_env
 	@echo ""
-	@echo "***** Running Makefile target props_clean *****"
+	@echo "***** Running Makefile target props_clean_release *****"
 	@echo ""
-	cd $(MLE_HOME)/Parts/props/linux; make clean;
+	if test -f $(MLE_HOME)/Parts/props/props_release/Makefile; then cd $(MLE_HOME)/Parts/props/props_release; make clean; fi
 
-props_clobber: check_env props_stage props_clean
+props_clobber_release: check_env
 	@echo ""
-	@echo "***** Running Makefile target props_clobber *****"
+	@echo "***** Running Makefile target props_clobber_release *****"
 	@echo ""
-	cd $(MLE_HOME)/Parts/props/linux; make maintainer-clean;
+	cd $(MLE_HOME)/Parts/props; rm -rf props_release;
 
-props_install: check_env props_stage
+props_install_release: props_release
 	@echo ""
-	@echo "***** Running Makefile target props_install *****"
+	@echo "***** Running Makefile target props_install_release *****"
 	@echo ""
-	cd $(MLE_HOME)/Parts/props/linux; MLE_ROOT=$(MLE_ROOT) make install;
+	cd $(MLE_HOME)/Parts/props/props_release; make install;
 
-props_uninstall: check_env props_stage
+props_uninstall_release: check_env
 	@echo ""
-	@echo "***** Running Makefile target props_uninstall *****"
+	@echo "***** Running Makefile target props_uninstall_release *****"
 	@echo ""
-	cd $(MLE_HOME)/Parts/props/linux; MLE_ROOT=$(MLE_ROOT) make uninstall;
+	if test -f $(MLE_HOME)/Parts/props/props_release/install_manifest.txt; then cd $(MLE_HOME)/Parts/props/props_release; make uninstall; fi
+
+$(MLE_HOME)/Parts/props/props_debug/Makefile:
+	@echo ""
+	@echo "***** Running Makefile target props cmake - Debug *****"
+	@echo ""
+	cd $(MLE_HOME)/Parts/props; cmake -Hlinux -Bprops_debug -G "Unix Makefiles" -DCMAKE_BUILD_TYPE=Debug -DCMAKE_INSTALL_PREFIX=$(MLE_ROOT) -DCMAKE_PREFIX_PATH="$(MLE_ROOT)";
+
+props_stage_debug: check_env $(MLE_HOME)/Parts/props/props_debug/Makefile
+
+props_debug: check_env props_stage_debug
+	@echo ""
+	@echo "***** Running Makefile target props_debug *****"
+	@echo ""
+	cd $(MLE_HOME)/Parts/props/props_debug; make;
+
+props_clean_debug: check_env
+	@echo ""
+	@echo "***** Running Makefile target props_clean_debug *****"
+	@echo ""
+	if test -f $(MLE_HOME)/Parts/props/props_debug/Makefile; then cd $(MLE_HOME)/Parts/props/props_debug; make clean; fi
+
+props_clobber_debug: check_env
+	@echo ""
+	@echo "***** Running Makefile target props_clobber_debug *****"
+	@echo ""
+	cd $(MLE_HOME)/Parts/props; rm -rf props_debug;
+
+props_install_debug: props_debug
+	@echo ""
+	@echo "***** Running Makefile target props_install_debug *****"
+	@echo ""
+	cd $(MLE_HOME)/Parts/props/props_debug; make install;
+
+props_uninstall_debug: check_env
+	@echo ""
+	@echo "***** Running Makefile target props_uninstall_debug *****"
+	@echo ""
+	if test -f $(MLE_HOME)/Parts/props/props_debug/install_manifest.txt; then cd $(MLE_HOME)/Parts/props/props_debug; make uninstall; fi
+
+props_stage: props_stage_release props_stage_debug
+props: props_release props_debug
+props_clean: props_clean_release props_clean_debug
+props_clobber: props_clobber_release props_clobber_debug
+props_install: props_install_debug props_install_release
+props_uninstall: props_uninstall_release props_uninstall_debug
 
 # Targets for Magic Lantern SDK Roles
 
-$(MLE_HOME)/Parts/roles/inventor/build/linux/ivrole-rehearsal/Makefile:
+$(MLE_HOME)/Parts/roles/inventor/build/linux/ivrole_rehearsal_release/Makefile:
 	@echo ""
-	@echo "***** Running Makefile target ivrole_rehearsal configure *****"
+	@echo "***** Running Makefile target roles_rehearsal cmake - Release *****"
 	@echo ""
-	cd $(MLE_HOME)/Parts/roles/inventor/build/linux/ivrole-rehearsal; libtoolize; aclocal; automake --add-missing --ignore-deps; autoconf; ./configure;
+	cd $(MLE_HOME)/Parts/roles/inventor/build/linux; cmake -Hivrole-rehearsal -Bivrole_rehearsal_release -G "Unix Makefiles" -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=$(MLE_ROOT) -DCMAKE_PREFIX_PATH="$(MLE_ROOT)";
 
-$(MLE_HOME)/Parts/roles/inventor/build/linux/ivrole-runtime/Makefile:
-	@echo ""
-	@echo "***** Running Makefile target ivrole_runtime configure *****"
-	@echo ""
-	cd $(MLE_HOME)/Parts/roles/inventor/build/linux/ivrole-runtime; libtoolize; aclocal; automake --add-missing --ignore-deps; autoconf; ./configure;
+roles_rehearsal_stage_release: check_env $(MLE_HOME)/Parts/roles/inventor/build/linux/ivrole_rehearsal_release/Makefile
 
-$(MLE_HOME)/Parts/roles/inventor/build/linux/ivrole-inventor/Makefile:
+roles_rehearsal_release: check_env libmlert_rehearsal_install_release props_install_release roles_rehearsal_stage_release
 	@echo ""
-	@echo "***** Running Makefile target ivrole_inventor configure *****"
+	@echo "***** Running Makefile target roles_rehearsal_release *****"
 	@echo ""
-	cd $(MLE_HOME)/Parts/roles/inventor/build/linux/ivrole-inventor; libtoolize; aclocal; automake --add-missing --ignore-deps; autoconf; ./configure;
+	cd $(MLE_HOME)/Parts/roles/inventor/build/linux/ivrole_rehearsal_release; make;
+
+roles_rehearsal_clean_release: check_env
+	@echo ""
+	@echo "***** Running Makefile target roles_rehearsal_clean_release *****"
+	@echo ""
+	if test -f $(MLE_HOME)/Parts/roles/inventor/build/linux/ivrole_rehearsal_release/Makefile; then cd $(MLE_HOME)/Parts/roles/inventor/build/linux/ivrole_rehearsal_release; make clean; fi
+
+roles_rehearsal_clobber_release: check_env
+	@echo ""
+	@echo "***** Running Makefile target roles_rehearsal_clobber_release *****"
+	@echo ""
+	cd $(MLE_HOME)/Parts/roles/inventor/build/linux; rm -rf ivrole_rehearsal_release;
+
+roles_rehearsal_install_release: roles_rehearsal_release
+	@echo ""
+	@echo "***** Running Makefile target roles_rehearsal_install_release *****"
+	@echo ""
+	cd $(MLE_HOME)/Parts/roles/inventor/build/linux/ivrole_rehearsal_release; make install;
+
+roles_rehearsal_uninstall_release: check_env
+	@echo ""
+	@echo "***** Running Makefile target roles_rehearsal_uninstall_release *****"
+	@echo ""
+	if test -f $(MLE_HOME)/Parts/roles/inventor/build/linux/ivrole_rehearsal_release/install_manifest.txt; then cd $(MLE_HOME)/Parts/roles/inventor/build/linux/ivrole_rehearsal_release; make uninstall; fi
+
+$(MLE_HOME)/Parts/roles/inventor/build/linux/ivrole_rehearsal_debug/Makefile:
+	@echo ""
+	@echo "***** Running Makefile target roles_rehearsal cmake - Debug *****"
+	@echo ""
+	cd $(MLE_HOME)/Parts/roles/inventor/build/linux; cmake -Hivrole-rehearsal -Bivrole_rehearsal_debug -G "Unix Makefiles" -DCMAKE_BUILD_TYPE=Debug -DCMAKE_INSTALL_PREFIX=$(MLE_ROOT) -DCMAKE_PREFIX_PATH="$(MLE_ROOT)";
+
+roles_rehearsal_stage_debug: check_env $(MLE_HOME)/Parts/roles/inventor/build/linux/ivrole_rehearsal_debug/Makefile
+
+roles_rehearsal_debug: check_env libmlert_rehearsal_install_debug props_install_debug roles_rehearsal_stage_debug
+	@echo ""
+	@echo "***** Running Makefile target roles_rehearsal_debug *****"
+	@echo ""
+	cd $(MLE_HOME)/Parts/roles/inventor/build/linux/ivrole_rehearsal_debug; make;
+
+roles_rehearsal_clean_debug: check_env
+	@echo ""
+	@echo "***** Running Makefile target roles_rehearsal_clean_debug *****"
+	@echo ""
+	if test -f $(MLE_HOME)/Parts/roles/inventor/build/linux/ivrole_rehearsal_debug/Makefile; then cd $(MLE_HOME)/Parts/roles/inventor/build/linux/ivrole_rehearsal_debug; make clean; fi
+
+roles_rehearsal_clobber_debug: check_env
+	@echo ""
+	@echo "***** Running Makefile target roles_rehearsal_clobber_debug *****"
+	@echo ""
+	cd $(MLE_HOME)/Parts/roles/inventor/build/linux; rm -rf ivrole_rehearsal_debug;
+
+roles_rehearsal_install_debug: roles_rehearsal_debug
+	@echo ""
+	@echo "***** Running Makefile target roles_rehearsal_install_debug *****"
+	@echo ""
+	cd $(MLE_HOME)/Parts/roles/inventor/build/linux/ivrole_rehearsal_debug; make install;
+
+roles_rehearsal_uninstall_debug: check_env
+	@echo ""
+	@echo "***** Running Makefile target roles_rehearsal_uninstall_debug *****"
+	@echo ""
+	if test -f $(MLE_HOME)/Parts/roles/inventor/build/linux/ivrole_rehearsal_debug/install_manifest.txt; then cd $(MLE_HOME)/Parts/roles/inventor/build/linux/ivrole_rehearsal_debug; make uninstall; fi
+
+roles_rehearsal_stage: roles_rehearsal_stage_release roles_rehearsal_stage_debug
+roles_rehearsal: roles_rehearsal_release roles_rehearsal_debug
+roles_rehearsal_clean: roles_rehearsal_clean_release roles_rehearsal_clean_debug
+roles_rehearsal_clobber: roles_rehearsal_clobber_release roles_rehearsal_clobber_debug
+roles_rehearsal_install: roles_rehearsal_install_debug roles_rehearsal_install_release
+roles_rehearsal_uninstall: roles_rehearsal_uninstall_release roles_rehearsal_uninstall_debug
+
+$(MLE_HOME)/Parts/roles/inventor/build/linux/ivrole_runtime_release/Makefile:
+	@echo ""
+	@echo "***** Running Makefile target roles_runtime cmake - Release *****"
+	@echo ""
+	cd $(MLE_HOME)/Parts/roles/inventor/build/linux; cmake -Hivrole-runtime -Bivrole_runtime_release -G "Unix Makefiles" -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=$(MLE_ROOT) -DCMAKE_PREFIX_PATH="$(MLE_ROOT)";
+
+roles_runtime_stage_release: check_env $(MLE_HOME)/Parts/roles/inventor/build/linux/ivrole_runtime_release/Makefile
+
+roles_runtime_release: check_env libmlert_runtime_install_release props_install_release roles_runtime_stage_release
+	@echo ""
+	@echo "***** Running Makefile target roles_runtime_release *****"
+	@echo ""
+	cd $(MLE_HOME)/Parts/roles/inventor/build/linux/ivrole_runtime_release; make;
+
+roles_runtime_clean_release: check_env
+	@echo ""
+	@echo "***** Running Makefile target roles_runtime_clean_release *****"
+	@echo ""
+	if test -f $(MLE_HOME)/Parts/roles/inventor/build/linux/ivrole_runtime_release/Makefile; then cd $(MLE_HOME)/Parts/roles/inventor/build/linux/ivrole_runtime_release; make clean; fi
+
+roles_runtime_clobber_release: check_env
+	@echo ""
+	@echo "***** Running Makefile target roles_runtime_clobber_release *****"
+	@echo ""
+	cd $(MLE_HOME)/Parts/roles/inventor/build/linux; rm -rf ivrole_runtime_release;
+
+roles_runtime_install_release: roles_runtime_release
+	@echo ""
+	@echo "***** Running Makefile target roles_runtime_install_release *****"
+	@echo ""
+	cd $(MLE_HOME)/Parts/roles/inventor/build/linux/ivrole_runtime_release; make install;
+
+roles_runtime_uninstall_release: check_env
+	@echo ""
+	@echo "***** Running Makefile target roles_runtime_uninstall_release *****"
+	@echo ""
+	if test -f $(MLE_HOME)/Parts/roles/inventor/build/linux/ivrole_runtime_release/install_manifest.txt; then cd $(MLE_HOME)/Parts/roles/inventor/build/linux/ivrole_runtime_release; make uninstall; fi
+
+$(MLE_HOME)/Parts/roles/inventor/build/linux/ivrole_runtime_debug/Makefile:
+	@echo ""
+	@echo "***** Running Makefile target roles_runtime cmake - Debug *****"
+	@echo ""
+	cd $(MLE_HOME)/Parts/roles/inventor/build/linux; cmake -Hivrole-runtime -Bivrole_runtime_debug -G "Unix Makefiles" -DCMAKE_BUILD_TYPE=Debug -DCMAKE_INSTALL_PREFIX=$(MLE_ROOT) -DCMAKE_PREFIX_PATH="$(MLE_ROOT)";
+
+roles_runtime_stage_debug: check_env $(MLE_HOME)/Parts/roles/inventor/build/linux/ivrole_runtime_debug/Makefile
+
+roles_runtime_debug: check_env libmlert_runtime_install_debug props_install_debug roles_runtime_stage_debug
+	@echo ""
+	@echo "***** Running Makefile target roles_runtime_debug *****"
+	@echo ""
+	cd $(MLE_HOME)/Parts/roles/inventor/build/linux/ivrole_runtime_debug; make;
+
+roles_runtime_clean_debug: check_env
+	@echo ""
+	@echo "***** Running Makefile target roles_runtime_clean_debug *****"
+	@echo ""
+	if test -f $(MLE_HOME)/Parts/roles/inventor/build/linux/ivrole_runtime_debug/Makefile; then cd $(MLE_HOME)/Parts/roles/inventor/build/linux/ivrole_runtime_debug; make clean; fi
+
+roles_runtime_clobber_debug: check_env
+	@echo ""
+	@echo "***** Running Makefile target roles_runtime_clobber_debug *****"
+	@echo ""
+	cd $(MLE_HOME)/Parts/roles/inventor/build/linux; rm -rf ivrole_runtime_debug;
+
+roles_runtime_install_debug: roles_runtime_debug
+	@echo ""
+	@echo "***** Running Makefile target roles_runtime_install_debug *****"
+	@echo ""
+	cd $(MLE_HOME)/Parts/roles/inventor/build/linux/ivrole_runtime_debug; make install;
+
+roles_runtime_uninstall_debug: check_env
+	@echo ""
+	@echo "***** Running Makefile target roles_runtime_uninstall_debug *****"
+	@echo ""
+	if test -f $(MLE_HOME)/Parts/roles/inventor/build/linux/ivrole_runtime_debug/install_manifest.txt; then cd $(MLE_HOME)/Parts/roles/inventor/build/linux/ivrole_runtime_debug; make uninstall; fi
+
+roles_runtime_stage: roles_runtime_stage_release roles_runtime_stage_debug
+roles_runtime: roles_runtime_release roles_runtime_debug
+roles_runtime_clean: roles_runtime_clean_release roles_runtime_clean_debug
+roles_runtime_clobber: roles_runtime_clobber_release roles_runtime_clobber_debug
+roles_runtime_install: roles_runtime_install_debug roles_runtime_install_release
+roles_runtime_uninstall: roles_runtime_uninstall_release roles_runtime_uninstall_debug
+
+$(MLE_HOME)/Parts/roles/inventor/build/linux/ivrole_inventor_release/Makefile:
+	@echo ""
+	@echo "***** Running Makefile target roles_inventor cmake - Release *****"
+	@echo ""
+	cd $(MLE_HOME)/Parts/roles/inventor/build/linux; cmake -Hivrole-inventor -Bivrole_inventor_release -G "Unix Makefiles" -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=$(MLE_ROOT) -DCMAKE_PREFIX_PATH="$(MLE_ROOT)";
+
+roles_inventor_stage_release: check_env $(MLE_HOME)/Parts/roles/inventor/build/linux/ivrole_inventor_release/Makefile
+
+roles_inventor_release: check_env libmlert_inventor_install_release props_install_release roles_inventor_stage_release
+	@echo ""
+	@echo "***** Running Makefile target roles_inventor_release *****"
+	@echo ""
+	cd $(MLE_HOME)/Parts/roles/inventor/build/linux/ivrole_inventor_release; make;
+
+roles_inventor_clean_release: check_env
+	@echo ""
+	@echo "***** Running Makefile target roles_inventor_clean_release *****"
+	@echo ""
+	if test -f $(MLE_HOME)/Parts/roles/inventor/build/linux/ivrole_inventor_release/Makefile; then cd $(MLE_HOME)/Parts/roles/inventor/build/linux/ivrole_inventor_release; make clean; fi
+
+roles_inventor_clobber_release: check_env
+	@echo ""
+	@echo "***** Running Makefile target roles_inventor_clobber_release *****"
+	@echo ""
+	cd $(MLE_HOME)/Parts/roles/inventor/build/linux; rm -rf ivrole_inventor_release;
+
+roles_inventor_install_release: roles_inventor_release
+	@echo ""
+	@echo "***** Running Makefile target roles_inventor_install_release *****"
+	@echo ""
+	cd $(MLE_HOME)/Parts/roles/inventor/build/linux/ivrole_inventor_release; make install;
+
+roles_inventor_uninstall_release: check_env
+	@echo ""
+	@echo "***** Running Makefile target roles_inventor_uninstall_release *****"
+	@echo ""
+	if test -f $(MLE_HOME)/Parts/roles/inventor/build/linux/ivrole_inventor_release/install_manifest.txt; then cd $(MLE_HOME)/Parts/roles/inventor/build/linux/ivrole_inventor_release; make uninstall; fi
+
+$(MLE_HOME)/Parts/roles/inventor/build/linux/ivrole_inventor_debug/Makefile:
+	@echo ""
+	@echo "***** Running Makefile target roles_inventor cmake - Debug *****"
+	@echo ""
+	cd $(MLE_HOME)/Parts/roles/inventor/build/linux; cmake -Hivrole-inventor -Bivrole_inventor_debug -G "Unix Makefiles" -DCMAKE_BUILD_TYPE=Debug -DCMAKE_INSTALL_PREFIX=$(MLE_ROOT) -DCMAKE_PREFIX_PATH="$(MLE_ROOT)";
+
+roles_inventor_stage_debug: check_env $(MLE_HOME)/Parts/roles/inventor/build/linux/ivrole_inventor_debug/Makefile
+
+roles_inventor_debug: check_env libmlert_inventor_install_debug props_install_debug roles_inventor_stage_debug
+	@echo ""
+	@echo "***** Running Makefile target roles_inventor_debug *****"
+	@echo ""
+	cd $(MLE_HOME)/Parts/roles/inventor/build/linux/ivrole_inventor_debug; make;
+
+roles_inventor_clean_debug: check_env
+	@echo ""
+	@echo "***** Running Makefile target roles_inventor_clean_debug *****"
+	@echo ""
+	if test -f $(MLE_HOME)/Parts/roles/inventor/build/linux/ivrole_inventor_debug/Makefile; then cd $(MLE_HOME)/Parts/roles/inventor/build/linux/ivrole_inventor_debug; make clean; fi
+
+roles_inventor_clobber_debug: check_env
+	@echo ""
+	@echo "***** Running Makefile target roles_inventor_clobber_debug *****"
+	@echo ""
+	cd $(MLE_HOME)/Parts/roles/inventor/build/linux; rm -rf ivrole_inventor_debug;
+
+roles_inventor_install_debug: roles_inventor_debug
+	@echo ""
+	@echo "***** Running Makefile target roles_inventor_install_debug *****"
+	@echo ""
+	cd $(MLE_HOME)/Parts/roles/inventor/build/linux/ivrole_inventor_debug; make install;
+
+roles_inventor_uninstall_debug: check_env
+	@echo ""
+	@echo "***** Running Makefile target roles_inventor_uninstall_debug *****"
+	@echo ""
+	if test -f $(MLE_HOME)/Parts/roles/inventor/build/linux/ivrole_inventor_debug/install_manifest.txt; then cd $(MLE_HOME)/Parts/roles/inventor/build/linux/ivrole_inventor_debug; make uninstall; fi
+
+roles_inventor_stage: roles_inventor_stage_release roles_inventor_stage_debug
+roles_inventor: roles_inventor_release roles_inventor_debug
+roles_inventor_clean: roles_inventor_clean_release roles_inventor_clean_debug
+roles_inventor_clobber: roles_inventor_clobber_release roles_inventor_clobber_debug
+roles_inventor_install: roles_inventor_install_debug roles_inventor_install_release
+roles_inventor_uninstall: roles_inventor_uninstall_release roles_inventor_uninstall_debug
 
 roles_stage: roles_rehearsal_stage roles_runtime_stage roles_inventor_stage
-
-roles_rehearsal_stage: $(MLE_HOME)/Parts/roles/inventor/build/linux/ivrole-rehearsal/Makefile
-
-roles_runtime_stage: $(MLE_HOME)/Parts/roles/inventor/build/linux/ivrole-runtime/Makefile
-
-roles_inventor_stage: $(MLE_HOME)/Parts/roles/inventor/build/linux/ivrole-inventor/Makefile
-
 roles: roles_rehearsal_clean roles_rehearsal roles_runtime_clean roles_runtime roles_inventor_clean roles_inventor
-
-roles_rehearsal: check_env libmlert_rehearsal_install props_install roles_rehearsal_stage
-	@echo ""
-	@echo "***** Running Makefile target roles_rehearsal *****"
-	@echo ""
-	cd $(MLE_HOME)/Parts/roles/inventor/build/linux/ivrole-rehearsal; MLE_ROOT=$(MLE_ROOT) make;
-
-roles_runtime: check_env libmlert_runtime_install props_install roles_runtime_stage
-	@echo ""
-	@echo "***** Running Makefile target roles_runtime *****"
-	@echo ""
-	cd $(MLE_HOME)/Parts/roles/inventor/build/linux/ivrole-runtime; MLE_ROOT=$(MLE_ROOT) make;
-
-roles_inventor: check_env libmlert_inventor_install props_install roles_inventor_stage
-	@echo ""
-	@echo "***** Running Makefile target roles_inventor *****"
-	@echo ""
-	cd $(MLE_HOME)/Parts/roles/inventor/build/linux/ivrole-inventor; MLE_ROOT=$(MLE_ROOT) make;
-
 roles_clean: roles_rehearsal_clean roles_runtime_clean roles_inventor_clean
-
-roles_rehearsal_clean: check_env roles_rehearsal_stage
-	@echo ""
-	@echo "***** Running Makefile target roles_rehearsal_clean *****"
-	@echo ""
-	cd $(MLE_HOME)/Parts/roles/inventor/build/linux/ivrole-rehearsal; make clean;
-
-roles_runtime_clean: check_env roles_runtime_stage
-	@echo ""
-	@echo "***** Running Makefile target roles_runtime_clean *****"
-	@echo ""
-	cd $(MLE_HOME)/Parts/roles/inventor/build/linux/ivrole-runtime; make clean;
-
-roles_inventor_clean: check_env roles_inventor_stage
-	@echo ""
-	@echo "***** Running Makefile target roles_inventor_clean *****"
-	@echo ""
-	cd $(MLE_HOME)/Parts/roles/inventor/build/linux/ivrole-inventor; make clean;
-
 roles_clobber: roles_rehearsal_clobber roles_runtime_clobber roles_inventor_clobber
-
-roles_rehearsal_clobber: check_env roles_rehearsal_stage
-	@echo ""
-	@echo "***** Running Makefile target roles_rehearsal_clobber *****"
-	@echo ""
-	cd $(MLE_HOME)/Parts/roles/inventor/build/linux/ivrole-rehearsal; make maintainer-clean;
-
-roles_runtime_clobber: check_env roles_runtime_stage
-	@echo ""
-	@echo "***** Running Makefile target roles_runtime_clobber *****"
-	@echo ""
-	cd $(MLE_HOME)/Parts/roles/inventor/build/linux/ivrole-runtime; make maintainer-clean;
-
-roles_inventor_clobber: check_env roles_inventor_stage
-	@echo ""
-	@echo "***** Running Makefile target roles_inventor_clobber *****"
-	@echo ""
-	cd $(MLE_HOME)/Parts/roles/inventor/build/linux/ivrole-inventor; make maintainer-clean;
-
 roles_install: roles_rehearsal_clean roles_rehearsal_install roles_runtime_clean roles_runtime_install roles_inventor_clean roles_inventor_install
-
-roles_rehearsal_install: roles_rehearsal
-	@echo ""
-	@echo "***** Running Makefile target roles_rehearsal_install *****"
-	@echo ""
-	cd $(MLE_HOME)/Parts/roles/inventor/build/linux/ivrole-rehearsal; MLE_ROOT=$(MLE_ROOT) make install;
-
-roles_runtime_install: roles_runtime
-	@echo ""
-	@echo "***** Running Makefile target roles_runtime_install *****"
-	@echo ""
-	cd $(MLE_HOME)/Parts/roles/inventor/build/linux/ivrole-runtime; MLE_ROOT=$(MLE_ROOT) make install;
-
-roles_inventor_install: roles_inventor
-	@echo ""
-	@echo "***** Running Makefile target roles_inventor_install *****"
-	@echo ""
-	cd $(MLE_HOME)/Parts/roles/inventor/build/linux/ivrole-inventor; MLE_ROOT=$(MLE_ROOT) make install;
-
 roles_uninstall: roles_rehearsal_uninstall roles_runtime_uninstall roles_inventor_uninstall
-
-roles_rehearsal_uninstall: check_env roles_rehearsal_stage
-	@echo ""
-	@echo "***** Running Makefile target roles_rehearsal_uninstall *****"
-	@echo ""
-	cd $(MLE_HOME)/Parts/roles/inventor/build/linux/ivrole-rehearsal; MLE_ROOT=$(MLE_ROOT) make uninstall;
-
-roles_runtime_uninstall: check_env roles_runtime_stage
-	@echo ""
-	@echo "***** Running Makefile target roles_runtime_uninstall *****"
-	@echo ""
-	cd $(MLE_HOME)/Parts/roles/inventor/build/linux/ivrole-runtime; MLE_ROOT=$(MLE_ROOT) make uninstall;
-
-roles_inventor_uninstall: check_env roles_inventor_stage
-	@echo ""
-	@echo "***** Running Makefile target roles_inventor_uninstall *****"
-	@echo ""
-	cd $(MLE_HOME)/Parts/roles/inventor/build/linux/ivrole-inventor; MLE_ROOT=$(MLE_ROOT) make uninstall;
 
 # Targets for Magic Lantern SDK MediaRefs
 
-$(MLE_HOME)/Parts/mediaref/inventor/build/linux/ivmref-rehearsal/Makefile:
+$(MLE_HOME)/Parts/mediaref/inventor/build/linux/ivmref_rehearsal_release/Makefile:
 	@echo ""
-	@echo "***** Running Makefile target mediaref_rehearsal configure *****"
+	@echo "***** Running Makefile target mediarefs_rehearsal cmake - Release *****"
 	@echo ""
-	cd $(MLE_HOME)/Parts/mediaref/inventor/build/linux/ivmref-rehearsal; libtoolize; aclocal; automake --add-missing --ignore-deps; autoconf; ./configure;
+	cd $(MLE_HOME)/Parts/mediaref/inventor/build/linux; cmake -Hivmref-rehearsal -Bivmref_rehearsal_release -G "Unix Makefiles" -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=$(MLE_ROOT) -DCMAKE_PREFIX_PATH="$(MLE_ROOT)";
 
-$(MLE_HOME)/Parts/mediaref/inventor/build/linux/ivmref-runtime/Makefile:
-	@echo ""
-	@echo "***** Running Makefile target mediaref_runtime configure *****"
-	@echo ""
-	cd $(MLE_HOME)/Parts/mediaref/inventor/build/linux/ivmref-runtime; libtoolize; aclocal; automake --add-missing --ignore-deps; autoconf; ./configure;
+mediarefs_rehearsal_stage_release: check_env $(MLE_HOME)/Parts/mediaref/inventor/build/linux/ivmref_rehearsal_release/Makefile
 
-$(MLE_HOME)/Parts/mediaref/inventor/build/linux/ivmref-inventor/Makefile:
+mediarefs_rehearsal_release: check_env libmlert_rehearsal_install_release mediarefs_rehearsal_stage_release
 	@echo ""
-	@echo "***** Running Makefile target mediaref_inventor configure *****"
+	@echo "***** Running Makefile target mediarefs_rehearsal_release *****"
 	@echo ""
-	cd $(MLE_HOME)/Parts/mediaref/inventor/build/linux/ivmref-inventor; libtoolize; aclocal; automake --add-missing --ignore-deps; autoconf; ./configure;
+	cd $(MLE_HOME)/Parts/mediaref/inventor/build/linux/ivmref_rehearsal_release; make;
+
+mediarefs_rehearsal_clean_release: check_env
+	@echo ""
+	@echo "***** Running Makefile target mediarefs_rehearsal_clean_release *****"
+	@echo ""
+	if test -f $(MLE_HOME)/Parts/mediaref/inventor/build/linux/ivmref_rehearsal_release/Makefile; then cd $(MLE_HOME)/Parts/mediaref/inventor/build/linux/ivmref_rehearsal_release; make clean; fi
+
+mediarefs_rehearsal_clobber_release: check_env
+	@echo ""
+	@echo "***** Running Makefile target mediarefs_rehearsal_clobber_release *****"
+	@echo ""
+	cd $(MLE_HOME)/Parts/mediaref/inventor/build/linux; rm -rf ivmref_rehearsal_release;
+
+mediarefs_rehearsal_install_release: mediarefs_rehearsal_release
+	@echo ""
+	@echo "***** Running Makefile target mediarefs_rehearsal_install_release *****"
+	@echo ""
+	cd $(MLE_HOME)/Parts/mediaref/inventor/build/linux/ivmref_rehearsal_release; make install;
+
+mediarefs_rehearsal_uninstall_release: check_env
+	@echo ""
+	@echo "***** Running Makefile target mediarefs_rehearsal_uninstall_release *****"
+	@echo ""
+	if test -f $(MLE_HOME)/Parts/mediaref/inventor/build/linux/ivmref_rehearsal_release/install_manifest.txt; then cd $(MLE_HOME)/Parts/mediaref/inventor/build/linux/ivmref_rehearsal_release; make uninstall; fi
+
+$(MLE_HOME)/Parts/mediaref/inventor/build/linux/ivmref_rehearsal_debug/Makefile:
+	@echo ""
+	@echo "***** Running Makefile target mediarefs_rehearsal cmake - Debug *****"
+	@echo ""
+	cd $(MLE_HOME)/Parts/mediaref/inventor/build/linux; cmake -Hivmref-rehearsal -Bivmref_rehearsal_debug -G "Unix Makefiles" -DCMAKE_BUILD_TYPE=Debug -DCMAKE_INSTALL_PREFIX=$(MLE_ROOT) -DCMAKE_PREFIX_PATH="$(MLE_ROOT)";
+
+mediarefs_rehearsal_stage_debug: check_env $(MLE_HOME)/Parts/mediaref/inventor/build/linux/ivmref_rehearsal_debug/Makefile
+
+mediarefs_rehearsal_debug: check_env libmlert_rehearsal_install_debug mediarefs_rehearsal_stage_debug
+	@echo ""
+	@echo "***** Running Makefile target mediarefs_rehearsal_debug *****"
+	@echo ""
+	cd $(MLE_HOME)/Parts/mediaref/inventor/build/linux/ivmref_rehearsal_debug; make;
+
+mediarefs_rehearsal_clean_debug: check_env
+	@echo ""
+	@echo "***** Running Makefile target mediarefs_rehearsal_clean_debug *****"
+	@echo ""
+	if test -f $(MLE_HOME)/Parts/mediaref/inventor/build/linux/ivmref_rehearsal_debug/Makefile; then cd $(MLE_HOME)/Parts/mediaref/inventor/build/linux/ivmref_rehearsal_debug; make clean; fi
+
+mediarefs_rehearsal_clobber_debug: check_env
+	@echo ""
+	@echo "***** Running Makefile target mediarefs_rehearsal_clobber_debug *****"
+	@echo ""
+	cd $(MLE_HOME)/Parts/mediaref/inventor/build/linux; rm -rf ivmref_rehearsal_debug;
+
+mediarefs_rehearsal_install_debug: mediarefs_rehearsal_debug
+	@echo ""
+	@echo "***** Running Makefile target mediarefs_rehearsal_install_debug *****"
+	@echo ""
+	cd $(MLE_HOME)/Parts/mediaref/inventor/build/linux/ivmref_rehearsal_debug; make install;
+
+mediarefs_rehearsal_uninstall_debug: check_env
+	@echo ""
+	@echo "***** Running Makefile target mediarefs_rehearsal_uninstall_debug *****"
+	@echo ""
+	if test -f $(MLE_HOME)/Parts/mediaref/inventor/build/linux/ivmref_rehearsal_debug/install_manifest.txt; then cd $(MLE_HOME)/Parts/mediaref/inventor/build/linux/ivmref_rehearsal_debug; make uninstall; fi
+
+mediarefs_rehearsal_stage: mediarefs_rehearsal_stage_release mediarefs_rehearsal_stage_debug
+mediarefs_rehearsal: mediarefs_rehearsal_release mediarefs_rehearsal_debug
+mediarefs_rehearsal_clean: mediarefs_rehearsal_clean_release mediarefs_rehearsal_clean_debug
+mediarefs_rehearsal_clobber: mediarefs_rehearsal_clobber_release mediarefs_rehearsal_clobber_debug
+mediarefs_rehearsal_install: mediarefs_rehearsal_install_debug mediarefs_rehearsal_install_release
+mediarefs_rehearsal_uninstall: mediarefs_rehearsal_uninstall_release mediarefs_rehearsal_uninstall_debug
+
+$(MLE_HOME)/Parts/mediaref/inventor/build/linux/ivmref_runtime_release/Makefile:
+	@echo ""
+	@echo "***** Running Makefile target mediarefs_runtime cmake - Release *****"
+	@echo ""
+	cd $(MLE_HOME)/Parts/mediaref/inventor/build/linux; cmake -Hivmref-runtime -Bivmref_runtime_release -G "Unix Makefiles" -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=$(MLE_ROOT) -DCMAKE_PREFIX_PATH="$(MLE_ROOT)";
+
+mediarefs_runtime_stage_release: check_env $(MLE_HOME)/Parts/mediaref/inventor/build/linux/ivmref_runtime_release/Makefile
+
+mediarefs_runtime_release: check_env libmlert_runtime_install_release mediarefs_runtime_stage_release
+	@echo ""
+	@echo "***** Running Makefile target mediarefs_runtime_release *****"
+	@echo ""
+	cd $(MLE_HOME)/Parts/mediaref/inventor/build/linux/ivmref_runtime_release; make;
+
+mediarefs_runtime_clean_release: check_env
+	@echo ""
+	@echo "***** Running Makefile target mediarefs_runtime_clean_release *****"
+	@echo ""
+	if test -f $(MLE_HOME)/Parts/mediaref/inventor/build/linux/ivmref_runtime_release/Makefile; then cd $(MLE_HOME)/Parts/mediaref/inventor/build/linux/ivmref_runtime_release; make clean; fi
+
+mediarefs_runtime_clobber_release: check_env
+	@echo ""
+	@echo "***** Running Makefile target mediarefs_runtime_clobber_release *****"
+	@echo ""
+	cd $(MLE_HOME)/Parts/mediaref/inventor/build/linux; rm -rf ivmref_runtime_release;
+
+mediarefs_runtime_install_release: mediarefs_runtime_release
+	@echo ""
+	@echo "***** Running Makefile target mediarefs_runtime_install_release *****"
+	@echo ""
+	cd $(MLE_HOME)/Parts/mediaref/inventor/build/linux/ivmref_runtime_release; make install;
+
+mediarefs_runtime_uninstall_release: check_env
+	@echo ""
+	@echo "***** Running Makefile target mediarefs_runtime_uninstall_release *****"
+	@echo ""
+	if test -f $(MLE_HOME)/Parts/mediaref/inventor/build/linux/ivmref_runtime_release/install_manifest.txt; then cd $(MLE_HOME)/Parts/mediaref/inventor/build/linux/ivmref_runtime_release; make uninstall; fi
+
+$(MLE_HOME)/Parts/mediaref/inventor/build/linux/ivmref_runtime_debug/Makefile:
+	@echo ""
+	@echo "***** Running Makefile target mediarefs_runtime cmake - Debug *****"
+	@echo ""
+	cd $(MLE_HOME)/Parts/mediaref/inventor/build/linux; cmake -Hivmref-runtime -Bivmref_runtime_debug -G "Unix Makefiles" -DCMAKE_BUILD_TYPE=Debug -DCMAKE_INSTALL_PREFIX=$(MLE_ROOT) -DCMAKE_PREFIX_PATH="$(MLE_ROOT)";
+
+mediarefs_runtime_stage_debug: check_env $(MLE_HOME)/Parts/mediaref/inventor/build/linux/ivmref_runtime_debug/Makefile
+
+mediarefs_runtime_debug: check_env libmlert_runtime_install_debug mediarefs_runtime_stage_debug
+	@echo ""
+	@echo "***** Running Makefile target mediarefs_runtime_debug *****"
+	@echo ""
+	cd $(MLE_HOME)/Parts/mediaref/inventor/build/linux/ivmref_runtime_debug; make;
+
+mediarefs_runtime_clean_debug: check_env
+	@echo ""
+	@echo "***** Running Makefile target mediarefs_runtime_clean_debug *****"
+	@echo ""
+	if test -f $(MLE_HOME)/Parts/mediaref/inventor/build/linux/ivmref_runtime_debug/Makefile; then cd $(MLE_HOME)/Parts/mediaref/inventor/build/linux/ivmref_runtime_debug; make clean; fi
+
+mediarefs_runtime_clobber_debug: check_env
+	@echo ""
+	@echo "***** Running Makefile target mediarefs_runtime_clobber_debug *****"
+	@echo ""
+	cd $(MLE_HOME)/Parts/mediaref/inventor/build/linux; rm -rf ivmref_runtime_debug;
+
+mediarefs_runtime_install_debug: mediarefs_runtime_debug
+	@echo ""
+	@echo "***** Running Makefile target mediarefs_runtime_install_debug *****"
+	@echo ""
+	cd $(MLE_HOME)/Parts/mediaref/inventor/build/linux/ivmref_runtime_debug; make install;
+
+mediarefs_runtime_uninstall_debug: check_env
+	@echo ""
+	@echo "***** Running Makefile target mediarefs_runtime_uninstall_debug *****"
+	@echo ""
+	if test -f $(MLE_HOME)/Parts/mediaref/inventor/build/linux/ivmref_runtime_debug/install_manifest.txt; then cd $(MLE_HOME)/Parts/mediaref/inventor/build/linux/ivmref_runtime_debug; make uninstall; fi
+
+mediarefs_runtime_stage: mediarefs_runtime_stage_release mediarefs_runtime_stage_debug
+mediarefs_runtime: mediarefs_runtime_release mediarefs_runtime_debug
+mediarefs_runtime_clean: mediarefs_runtime_clean_release mediarefs_runtime_clean_debug
+mediarefs_runtime_clobber: mediarefs_runtime_clobber_release mediarefs_runtime_clobber_debug
+mediarefs_runtime_install: mediarefs_runtime_install_debug mediarefs_runtime_install_release
+mediarefs_runtime_uninstall: mediarefs_runtime_uninstall_release mediarefs_runtime_uninstall_debug
+
+$(MLE_HOME)/Parts/mediaref/inventor/build/linux/ivmref_inventor_release/Makefile:
+	@echo ""
+	@echo "***** Running Makefile target mediarefs_inventor cmake - Release *****"
+	@echo ""
+	cd $(MLE_HOME)/Parts/mediaref/inventor/build/linux; cmake -Hivmref-inventor -Bivmref_inventor_release -G "Unix Makefiles" -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=$(MLE_ROOT) -DCMAKE_PREFIX_PATH="$(MLE_ROOT)";
+
+mediarefs_inventor_stage_release: check_env $(MLE_HOME)/Parts/mediaref/inventor/build/linux/ivmref_inventor_release/Makefile
+
+mediarefs_inventor_release: check_env libmlert_inventor_install_release mediarefs_inventor_stage_release
+	@echo ""
+	@echo "***** Running Makefile target mediarefs_inventor_release *****"
+	@echo ""
+	cd $(MLE_HOME)/Parts/mediaref/inventor/build/linux/ivmref_inventor_release; make;
+
+mediarefs_inventor_clean_release: check_env
+	@echo ""
+	@echo "***** Running Makefile target mediarefs_inventor_clean_release *****"
+	@echo ""
+	if test -f $(MLE_HOME)/Parts/mediaref/inventor/build/linux/ivmref_inventor_release/Makefile; then cd $(MLE_HOME)/Parts/mediaref/inventor/build/linux/ivmref_inventor_release; make clean; fi
+
+mediarefs_inventor_clobber_release: check_env
+	@echo ""
+	@echo "***** Running Makefile target mediarefs_inventor_clobber_release *****"
+	@echo ""
+	cd $(MLE_HOME)/Parts/mediaref/inventor/build/linux; rm -rf ivmref_inventor_release;
+
+mediarefs_inventor_install_release: mediarefs_inventor_release
+	@echo ""
+	@echo "***** Running Makefile target mediarefs_inventor_install_release *****"
+	@echo ""
+	cd $(MLE_HOME)/Parts/mediaref/inventor/build/linux/ivmref_inventor_release; make install;
+
+mediarefs_inventor_uninstall_release: check_env
+	@echo ""
+	@echo "***** Running Makefile target mediarefs_inventor_uninstall_release *****"
+	@echo ""
+	if test -f $(MLE_HOME)/Parts/mediaref/inventor/build/linux/ivmref_inventor_release/install_manifest.txt; then cd $(MLE_HOME)/Parts/mediaref/inventor/build/linux/ivmref_inventor_release; make uninstall; fi
+
+$(MLE_HOME)/Parts/mediaref/inventor/build/linux/ivmref_inventor_debug/Makefile:
+	@echo ""
+	@echo "***** Running Makefile target mediarefs_inventor cmake - Debug *****"
+	@echo ""
+	cd $(MLE_HOME)/Parts/mediaref/inventor/build/linux; cmake -Hivmref-inventor -Bivmref_inventor_debug -G "Unix Makefiles" -DCMAKE_BUILD_TYPE=Debug -DCMAKE_INSTALL_PREFIX=$(MLE_ROOT) -DCMAKE_PREFIX_PATH="$(MLE_ROOT)";
+
+mediarefs_inventor_stage_debug: check_env $(MLE_HOME)/Parts/mediaref/inventor/build/linux/ivmref_inventor_debug/Makefile
+
+mediarefs_inventor_debug: check_env libmlert_inventor_install_debug mediarefs_inventor_stage_debug
+	@echo ""
+	@echo "***** Running Makefile target mediarefs_inventor_debug *****"
+	@echo ""
+	cd $(MLE_HOME)/Parts/mediaref/inventor/build/linux/ivmref_inventor_debug; make;
+
+mediarefs_inventor_clean_debug: check_env
+	@echo ""
+	@echo "***** Running Makefile target mediarefs_inventor_clean_debug *****"
+	@echo ""
+	if test -f $(MLE_HOME)/Parts/mediaref/inventor/build/linux/ivmref_inventor_debug/Makefile; then cd $(MLE_HOME)/Parts/mediaref/inventor/build/linux/ivmref_inventor_debug; make clean; fi
+
+mediarefs_inventor_clobber_debug: check_env
+	@echo ""
+	@echo "***** Running Makefile target mediarefs_inventor_clobber_debug *****"
+	@echo ""
+	cd $(MLE_HOME)/Parts/mediaref/inventor/build/linux; rm -rf ivmref_inventor_debug;
+
+mediarefs_inventor_install_debug: mediarefs_inventor_debug
+	@echo ""
+	@echo "***** Running Makefile target mediarefs_inventor_install_debug *****"
+	@echo ""
+	cd $(MLE_HOME)/Parts/mediaref/inventor/build/linux/ivmref_inventor_debug; make install;
+
+mediarefs_inventor_uninstall_debug: check_env
+	@echo ""
+	@echo "***** Running Makefile target mediarefs_inventor_uninstall_debug *****"
+	@echo ""
+	if test -f $(MLE_HOME)/Parts/mediaref/inventor/build/linux/ivmref_inventor_debug/install_manifest.txt; then cd $(MLE_HOME)/Parts/mediaref/inventor/build/linux/ivmref_inventor_debug; make uninstall; fi
+
+mediarefs_inventor_stage: mediarefs_inventor_stage_release mediarefs_inventor_stage_debug
+mediarefs_inventor: mediarefs_inventor_release mediarefs_inventor_debug
+mediarefs_inventor_clean: mediarefs_inventor_clean_release mediarefs_inventor_clean_debug
+mediarefs_inventor_clobber: mediarefs_inventor_clobber_release mediarefs_inventor_clobber_debug
+mediarefs_inventor_install: mediarefs_inventor_install_debug mediarefs_inventor_install_release
+mediarefs_inventor_uninstall: mediarefs_inventor_uninstall_release mediarefs_inventor_uninstall_debug
 
 mediarefs_stage: mediarefs_rehearsal_stage mediarefs_runtime_stage mediarefs_inventor_stage
-
-mediarefs_rehearsal_stage: $(MLE_HOME)/Parts/mediaref/inventor/build/linux/ivmref-rehearsal/Makefile
-
-mediarefs_runtime_stage: $(MLE_HOME)/Parts/mediaref/inventor/build/linux/ivmref-runtime/Makefile
-
-mediarefs_inventor_stage: $(MLE_HOME)/Parts/mediaref/inventor/build/linux/ivmref-inventor/Makefile
-
 mediarefs: mediarefs_rehearsal_clean mediarefs_rehearsal mediarefs_runtime_clean mediarefs_runtime mediarefs_inventor_clean mediarefs_inventor
-
-mediarefs_rehearsal: check_env libmlert_rehearsal_install mediarefs_rehearsal_stage
-	@echo ""
-	@echo "***** Running Makefile target mediarefs_rehearsal *****"
-	@echo ""
-	cd $(MLE_HOME)/Parts/mediaref/inventor/build/linux/ivmref-rehearsal; make;
-
-mediarefs_runtime: check_env libmlert_runtime_install mediarefs_runtime_stage
-	@echo ""
-	@echo "***** Running Makefile target mediarefs_runtime *****"
-	@echo ""
-	cd $(MLE_HOME)/Parts/mediaref/inventor/build/linux/ivmref-runtime; make;
-
-mediarefs_inventor: check_env libmlert_inventor_install mediarefs_inventor_stage
-	@echo ""
-	@echo "***** Running Makefile target mediarefs_inventor *****"
-	@echo ""
-	cd $(MLE_HOME)/Parts/mediaref/inventor/build/linux/ivmref-inventor; make;
-
 mediarefs_clean: mediarefs_rehearsal_clean mediarefs_runtime_clean mediarefs_inventor_clean
-
-mediarefs_rehearsal_clean: check_env mediarefs_rehearsal_stage
-	@echo ""
-	@echo "***** Running Makefile target mediarefs_rehearsal_clean *****"
-	@echo ""
-	cd $(MLE_HOME)/Parts/mediaref/inventor/build/linux/ivmref-rehearsal; make clean;
-
-mediarefs_runtime_clean: check_env mediarefs_runtime_stage
-	@echo ""
-	@echo "***** Running Makefile target mediarefs_runtime_clean *****"
-	@echo ""
-	cd $(MLE_HOME)/Parts/mediaref/inventor/build/linux/ivmref-runtime; make clean;
-
-mediarefs_inventor_clean: check_env mediarefs_inventor_stage
-	@echo ""
-	@echo "***** Running Makefile target mediarefs_inventor_clean *****"
-	@echo ""
-	cd $(MLE_HOME)/Parts/mediaref/inventor/build/linux/ivmref-inventor; make clean;
-
 mediarefs_clobber: mediarefs_rehearsal_clobber mediarefs_runtime_clobber mediarefs_inventor_clobber
-
-mediarefs_rehearsal_clobber: check_env mediarefs_rehearsal_stage
-	@echo ""
-	@echo "***** Running Makefile target mediarefs_rehearsal_clobber *****"
-	@echo ""
-	cd $(MLE_HOME)/Parts/mediaref/inventor/build/linux/ivmref-rehearsal; make maintainer-clean;
-
-mediarefs_runtime_clobber: check_env mediarefs_runtime_stage
-	@echo ""
-	@echo "***** Running Makefile target mediarefs_runtime_clobber *****"
-	@echo ""
-	cd $(MLE_HOME)/Parts/mediaref/inventor/build/linux/ivmref-runtime; make maintainer-clean;
-
-mediarefs_inventor_clobber: check_env mediarefs_inventor_stage
-	@echo ""
-	@echo "***** Running Makefile target mediarefs_inventor_clobber *****"
-	@echo ""
-	cd $(MLE_HOME)/Parts/mediaref/inventor/build/linux/ivmref-inventor; make maintainer-clean;
-
-mediarefs_install: mediarefs_rehearsal_clean mediarefs_rehearsal_install mediarefs_runtime_clean mediarefs_runtime_install mediarefs_inventor_clean  mediarefs_inventor_install
-
-mediarefs_rehearsal_install: mediarefs_rehearsal
-	@echo ""
-	@echo "***** Running Makefile target mediarefs_rehearsal_install *****"
-	@echo ""
-	cd $(MLE_HOME)/Parts/mediaref/inventor/build/linux/ivmref-rehearsal; MLE_ROOT=$(MLE_ROOT) make install;
-
-mediarefs_runtime_install: mediarefs_runtime
-	@echo ""
-	@echo "***** Running Makefile target mediarefs_runtime_install *****"
-	@echo ""
-	cd $(MLE_HOME)/Parts/mediaref/inventor/build/linux/ivmref-runtime; MLE_ROOT=$(MLE_ROOT) make install;
-
-mediarefs_inventor_install: mediarefs_inventor
-	@echo ""
-	@echo "***** Running Makefile target mediarefs_inventor_install *****"
-	@echo ""
-	cd $(MLE_HOME)/Parts/mediaref/inventor/build/linux/ivmref-inventor; MLE_ROOT=$(MLE_ROOT) make install;
-
+mediarefs_install: mediarefs_rehearsal_clean mediarefs_rehearsal_install mediarefs_runtime_clean mediarefs_runtime_install mediarefs_inventor_clean mediarefs_inventor_install
 mediarefs_uninstall: mediarefs_rehearsal_uninstall mediarefs_runtime_uninstall mediarefs_inventor_uninstall
-
-mediarefs_rehearsal_uninstall: check_env mediarefs_rehearsal_stage
-	@echo ""
-	@echo "***** Running Makefile target mediarefs_rehearsal_uninstall *****"
-	@echo ""
-	cd $(MLE_HOME)/Parts/mediaref/inventor/build/linux/ivmref-rehearsal; MLE_ROOT=$(MLE_ROOT) make uninstall;
-
-mediarefs_runtime_uninstall: check_env mediarefs_runtime_stage
-	@echo ""
-	@echo "***** Running Makefile target mediarefs_runtime_uninstall *****"
-	@echo ""
-	cd $(MLE_HOME)/Parts/mediaref/inventor/build/linux/ivmref-runtime; MLE_ROOT=$(MLE_ROOT) make uninstall;
-
-mediarefs_inventor_uninstall: check_env mediarefs_inventor_stage
-	@echo ""
-	@echo "***** Running Makefile target mediarefs_inventor_uninstall *****"
-	@echo ""
-	cd $(MLE_HOME)/Parts/mediaref/inventor/build/linux/ivmref-inventor; MLE_ROOT=$(MLE_ROOT) make uninstall;
 
 # Targets for Magic Lantern SDK Sets
 
-$(MLE_HOME)/Parts/sets/inventor/build/ivset-rehearsal/Makefile:
+$(MLE_HOME)/Parts/sets/inventor/build/ivset_rehearsal_release/Makefile:
 	@echo ""
-	@echo "***** Running Makefile target sets_rehearsal configure *****"
+	@echo "***** Running Makefile target sets_rehearsal cmake - Release *****"
 	@echo ""
-	cd $(MLE_HOME)/Parts/sets/inventor/build/ivset-rehearsal; libtoolize; aclocal; automake --add-missing --ignore-deps; autoconf; ./configure;
+	cd $(MLE_HOME)/Parts/sets/inventor/build; cmake -Hivset-rehearsal -Bivset_rehearsal_release -G "Unix Makefiles" -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=$(MLE_ROOT) -DCMAKE_PREFIX_PATH="$(MLE_ROOT)";
 
-$(MLE_HOME)/Parts/sets/inventor/build/ivset-runtime/Makefile:
-	@echo ""
-	@echo "***** Running Makefile target sets_runtime configure *****"
-	@echo ""
-	cd $(MLE_HOME)/Parts/sets/inventor/build/ivset-runtime; libtoolize; aclocal; automake --add-missing --ignore-deps; autoconf; ./configure;
+sets_rehearsal_stage_release: check_env $(MLE_HOME)/Parts/sets/inventor/build/ivset_rehearsal_release/Makefile
 
-$(MLE_HOME)/Parts/sets/inventor/build/ivset-inventor/Makefile:
+sets_rehearsal_release: check_env props_install_release libmlert_rehearsal_install_release sets_rehearsal_stage_release
 	@echo ""
-	@echo "***** Running Makefile target sets_inventor configure *****"
+	@echo "***** Running Makefile target sets_rehearsal_release *****"
 	@echo ""
-	cd $(MLE_HOME)/Parts/sets/inventor/build/ivset-inventor; libtoolize; aclocal; automake --add-missing --ignore-deps; autoconf; ./configure;
+	cd $(MLE_HOME)/Parts/sets/inventor/build/ivset_rehearsal_release; make;
+
+sets_rehearsal_clean_release: check_env
+	@echo ""
+	@echo "***** Running Makefile target sets_rehearsal_clean_release *****"
+	@echo ""
+	if test -f $(MLE_HOME)/Parts/sets/inventor/build/ivset_rehearsal_release/Makefile; then cd $(MLE_HOME)/Parts/sets/inventor/build/ivset_rehearsal_release; make clean; fi
+
+sets_rehearsal_clobber_release: check_env
+	@echo ""
+	@echo "***** Running Makefile target sets_rehearsal_clobber_release *****"
+	@echo ""
+	cd $(MLE_HOME)/Parts/sets/inventor/build; rm -rf ivset_rehearsal_release;
+
+sets_rehearsal_install_release: sets_rehearsal_release
+	@echo ""
+	@echo "***** Running Makefile target sets_rehearsal_install_release *****"
+	@echo ""
+	cd $(MLE_HOME)/Parts/sets/inventor/build/ivset_rehearsal_release; make install;
+
+sets_rehearsal_uninstall_release: check_env
+	@echo ""
+	@echo "***** Running Makefile target sets_rehearsal_uninstall_release *****"
+	@echo ""
+	if test -f $(MLE_HOME)/Parts/sets/inventor/build/ivset_rehearsal_release/install_manifest.txt; then cd $(MLE_HOME)/Parts/sets/inventor/build/ivset_rehearsal_release; make uninstall; fi
+
+$(MLE_HOME)/Parts/sets/inventor/build/ivset_rehearsal_debug/Makefile:
+	@echo ""
+	@echo "***** Running Makefile target sets_rehearsal cmake - Debug *****"
+	@echo ""
+	cd $(MLE_HOME)/Parts/sets/inventor/build; cmake -Hivset-rehearsal -Bivset_rehearsal_debug -G "Unix Makefiles" -DCMAKE_BUILD_TYPE=Debug -DCMAKE_INSTALL_PREFIX=$(MLE_ROOT) -DCMAKE_PREFIX_PATH="$(MLE_ROOT)";
+
+sets_rehearsal_stage_debug: check_env $(MLE_HOME)/Parts/sets/inventor/build/ivset_rehearsal_debug/Makefile
+
+sets_rehearsal_debug: check_env props_install_debug libmlert_rehearsal_install_debug sets_rehearsal_stage_debug
+	@echo ""
+	@echo "***** Running Makefile target sets_rehearsal_debug *****"
+	@echo ""
+	cd $(MLE_HOME)/Parts/sets/inventor/build/ivset_rehearsal_debug; make;
+
+sets_rehearsal_clean_debug: check_env
+	@echo ""
+	@echo "***** Running Makefile target sets_rehearsal_clean_debug *****"
+	@echo ""
+	if test -f $(MLE_HOME)/Parts/sets/inventor/build/ivset_rehearsal_debug/Makefile; then cd $(MLE_HOME)/Parts/sets/inventor/build/ivset_rehearsal_debug; make clean; fi
+
+sets_rehearsal_clobber_debug: check_env
+	@echo ""
+	@echo "***** Running Makefile target sets_rehearsal_clobber_debug *****"
+	@echo ""
+	cd $(MLE_HOME)/Parts/sets/inventor/build; rm -rf ivset_rehearsal_debug;
+
+sets_rehearsal_install_debug: sets_rehearsal_debug
+	@echo ""
+	@echo "***** Running Makefile target sets_rehearsal_install_debug *****"
+	@echo ""
+	cd $(MLE_HOME)/Parts/sets/inventor/build/ivset_rehearsal_debug; make install;
+
+sets_rehearsal_uninstall_debug: check_env
+	@echo ""
+	@echo "***** Running Makefile target sets_rehearsal_uninstall_debug *****"
+	@echo ""
+	if test -f $(MLE_HOME)/Parts/sets/inventor/build/ivset_rehearsal_debug/install_manifest.txt; then cd $(MLE_HOME)/Parts/sets/inventor/build/ivset_rehearsal_debug; make uninstall; fi
+
+sets_rehearsal_stage: sets_rehearsal_stage_release sets_rehearsal_stage_debug
+sets_rehearsal: sets_rehearsal_release sets_rehearsal_debug
+sets_rehearsal_clean: sets_rehearsal_clean_release sets_rehearsal_clean_debug
+sets_rehearsal_clobber: sets_rehearsal_clobber_release sets_rehearsal_clobber_debug
+sets_rehearsal_install: sets_rehearsal_install_debug sets_rehearsal_install_release
+sets_rehearsal_uninstall: sets_rehearsal_uninstall_release sets_rehearsal_uninstall_debug
+
+$(MLE_HOME)/Parts/sets/inventor/build/ivset_runtime_release/Makefile:
+	@echo ""
+	@echo "***** Running Makefile target sets_runtime cmake - Release *****"
+	@echo ""
+	cd $(MLE_HOME)/Parts/sets/inventor/build; cmake -Hivset-runtime -Bivset_runtime_release -G "Unix Makefiles" -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=$(MLE_ROOT) -DCMAKE_PREFIX_PATH="$(MLE_ROOT)";
+
+sets_runtime_stage_release: check_env $(MLE_HOME)/Parts/sets/inventor/build/ivset_runtime_release/Makefile
+
+sets_runtime_release: check_env props_install_release libmlert_runtime_install_release sets_runtime_stage_release
+	@echo ""
+	@echo "***** Running Makefile target sets_runtime_release *****"
+	@echo ""
+	cd $(MLE_HOME)/Parts/sets/inventor/build/ivset_runtime_release; make;
+
+sets_runtime_clean_release: check_env
+	@echo ""
+	@echo "***** Running Makefile target sets_runtime_clean_release *****"
+	@echo ""
+	if test -f $(MLE_HOME)/Parts/sets/inventor/build/ivset_runtime_release/Makefile; then cd $(MLE_HOME)/Parts/sets/inventor/build/ivset_runtime_release; make clean; fi
+
+sets_runtime_clobber_release: check_env
+	@echo ""
+	@echo "***** Running Makefile target sets_runtime_clobber_release *****"
+	@echo ""
+	cd $(MLE_HOME)/Parts/sets/inventor/build; rm -rf ivset_runtime_release;
+
+sets_runtime_install_release: sets_runtime_release
+	@echo ""
+	@echo "***** Running Makefile target sets_runtime_install_release *****"
+	@echo ""
+	cd $(MLE_HOME)/Parts/sets/inventor/build/ivset_runtime_release; make install;
+
+sets_runtime_uninstall_release: check_env
+	@echo ""
+	@echo "***** Running Makefile target sets_runtime_uninstall_release *****"
+	@echo ""
+	if test -f $(MLE_HOME)/Parts/sets/inventor/build/ivset_runtime_release/install_manifest.txt; then cd $(MLE_HOME)/Parts/sets/inventor/build/ivset_runtime_release; make uninstall; fi
+
+$(MLE_HOME)/Parts/sets/inventor/build/ivset_runtime_debug/Makefile:
+	@echo ""
+	@echo "***** Running Makefile target sets_runtime cmake - Debug *****"
+	@echo ""
+	cd $(MLE_HOME)/Parts/sets/inventor/build; cmake -Hivset-runtime -Bivset_runtime_debug -G "Unix Makefiles" -DCMAKE_BUILD_TYPE=Debug -DCMAKE_INSTALL_PREFIX=$(MLE_ROOT) -DCMAKE_PREFIX_PATH="$(MLE_ROOT)";
+
+sets_runtime_stage_debug: check_env $(MLE_HOME)/Parts/sets/inventor/build/ivset_runtime_debug/Makefile
+
+sets_runtime_debug: check_env props_install_debug libmlert_runtime_install_debug sets_runtime_stage_debug
+	@echo ""
+	@echo "***** Running Makefile target sets_runtime_debug *****"
+	@echo ""
+	cd $(MLE_HOME)/Parts/sets/inventor/build/ivset_runtime_debug; make;
+
+sets_runtime_clean_debug: check_env
+	@echo ""
+	@echo "***** Running Makefile target sets_runtime_clean_debug *****"
+	@echo ""
+	if test -f $(MLE_HOME)/Parts/sets/inventor/build/ivset_runtime_debug/Makefile; then cd $(MLE_HOME)/Parts/sets/inventor/build/ivset_runtime_debug; make clean; fi
+
+sets_runtime_clobber_debug: check_env
+	@echo ""
+	@echo "***** Running Makefile target sets_runtime_clobber_debug *****"
+	@echo ""
+	cd $(MLE_HOME)/Parts/sets/inventor/build; rm -rf ivset_runtime_debug;
+
+sets_runtime_install_debug: sets_runtime_debug
+	@echo ""
+	@echo "***** Running Makefile target sets_runtime_install_debug *****"
+	@echo ""
+	cd $(MLE_HOME)/Parts/sets/inventor/build/ivset_runtime_debug; make install;
+
+sets_runtime_uninstall_debug: check_env
+	@echo ""
+	@echo "***** Running Makefile target sets_runtime_uninstall_debug *****"
+	@echo ""
+	if test -f $(MLE_HOME)/Parts/sets/inventor/build/ivset_runtime_debug/install_manifest.txt; then cd $(MLE_HOME)/Parts/sets/inventor/build/ivset_runtime_debug; make uninstall; fi
+
+sets_runtime_stage: sets_runtime_stage_release sets_runtime_stage_debug
+sets_runtime: sets_runtime_release sets_runtime_debug
+sets_runtime_clean: sets_runtime_clean_release sets_runtime_clean_debug
+sets_runtime_clobber: sets_runtime_clobber_release sets_runtime_clobber_debug
+sets_runtime_install: sets_runtime_install_debug sets_runtime_install_release
+sets_runtime_uninstall: sets_runtime_uninstall_release sets_runtime_uninstall_debug
+
+$(MLE_HOME)/Parts/sets/inventor/build/ivset_inventor_release/Makefile:
+	@echo ""
+	@echo "***** Running Makefile target sets_inventor cmake - Release *****"
+	@echo ""
+	cd $(MLE_HOME)/Parts/sets/inventor/build; cmake -Hivset-inventor -Bivset_inventor_release -G "Unix Makefiles" -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=$(MLE_ROOT) -DCMAKE_PREFIX_PATH="$(MLE_ROOT)";
+
+sets_inventor_stage_release: check_env $(MLE_HOME)/Parts/sets/inventor/build/ivset_inventor_release/Makefile
+
+sets_inventor_release: check_env props_install_release libmlert_inventor_install_release sets_inventor_stage_release
+	@echo ""
+	@echo "***** Running Makefile target sets_inventor_release *****"
+	@echo ""
+	cd $(MLE_HOME)/Parts/sets/inventor/build/ivset_inventor_release; make;
+
+sets_inventor_clean_release: check_env
+	@echo ""
+	@echo "***** Running Makefile target sets_inventor_clean_release *****"
+	@echo ""
+	if test -f $(MLE_HOME)/Parts/sets/inventor/build/ivset_inventor_release/Makefile; then cd $(MLE_HOME)/Parts/sets/inventor/build/ivset_inventor_release; make clean; fi
+
+sets_inventor_clobber_release: check_env
+	@echo ""
+	@echo "***** Running Makefile target sets_inventor_clobber_release *****"
+	@echo ""
+	cd $(MLE_HOME)/Parts/sets/inventor/build; rm -rf ivset_inventor_release;
+
+sets_inventor_install_release: sets_inventor_release
+	@echo ""
+	@echo "***** Running Makefile target sets_inventor_install_release *****"
+	@echo ""
+	cd $(MLE_HOME)/Parts/sets/inventor/build/ivset_inventor_release; make install;
+
+sets_inventor_uninstall_release: check_env
+	@echo ""
+	@echo "***** Running Makefile target sets_inventor_uninstall_release *****"
+	@echo ""
+	if test -f $(MLE_HOME)/Parts/sets/inventor/build/ivset_inventor_release/install_manifest.txt; then cd $(MLE_HOME)/Parts/sets/inventor/build/ivset_inventor_release; make uninstall; fi
+
+$(MLE_HOME)/Parts/sets/inventor/build/ivset_inventor_debug/Makefile:
+	@echo ""
+	@echo "***** Running Makefile target sets_inventor cmake - Debug *****"
+	@echo ""
+	cd $(MLE_HOME)/Parts/sets/inventor/build; cmake -Hivset-inventor -Bivset_inventor_debug -G "Unix Makefiles" -DCMAKE_BUILD_TYPE=Debug -DCMAKE_INSTALL_PREFIX=$(MLE_ROOT) -DCMAKE_PREFIX_PATH="$(MLE_ROOT)";
+
+sets_inventor_stage_debug: check_env $(MLE_HOME)/Parts/sets/inventor/build/ivset_inventor_debug/Makefile
+
+sets_inventor_debug: check_env props_install_debug libmlert_inventor_install_debug sets_inventor_stage_debug
+	@echo ""
+	@echo "***** Running Makefile target sets_inventor_debug *****"
+	@echo ""
+	cd $(MLE_HOME)/Parts/sets/inventor/build/ivset_inventor_debug; make;
+
+sets_inventor_clean_debug: check_env
+	@echo ""
+	@echo "***** Running Makefile target sets_inventor_clean_debug *****"
+	@echo ""
+	if test -f $(MLE_HOME)/Parts/sets/inventor/build/ivset_inventor_debug/Makefile; then cd $(MLE_HOME)/Parts/sets/inventor/build/ivset_inventor_debug; make clean; fi
+
+sets_inventor_clobber_debug: check_env
+	@echo ""
+	@echo "***** Running Makefile target sets_inventor_clobber_debug *****"
+	@echo ""
+	cd $(MLE_HOME)/Parts/sets/inventor/build; rm -rf ivset_inventor_debug;
+
+sets_inventor_install_debug: sets_inventor_debug
+	@echo ""
+	@echo "***** Running Makefile target sets_inventor_install_debug *****"
+	@echo ""
+	cd $(MLE_HOME)/Parts/sets/inventor/build/ivset_inventor_debug; make install;
+
+sets_inventor_uninstall_debug: check_env
+	@echo ""
+	@echo "***** Running Makefile target sets_inventor_uninstall_debug *****"
+	@echo ""
+	if test -f $(MLE_HOME)/Parts/sets/inventor/build/ivset_inventor_debug/install_manifest.txt; then cd $(MLE_HOME)/Parts/sets/inventor/build/ivset_inventor_debug; make uninstall; fi
+
+sets_inventor_stage: sets_inventor_stage_release sets_inventor_stage_debug
+sets_inventor: sets_inventor_release sets_inventor_debug
+sets_inventor_clean: sets_inventor_clean_release sets_inventor_clean_debug
+sets_inventor_clobber: sets_inventor_clobber_release sets_inventor_clobber_debug
+sets_inventor_install: sets_inventor_install_debug sets_inventor_install_release
+sets_inventor_uninstall: sets_inventor_uninstall_release sets_inventor_uninstall_debug
 
 sets_stage: sets_rehearsal_stage sets_runtime_stage sets_inventor_stage
-
-sets_rehearsal_stage: $(MLE_HOME)/Parts/sets/inventor/build/ivset-rehearsal/Makefile
-
-sets_runtime_stage: $(MLE_HOME)/Parts/sets/inventor/build/ivset-runtime/Makefile
-
-sets_inventor_stage: $(MLE_HOME)/Parts/sets/inventor/build/ivset-inventor/Makefile
-
 sets: sets_rehearsal_clean sets_rehearsal sets_runtime_clean sets_runtime sets_inventor_clean sets_inventor
-
-sets_rehearsal: check_env props_install libmlert_rehearsal_install sets_rehearsal_stage
-	@echo ""
-	@echo "***** Running Makefile target sets_rehearsal *****"
-	@echo ""
-	cd $(MLE_HOME)/Parts/sets/inventor/build/ivset-rehearsal; make;
-
-sets_runtime: check_env props_install libmlert_runtime_install sets_runtime_stage
-	@echo ""
-	@echo "***** Running Makefile target sets_runtime *****"
-	@echo ""
-	cd $(MLE_HOME)/Parts/sets/inventor/build/ivset-runtime; make;
-
-sets_inventor: check_env props_install libmlert_inventor_install sets_inventor_stage
-	@echo ""
-	@echo "***** Running Makefile target sets_inventor *****"
-	@echo ""
-	cd $(MLE_HOME)/Parts/sets/inventor/build/ivset-inventor; make;
-
 sets_clean: sets_rehearsal_clean sets_runtime_clean sets_inventor_clean
-
-sets_rehearsal_clean: check_env sets_rehearsal_stage
-	@echo ""
-	@echo "***** Running Makefile target sets_rehearsal_clean *****"
-	@echo ""
-	cd $(MLE_HOME)/Parts/sets/inventor/build/ivset-rehearsal; make clean;
-
-sets_runtime_clean: check_env sets_runtime_stage
-	@echo ""
-	@echo "***** Running Makefile target sets_runtime_clean *****"
-	@echo ""
-	cd $(MLE_HOME)/Parts/sets/inventor/build/ivset-runtime; make clean;
-
-sets_inventor_clean: check_env sets_inventor_stage
-	@echo ""
-	@echo "***** Running Makefile target sets_inventor_clean *****"
-	@echo ""
-	cd $(MLE_HOME)/Parts/sets/inventor/build/ivset-runtime; make clean;
-
 sets_clobber: sets_rehearsal_clobber sets_runtime_clobber sets_inventor_clobber
-
-sets_rehearsal_clobber: check_env sets_rehearsal_stage
-	@echo ""
-	@echo "***** Running Makefile target sets_rehearsal_clobber *****"
-	@echo ""
-	cd $(MLE_HOME)/Parts/sets/inventor/build/ivset-rehearsal; make maintainer-clean;
-
-sets_runtime_clobber: check_env sets_runtime_stage
-	@echo ""
-	@echo "***** Running Makefile target sets_runtime_clobber *****"
-	@echo ""
-	cd $(MLE_HOME)/Parts/sets/inventor/build/ivset-runtime; make maintainer-clean;
-
-sets_inventor_clobber: check_env sets_inventor_stage
-	@echo ""
-	@echo "***** Running Makefile target sets_inventor_clobber *****"
-	@echo ""
-	cd $(MLE_HOME)/Parts/sets/inventor/build/ivset-runtime; make maintainer-clean;
-
 sets_install: sets_rehearsal_clean sets_rehearsal_install sets_runtime_clean sets_runtime_install sets_inventor_clean sets_inventor_install
-
-sets_rehearsal_install: sets_rehearsal
-	@echo ""
-	@echo "***** Running Makefile target sets_rehearsal_install *****"
-	@echo ""
-	cd $(MLE_HOME)/Parts/sets/inventor/build/ivset-rehearsal; MLE_ROOT=$(MLE_ROOT) make install;
-
-sets_runtime_install: sets_runtime
-	@echo ""
-	@echo "***** Running Makefile target sets_runtime_install *****"
-	@echo ""
-	cd $(MLE_HOME)/Parts/sets/inventor/build/ivset-runtime; MLE_ROOT=$(MLE_ROOT) make install;
-
-sets_inventor_install: sets_inventor
-	@echo ""
-	@echo "***** Running Makefile target sets_inventor_install *****"
-	@echo ""
-	cd $(MLE_HOME)/Parts/sets/inventor/build/ivset-inventor; MLE_ROOT=$(MLE_ROOT) make install;
-
 sets_uninstall: sets_rehearsal_uninstall sets_runtime_uninstall sets_inventor_uninstall
-
-sets_rehearsal_uninstall: check_env sets_rehearsal_stage
-	@echo ""
-	@echo "***** Running Makefile target sets_rehearsal_uninstall *****"
-	@echo ""
-	cd $(MLE_HOME)/Parts/sets/inventor/build/ivset-rehearsal; MLE_ROOT=$(MLE_ROOT) make uninstall;
-
-sets_runtime_uninstall: check_env sets_runtime_stage
-	@echo ""
-	@echo "***** Running Makefile target sets_runtime_uninstall *****"
-	@echo ""
-	cd $(MLE_HOME)/Parts/sets/inventor/build/ivset-runtime; MLE_ROOT=$(MLE_ROOT) make uninstall;
-
-sets_inventor_uninstall: check_env sets_inventor_stage
-	@echo ""
-	@echo "***** Running Makefile target sets_inventor_uninstall *****"
-	@echo ""
-	cd $(MLE_HOME)/Parts/sets/inventor/build/ivset-inventor; MLE_ROOT=$(MLE_ROOT) make uninstall;
 
 # Targets for Magic Lantern SDK Stages
 
-$(MLE_HOME)/Parts/stages/inventor/build/linux/ivstage-rehearsal/Makefile:
+$(MLE_HOME)/Parts/stages/inventor/build/linux/ivstage_rehearsal_release/Makefile:
 	@echo ""
-	@echo "***** Running Makefile target stages_rehearsal configure *****"
+	@echo "***** Running Makefile target stages_rehearsal cmake - Release *****"
 	@echo ""
-	cd $(MLE_HOME)/Parts/stages/inventor/build/linux/ivstage-rehearsal; libtoolize; aclocal; automake --add-missing --ignore-deps; autoconf; ./configure;
+	cd $(MLE_HOME)/Parts/stages/inventor/build/linux; cmake -Hivstage-rehearsal -Bivstage_rehearsal_release -G "Unix Makefiles" -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=$(MLE_ROOT) -DCMAKE_PREFIX_PATH="$(MLE_ROOT)";
 
-$(MLE_HOME)/Parts/stages/inventor/build/linux/ivstage-runtime/Makefile:
-	@echo ""
-	@echo "***** Running Makefile target stages_runtime configure *****"
-	@echo ""
-	cd $(MLE_HOME)/Parts/stages/inventor/build/linux/ivstage-runtime; libtoolize; aclocal; automake --add-missing --ignore-deps; autoconf; ./configure;
+stages_rehearsal_stage_release: check_env $(MLE_HOME)/Parts/stages/inventor/build/linux/ivstage_rehearsal_release/Makefile
 
-$(MLE_HOME)/Parts/stages/inventor/build/linux/ivstage-inventor/Makefile:
+stages_rehearsal_release: check_env libmlert_rehearsal_install_release roles_rehearsal_install_release mediarefs_rehearsal_install_release sets_rehearsal_install_release stages_rehearsal_stage_release
 	@echo ""
-	@echo "***** Running Makefile target stages_inventor configure *****"
+	@echo "***** Running Makefile target stages_rehearsal_release *****"
 	@echo ""
-	cd $(MLE_HOME)/Parts/stages/inventor/build/linux/ivstage-inventor; libtoolize; aclocal; automake --add-missing --ignore-deps; autoconf; ./configure;
+	cd $(MLE_HOME)/Parts/stages/inventor/build/linux/ivstage_rehearsal_release; make;
+
+stages_rehearsal_clean_release: check_env
+	@echo ""
+	@echo "***** Running Makefile target stages_rehearsal_clean_release *****"
+	@echo ""
+	if test -f $(MLE_HOME)/Parts/stages/inventor/build/linux/ivstage_rehearsal_release/Makefile; then cd $(MLE_HOME)/Parts/stages/inventor/build/linux/ivstage_rehearsal_release; make clean; fi
+
+stages_rehearsal_clobber_release: check_env
+	@echo ""
+	@echo "***** Running Makefile target stages_rehearsal_clobber_release *****"
+	@echo ""
+	cd $(MLE_HOME)/Parts/stages/inventor/build/linux; rm -rf ivstage_rehearsal_release;
+
+stages_rehearsal_install_release: stages_rehearsal_release
+	@echo ""
+	@echo "***** Running Makefile target stages_rehearsal_install_release *****"
+	@echo ""
+	cd $(MLE_HOME)/Parts/stages/inventor/build/linux/ivstage_rehearsal_release; make install;
+
+stages_rehearsal_uninstall_release: check_env
+	@echo ""
+	@echo "***** Running Makefile target stages_rehearsal_uninstall_release *****"
+	@echo ""
+	if test -f $(MLE_HOME)/Parts/stages/inventor/build/linux/ivstage_rehearsal_release/install_manifest.txt; then cd $(MLE_HOME)/Parts/stages/inventor/build/linux/ivstage_rehearsal_release; make uninstall; fi
+
+$(MLE_HOME)/Parts/stages/inventor/build/linux/ivstage_rehearsal_debug/Makefile:
+	@echo ""
+	@echo "***** Running Makefile target stages_rehearsal cmake - Debug *****"
+	@echo ""
+	cd $(MLE_HOME)/Parts/stages/inventor/build/linux; cmake -Hivstage-rehearsal -Bivstage_rehearsal_debug -G "Unix Makefiles" -DCMAKE_BUILD_TYPE=Debug -DCMAKE_INSTALL_PREFIX=$(MLE_ROOT) -DCMAKE_PREFIX_PATH="$(MLE_ROOT)";
+
+stages_rehearsal_stage_debug: check_env $(MLE_HOME)/Parts/stages/inventor/build/linux/ivstage_rehearsal_debug/Makefile
+
+stages_rehearsal_debug: check_env libmlert_rehearsal_install_debug roles_rehearsal_install_debug mediarefs_rehearsal_install_debug sets_rehearsal_install_debug stages_rehearsal_stage_debug
+	@echo ""
+	@echo "***** Running Makefile target stages_rehearsal_debug *****"
+	@echo ""
+	cd $(MLE_HOME)/Parts/stages/inventor/build/linux/ivstage_rehearsal_debug; make;
+
+stages_rehearsal_clean_debug: check_env
+	@echo ""
+	@echo "***** Running Makefile target stages_rehearsal_clean_debug *****"
+	@echo ""
+	if test -f $(MLE_HOME)/Parts/stages/inventor/build/linux/ivstage_rehearsal_debug/Makefile; then cd $(MLE_HOME)/Parts/stages/inventor/build/linux/ivstage_rehearsal_debug; make clean; fi
+
+stages_rehearsal_clobber_debug: check_env
+	@echo ""
+	@echo "***** Running Makefile target stages_rehearsal_clobber_debug *****"
+	@echo ""
+	cd $(MLE_HOME)/Parts/stages/inventor/build/linux; rm -rf ivstage_rehearsal_debug;
+
+stages_rehearsal_install_debug: stages_rehearsal_debug
+	@echo ""
+	@echo "***** Running Makefile target stages_rehearsal_install_debug *****"
+	@echo ""
+	cd $(MLE_HOME)/Parts/stages/inventor/build/linux/ivstage_rehearsal_debug; make install;
+
+stages_rehearsal_uninstall_debug: check_env
+	@echo ""
+	@echo "***** Running Makefile target stages_rehearsal_uninstall_debug *****"
+	@echo ""
+	if test -f $(MLE_HOME)/Parts/stages/inventor/build/linux/ivstage_rehearsal_debug/install_manifest.txt; then cd $(MLE_HOME)/Parts/stages/inventor/build/linux/ivstage_rehearsal_debug; make uninstall; fi
+
+stages_rehearsal_stage: stages_rehearsal_stage_release stages_rehearsal_stage_debug
+stages_rehearsal: stages_rehearsal_release stages_rehearsal_debug
+stages_rehearsal_clean: stages_rehearsal_clean_release stages_rehearsal_clean_debug
+stages_rehearsal_clobber: stages_rehearsal_clobber_release stages_rehearsal_clobber_debug
+stages_rehearsal_install: stages_rehearsal_install_debug stages_rehearsal_install_release
+stages_rehearsal_uninstall: stages_rehearsal_uninstall_release stages_rehearsal_uninstall_debug
+
+$(MLE_HOME)/Parts/stages/inventor/build/linux/ivstage_runtime_release/Makefile:
+	@echo ""
+	@echo "***** Running Makefile target stages_runtime cmake - Release *****"
+	@echo ""
+	cd $(MLE_HOME)/Parts/stages/inventor/build/linux; cmake -Hivstage-runtime -Bivstage_runtime_release -G "Unix Makefiles" -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=$(MLE_ROOT) -DCMAKE_PREFIX_PATH="$(MLE_ROOT)";
+
+stages_runtime_stage_release: check_env $(MLE_HOME)/Parts/stages/inventor/build/linux/ivstage_runtime_release/Makefile
+
+stages_runtime_release: check_env libmlert_runtime_install_release roles_runtime_install_release mediarefs_runtime_install_release sets_runtime_install_release stages_runtime_stage_release
+	@echo ""
+	@echo "***** Running Makefile target stages_runtime_release *****"
+	@echo ""
+	cd $(MLE_HOME)/Parts/stages/inventor/build/linux/ivstage_runtime_release; make;
+
+stages_runtime_clean_release: check_env
+	@echo ""
+	@echo "***** Running Makefile target stages_runtime_clean_release *****"
+	@echo ""
+	if test -f $(MLE_HOME)/Parts/stages/inventor/build/linux/ivstage_runtime_release/Makefile; then cd $(MLE_HOME)/Parts/stages/inventor/build/linux/ivstage_runtime_release; make clean; fi
+
+stages_runtime_clobber_release: check_env
+	@echo ""
+	@echo "***** Running Makefile target stages_runtime_clobber_release *****"
+	@echo ""
+	cd $(MLE_HOME)/Parts/stages/inventor/build/linux; rm -rf ivstage_runtime_release;
+
+stages_runtime_install_release: stages_runtime_release
+	@echo ""
+	@echo "***** Running Makefile target stages_runtime_install_release *****"
+	@echo ""
+	cd $(MLE_HOME)/Parts/stages/inventor/build/linux/ivstage_runtime_release; make install;
+
+stages_runtime_uninstall_release: check_env
+	@echo ""
+	@echo "***** Running Makefile target stages_runtime_uninstall_release *****"
+	@echo ""
+	if test -f $(MLE_HOME)/Parts/stages/inventor/build/linux/ivstage_runtime_release/install_manifest.txt; then cd $(MLE_HOME)/Parts/stages/inventor/build/linux/ivstage_runtime_release; make uninstall; fi
+
+$(MLE_HOME)/Parts/stages/inventor/build/linux/ivstage_runtime_debug/Makefile:
+	@echo ""
+	@echo "***** Running Makefile target stages_runtime cmake - Debug *****"
+	@echo ""
+	cd $(MLE_HOME)/Parts/stages/inventor/build/linux; cmake -Hivstage-runtime -Bivstage_runtime_debug -G "Unix Makefiles" -DCMAKE_BUILD_TYPE=Debug -DCMAKE_INSTALL_PREFIX=$(MLE_ROOT) -DCMAKE_PREFIX_PATH="$(MLE_ROOT)";
+
+stages_runtime_stage_debug: check_env $(MLE_HOME)/Parts/stages/inventor/build/linux/ivstage_runtime_debug/Makefile
+
+stages_runtime_debug: check_env libmlert_runtime_install_debug roles_runtime_install_debug mediarefs_runtime_install_debug sets_runtime_install_debug stages_runtime_stage_debug
+	@echo ""
+	@echo "***** Running Makefile target stages_runtime_debug *****"
+	@echo ""
+	cd $(MLE_HOME)/Parts/stages/inventor/build/linux/ivstage_runtime_debug; make;
+
+stages_runtime_clean_debug: check_env
+	@echo ""
+	@echo "***** Running Makefile target stages_runtime_clean_debug *****"
+	@echo ""
+	if test -f $(MLE_HOME)/Parts/stages/inventor/build/linux/ivstage_runtime_debug/Makefile; then cd $(MLE_HOME)/Parts/stages/inventor/build/linux/ivstage_runtime_debug; make clean; fi
+
+stages_runtime_clobber_debug: check_env
+	@echo ""
+	@echo "***** Running Makefile target stages_runtime_clobber_debug *****"
+	@echo ""
+	cd $(MLE_HOME)/Parts/stages/inventor/build/linux; rm -rf ivstage_runtime_debug;
+
+stages_runtime_install_debug: stages_runtime_debug
+	@echo ""
+	@echo "***** Running Makefile target stages_runtime_install_debug *****"
+	@echo ""
+	cd $(MLE_HOME)/Parts/stages/inventor/build/linux/ivstage_runtime_debug; make install;
+
+stages_runtime_uninstall_debug: check_env
+	@echo ""
+	@echo "***** Running Makefile target stages_runtime_uninstall_debug *****"
+	@echo ""
+	if test -f $(MLE_HOME)/Parts/stages/inventor/build/linux/ivstage_runtime_debug/install_manifest.txt; then cd $(MLE_HOME)/Parts/stages/inventor/build/linux/ivstage_runtime_debug; make uninstall; fi
+
+stages_runtime_stage: stages_runtime_stage_release stages_runtime_stage_debug
+stages_runtime: stages_runtime_release stages_runtime_debug
+stages_runtime_clean: stages_runtime_clean_release stages_runtime_clean_debug
+stages_runtime_clobber: stages_runtime_clobber_release stages_runtime_clobber_debug
+stages_runtime_install: stages_runtime_install_debug stages_runtime_install_release
+stages_runtime_uninstall: stages_runtime_uninstall_release stages_runtime_uninstall_debug
+
+$(MLE_HOME)/Parts/stages/inventor/build/linux/ivstage_inventor_release/Makefile:
+	@echo ""
+	@echo "***** Running Makefile target stages_inventor cmake - Release *****"
+	@echo ""
+	cd $(MLE_HOME)/Parts/stages/inventor/build/linux; cmake -Hivstage-inventor -Bivstage_inventor_release -G "Unix Makefiles" -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=$(MLE_ROOT) -DCMAKE_PREFIX_PATH="$(MLE_ROOT)";
+
+stages_inventor_stage_release: check_env $(MLE_HOME)/Parts/stages/inventor/build/linux/ivstage_inventor_release/Makefile
+
+stages_inventor_release: check_env libmlert_inventor_install_release roles_inventor_install_release mediarefs_inventor_install_release sets_inventor_install_release stages_inventor_stage_release
+	@echo ""
+	@echo "***** Running Makefile target stages_inventor_release *****"
+	@echo ""
+	cd $(MLE_HOME)/Parts/stages/inventor/build/linux/ivstage_inventor_release; make;
+
+stages_inventor_clean_release: check_env
+	@echo ""
+	@echo "***** Running Makefile target stages_inventor_clean_release *****"
+	@echo ""
+	if test -f $(MLE_HOME)/Parts/stages/inventor/build/linux/ivstage_inventor_release/Makefile; then cd $(MLE_HOME)/Parts/stages/inventor/build/linux/ivstage_inventor_release; make clean; fi
+
+stages_inventor_clobber_release: check_env
+	@echo ""
+	@echo "***** Running Makefile target stages_inventor_clobber_release *****"
+	@echo ""
+	cd $(MLE_HOME)/Parts/stages/inventor/build/linux; rm -rf ivstage_inventor_release;
+
+stages_inventor_install_release: stages_inventor_release
+	@echo ""
+	@echo "***** Running Makefile target stages_inventor_install_release *****"
+	@echo ""
+	cd $(MLE_HOME)/Parts/stages/inventor/build/linux/ivstage_inventor_release; make install;
+
+stages_inventor_uninstall_release: check_env
+	@echo ""
+	@echo "***** Running Makefile target stages_inventor_uninstall_release *****"
+	@echo ""
+	if test -f $(MLE_HOME)/Parts/stages/inventor/build/linux/ivstage_inventor_release/install_manifest.txt; then cd $(MLE_HOME)/Parts/stages/inventor/build/linux/ivstage_inventor_release; make uninstall; fi
+
+$(MLE_HOME)/Parts/stages/inventor/build/linux/ivstage_inventor_debug/Makefile:
+	@echo ""
+	@echo "***** Running Makefile target stages_inventor cmake - Debug *****"
+	@echo ""
+	cd $(MLE_HOME)/Parts/stages/inventor/build/linux; cmake -Hivstage-inventor -Bivstage_inventor_debug -G "Unix Makefiles" -DCMAKE_BUILD_TYPE=Debug -DCMAKE_INSTALL_PREFIX=$(MLE_ROOT) -DCMAKE_PREFIX_PATH="$(MLE_ROOT)";
+
+stages_inventor_stage_debug: check_env $(MLE_HOME)/Parts/stages/inventor/build/linux/ivstage_inventor_debug/Makefile
+
+stages_inventor_debug: check_env libmlert_inventor_install_debug roles_inventor_install_debug mediarefs_inventor_install_debug sets_inventor_install_debug stages_inventor_stage_debug
+	@echo ""
+	@echo "***** Running Makefile target stages_inventor_debug *****"
+	@echo ""
+	cd $(MLE_HOME)/Parts/stages/inventor/build/linux/ivstage_inventor_debug; make;
+
+stages_inventor_clean_debug: check_env
+	@echo ""
+	@echo "***** Running Makefile target stages_inventor_clean_debug *****"
+	@echo ""
+	if test -f $(MLE_HOME)/Parts/stages/inventor/build/linux/ivstage_inventor_debug/Makefile; then cd $(MLE_HOME)/Parts/stages/inventor/build/linux/ivstage_inventor_debug; make clean; fi
+
+stages_inventor_clobber_debug: check_env
+	@echo ""
+	@echo "***** Running Makefile target stages_inventor_clobber_debug *****"
+	@echo ""
+	cd $(MLE_HOME)/Parts/stages/inventor/build/linux; rm -rf ivstage_inventor_debug;
+
+stages_inventor_install_debug: stages_inventor_debug
+	@echo ""
+	@echo "***** Running Makefile target stages_inventor_install_debug *****"
+	@echo ""
+	cd $(MLE_HOME)/Parts/stages/inventor/build/linux/ivstage_inventor_debug; make install;
+
+stages_inventor_uninstall_debug: check_env
+	@echo ""
+	@echo "***** Running Makefile target stages_inventor_uninstall_debug *****"
+	@echo ""
+	if test -f $(MLE_HOME)/Parts/stages/inventor/build/linux/ivstage_inventor_debug/install_manifest.txt; then cd $(MLE_HOME)/Parts/stages/inventor/build/linux/ivstage_inventor_debug; make uninstall; fi
+
+stages_inventor_stage: stages_inventor_stage_release stages_inventor_stage_debug
+stages_inventor: stages_inventor_release stages_inventor_debug
+stages_inventor_clean: stages_inventor_clean_release stages_inventor_clean_debug
+stages_inventor_clobber: stages_inventor_clobber_release stages_inventor_clobber_debug
+stages_inventor_install: stages_inventor_install_debug stages_inventor_install_release
+stages_inventor_uninstall: stages_inventor_uninstall_release stages_inventor_uninstall_debug
 
 stages_stage: stages_rehearsal_stage stages_runtime_stage stages_inventor_stage
-
-stages_rehearsal_stage: $(MLE_HOME)/Parts/stages/inventor/build/linux/ivstage-rehearsal/Makefile
-
-stages_runtime_stage: $(MLE_HOME)/Parts/stages/inventor/build/linux/ivstage-runtime/Makefile
-
-stages_inventor_stage: $(MLE_HOME)/Parts/stages/inventor/build/linux/ivstage-inventor/Makefile
-
 stages: stages_rehearsal_clean stages_rehearsal stages_runtime_clean stages_runtime stages_inventor_clean stages_inventor
-
-stages_rehearsal: check_env libmlert_rehearsal_install roles_rehearsal_install mediarefs_rehearsal_install sets_rehearsal_install stages_rehearsal_stage
-	@echo ""
-	@echo "***** Running Makefile target stages_rehearsal *****"
-	@echo ""
-	cd $(MLE_HOME)/Parts/stages/inventor/build/linux/ivstage-rehearsal; make clean; make;
-
-stages_runtime: check_env libmlert_runtime_install roles_runtime_install mediarefs_runtime_install sets_runtime_install stages_runtime_stage
-	@echo ""
-	@echo "***** Running Makefile target stages_runtime *****"
-	@echo ""
-	cd $(MLE_HOME)/Parts/stages/inventor/build/linux/ivstage-runtime; make clean; make;
-
-stages_inventor: check_env libmlert_inventor_install roles_inventor_install mediarefs_inventor_install sets_inventor_install stages_inventor_stage
-	@echo ""
-	@echo "***** Running Makefile target stages_inventor *****"
-	@echo ""
-	cd $(MLE_HOME)/Parts/stages/inventor/build/linux/ivstage-inventor; make clean; make;
-
 stages_clean: stages_rehearsal_clean stages_runtime_clean stages_inventor_clean
-
-stages_rehearsal_clean: check_env stages_rehearsal_stage
-	@echo ""
-	@echo "***** Running Makefile target stages_rehearsal_clean *****"
-	@echo ""
-	cd $(MLE_HOME)/Parts/stages/inventor/build/linux/ivstage-rehearsal; make clean;
-
-stages_runtime_clean: check_env stages_runtime_stage
-	@echo ""
-	@echo "***** Running Makefile target stages_runtime_clean *****"
-	@echo ""
-	cd $(MLE_HOME)/Parts/stages/inventor/build/linux/ivstage-runtime; make clean;
-
-stages_inventor_clean: check_env stages_inventor_stage
-	@echo ""
-	@echo "***** Running Makefile target stages_inventor_clean *****"
-	@echo ""
-	cd $(MLE_HOME)/Parts/stages/inventor/build/linux/ivstage-inventor; make clean;
-
 stages_clobber: stages_rehearsal_clobber stages_runtime_clobber stages_inventor_clobber
-
-stages_rehearsal_clobber: check_env stages_rehearsal_stage
-	@echo ""
-	@echo "***** Running Makefile target stages_rehearsal_clobber *****"
-	@echo ""
-	cd $(MLE_HOME)/Parts/stages/inventor/build/linux/ivstage-rehearsal; make maintainer-clean;
-
-stages_runtime_clobber: check_env stages_runtime_stage
-	@echo ""
-	@echo "***** Running Makefile target stages_runtime_clobber *****"
-	@echo ""
-	cd $(MLE_HOME)/Parts/stages/inventor/build/linux/ivstage-runtime; make maintainer-clean;
-
-stages_inventor_clobber: check_env stages_inventor_stage
-	@echo ""
-	@echo "***** Running Makefile target stages_inventor_clobber *****"
-	@echo ""
-	cd $(MLE_HOME)/Parts/stages/inventor/build/linux/ivstage-inventor; make maintainer-clean;
-
 stages_install: stages_rehearsal_clean stages_rehearsal_install stages_runtime_clean stages_runtime_install stages_inventor_clean stages_inventor_install
-
-stages_rehearsal_install: stages_rehearsal
-	@echo ""
-	@echo "***** Running Makefile target stages_rehearsal_install *****"
-	@echo ""
-	cd $(MLE_HOME)/Parts/stages/inventor/build/linux/ivstage-rehearsal; MLE_ROOT=$(MLE_ROOT) make install;
-
-stages_runtime_install: stages_runtime
-	@echo ""
-	@echo "***** Running Makefile target stages_runtime_install *****"
-	@echo ""
-	cd $(MLE_HOME)/Parts/stages/inventor/build/linux/ivstage-runtime; MLE_ROOT=$(MLE_ROOT) make install;
-
-stages_inventor_install: stages_inventor
-	@echo ""
-	@echo "***** Running Makefile target stages_inventor_install *****"
-	@echo ""
-	cd $(MLE_HOME)/Parts/stages/inventor/build/linux/ivstage-inventor; MLE_ROOT=$(MLE_ROOT) make install;
-
 stages_uninstall: stages_rehearsal_uninstall stages_runtime_uninstall stages_inventor_uninstall
-
-stages_rehearsal_uninstall: check_env stages_rehearsal_stage
-	@echo ""
-	@echo "***** Running Makefile target stages_rehearsal_uninstall *****"
-	@echo ""
-	cd $(MLE_HOME)/Parts/stages/inventor/build/linux/ivstage-rehearsal; MLE_ROOT=$(MLE_ROOT) make uninstall;
-
-stages_runtime_uninstall: check_env stages_runtime_stage
-	@echo ""
-	@echo "***** Running Makefile target stages_runtime_uninstall *****"
-	@echo ""
-	cd $(MLE_HOME)/Parts/stages/inventor/build/linux/ivstage-runtime; MLE_ROOT=$(MLE_ROOT) make uninstall;
-
-stages_inventor_uninstall: check_env stages_inventor_stage
-	@echo ""
-	@echo "***** Running Makefile target stages_inventor_uninstall *****"
-	@echo ""
-	cd $(MLE_HOME)/Parts/stages/inventor/build/linux/ivstage-inventor; MLE_ROOT=$(MLE_ROOT) make uninstall;
 
 # Targets for Magic Lantern SDK Actors
 
-$(MLE_HOME)/Parts/actors/inventor/build/linux/ivactor_rehearsal/Makefile:
+$(MLE_HOME)/Parts/actors/inventor/build/linux/ivactor_rehearsal_release/Makefile:
 	@echo ""
-	@echo "***** Running Makefile target actors_rehearsal configure *****"
+	@echo "***** Running Makefile target actors_rehearsal cmake - Release *****"
 	@echo ""
-	cd $(MLE_HOME)/Parts/actors/inventor/build/linux/ivactor_rehearsal; libtoolize; aclocal; automake --add-missing --ignore-deps; autoconf; ./configure;
+	cd $(MLE_HOME)/Parts/actors/inventor/build/linux; cmake -Hivactor_rehearsal -Bivactor_rehearsal_release -G "Unix Makefiles" -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=$(MLE_ROOT) -DCMAKE_PREFIX_PATH="$(MLE_ROOT)";
 
-$(MLE_HOME)/Parts/actors/inventor/build/linux/ivactor_runtime/Makefile:
-	@echo ""
-	@echo "***** Running Makefile target actors_runtime configure *****"
-	@echo ""
-	cd $(MLE_HOME)/Parts/actors/inventor/build/linux/ivactor_runtime; libtoolize; aclocal; automake --add-missing --ignore-deps; autoconf; ./configure;
+actors_rehearsal_stage_release: check_env $(MLE_HOME)/Parts/actors/inventor/build/linux/ivactor_rehearsal_release/Makefile
 
-$(MLE_HOME)/Parts/actors/inventor/build/linux/ivactor_inventor/Makefile:
+actors_rehearsal_release: check_env actors_rehearsal_stage_release
 	@echo ""
-	@echo "***** Running Makefile target actors_inventor configure *****"
+	@echo "***** Running Makefile target actors_rehearsal_release *****"
 	@echo ""
-	cd $(MLE_HOME)/Parts/actors/inventor/build/linux/ivactor_inventor; libtoolize; aclocal; automake --add-missing --ignore-deps; autoconf; ./configure;
+	cd $(MLE_HOME)/Parts/actors/inventor/build/linux/ivactor_rehearsal_release; make;
+
+actors_rehearsal_clean_release: check_env
+	@echo ""
+	@echo "***** Running Makefile target actors_rehearsal_clean_release *****"
+	@echo ""
+	if test -f $(MLE_HOME)/Parts/actors/inventor/build/linux/ivactor_rehearsal_release/Makefile; then cd $(MLE_HOME)/Parts/actors/inventor/build/linux/ivactor_rehearsal_release; make clean; fi
+
+actors_rehearsal_clobber_release: check_env
+	@echo ""
+	@echo "***** Running Makefile target actors_rehearsal_clobber_release *****"
+	@echo ""
+	cd $(MLE_HOME)/Parts/actors/inventor/build/linux; rm -rf ivactor_rehearsal_release;
+
+actors_rehearsal_install_release: actors_rehearsal_release
+	@echo ""
+	@echo "***** Running Makefile target actors_rehearsal_install_release *****"
+	@echo ""
+	cd $(MLE_HOME)/Parts/actors/inventor/build/linux/ivactor_rehearsal_release; make install;
+
+actors_rehearsal_uninstall_release: check_env
+	@echo ""
+	@echo "***** Running Makefile target actors_rehearsal_uninstall_release *****"
+	@echo ""
+	if test -f $(MLE_HOME)/Parts/actors/inventor/build/linux/ivactor_rehearsal_release/install_manifest.txt; then cd $(MLE_HOME)/Parts/actors/inventor/build/linux/ivactor_rehearsal_release; make uninstall; fi
+
+$(MLE_HOME)/Parts/actors/inventor/build/linux/ivactor_rehearsal_debug/Makefile:
+	@echo ""
+	@echo "***** Running Makefile target actors_rehearsal cmake - Debug *****"
+	@echo ""
+	cd $(MLE_HOME)/Parts/actors/inventor/build/linux; cmake -Hivactor_rehearsal -Bivactor_rehearsal_debug -G "Unix Makefiles" -DCMAKE_BUILD_TYPE=Debug -DCMAKE_INSTALL_PREFIX=$(MLE_ROOT) -DCMAKE_PREFIX_PATH="$(MLE_ROOT)";
+
+actors_rehearsal_stage_debug: check_env $(MLE_HOME)/Parts/actors/inventor/build/linux/ivactor_rehearsal_debug/Makefile
+
+actors_rehearsal_debug: check_env actors_rehearsal_stage_debug
+	@echo ""
+	@echo "***** Running Makefile target actors_rehearsal_debug *****"
+	@echo ""
+	cd $(MLE_HOME)/Parts/actors/inventor/build/linux/ivactor_rehearsal_debug; make;
+
+actors_rehearsal_clean_debug: check_env
+	@echo ""
+	@echo "***** Running Makefile target actors_rehearsal_clean_debug *****"
+	@echo ""
+	if test -f $(MLE_HOME)/Parts/actors/inventor/build/linux/ivactor_rehearsal_debug/Makefile; then cd $(MLE_HOME)/Parts/actors/inventor/build/linux/ivactor_rehearsal_debug; make clean; fi
+
+actors_rehearsal_clobber_debug: check_env
+	@echo ""
+	@echo "***** Running Makefile target actors_rehearsal_clobber_debug *****"
+	@echo ""
+	cd $(MLE_HOME)/Parts/actors/inventor/build/linux; rm -rf ivactor_rehearsal_debug;
+
+actors_rehearsal_install_debug: actors_rehearsal_debug
+	@echo ""
+	@echo "***** Running Makefile target actors_rehearsal_install_debug *****"
+	@echo ""
+	cd $(MLE_HOME)/Parts/actors/inventor/build/linux/ivactor_rehearsal_debug; make install;
+
+actors_rehearsal_uninstall_debug: check_env
+	@echo ""
+	@echo "***** Running Makefile target actors_rehearsal_uninstall_debug *****"
+	@echo ""
+	if test -f $(MLE_HOME)/Parts/actors/inventor/build/linux/ivactor_rehearsal_debug/install_manifest.txt; then cd $(MLE_HOME)/Parts/actors/inventor/build/linux/ivactor_rehearsal_debug; make uninstall; fi
+
+actors_rehearsal_stage: actors_rehearsal_stage_release actors_rehearsal_stage_debug
+actors_rehearsal: actors_rehearsal_release actors_rehearsal_debug
+actors_rehearsal_clean: actors_rehearsal_clean_release actors_rehearsal_clean_debug
+actors_rehearsal_clobber: actors_rehearsal_clobber_release actors_rehearsal_clobber_debug
+actors_rehearsal_install: actors_rehearsal_install_debug actors_rehearsal_install_release
+actors_rehearsal_uninstall: actors_rehearsal_uninstall_release actors_rehearsal_uninstall_debug
+
+$(MLE_HOME)/Parts/actors/inventor/build/linux/ivactor_runtime_release/Makefile:
+	@echo ""
+	@echo "***** Running Makefile target actors_runtime cmake - Release *****"
+	@echo ""
+	cd $(MLE_HOME)/Parts/actors/inventor/build/linux; cmake -Hivactor_runtime -Bivactor_runtime_release -G "Unix Makefiles" -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=$(MLE_ROOT) -DCMAKE_PREFIX_PATH="$(MLE_ROOT)";
+
+actors_runtime_stage_release: check_env $(MLE_HOME)/Parts/actors/inventor/build/linux/ivactor_runtime_release/Makefile
+
+actors_runtime_release: check_env actors_runtime_stage_release
+	@echo ""
+	@echo "***** Running Makefile target actors_runtime_release *****"
+	@echo ""
+	cd $(MLE_HOME)/Parts/actors/inventor/build/linux/ivactor_runtime_release; make;
+
+actors_runtime_clean_release: check_env
+	@echo ""
+	@echo "***** Running Makefile target actors_runtime_clean_release *****"
+	@echo ""
+	if test -f $(MLE_HOME)/Parts/actors/inventor/build/linux/ivactor_runtime_release/Makefile; then cd $(MLE_HOME)/Parts/actors/inventor/build/linux/ivactor_runtime_release; make clean; fi
+
+actors_runtime_clobber_release: check_env
+	@echo ""
+	@echo "***** Running Makefile target actors_runtime_clobber_release *****"
+	@echo ""
+	cd $(MLE_HOME)/Parts/actors/inventor/build/linux; rm -rf ivactor_runtime_release;
+
+actors_runtime_install_release: actors_runtime_release
+	@echo ""
+	@echo "***** Running Makefile target actors_runtime_install_release *****"
+	@echo ""
+	cd $(MLE_HOME)/Parts/actors/inventor/build/linux/ivactor_runtime_release; make install;
+
+actors_runtime_uninstall_release: check_env
+	@echo ""
+	@echo "***** Running Makefile target actors_runtime_uninstall_release *****"
+	@echo ""
+	if test -f $(MLE_HOME)/Parts/actors/inventor/build/linux/ivactor_runtime_release/install_manifest.txt; then cd $(MLE_HOME)/Parts/actors/inventor/build/linux/ivactor_runtime_release; make uninstall; fi
+
+$(MLE_HOME)/Parts/actors/inventor/build/linux/ivactor_runtime_debug/Makefile:
+	@echo ""
+	@echo "***** Running Makefile target actors_runtime cmake - Debug *****"
+	@echo ""
+	cd $(MLE_HOME)/Parts/actors/inventor/build/linux; cmake -Hivactor_runtime -Bivactor_runtime_debug -G "Unix Makefiles" -DCMAKE_BUILD_TYPE=Debug -DCMAKE_INSTALL_PREFIX=$(MLE_ROOT) -DCMAKE_PREFIX_PATH="$(MLE_ROOT)";
+
+actors_runtime_stage_debug: check_env $(MLE_HOME)/Parts/actors/inventor/build/linux/ivactor_runtime_debug/Makefile
+
+actors_runtime_debug: check_env actors_runtime_stage_debug
+	@echo ""
+	@echo "***** Running Makefile target actors_runtime_debug *****"
+	@echo ""
+	cd $(MLE_HOME)/Parts/actors/inventor/build/linux/ivactor_runtime_debug; make;
+
+actors_runtime_clean_debug: check_env
+	@echo ""
+	@echo "***** Running Makefile target actors_runtime_clean_debug *****"
+	@echo ""
+	if test -f $(MLE_HOME)/Parts/actors/inventor/build/linux/ivactor_runtime_debug/Makefile; then cd $(MLE_HOME)/Parts/actors/inventor/build/linux/ivactor_runtime_debug; make clean; fi
+
+actors_runtime_clobber_debug: check_env
+	@echo ""
+	@echo "***** Running Makefile target actors_runtime_clobber_debug *****"
+	@echo ""
+	cd $(MLE_HOME)/Parts/actors/inventor/build/linux; rm -rf ivactor_runtime_debug;
+
+actors_runtime_install_debug: actors_runtime_debug
+	@echo ""
+	@echo "***** Running Makefile target actors_runtime_install_debug *****"
+	@echo ""
+	cd $(MLE_HOME)/Parts/actors/inventor/build/linux/ivactor_runtime_debug; make install;
+
+actors_runtime_uninstall_debug: check_env
+	@echo ""
+	@echo "***** Running Makefile target actors_runtime_uninstall_debug *****"
+	@echo ""
+	if test -f $(MLE_HOME)/Parts/actors/inventor/build/linux/ivactor_runtime_debug/install_manifest.txt; then cd $(MLE_HOME)/Parts/actors/inventor/build/linux/ivactor_runtime_debug; make uninstall; fi
+
+actors_runtime_stage: actors_runtime_stage_release actors_runtime_stage_debug
+actors_runtime: actors_runtime_release actors_runtime_debug
+actors_runtime_clean: actors_runtime_clean_release actors_runtime_clean_debug
+actors_runtime_clobber: actors_runtime_clobber_release actors_runtime_clobber_debug
+actors_runtime_install: actors_runtime_install_debug actors_runtime_install_release
+actors_runtime_uninstall: actors_runtime_uninstall_release actors_runtime_uninstall_debug
+
+$(MLE_HOME)/Parts/actors/inventor/build/linux/ivactor_inventor_release/Makefile:
+	@echo ""
+	@echo "***** Running Makefile target actors_inventor cmake - Release *****"
+	@echo ""
+	cd $(MLE_HOME)/Parts/actors/inventor/build/linux; cmake -Hivactor_inventor -Bivactor_inventor_release -G "Unix Makefiles" -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=$(MLE_ROOT) -DCMAKE_PREFIX_PATH="$(MLE_ROOT)";
+
+actors_inventor_stage_release: check_env $(MLE_HOME)/Parts/actors/inventor/build/linux/ivactor_inventor_release/Makefile
+
+actors_inventor_release: check_env actors_inventor_stage_release
+	@echo ""
+	@echo "***** Running Makefile target actors_inventor_release *****"
+	@echo ""
+	cd $(MLE_HOME)/Parts/actors/inventor/build/linux/ivactor_inventor_release; make;
+
+actors_inventor_clean_release: check_env
+	@echo ""
+	@echo "***** Running Makefile target actors_inventor_clean_release *****"
+	@echo ""
+	if test -f $(MLE_HOME)/Parts/actors/inventor/build/linux/ivactor_inventor_release/Makefile; then cd $(MLE_HOME)/Parts/actors/inventor/build/linux/ivactor_inventor_release; make clean; fi
+
+actors_inventor_clobber_release: check_env
+	@echo ""
+	@echo "***** Running Makefile target actors_inventor_clobber_release *****"
+	@echo ""
+	cd $(MLE_HOME)/Parts/actors/inventor/build/linux; rm -rf ivactor_inventor_release;
+
+actors_inventor_install_release: actors_inventor_release
+	@echo ""
+	@echo "***** Running Makefile target actors_inventor_install_release *****"
+	@echo ""
+	cd $(MLE_HOME)/Parts/actors/inventor/build/linux/ivactor_inventor_release; make install;
+
+actors_inventor_uninstall_release: check_env
+	@echo ""
+	@echo "***** Running Makefile target actors_inventor_uninstall_release *****"
+	@echo ""
+	if test -f $(MLE_HOME)/Parts/actors/inventor/build/linux/ivactor_inventor_release/install_manifest.txt; then cd $(MLE_HOME)/Parts/actors/inventor/build/linux/ivactor_inventor_release; make uninstall; fi
+
+$(MLE_HOME)/Parts/actors/inventor/build/linux/ivactor_inventor_debug/Makefile:
+	@echo ""
+	@echo "***** Running Makefile target actors_inventor cmake - Debug *****"
+	@echo ""
+	cd $(MLE_HOME)/Parts/actors/inventor/build/linux; cmake -Hivactor_inventor -Bivactor_inventor_debug -G "Unix Makefiles" -DCMAKE_BUILD_TYPE=Debug -DCMAKE_INSTALL_PREFIX=$(MLE_ROOT) -DCMAKE_PREFIX_PATH="$(MLE_ROOT)";
+
+actors_inventor_stage_debug: check_env $(MLE_HOME)/Parts/actors/inventor/build/linux/ivactor_inventor_debug/Makefile
+
+actors_inventor_debug: check_env actors_inventor_stage_debug
+	@echo ""
+	@echo "***** Running Makefile target actors_inventor_debug *****"
+	@echo ""
+	cd $(MLE_HOME)/Parts/actors/inventor/build/linux/ivactor_inventor_debug; make;
+
+actors_inventor_clean_debug: check_env
+	@echo ""
+	@echo "***** Running Makefile target actors_inventor_clean_debug *****"
+	@echo ""
+	if test -f $(MLE_HOME)/Parts/actors/inventor/build/linux/ivactor_inventor_debug/Makefile; then cd $(MLE_HOME)/Parts/actors/inventor/build/linux/ivactor_inventor_debug; make clean; fi
+
+actors_inventor_clobber_debug: check_env
+	@echo ""
+	@echo "***** Running Makefile target actors_inventor_clobber_debug *****"
+	@echo ""
+	cd $(MLE_HOME)/Parts/actors/inventor/build/linux; rm -rf ivactor_inventor_debug;
+
+actors_inventor_install_debug: actors_inventor_debug
+	@echo ""
+	@echo "***** Running Makefile target actors_inventor_install_debug *****"
+	@echo ""
+	cd $(MLE_HOME)/Parts/actors/inventor/build/linux/ivactor_inventor_debug; make install;
+
+actors_inventor_uninstall_debug: check_env
+	@echo ""
+	@echo "***** Running Makefile target actors_inventor_uninstall_debug *****"
+	@echo ""
+	if test -f $(MLE_HOME)/Parts/actors/inventor/build/linux/ivactor_inventor_debug/install_manifest.txt; then cd $(MLE_HOME)/Parts/actors/inventor/build/linux/ivactor_inventor_debug; make uninstall; fi
+
+actors_inventor_stage: actors_inventor_stage_release actors_inventor_stage_debug
+actors_inventor: actors_inventor_release actors_inventor_debug
+actors_inventor_clean: actors_inventor_clean_release actors_inventor_clean_debug
+actors_inventor_clobber: actors_inventor_clobber_release actors_inventor_clobber_debug
+actors_inventor_install: actors_inventor_install_debug actors_inventor_install_release
+actors_inventor_uninstall: actors_inventor_uninstall_release actors_inventor_uninstall_debug
 
 actors_stage: actors_rehearsal_stage actors_runtime_stage actors_inventor_stage
-
-actors_rehearsal_stage: $(MLE_HOME)/Parts/actors/inventor/build/linux/ivactor_rehearsal/Makefile
-
-actors_runtime_stage: $(MLE_HOME)/Parts/actors/inventor/build/linux/ivactor_runtime/Makefile
-
-actors_inventor_stage: $(MLE_HOME)/Parts/actors/inventor/build/linux/ivactor_inventor/Makefile
-
 actors: actors_rehearsal_clean actors_rehearsal actors_runtime_clean actors_runtime actors_inventor_clean actors_inventor
-
-actors_rehearsal: check_env actors_rehearsal_stage
-	@echo ""
-	@echo "***** Running Makefile target actors_rehearsal *****"
-	@echo ""
-	cd $(MLE_HOME)/Parts/actors/inventor/build/linux/ivactor_rehearsal; make;
-
-actors_runtime: check_env actors_runtime_stage
-	@echo ""
-	@echo "***** Running Makefile target actors_runtime *****"
-	@echo ""
-	cd $(MLE_HOME)/Parts/actors/inventor/build/linux/ivactor_runtime; make;
-
-actors_inventor: check_env actors_inventor_stage
-	@echo ""
-	@echo "***** Running Makefile target actors_inventor *****"
-	@echo ""
-	cd $(MLE_HOME)/Parts/actors/inventor/build/linux/ivactor_inventor; make;
-
 actors_clean: actors_rehearsal_clean actors_runtime_clean actors_inventor_clean
-
-actors_rehearsal_clean: check_env actors_rehearsal_stage
-	@echo ""
-	@echo "***** Running Makefile target actors_rehearsal_clean *****"
-	@echo ""
-	cd $(MLE_HOME)/Parts/actors/inventor/build/linux/ivactor_rehearsal; make clean;
-
-actors_runtime_clean: check_env actors_runtime_stage
-	@echo ""
-	@echo "***** Running Makefile target actors_runtime_clean *****"
-	@echo ""
-	cd $(MLE_HOME)/Parts/actors/inventor/build/linux/ivactor_runtime; make clean;
-
-actors_inventor_clean: check_env actors_inventor_stage
-	@echo ""
-	@echo "***** Running Makefile target actors_inventor_clean *****"
-	@echo ""
-	cd $(MLE_HOME)/Parts/actors/inventor/build/linux/ivactor_inventor; make clean;
-
 actors_clobber: actors_rehearsal_clobber actors_runtime_clobber actors_inventor_clobber
-
-actors_rehearsal_clobber: check_env actors_rehearsal_stage
-	@echo ""
-	@echo "***** Running Makefile target actors_rehearsal_clobber *****"
-	@echo ""
-	cd $(MLE_HOME)/Parts/actors/inventor/build/linux/ivactor_rehearsal; make maintainer-clean;
-
-actors_runtime_clobber: check_env actors_runtime_stage
-	@echo ""
-	@echo "***** Running Makefile target actors_runtime_clobber *****"
-	@echo ""
-	cd $(MLE_HOME)/Parts/actors/inventor/build/linux/ivactor_runtime; make maintainer-clean;
-
-actors_inventor_clobber: check_env actors_inventor_stage
-	@echo ""
-	@echo "***** Running Makefile target actors_inventor_clobber *****"
-	@echo ""
-	cd $(MLE_HOME)/Parts/actors/inventor/build/linux/ivactor_inventor; make maintainer-clean;
-
 actors_install: actors_rehearsal_clean actors_rehearsal_install actors_runtime_clean actors_runtime_install actors_inventor_clean actors_inventor_install
-
-actors_rehearsal_install: actors_rehearsal
-	@echo ""
-	@echo "***** Running Makefile target actors_rehearsal_install *****"
-	@echo ""
-	cd $(MLE_HOME)/Parts/actors/inventor/build/linux/ivactor_rehearsal; MLE_ROOT=$(MLE_ROOT) make install;
-
-actors_runtime_install: actors_runtime
-	@echo ""
-	@echo "***** Running Makefile target actors_runtime_install *****"
-	@echo ""
-	cd $(MLE_HOME)/Parts/actors/inventor/build/linux/ivactor_runtime; MLE_ROOT=$(MLE_ROOT) make install;
-
-actors_inventor_install: actors_inventor
-	@echo ""
-	@echo "***** Running Makefile target actors_inventor_install *****"
-	@echo ""
-	cd $(MLE_HOME)/Parts/actors/inventor/build/linux/ivactor_inventor; MLE_ROOT=$(MLE_ROOT) make install;
-
 actors_uninstall: actors_rehearsal_uninstall actors_runtime_uninstall actors_inventor_uninstall
-
-actors_rehearsal_uninstall: check_env actors_rehearsal_stage
-	@echo ""
-	@echo "***** Running Makefile target actors_rehearsal_uninstall *****"
-	@echo ""
-	cd $(MLE_HOME)/Parts/actors/inventor/build/linux/ivactor_rehearsal; MLE_ROOT=$(MLE_ROOT) make uninstall;
-
-actors_runtime_uninstall: check_env actors_runtime_stage
-	@echo ""
-	@echo "***** Running Makefile target actors_runtime_uninstall *****"
-	@echo ""
-	cd $(MLE_HOME)/Parts/actors/inventor/build/linux/ivactor_runtime; MLE_ROOT=$(MLE_ROOT) make uninstall;
-
-actors_inventor_uninstall: check_env actors_inventor_stage
-	@echo ""
-	@echo "***** Running Makefile target actors_inventor_uninstall *****"
-	@echo ""
-	cd $(MLE_HOME)/Parts/actors/inventor/build/linux/ivactor_inventor; MLE_ROOT=$(MLE_ROOT) make uninstall;
 
 # Targets for Magic Lantern SDK Players
 
-$(MLE_HOME)/Players/rehearsal/build/linux/Makefile:
+$(MLE_HOME)/Players/rehearsal/build/player_release/Makefile:
 	@echo ""
-	@echo "***** Running Makefile target players configure *****"
+	@echo "***** Running Makefile target players cmake - Release *****"
 	@echo ""
-	cd $(MLE_HOME)/Players/rehearsal/build/linux; libtoolize; aclocal; automake --add-missing --ignore-deps; autoconf; ./configure --with-log4cxx=yes;
+	cd $(MLE_HOME)/Players/rehearsal/build; cmake -Hlinux -Bplayer_release -G "Unix Makefiles" -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=$(MLE_ROOT) -DCMAKE_PREFIX_PATH="$(MLE_ROOT)";
 
-players_stage: $(MLE_HOME)/Players/rehearsal/build/linux/Makefile
+players_stage_release: check_env $(MLE_HOME)/Players/rehearsal/build/player_release/Makefile
 
-players: check_env players_stage libmleatk_install stages_rehearsal_install libmlloaders_rehearsal_install
+players_release: check_env libmleatk_install_release stages_rehearsal_install_release libmlloaders_rehearsal_install_release players_stage_release
 	@echo ""
-	@echo "***** Running Makefile target players *****"
+	@echo "***** Running Makefile target players_release *****"
 	@echo ""
-	cd $(MLE_HOME)/Players/rehearsal/build/linux; MLE_ROOT=$(MLE_ROOT) make;
+	cd $(MLE_HOME)/Players/rehearsal/build/player_release; make;
 
-players_clean: check_env players_stage
+players_clean_release: check_env
 	@echo ""
-	@echo "***** Running Makefile target players_clean *****"
+	@echo "***** Running Makefile target players_clean_release *****"
 	@echo ""
-	cd $(MLE_HOME)/Players/rehearsal/build/linux; make clean;
+	if test -f $(MLE_HOME)/Players/rehearsal/build/player_release/Makefile; then cd $(MLE_HOME)/Players/rehearsal/build/player_release; make clean; fi
 
-players_clobber: check_env players_stage
+players_clobber_release: check_env
 	@echo ""
-	@echo "***** Running Makefile target players_clobber *****"
+	@echo "***** Running Makefile target players_clobber_release *****"
 	@echo ""
-	cd $(MLE_HOME)/Players/rehearsal/build/linux; make maintainer-clean;
+	cd $(MLE_HOME)/Players/rehearsal/build; rm -rf player_release;
 
-players_install: players
+players_install_release: players_release
 	@echo ""
-	@echo "***** Running Makefile target players_install *****"
+	@echo "***** Running Makefile target players_install_release *****"
 	@echo ""
-	cd $(MLE_HOME)/Players/rehearsal/build/linux; MLE_ROOT=$(MLE_ROOT) make install;
+	cd $(MLE_HOME)/Players/rehearsal/build/player_release; make install;
 
-players_uninstall: check_env players_stage
+players_uninstall_release: check_env
 	@echo ""
-	@echo "***** Running Makefile target players_uninstall *****"
+	@echo "***** Running Makefile target players_uninstall_release *****"
 	@echo ""
-	cd $(MLE_HOME)/Players/rehearsal/build/linux; MLE_ROOT=$(MLE_ROOT) make uninstall;
+	if test -f $(MLE_HOME)/Players/rehearsal/build/player_release/install_manifest.txt; then cd $(MLE_HOME)/Players/rehearsal/build/player_release; xargs rm -vf < install_manifest.txt; fi
+
+$(MLE_HOME)/Players/rehearsal/build/player_debug/Makefile:
+	@echo ""
+	@echo "***** Running Makefile target players cmake - Debug *****"
+	@echo ""
+	cd $(MLE_HOME)/Players/rehearsal/build; cmake -Hlinux -Bplayer_debug -G "Unix Makefiles" -DCMAKE_BUILD_TYPE=Debug -DCMAKE_INSTALL_PREFIX=$(MLE_ROOT) -DCMAKE_PREFIX_PATH="$(MLE_ROOT)";
+
+players_stage_debug: check_env $(MLE_HOME)/Players/rehearsal/build/player_debug/Makefile
+
+players_debug: check_env libmleatk_install_debug stages_rehearsal_install_debug libmlloaders_rehearsal_install_debug players_stage_debug
+	@echo ""
+	@echo "***** Running Makefile target players_debug *****"
+	@echo ""
+	cd $(MLE_HOME)/Players/rehearsal/build/player_debug; make;
+
+players_clean_debug: check_env
+	@echo ""
+	@echo "***** Running Makefile target players_clean_debug *****"
+	@echo ""
+	if test -f $(MLE_HOME)/Players/rehearsal/build/player_debug/Makefile; then cd $(MLE_HOME)/Players/rehearsal/build/player_debug; make clean; fi
+
+players_clobber_debug: check_env
+	@echo ""
+	@echo "***** Running Makefile target players_clobber_debug *****"
+	@echo ""
+	cd $(MLE_HOME)/Players/rehearsal/build; rm -rf player_debug;
+
+players_install_debug: players_debug
+	@echo ""
+	@echo "***** Running Makefile target players_install_debug *****"
+	@echo ""
+	cd $(MLE_HOME)/Players/rehearsal/build/player_debug; make install;
+
+players_uninstall_debug: check_env
+	@echo ""
+	@echo "***** Running Makefile target players_uninstall_debug *****"
+	@echo ""
+	if test -f $(MLE_HOME)/Players/rehearsal/build/player_debug/install_manifest.txt; then cd $(MLE_HOME)/Players/rehearsal/build/player_debug; xargs rm -vf < install_manifest.txt; fi
+
+players_stage: players_stage_release players_stage_debug
+players: players_release players_debug
+players_clean: players_clean_release players_clean_debug
+players_clobber: players_clobber_release players_clobber_debug
+players_install: players_install_debug players_install_release
+players_uninstall: players_uninstall_release players_uninstall_debug
 
 # Magic Lantern SDK
 #  sdk build does not include Qt target for Linux. See Makefile.qt.
@@ -1766,222 +3266,357 @@ sdk_inventor_uninstall: libmlutil_uninstall libmlmath_uninstall libDWP_uninstall
 
 # Targets for Magic Lantern Authoring Toolkit (ATK)
 
-$(MLE_HOME)/ATK/linux/rehearsal/Makefile:
+$(MLE_HOME)/ATK/linux/mleatk_release/Makefile:
 	@echo ""
-	@echo "***** Running Makefile target libmleatk configure *****"
+	@echo "***** Running Makefile target libmleatk cmake - Release *****"
 	@echo ""
-	cd $(MLE_HOME)/ATK/linux/rehearsal; libtoolize; aclocal; automake --add-missing; autoconf; ./configure;
+	cd $(MLE_HOME)/ATK/linux; cmake -Hrehearsal -Bmleatk_release -G "Unix Makefiles" -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=$(MLE_ROOT) -DCMAKE_PREFIX_PATH="$(MLE_ROOT)";
 
-libmleatk_stage: $(MLE_HOME)/ATK/linux/rehearsal/Makefile
+libmleatk_stage_release: check_env $(MLE_HOME)/ATK/linux/mleatk_release/Makefile
 
-libmleatk: check_env libmleatk_stage libmlutil_install libmlmath_install libDWP_install libmlert_rehearsal_install sets_rehearsal_install roles_rehearsal_install
+libmleatk_release: check_env libmlutil_install_release libmlmath_install_release libDWP_install_release libmlert_rehearsal_install_release sets_rehearsal_install_release roles_rehearsal_install_release libmleatk_stage_release
 	@echo ""
-	@echo "***** Running Makefile target libmleatk *****"
+	@echo "***** Running Makefile target libmleatk_release *****"
 	@echo ""
-	cd $(MLE_HOME)/ATK/linux/rehearsal; MLE_ROOT=$(MLE_ROOT) make;
+	cd $(MLE_HOME)/ATK/linux/mleatk_release; make;
 
-libmleatk_clean: check_env libmleatk_stage
+libmleatk_clean_release: check_env
 	@echo ""
-	@echo "***** Running Makefile target libmleatk_clean *****"
+	@echo "***** Running Makefile target libmleatk_clean_release *****"
 	@echo ""
-	cd $(MLE_HOME)/ATK/linux/rehearsal; make clean;
+	if test -f $(MLE_HOME)/ATK/linux/mleatk_release/Makefile; then cd $(MLE_HOME)/ATK/linux/mleatk_release; make clean; fi
 
-libmleatk_clobber: check_env libmleatk_stage
+libmleatk_clobber_release: check_env
 	@echo ""
-	@echo "***** Running Makefile target libmleatk_clobber *****"
+	@echo "***** Running Makefile target libmleatk_clobber_release *****"
 	@echo ""
-	cd $(MLE_HOME)/ATK/linux/rehearsal; make maintainer-clean;
+	cd $(MLE_HOME)/ATK/linux; rm -rf mleatk_release;
 
-libmleatk_install: libmleatk
+libmleatk_install_release: libmleatk_release
 	@echo ""
-	@echo "***** Running Makefile target libmleatk_install *****"
+	@echo "***** Running Makefile target libmleatk_install_release *****"
 	@echo ""
-	cd $(MLE_HOME)/ATK/linux/rehearsal; MLE_ROOT=$(MLE_ROOT) make install;
+	cd $(MLE_HOME)/ATK/linux/mleatk_release; make install;
 
-libmleatk_uninstall: check_env libmleatk_stage
+libmleatk_uninstall_release: check_env
 	@echo ""
-	@echo "***** Running Makefile target libmleatk_uninstall *****"
+	@echo "***** Running Makefile target libmleatk_uninstall_release *****"
 	@echo ""
-	cd $(MLE_HOME)/ATK/linux/rehearsal; MLE_ROOT=$(MLE_ROOT) make uninstall;
+	if test -f $(MLE_HOME)/ATK/linux/mleatk_release/install_manifest.txt; then cd $(MLE_HOME)/ATK/linux/mleatk_release; make uninstall; fi
+
+$(MLE_HOME)/ATK/linux/mleatk_debug/Makefile:
+	@echo ""
+	@echo "***** Running Makefile target libmleatk cmake - Debug *****"
+	@echo ""
+	cd $(MLE_HOME)/ATK/linux; cmake -Hrehearsal -Bmleatk_debug -G "Unix Makefiles" -DCMAKE_BUILD_TYPE=Debug -DCMAKE_INSTALL_PREFIX=$(MLE_ROOT) -DCMAKE_PREFIX_PATH="$(MLE_ROOT)";
+
+libmleatk_stage_debug: check_env $(MLE_HOME)/ATK/linux/mleatk_debug/Makefile
+
+libmleatk_debug: check_env libmlutil_install_debug libmlmath_install_debug libDWP_install_debug libmlert_rehearsal_install_debug sets_rehearsal_install_debug roles_rehearsal_install_debug libmleatk_stage_debug
+	@echo ""
+	@echo "***** Running Makefile target libmleatk_debug *****"
+	@echo ""
+	cd $(MLE_HOME)/ATK/linux/mleatk_debug; make;
+
+libmleatk_clean_debug: check_env
+	@echo ""
+	@echo "***** Running Makefile target libmleatk_clean_debug *****"
+	@echo ""
+	if test -f $(MLE_HOME)/ATK/linux/mleatk_debug/Makefile; then cd $(MLE_HOME)/ATK/linux/mleatk_debug; make clean; fi
+
+libmleatk_clobber_debug: check_env
+	@echo ""
+	@echo "***** Running Makefile target libmleatk_clobber_debug *****"
+	@echo ""
+	cd $(MLE_HOME)/ATK/linux; rm -rf mleatk_debug;
+
+libmleatk_install_debug: libmleatk_debug
+	@echo ""
+	@echo "***** Running Makefile target libmleatk_install_debug *****"
+	@echo ""
+	cd $(MLE_HOME)/ATK/linux/mleatk_debug; make install;
+
+libmleatk_uninstall_debug: check_env
+	@echo ""
+	@echo "***** Running Makefile target libmleatk_uninstall_debug *****"
+	@echo ""
+	if test -f $(MLE_HOME)/ATK/linux/mleatk_debug/install_manifest.txt; then cd $(MLE_HOME)/ATK/linux/mleatk_debug; make uninstall; fi
+
+libmleatk_stage: libmleatk_stage_release libmleatk_stage_debug
+libmleatk: libmleatk_release libmleatk_debug
+libmleatk_clean: libmleatk_clean_release libmleatk_clean_debug
+libmleatk_clobber: libmleatk_clobber_release libmleatk_clobber_debug
+libmleatk_install: libmleatk_install_debug libmleatk_install_release
+libmleatk_uninstall: libmleatk_uninstall_release libmleatk_uninstall_debug
 
 # Targets for Magic Lantern Loader library.
 
-$(MLE_HOME)/Loaders/build/rehearsal/Makefile:
+$(MLE_HOME)/Loaders/build/loaders_rehearsal_release/Makefile:
 	@echo ""
-	@echo "***** Running Makefile target libmlloaders_rehearsal configure *****"
+	@echo "***** Running Makefile target libmlloaders_rehearsal cmake - Release *****"
 	@echo ""
-	cd $(MLE_HOME)/Loaders/build/rehearsal; libtoolize; aclocal; automake --add-missing --ignore-deps; autoconf; ./configure --with-log4cxx=yes;
+	cd $(MLE_HOME)/Loaders/build; cmake -Hrehearsal -Bloaders_rehearsal_release -G "Unix Makefiles" -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=$(MLE_ROOT) -DCMAKE_PREFIX_PATH="$(MLE_ROOT)" -DWITH_LOG4CXX=ON;
 
-$(MLE_HOME)/Loaders/build/runtime/Makefile:
-	@echo ""
-	@echo "***** Running Makefile target libmlloaders_runtime configure *****"
-	@echo ""
-	cd $(MLE_HOME)/Loaders/build/runtime; libtoolize; aclocal; automake --add-missing --ignore-deps; autoconf; ./configure;
+libmlloaders_rehearsal_stage_release: check_env $(MLE_HOME)/Loaders/build/loaders_rehearsal_release/Makefile
 
-$(MLE_HOME)/Loaders/build/inventor/Makefile:
+libmlloaders_rehearsal_release: check_env libmleatk_install_release libmlloaders_rehearsal_stage_release
 	@echo ""
-	@echo "***** Running Makefile target libmlloaders_inventor configure *****"
+	@echo "***** Running Makefile target libmlloaders_rehearsal_release *****"
 	@echo ""
-	cd $(MLE_HOME)/Loaders/build/inventor; libtoolize; aclocal; automake --add-missing --ignore-deps; autoconf; ./configure;
+	cd $(MLE_HOME)/Loaders/build/loaders_rehearsal_release; make;
 
-libmlloaders_rehearsal_stage: $(MLE_HOME)/Loaders/build/rehearsal/Makefile
+libmlloaders_rehearsal_clean_release: check_env
+	@echo ""
+	@echo "***** Running Makefile target libmlloaders_rehearsal_clean_release *****"
+	@echo ""
+	if test -f $(MLE_HOME)/Loaders/build/loaders_rehearsal_release/Makefile; then cd $(MLE_HOME)/Loaders/build/loaders_rehearsal_release; make clean; fi
 
-libmlloaders_rehearsal: check_env libmlloaders_rehearsal_stage libmleatk_install
+libmlloaders_rehearsal_clobber_release: check_env
 	@echo ""
-	@echo "***** Running Makefile target libmlloaders_rehearsal *****"
+	@echo "***** Running Makefile target libmlloaders_rehearsal_clobber_release *****"
 	@echo ""
-	cd $(MLE_HOME)/Loaders/build/rehearsal; MLE_ROOT=$(MLE_ROOT) make;
+	cd $(MLE_HOME)/Loaders/build; rm -rf loaders_rehearsal_release;
 
-libmlloaders_rehearsal_clean: check_env libmlloaders_rehearsal_stage
+libmlloaders_rehearsal_install_release: libmlloaders_rehearsal_release
 	@echo ""
-	@echo "***** Running Makefile target libmlloaders_rehearsal_clean *****"
+	@echo "***** Running Makefile target libmlloaders_rehearsal_install_release *****"
 	@echo ""
-	cd $(MLE_HOME)/Loaders/build/rehearsal; make clean;
+	cd $(MLE_HOME)/Loaders/build/loaders_rehearsal_release; make install;
 
-libmlloaders_rehearsal_clobber: check_env libmlloaders_rehearsal_stage
+libmlloaders_rehearsal_uninstall_release: check_env
 	@echo ""
-	@echo "***** Running Makefile target libmlloaders_rehearsal_clobber *****"
+	@echo "***** Running Makefile target libmlloaders_rehearsal_uninstall_release *****"
 	@echo ""
-	cd $(MLE_HOME)/Loaders/build/rehearsal; make maintainer-clean;
+	if test -f $(MLE_HOME)/Loaders/build/loaders_rehearsal_release/install_manifest.txt; then cd $(MLE_HOME)/Loaders/build/loaders_rehearsal_release; make uninstall; fi
 
-libmlloaders_rehearsal_install: libmlloaders_rehearsal
+$(MLE_HOME)/Loaders/build/loaders_rehearsal_debug/Makefile:
 	@echo ""
-	@echo "***** Running Makefile target libmlloaders_rehearsal_install *****"
+	@echo "***** Running Makefile target libmlloaders_rehearsal cmake - Debug *****"
 	@echo ""
-	cd $(MLE_HOME)/Loaders/build/rehearsal; MLE_ROOT=$(MLE_ROOT) make install;
+	cd $(MLE_HOME)/Loaders/build; cmake -Hrehearsal -Bloaders_rehearsal_debug -G "Unix Makefiles" -DCMAKE_BUILD_TYPE=Debug -DCMAKE_INSTALL_PREFIX=$(MLE_ROOT) -DCMAKE_PREFIX_PATH="$(MLE_ROOT)" -DWITH_LOG4CXX=ON;
 
-libmlloaders_rehearsal_uninstall: check_env libmlloaders_rehearsal_stage
-	@echo ""
-	@echo "***** Running Makefile target libmlloaders_rehearsal_uninstall *****"
-	@echo ""
-	cd $(MLE_HOME)/Loaders/build/rehearsal; MLE_ROOT=$(MLE_ROOT) make uninstall;
+libmlloaders_rehearsal_stage_debug: check_env $(MLE_HOME)/Loaders/build/loaders_rehearsal_debug/Makefile
 
-libmlloaders_runtime_stage: $(MLE_HOME)/Loaders/build/runtime/Makefile
+libmlloaders_rehearsal_debug: check_env libmleatk_install_debug libmlloaders_rehearsal_stage_debug
+	@echo ""
+	@echo "***** Running Makefile target libmlloaders_rehearsal_debug *****"
+	@echo ""
+	cd $(MLE_HOME)/Loaders/build/loaders_rehearsal_debug; make;
 
-libmlloaders_runtime: check_env libmlloaders_runtime_stage libplayprint_install
+libmlloaders_rehearsal_clean_debug: check_env
 	@echo ""
-	@echo "***** Running Makefile target libmlloaders_runtime *****"
+	@echo "***** Running Makefile target libmlloaders_rehearsal_clean_debug *****"
 	@echo ""
-	cd $(MLE_HOME)/Loaders/build/runtime; MLE_ROOT=$(MLE_ROOT) make;
+	if test -f $(MLE_HOME)/Loaders/build/loaders_rehearsal_debug/Makefile; then cd $(MLE_HOME)/Loaders/build/loaders_rehearsal_debug; make clean; fi
 
-libmlloaders_runtime_clean: check_env libmlloaders_runtime_stage libplayprint_clean
+libmlloaders_rehearsal_clobber_debug: check_env
 	@echo ""
-	@echo "***** Running Makefile target libmlloaders_runtime_clean *****"
+	@echo "***** Running Makefile target libmlloaders_rehearsal_clobber_debug *****"
 	@echo ""
-	cd $(MLE_HOME)/Loaders/build/runtime; make clean;
+	cd $(MLE_HOME)/Loaders/build; rm -rf loaders_rehearsal_debug;
 
-libmlloaders_runtime_clobber: check_env libmlloaders_runtime_stage libplayprint_clobber
+libmlloaders_rehearsal_install_debug: libmlloaders_rehearsal_debug
 	@echo ""
-	@echo "***** Running Makefile target libmlloaders_runtime_clobber *****"
+	@echo "***** Running Makefile target libmlloaders_rehearsal_install_debug *****"
 	@echo ""
-	cd $(MLE_HOME)/Loaders/build/runtime; make maintainer-clean;
+	cd $(MLE_HOME)/Loaders/build/loaders_rehearsal_debug; make install;
 
-libmlloaders_runtime_install: libmlloaders_runtime libplayprint_install
+libmlloaders_rehearsal_uninstall_debug: check_env
 	@echo ""
-	@echo "***** Running Makefile target libmlloaders_runtime_install *****"
+	@echo "***** Running Makefile target libmlloaders_rehearsal_uninstall_debug *****"
 	@echo ""
-	cd $(MLE_HOME)/Loaders/build/runtime; MLE_ROOT=$(MLE_ROOT) make install;
+	if test -f $(MLE_HOME)/Loaders/build/loaders_rehearsal_debug/install_manifest.txt; then cd $(MLE_HOME)/Loaders/build/loaders_rehearsal_debug; make uninstall; fi
 
-libmlloaders_runtime_uninstall: check_env libmlloaders_runtime_stage libplayprint_uninstall
-	@echo ""
-	@echo "***** Running Makefile target libmlloaders_runtime_uninstall *****"
-	@echo ""
-	cd $(MLE_HOME)/Loaders/build/runtime; MLE_ROOT=$(MLE_ROOT) make uninstall;
+libmlloaders_rehearsal_stage: libmlloaders_rehearsal_stage_release libmlloaders_rehearsal_stage_debug
+libmlloaders_rehearsal: libmlloaders_rehearsal_release libmlloaders_rehearsal_debug
+libmlloaders_rehearsal_clean: libmlloaders_rehearsal_clean_release libmlloaders_rehearsal_clean_debug
+libmlloaders_rehearsal_clobber: libmlloaders_rehearsal_clobber_release libmlloaders_rehearsal_clobber_debug
+libmlloaders_rehearsal_install: libmlloaders_rehearsal_install_debug libmlloaders_rehearsal_install_release
+libmlloaders_rehearsal_uninstall: libmlloaders_rehearsal_uninstall_release libmlloaders_rehearsal_uninstall_debug
 
-libmlloaders_inventor_stage: $(MLE_HOME)/Loaders/build/inventor/Makefile
+$(MLE_HOME)/Loaders/build/loaders_runtime_release/Makefile:
+	@echo ""
+	@echo "***** Running Makefile target libmlloaders_runtime cmake - Release *****"
+	@echo ""
+	cd $(MLE_HOME)/Loaders/build; cmake -Hruntime -Bloaders_runtime_release -G "Unix Makefiles" -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=$(MLE_ROOT) -DCMAKE_PREFIX_PATH="$(MLE_ROOT)";
 
-libmlloaders_inventor: check_env libmlloaders_inventor_stage
-	@echo ""
-	@echo "***** Running Makefile target libmlloaders_inventor *****"
-	@echo ""
-	cd $(MLE_HOME)/Loaders/build/inventor; MLE_ROOT=$(MLE_ROOT) make;
+libmlloaders_runtime_stage_release: check_env $(MLE_HOME)/Loaders/build/loaders_runtime_release/Makefile
 
-libmlloaders_inventor_clean: check_env libmlloaders_inventor_stage
+libmlloaders_runtime_release: check_env libplayprint_install_release libmlloaders_runtime_stage_release
 	@echo ""
-	@echo "***** Running Makefile target libmlloaders_inventor_clean *****"
+	@echo "***** Running Makefile target libmlloaders_runtime_release *****"
 	@echo ""
-	cd $(MLE_HOME)/Loaders/build/inventor; make clean;
+	cd $(MLE_HOME)/Loaders/build/loaders_runtime_release; make;
 
-libmlloaders_inventor_clobber: check_env libmlloaders_inventor_stage
+libmlloaders_runtime_clean_release: check_env
 	@echo ""
-	@echo "***** Running Makefile target libmlloaders_inventor_clobber *****"
+	@echo "***** Running Makefile target libmlloaders_runtime_clean_release *****"
 	@echo ""
-	cd $(MLE_HOME)/Loaders/build/inventor; make maintainer-clean;
+	if test -f $(MLE_HOME)/Loaders/build/loaders_runtime_release/Makefile; then cd $(MLE_HOME)/Loaders/build/loaders_runtime_release; make clean; fi
 
-libmlloaders_inventor_install: libmlloaders_inventor
+libmlloaders_runtime_clobber_release: check_env
 	@echo ""
-	@echo "***** Running Makefile target libmlloaders_inventor_install *****"
+	@echo "***** Running Makefile target libmlloaders_runtime_clobber_release *****"
 	@echo ""
-	cd $(MLE_HOME)/Loaders/build/inventor; MLE_ROOT=$(MLE_ROOT) make install;
+	cd $(MLE_HOME)/Loaders/build; rm -rf loaders_runtime_release;
 
-libmlloaders_inventor_uninstall: check_env libmlloaders_inventor_stage
+libmlloaders_runtime_install_release: libmlloaders_runtime_release
 	@echo ""
-	@echo "***** Running Makefile target libmlloaders_inventor_uninstall *****"
+	@echo "***** Running Makefile target libmlloaders_runtime_install_release *****"
 	@echo ""
-	cd $(MLE_HOME)/Loaders/build/inventor; MLE_ROOT=$(MLE_ROOT) make uninstall;
+	cd $(MLE_HOME)/Loaders/build/loaders_runtime_release; make install;
 
+libmlloaders_runtime_uninstall_release: check_env
+	@echo ""
+	@echo "***** Running Makefile target libmlloaders_runtime_uninstall_release *****"
+	@echo ""
+	if test -f $(MLE_HOME)/Loaders/build/loaders_runtime_release/install_manifest.txt; then cd $(MLE_HOME)/Loaders/build/loaders_runtime_release; make uninstall; fi
+
+$(MLE_HOME)/Loaders/build/loaders_runtime_debug/Makefile:
+	@echo ""
+	@echo "***** Running Makefile target libmlloaders_runtime cmake - Debug *****"
+	@echo ""
+	cd $(MLE_HOME)/Loaders/build; cmake -Hruntime -Bloaders_runtime_debug -G "Unix Makefiles" -DCMAKE_BUILD_TYPE=Debug -DCMAKE_INSTALL_PREFIX=$(MLE_ROOT) -DCMAKE_PREFIX_PATH="$(MLE_ROOT)";
+
+libmlloaders_runtime_stage_debug: check_env $(MLE_HOME)/Loaders/build/loaders_runtime_debug/Makefile
+
+libmlloaders_runtime_debug: check_env libplayprint_install_debug libmlloaders_runtime_stage_debug
+	@echo ""
+	@echo "***** Running Makefile target libmlloaders_runtime_debug *****"
+	@echo ""
+	cd $(MLE_HOME)/Loaders/build/loaders_runtime_debug; make;
+
+libmlloaders_runtime_clean_debug: check_env
+	@echo ""
+	@echo "***** Running Makefile target libmlloaders_runtime_clean_debug *****"
+	@echo ""
+	if test -f $(MLE_HOME)/Loaders/build/loaders_runtime_debug/Makefile; then cd $(MLE_HOME)/Loaders/build/loaders_runtime_debug; make clean; fi
+
+libmlloaders_runtime_clobber_debug: check_env
+	@echo ""
+	@echo "***** Running Makefile target libmlloaders_runtime_clobber_debug *****"
+	@echo ""
+	cd $(MLE_HOME)/Loaders/build; rm -rf loaders_runtime_debug;
+
+libmlloaders_runtime_install_debug: libmlloaders_runtime_debug
+	@echo ""
+	@echo "***** Running Makefile target libmlloaders_runtime_install_debug *****"
+	@echo ""
+	cd $(MLE_HOME)/Loaders/build/loaders_runtime_debug; make install;
+
+libmlloaders_runtime_uninstall_debug: check_env
+	@echo ""
+	@echo "***** Running Makefile target libmlloaders_runtime_uninstall_debug *****"
+	@echo ""
+	if test -f $(MLE_HOME)/Loaders/build/loaders_runtime_debug/install_manifest.txt; then cd $(MLE_HOME)/Loaders/build/loaders_runtime_debug; make uninstall; fi
+
+libmlloaders_runtime_stage: libmlloaders_runtime_stage_release libmlloaders_runtime_stage_debug
+libmlloaders_runtime: libmlloaders_runtime_release libmlloaders_runtime_debug
+libmlloaders_runtime_clean: libmlloaders_runtime_clean_release libmlloaders_runtime_clean_debug
+libmlloaders_runtime_clobber: libmlloaders_runtime_clobber_release libmlloaders_runtime_clobber_debug
+libmlloaders_runtime_install: libmlloaders_runtime_install_debug libmlloaders_runtime_install_release
+libmlloaders_runtime_uninstall: libmlloaders_runtime_uninstall_release libmlloaders_runtime_uninstall_debug
+
+$(MLE_HOME)/Loaders/build/loaders_inventor_release/Makefile:
+	@echo ""
+	@echo "***** Running Makefile target libmlloaders_inventor cmake - Release *****"
+	@echo ""
+	cd $(MLE_HOME)/Loaders/build; cmake -Hinventor -Bloaders_inventor_release -G "Unix Makefiles" -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=$(MLE_ROOT) -DCMAKE_PREFIX_PATH="$(MLE_ROOT)";
+
+libmlloaders_inventor_stage_release: check_env $(MLE_HOME)/Loaders/build/loaders_inventor_release/Makefile
+
+libmlloaders_inventor_release: check_env libmlloaders_inventor_stage_release
+	@echo ""
+	@echo "***** Running Makefile target libmlloaders_inventor_release *****"
+	@echo ""
+	cd $(MLE_HOME)/Loaders/build/loaders_inventor_release; make;
+
+libmlloaders_inventor_clean_release: check_env
+	@echo ""
+	@echo "***** Running Makefile target libmlloaders_inventor_clean_release *****"
+	@echo ""
+	if test -f $(MLE_HOME)/Loaders/build/loaders_inventor_release/Makefile; then cd $(MLE_HOME)/Loaders/build/loaders_inventor_release; make clean; fi
+
+libmlloaders_inventor_clobber_release: check_env
+	@echo ""
+	@echo "***** Running Makefile target libmlloaders_inventor_clobber_release *****"
+	@echo ""
+	cd $(MLE_HOME)/Loaders/build; rm -rf loaders_inventor_release;
+
+libmlloaders_inventor_install_release: libmlloaders_inventor_release
+	@echo ""
+	@echo "***** Running Makefile target libmlloaders_inventor_install_release *****"
+	@echo ""
+	cd $(MLE_HOME)/Loaders/build/loaders_inventor_release; make install;
+
+libmlloaders_inventor_uninstall_release: check_env
+	@echo ""
+	@echo "***** Running Makefile target libmlloaders_inventor_uninstall_release *****"
+	@echo ""
+	if test -f $(MLE_HOME)/Loaders/build/loaders_inventor_release/install_manifest.txt; then cd $(MLE_HOME)/Loaders/build/loaders_inventor_release; make uninstall; fi
+
+$(MLE_HOME)/Loaders/build/loaders_inventor_debug/Makefile:
+	@echo ""
+	@echo "***** Running Makefile target libmlloaders_inventor cmake - Debug *****"
+	@echo ""
+	cd $(MLE_HOME)/Loaders/build; cmake -Hinventor -Bloaders_inventor_debug -G "Unix Makefiles" -DCMAKE_BUILD_TYPE=Debug -DCMAKE_INSTALL_PREFIX=$(MLE_ROOT) -DCMAKE_PREFIX_PATH="$(MLE_ROOT)";
+
+libmlloaders_inventor_stage_debug: check_env $(MLE_HOME)/Loaders/build/loaders_inventor_debug/Makefile
+
+libmlloaders_inventor_debug: check_env libmlloaders_inventor_stage_debug
+	@echo ""
+	@echo "***** Running Makefile target libmlloaders_inventor_debug *****"
+	@echo ""
+	cd $(MLE_HOME)/Loaders/build/loaders_inventor_debug; make;
+
+libmlloaders_inventor_clean_debug: check_env
+	@echo ""
+	@echo "***** Running Makefile target libmlloaders_inventor_clean_debug *****"
+	@echo ""
+	if test -f $(MLE_HOME)/Loaders/build/loaders_inventor_debug/Makefile; then cd $(MLE_HOME)/Loaders/build/loaders_inventor_debug; make clean; fi
+
+libmlloaders_inventor_clobber_debug: check_env
+	@echo ""
+	@echo "***** Running Makefile target libmlloaders_inventor_clobber_debug *****"
+	@echo ""
+	cd $(MLE_HOME)/Loaders/build; rm -rf loaders_inventor_debug;
+
+libmlloaders_inventor_install_debug: libmlloaders_inventor_debug
+	@echo ""
+	@echo "***** Running Makefile target libmlloaders_inventor_install_debug *****"
+	@echo ""
+	cd $(MLE_HOME)/Loaders/build/loaders_inventor_debug; make install;
+
+libmlloaders_inventor_uninstall_debug: check_env
+	@echo ""
+	@echo "***** Running Makefile target libmlloaders_inventor_uninstall_debug *****"
+	@echo ""
+	if test -f $(MLE_HOME)/Loaders/build/loaders_inventor_debug/install_manifest.txt; then cd $(MLE_HOME)/Loaders/build/loaders_inventor_debug; make uninstall; fi
+
+libmlloaders_inventor_stage: libmlloaders_inventor_stage_release libmlloaders_inventor_stage_debug
+libmlloaders_inventor: libmlloaders_inventor_release libmlloaders_inventor_debug
+libmlloaders_inventor_clean: libmlloaders_inventor_clean_release libmlloaders_inventor_clean_debug
+libmlloaders_inventor_clobber: libmlloaders_inventor_clobber_release libmlloaders_inventor_clobber_debug
+libmlloaders_inventor_install: libmlloaders_inventor_install_debug libmlloaders_inventor_install_release
+libmlloaders_inventor_uninstall: libmlloaders_inventor_uninstall_release libmlloaders_inventor_uninstall_debug
+
+libmlloaders_stage: libmlloaders_rehearsal_stage libmlloaders_inventor_stage libmlloaders_runtime_stage
 libmlloaders: libmlloaders_rehearsal_clean libmlloaders_rehearsal libmlloaders_inventor_clean libmlloaders_inventor libmlloaders_runtime_clean libmlloaders_runtime
-
 libmlloaders_clean: libmlloaders_rehearsal_clean libmlloaders_inventor_clean libmlloaders_runtime_clean
-
 libmlloaders_clobber: libmlloaders_rehearsal_clobber libmlloaders_inventor_clobber libmlloaders_runtime_clobber
-
 libmlloaders_install: libmlloaders_rehearsal_clean libmlloaders_rehearsal_install libmlloaders_inventor_clean libmlloaders_inventor_install libmlloaders_runtime_clean libmlloaders_runtime_install
-
 libmlloaders_uninstall: libmlloaders_rehearsal_uninstall libmlloaders_inventor_uninstall libmlloaders_runtime_uninstall
 
-# Targets for Magic Lantern DWP reader library.
-
-$(MLE_HOME)/Studio/DwpReader/linux/DwpReader/Makefile:
-	@echo ""
-	@echo "***** Running Makefile target DwpReader configure *****"
-	@echo ""
-	cd $(MLE_HOME)/Studio/DwpReader/linux/DwpReader; libtoolize; aclocal; automake --add-missing --ignore-deps; autoconf; ./configure;
-
-libDwpReader_stage: $(MLE_HOME)/Studio/DwpReader/linux/DwpReader/Makefile
-
-libDwpReader: check_env libDwpReader_stage
-	@echo ""
-	@echo "***** Running Makefile target libDwpReader *****"
-	@echo ""
-	cd $(MLE_HOME)/Studio/DwpReader/linux/DwpReader; make;
-
-libDwpReader_clean: check_env libDwpReader_stage
-	@echo ""
-	@echo "***** Running Makefile target libDwpReader_clean *****"
-	@echo ""
-	cd $(MLE_HOME)/Studio/DwpReader/linux/DwpReader; make clean;
-
-libDwpReader_clobber: check_env libDwpReader_stage
-	@echo ""
-	@echo "***** Running Makefile target libDwpReader_clobber *****"
-	@echo ""
-	cd $(MLE_HOME)/Studio/DwpReader/linux/DwpReader; make maintainer-clean;
-
-libDwpReader_install: check_env libDwpReader_stage
-	@echo ""
-	@echo "***** Running Makefile target libDwpReader_install *****"
-	@echo ""
-	cd $(MLE_HOME)/Studio/DwpReader/linux/DwpReader; MLE_ROOT=$(MLE_ROOT) make install;
-	cd $(MLE_HOME)/Studio/DwpReader/linux/DwpReader/libDwpReader; MLE_HOME=$(MLE_HOME) make install_plugin;
-
-libDwpReader_uninstall: check_env libDwpReader_stage
-	@echo ""
-	@echo "***** Running Makefile target libDwpReader_uninstall *****"
-	@echo ""
-	cd $(MLE_HOME)/Studio/DwpReader/linux/DwpReader; MLE_ROOT=$(MLE_ROOT) make uninstall;
-	cd $(MLE_HOME)/Studio/DwpReader/linux/DwpReader/libDwpReader; MLE_HOME=$(MLE_HOME) make uninstall_plugin;
-
 # Magic Lantern Studio
-studio: sdk_rehearsal sdk_runtime libmleatk libDwpReader players
+studio: sdk_rehearsal sdk_runtime libmleatk players
 
-studio_clean: sdk_rehearsal_clean sdk_runtime_clean libmleatk_clean libDwpReader_clean players_clean
+studio_clean: sdk_rehearsal_clean sdk_runtime_clean libmleatk_clean players_clean
 
-studio_clobber: sdk_rehearsal_clobber sdk_runtime_clobber libmleatk_clobber libDwpReader_clobber players_clobber
+studio_clobber: sdk_rehearsal_clobber sdk_runtime_clobber libmleatk_clobber players_clobber
 
-studio_install: sdk_rehearsal_install sdk_runtime_install libmleatk_install libDwpReader_install players_install
+studio_install: sdk_rehearsal_install sdk_runtime_install libmleatk_install players_install
 
-studio_uninstall: sdk_rehearsal_uninstall sdk_runtime_uninstall libmleatk_uninstall libDwpReader_uninstall players_uninstall
+studio_uninstall: sdk_rehearsal_uninstall sdk_runtime_uninstall libmleatk_uninstall players_uninstall
 
 # Rehearsal components
 rehearsal: libmlert_rehearsal props roles_rehearsal mediarefs_rehearsal sets_rehearsal stages_rehearsal actors_rehearsal
@@ -2008,15 +3643,15 @@ runtime_uninstall: libmlert_runtime_uninstall props_uninstall roles_runtime_unin
 
 # Inventor DWP Runtime components
 
-inventor: libmlert_inventor props roles_inventor mediarefs_inventor sets_inventor stages_inventor actors_inventor
+inventor: libmlert_inventor props roles_inventor mediarefs_inventor sets_inventor stages_inventor actors_inventor libmlloaders_inventor
 
-inventor_clean: libmlert_inventor_clean props_clean roles_inventor_clean mediarefs_inventor_clean sets_inventor_clean stages_inventor_clean actors_inventor_clean
+inventor_clean: libmlert_inventor_clean props_clean roles_inventor_clean mediarefs_inventor_clean sets_inventor_clean stages_inventor_clean actors_inventor_clean libmlloaders_inventor_clean
 
-inventor_clobber: libmlert_inventor_clobber props_clobber roles_inventor_clobber mediarefs_inventor_clobber sets_inventor_clobber stages_inventor_clobber actors_inventor_clobber
+inventor_clobber: libmlert_inventor_clobber props_clobber roles_inventor_clobber mediarefs_inventor_clobber sets_inventor_clobber stages_inventor_clobber actors_inventor_clobber libmlloaders_inventor_clobber
 
-inventor_install: libmlert_inventor_install props_install roles_inventor_install mediarefs_inventor_install sets_inventor_install stages_inventor_install actors_inventor_install
+inventor_install: libmlert_inventor_install props_install roles_inventor_install mediarefs_inventor_install sets_inventor_install stages_inventor_install actors_inventor_install libmlloaders_inventor_install
 
-inventor_uninstall: libmlert_inventor_uninstall props_uninstall roles_inventor_uninstall mediarefs_inventor_uninstall sets_inventor_uninstall stages_inventor_uninstall actors_inventor_uninstall
+inventor_uninstall: libmlert_inventor_uninstall props_uninstall roles_inventor_uninstall mediarefs_inventor_uninstall sets_inventor_uninstall stages_inventor_uninstall actors_inventor_uninstall libmlloaders_inventor_uninstall
 
 .PHONY: check_MLE_HOME check_MLE_ROOT check_MLE_WORKPRINTS
 
