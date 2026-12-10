@@ -300,6 +300,92 @@ helloCube_clobber: helloCube_clobber_release helloCube_clobber_debug
 helloCube_install: helloCube_install_debug helloCube_install_release
 helloCube_uninstall: helloCube_uninstall_release helloCube_uninstall_debug
 
+# The HelloCube program, which plays the HelloCube title. It is linked with
+# the cube stage, set and role that helloCube installs.
+
+$(MLE_HOME)/Titles/helloCube/rehearsal/build/linux/HelloCube_release/Makefile:
+	@echo ""
+	@echo "***** Running Makefile target helloCubeProgram cmake - Release *****"
+	@echo ""
+	cd $(MLE_HOME)/Titles/helloCube/rehearsal/build/linux; cmake -HHelloCube -BHelloCube_release -G "Unix Makefiles" -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=$(MLE_ROOT) -DCMAKE_PREFIX_PATH="$(MLE_ROOT)";
+
+helloCubeProgram_stage_release: check_env $(MLE_HOME)/Titles/helloCube/rehearsal/build/linux/HelloCube_release/Makefile
+
+helloCubeProgram_release: check_env helloCube_install_release helloCubeProgram_stage_release
+	@echo ""
+	@echo "***** Running Makefile target helloCubeProgram_release *****"
+	@echo ""
+	cd $(MLE_HOME)/Titles/helloCube/rehearsal/build/linux/HelloCube_release; make;
+
+helloCubeProgram_clean_release: check_env
+	@echo ""
+	@echo "***** Running Makefile target helloCubeProgram_clean_release *****"
+	@echo ""
+	if test -f $(MLE_HOME)/Titles/helloCube/rehearsal/build/linux/HelloCube_release/Makefile; then cd $(MLE_HOME)/Titles/helloCube/rehearsal/build/linux/HelloCube_release; make clean; fi
+
+helloCubeProgram_clobber_release: check_env
+	@echo ""
+	@echo "***** Running Makefile target helloCubeProgram_clobber_release *****"
+	@echo ""
+	cd $(MLE_HOME)/Titles/helloCube/rehearsal/build/linux; rm -rf HelloCube_release;
+
+helloCubeProgram_install_release: helloCubeProgram_release
+	@echo ""
+	@echo "***** Running Makefile target helloCubeProgram_install_release *****"
+	@echo ""
+	cd $(MLE_HOME)/Titles/helloCube/rehearsal/build/linux/HelloCube_release; make install;
+
+helloCubeProgram_uninstall_release: check_env
+	@echo ""
+	@echo "***** Running Makefile target helloCubeProgram_uninstall_release *****"
+	@echo ""
+	if test -f $(MLE_HOME)/Titles/helloCube/rehearsal/build/linux/HelloCube_release/install_manifest.txt; then cd $(MLE_HOME)/Titles/helloCube/rehearsal/build/linux/HelloCube_release; xargs rm -vf < install_manifest.txt; fi
+
+$(MLE_HOME)/Titles/helloCube/rehearsal/build/linux/HelloCube_debug/Makefile:
+	@echo ""
+	@echo "***** Running Makefile target helloCubeProgram cmake - Debug *****"
+	@echo ""
+	cd $(MLE_HOME)/Titles/helloCube/rehearsal/build/linux; cmake -HHelloCube -BHelloCube_debug -G "Unix Makefiles" -DCMAKE_BUILD_TYPE=Debug -DCMAKE_INSTALL_PREFIX=$(MLE_ROOT) -DCMAKE_PREFIX_PATH="$(MLE_ROOT)";
+
+helloCubeProgram_stage_debug: check_env $(MLE_HOME)/Titles/helloCube/rehearsal/build/linux/HelloCube_debug/Makefile
+
+helloCubeProgram_debug: check_env helloCube_install_debug helloCubeProgram_stage_debug
+	@echo ""
+	@echo "***** Running Makefile target helloCubeProgram_debug *****"
+	@echo ""
+	cd $(MLE_HOME)/Titles/helloCube/rehearsal/build/linux/HelloCube_debug; make;
+
+helloCubeProgram_clean_debug: check_env
+	@echo ""
+	@echo "***** Running Makefile target helloCubeProgram_clean_debug *****"
+	@echo ""
+	if test -f $(MLE_HOME)/Titles/helloCube/rehearsal/build/linux/HelloCube_debug/Makefile; then cd $(MLE_HOME)/Titles/helloCube/rehearsal/build/linux/HelloCube_debug; make clean; fi
+
+helloCubeProgram_clobber_debug: check_env
+	@echo ""
+	@echo "***** Running Makefile target helloCubeProgram_clobber_debug *****"
+	@echo ""
+	cd $(MLE_HOME)/Titles/helloCube/rehearsal/build/linux; rm -rf HelloCube_debug;
+
+helloCubeProgram_install_debug: helloCubeProgram_debug
+	@echo ""
+	@echo "***** Running Makefile target helloCubeProgram_install_debug *****"
+	@echo ""
+	cd $(MLE_HOME)/Titles/helloCube/rehearsal/build/linux/HelloCube_debug; make install;
+
+helloCubeProgram_uninstall_debug: check_env
+	@echo ""
+	@echo "***** Running Makefile target helloCubeProgram_uninstall_debug *****"
+	@echo ""
+	if test -f $(MLE_HOME)/Titles/helloCube/rehearsal/build/linux/HelloCube_debug/install_manifest.txt; then cd $(MLE_HOME)/Titles/helloCube/rehearsal/build/linux/HelloCube_debug; xargs rm -vf < install_manifest.txt; fi
+
+helloCubeProgram_stage: helloCubeProgram_stage_release helloCubeProgram_stage_debug
+helloCubeProgram: helloCubeProgram_release helloCubeProgram_debug
+helloCubeProgram_clean: helloCubeProgram_clean_release helloCubeProgram_clean_debug
+helloCubeProgram_clobber: helloCubeProgram_clobber_release helloCubeProgram_clobber_debug
+helloCubeProgram_install: helloCubeProgram_install_debug helloCubeProgram_install_release
+helloCubeProgram_uninstall: helloCubeProgram_uninstall_release helloCubeProgram_uninstall_debug
+
 # The mtea title which displays a moving teapot.
 
 $(MLE_HOME)/Titles/mtea/build/mtea_release/Makefile:
@@ -558,13 +644,13 @@ null_uninstall: null_uninstall_release null_uninstall_debug
 
 # Magic Lantern Titles
 
-titles: helloCube mtea mteaRuntime helloWorld helloWorldProgram null
+titles: helloCube helloCubeProgram mtea mteaRuntime helloWorld helloWorldProgram null
 
-titles_clean: helloCube_clean mtea_clean mteaRuntime_clean helloWorld_clean helloWorldProgram_clean null_clean
+titles_clean: helloCube_clean helloCubeProgram_clean mtea_clean mteaRuntime_clean helloWorld_clean helloWorldProgram_clean null_clean
 
-titles_install: helloCube_install mtea_install mteaRuntime_install helloWorld_install helloWorldProgram_install null_install
+titles_install: helloCube_install helloCubeProgram_install mtea_install mteaRuntime_install helloWorld_install helloWorldProgram_install null_install
 
-titles_uninstall: helloCube_uninstall mtea_uninstall mteaRuntime_uninstall helloWorld_uninstall helloWorldProgram_uninstall null_uninstall
+titles_uninstall: helloCube_uninstall helloCubeProgram_uninstall mtea_uninstall mteaRuntime_uninstall helloWorld_uninstall helloWorldProgram_uninstall null_uninstall
 
 .PHONY: check_MLE_HOME check_MLE_ROOT check_MLE_WORKPRINTS
 
