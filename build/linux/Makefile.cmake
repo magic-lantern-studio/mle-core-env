@@ -1497,17 +1497,102 @@ dumpdpp_clobber: dumpdpp_clobber_release dumpdpp_clobber_debug
 dumpdpp_install: dumpdpp_install_debug dumpdpp_install_release
 dumpdpp_uninstall: dumpdpp_uninstall_release dumpdpp_uninstall_debug
 
+# Build rules for genant mastering tool.
+
+$(MLE_HOME)/DigitalPlayprint/master/linux/genant_release/Makefile:
+	@echo ""
+	@echo "***** Running Makefile target genant cmake - Release *****"
+	@echo ""
+	cd $(MLE_HOME)/DigitalPlayprint/master/linux; cmake -Hgenant -Bgenant_release -G "Unix Makefiles" -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=$(MLE_ROOT) -DCMAKE_PREFIX_PATH="$(MLE_ROOT)";
+
+genant_stage_release: check_env $(MLE_HOME)/DigitalPlayprint/master/linux/genant_release/Makefile
+
+genant_release: check_env libplayprint_install_release libDPP_install_release libDPPGen_install_release genant_stage_release
+	@echo ""
+	@echo "***** Running Makefile target genant_release *****"
+	@echo ""
+	cd $(MLE_HOME)/DigitalPlayprint/master/linux/genant_release; make;
+
+genant_clean_release: check_env
+	@echo ""
+	@echo "***** Running Makefile target genant_clean_release *****"
+	@echo ""
+	if test -f $(MLE_HOME)/DigitalPlayprint/master/linux/genant_release/Makefile; then cd $(MLE_HOME)/DigitalPlayprint/master/linux/genant_release; make clean; fi
+
+genant_clobber_release: check_env
+	@echo ""
+	@echo "***** Running Makefile target genant_clobber_release *****"
+	@echo ""
+	cd $(MLE_HOME)/DigitalPlayprint/master/linux; rm -rf genant_release;
+
+genant_install_release: genant_release
+	@echo ""
+	@echo "***** Running Makefile target genant_install_release *****"
+	@echo ""
+	cd $(MLE_HOME)/DigitalPlayprint/master/linux/genant_release; make install;
+
+genant_uninstall_release: check_env
+	@echo ""
+	@echo "***** Running Makefile target genant_uninstall_release *****"
+	@echo ""
+	if test -f $(MLE_HOME)/DigitalPlayprint/master/linux/genant_release/install_manifest.txt; then cd $(MLE_HOME)/DigitalPlayprint/master/linux/genant_release; xargs rm -vf < install_manifest.txt; fi
+
+$(MLE_HOME)/DigitalPlayprint/master/linux/genant_debug/Makefile:
+	@echo ""
+	@echo "***** Running Makefile target genant cmake - Debug *****"
+	@echo ""
+	cd $(MLE_HOME)/DigitalPlayprint/master/linux; cmake -Hgenant -Bgenant_debug -G "Unix Makefiles" -DCMAKE_BUILD_TYPE=Debug -DCMAKE_INSTALL_PREFIX=$(MLE_ROOT) -DCMAKE_PREFIX_PATH="$(MLE_ROOT)";
+
+genant_stage_debug: check_env $(MLE_HOME)/DigitalPlayprint/master/linux/genant_debug/Makefile
+
+genant_debug: check_env libplayprint_install_debug libDPP_install_debug libDPPGen_install_debug genant_stage_debug
+	@echo ""
+	@echo "***** Running Makefile target genant_debug *****"
+	@echo ""
+	cd $(MLE_HOME)/DigitalPlayprint/master/linux/genant_debug; make;
+
+genant_clean_debug: check_env
+	@echo ""
+	@echo "***** Running Makefile target genant_clean_debug *****"
+	@echo ""
+	if test -f $(MLE_HOME)/DigitalPlayprint/master/linux/genant_debug/Makefile; then cd $(MLE_HOME)/DigitalPlayprint/master/linux/genant_debug; make clean; fi
+
+genant_clobber_debug: check_env
+	@echo ""
+	@echo "***** Running Makefile target genant_clobber_debug *****"
+	@echo ""
+	cd $(MLE_HOME)/DigitalPlayprint/master/linux; rm -rf genant_debug;
+
+genant_install_debug: genant_debug
+	@echo ""
+	@echo "***** Running Makefile target genant_install_debug *****"
+	@echo ""
+	cd $(MLE_HOME)/DigitalPlayprint/master/linux/genant_debug; make install;
+
+genant_uninstall_debug: check_env
+	@echo ""
+	@echo "***** Running Makefile target genant_uninstall_debug *****"
+	@echo ""
+	if test -f $(MLE_HOME)/DigitalPlayprint/master/linux/genant_debug/install_manifest.txt; then cd $(MLE_HOME)/DigitalPlayprint/master/linux/genant_debug; xargs rm -vf < install_manifest.txt; fi
+
+genant_stage: genant_stage_release genant_stage_debug
+genant: genant_release genant_debug
+genant_clean: genant_clean_release genant_clean_debug
+genant_clobber: genant_clobber_release genant_clobber_debug
+genant_install: genant_install_debug genant_install_release
+genant_uninstall: genant_uninstall_release genant_uninstall_debug
+
 # Build rules for all mastering components.
 
-master: libDPPGen gentables gengroup genscene genmedia genmakefile genppscript gendpp dumpgroup dumpscene dumpmedia dumpdpp
+master: libDPPGen gentables gengroup genscene genmedia genmakefile genppscript gendpp genant dumpgroup dumpscene dumpmedia dumpdpp
 
-master_clean: libDPPGen_clean gentables_clean gengroup_clean genscene_clean genmedia_clean genmakefile_clean genppscript_clean gendpp_clean dumpgroup_clean dumpscene_clean dumpmedia_clean dumpdpp_clean
+master_clean: libDPPGen_clean gentables_clean gengroup_clean genscene_clean genmedia_clean genmakefile_clean genppscript_clean gendpp_clean genant_clean dumpgroup_clean dumpscene_clean dumpmedia_clean dumpdpp_clean
 
-master_clobber: libDPPGen_clobber gentables_clobber gengroup_clobber genscene_clobber genmedia_clobber genmakefile_clobber genppscript_clobber gendpp_clobber dumpgroup_clobber dumpscene_clobber dumpmedia_clobber dumpdpp_clobber
+master_clobber: libDPPGen_clobber gentables_clobber gengroup_clobber genscene_clobber genmedia_clobber genmakefile_clobber genppscript_clobber gendpp_clobber genant_clobber dumpgroup_clobber dumpscene_clobber dumpmedia_clobber dumpdpp_clobber
 
-master_install: libDPPGen_install gentables_install gengroup_install genscene_install genmedia_install genmakefile_install genppscript_install gendpp_install dumpgroup_install dumpscene_install dumpmedia_install dumpdpp_install
+master_install: libDPPGen_install gentables_install gengroup_install genscene_install genmedia_install genmakefile_install genppscript_install gendpp_install genant_install dumpgroup_install dumpscene_install dumpmedia_install dumpdpp_install
 
-master_uninstall: libDPPGen_uninstall gentables_uninstall gengroup_uninstall genscene_uninstall genmedia_uninstall genmakefile_uninstall genppscript_uninstall gendpp_uninstall dumpgroup_uninstall dumpscene_uninstall dumpmedia_uninstall dumpdpp_uninstall
+master_uninstall: libDPPGen_uninstall gentables_uninstall gengroup_uninstall genscene_uninstall genmedia_uninstall genmakefile_uninstall genppscript_uninstall gendpp_uninstall genant_uninstall dumpgroup_uninstall dumpscene_uninstall dumpmedia_uninstall dumpdpp_uninstall
 
 # Targets for Magic Lantern Runtime Engine libraries.
 
@@ -3230,15 +3315,15 @@ players_uninstall: players_uninstall_release players_uninstall_debug
 # Magic Lantern SDK
 #  sdk build does not include Qt target for Linux. See Makefile.qt.
 
-sdk: libmlutil libmlmath libDWP libDPP libplayprint libDPPGen gentables gengroup genscene genmedia genmakefile genppscript gendpp dumpgroup dumpscene dumpmedia dumpdpp libmlert props roles mediarefs sets stages actors libmlloaders libmleatk
+sdk: libmlutil libmlmath libDWP libDPP libplayprint libDPPGen gentables gengroup genscene genmedia genmakefile genppscript gendpp genant dumpgroup dumpscene dumpmedia dumpdpp libmlert props roles mediarefs sets stages actors libmlloaders libmleatk
 
-sdk_clean: libmlutil_clean libmlmath_clean libDWP_clean libDPP_clean libplayprint_clean libDPPGen_clean gentables_clean gengroup_clean genscene_clean genmedia_clean genmakefile_clean genppscript_clean gendpp_clean dumpgroup_clean dumpscene_clean dumpmedia_clean dumpdpp_clean libmlert_clean props_clean roles_clean mediarefs_clean sets_clean stages_clean actors_clean libmlloaders_clean libmleatk_clean
+sdk_clean: libmlutil_clean libmlmath_clean libDWP_clean libDPP_clean libplayprint_clean libDPPGen_clean gentables_clean gengroup_clean genscene_clean genmedia_clean genmakefile_clean genppscript_clean gendpp_clean genant_clean dumpgroup_clean dumpscene_clean dumpmedia_clean dumpdpp_clean libmlert_clean props_clean roles_clean mediarefs_clean sets_clean stages_clean actors_clean libmlloaders_clean libmleatk_clean
 
-sdk_clobber: libmlutil_clobber libmlmath_clobber libDWP_clobber libDPP_clobber libplayprint_clobber libDPPGen_clobber gentables_clobber gengroup_clobber genscene_clobber genmedia_clobber genmakefile_clobber genppscript_clobber gendpp_clobber dumpgroup_clobber dumpscene_clobber dumpmedia_clobber dumpdpp_clobber libmlert_clobber props_clobber roles_clobber mediarefs_clobber sets_clobber stages_clobber actors_clobber libmlloaders_clobber libmleatk_clobber
+sdk_clobber: libmlutil_clobber libmlmath_clobber libDWP_clobber libDPP_clobber libplayprint_clobber libDPPGen_clobber gentables_clobber gengroup_clobber genscene_clobber genmedia_clobber genmakefile_clobber genppscript_clobber gendpp_clobber genant_clobber dumpgroup_clobber dumpscene_clobber dumpmedia_clobber dumpdpp_clobber libmlert_clobber props_clobber roles_clobber mediarefs_clobber sets_clobber stages_clobber actors_clobber libmlloaders_clobber libmleatk_clobber
 
-sdk_install: libmlutil_install libmlmath_install libDWP_install libDPP_install libplayprint_install libDPPGen_install gentables_install gengroup_install genscene_install genmedia_install genmakefile_install genppscript_install gendpp_install dumpgroup_install dumpscene_install dumpmedia_install dumpdpp_install libmlert_install props_install roles_install mediarefs_install sets_install stages_install actors_install libmlloaders_install libmleatk_install
+sdk_install: libmlutil_install libmlmath_install libDWP_install libDPP_install libplayprint_install libDPPGen_install gentables_install gengroup_install genscene_install genmedia_install genmakefile_install genppscript_install gendpp_install genant_install dumpgroup_install dumpscene_install dumpmedia_install dumpdpp_install libmlert_install props_install roles_install mediarefs_install sets_install stages_install actors_install libmlloaders_install libmleatk_install
 
-sdk_uninstall: libmlutil_uninstall libmlmath_uninstall libDWP_uninstall libDPP_uninstall libplayprint_uninstall libDPPGen_uninstall gentables_uninstall gengroup_uninstall genscene_uninstall genmedia_uninstall genmakefile_uninstall genppscript_uninstall gendpp_uninstall dumpgroup_uninstall dumpscene_uninstall dumpmedia_uninstall dumpdpp_uninstall libmlert_uninstall props_uninstall roles_uninstall mediarefs_uninstall sets_uninstall stages_uninstall actors_uninstall libmlloaders_uninstall libmleatk_uninstall
+sdk_uninstall: libmlutil_uninstall libmlmath_uninstall libDWP_uninstall libDPP_uninstall libplayprint_uninstall libDPPGen_uninstall gentables_uninstall gengroup_uninstall genscene_uninstall genmedia_uninstall genmakefile_uninstall genppscript_uninstall gendpp_uninstall genant_uninstall dumpgroup_uninstall dumpscene_uninstall dumpmedia_uninstall dumpdpp_uninstall libmlert_uninstall props_uninstall roles_uninstall mediarefs_uninstall sets_uninstall stages_uninstall actors_uninstall libmlloaders_uninstall libmleatk_uninstall
 
 sdk_rehearsal: libmlutil libmlmath libDWP libDPP libmlert_rehearsal props roles_rehearsal mediarefs_rehearsal sets_rehearsal stages_rehearsal actors_rehearsal libmleatk libmlloaders_rehearsal players
 
@@ -3250,25 +3335,25 @@ sdk_rehearsal_install: libmlutil_install libmlmath_install libDWP_install libDPP
 
 sdk_rehearsal_uninstall: libmlutil_uninstall libmlmath_uninstall libDWP_uninstall libDPP_uninstall libmlert_rehearsal_uninstall props_uninstall roles_rehearsal_uninstall mediarefs_rehearsal_uninstall sets_rehearsal_uninstall stages_rehearsal_uninstall actors_rehearsal_uninstall libmleatk_uninstall libmlloaders_rehearsal_uninstall players_uninstall
 
-sdk_runtime: libmlutil libmlmath libDWP libDPP libplayprint libDPPGen gentables gengroup genscene genmedia genmakefile genppscript gendpp dumpgroup dumpscene dumpmedia dumpdpp libmlert_runtime props roles_runtime mediarefs_runtime sets_runtime stages_runtime actors_runtime libmlloaders_runtime
+sdk_runtime: libmlutil libmlmath libDWP libDPP libplayprint libDPPGen gentables gengroup genscene genmedia genmakefile genppscript gendpp genant dumpgroup dumpscene dumpmedia dumpdpp libmlert_runtime props roles_runtime mediarefs_runtime sets_runtime stages_runtime actors_runtime libmlloaders_runtime
 
-sdk_runtime_clean: libmlutil_clean libmlmath_clean libDWP_clean libDPP_clean libplayprint_clean libDPPGen_clean gentables_clean gengroup_clean genscene_clean genmedia_clean genmakefile_clean genppscript_clean gendpp_clean dumpgroup_clean dumpscene_clean dumpmedia_clean dumpdpp_clean libmlert_runtime_clean props_clean roles_runtime_clean mediarefs_runtime_clean sets_runtime_clean stages_runtime_clean actors_runtime_clean libmlloaders_runtime_clean
+sdk_runtime_clean: libmlutil_clean libmlmath_clean libDWP_clean libDPP_clean libplayprint_clean libDPPGen_clean gentables_clean gengroup_clean genscene_clean genmedia_clean genmakefile_clean genppscript_clean gendpp_clean genant_clean dumpgroup_clean dumpscene_clean dumpmedia_clean dumpdpp_clean libmlert_runtime_clean props_clean roles_runtime_clean mediarefs_runtime_clean sets_runtime_clean stages_runtime_clean actors_runtime_clean libmlloaders_runtime_clean
 
-sdk_runtime_clobber: libmlutil_clobber libmlmath_clobber libDWP_clobber libDPP_clobber libplayprint_clobber libDPPGen_clobber gentables_clobber gengroup_clobber genscene_clobber genmedia_clobber genmakefile_clobber genppscript_clobber gendpp_clobber dumpgroup_clobber dumpscene_clobber dumpmedia_clobber dumpdpp_clobber libmlert_runtime_clobber props_clobber roles_runtime_clobber mediarefs_runtime_clobber sets_runtime_clobber stages_runtime_clobber actors_runtime_clobber libmlloaders_runtime_clobber
+sdk_runtime_clobber: libmlutil_clobber libmlmath_clobber libDWP_clobber libDPP_clobber libplayprint_clobber libDPPGen_clobber gentables_clobber gengroup_clobber genscene_clobber genmedia_clobber genmakefile_clobber genppscript_clobber gendpp_clobber genant_clobber dumpgroup_clobber dumpscene_clobber dumpmedia_clobber dumpdpp_clobber libmlert_runtime_clobber props_clobber roles_runtime_clobber mediarefs_runtime_clobber sets_runtime_clobber stages_runtime_clobber actors_runtime_clobber libmlloaders_runtime_clobber
 
-sdk_runtime_install: libmlutil_install libmlmath_install libDWP_install libDPP_install libplayprint_install libDPPGen_install gentables_install gengroup_install genscene_install genmedia_install genmakefile_install genppscript_install gendpp_install dumpgroup_install dumpscene_install dumpmedia_install dumpdpp_install libmlert_runtime_install props_install roles_runtime_install mediarefs_runtime_install sets_runtime_install stages_runtime_install actors_runtime_install libmlloaders_runtime_install
+sdk_runtime_install: libmlutil_install libmlmath_install libDWP_install libDPP_install libplayprint_install libDPPGen_install gentables_install gengroup_install genscene_install genmedia_install genmakefile_install genppscript_install gendpp_install genant_install dumpgroup_install dumpscene_install dumpmedia_install dumpdpp_install libmlert_runtime_install props_install roles_runtime_install mediarefs_runtime_install sets_runtime_install stages_runtime_install actors_runtime_install libmlloaders_runtime_install
 
-sdk_runtime_uninstall: libmlutil_uninstall libmlmath_uninstall libDWP_uninstall libDPP_uninstall libplayprint_uninstall libDPPGen_uninstall gentables_uninstall gengroup_uninstall genscene_uninstall genmedia_uninstall genmakefile_uninstall genppscript_uninstall gendpp_uninstall dumpgroup_uninstall dumpscene_uninstall dumpmedia_uninstall dumpdpp_uninstall libmlert_runtime_uninstall props_uninstall roles_runtime_uninstall mediarefs_runtime_uninstall sets_runtime_uninstall stages_runtime_uninstall actors_runtime_uninstall libmlloaders_runtime_uninstall
+sdk_runtime_uninstall: libmlutil_uninstall libmlmath_uninstall libDWP_uninstall libDPP_uninstall libplayprint_uninstall libDPPGen_uninstall gentables_uninstall gengroup_uninstall genscene_uninstall genmedia_uninstall genmakefile_uninstall genppscript_uninstall gendpp_uninstall genant_uninstall dumpgroup_uninstall dumpscene_uninstall dumpmedia_uninstall dumpdpp_uninstall libmlert_runtime_uninstall props_uninstall roles_runtime_uninstall mediarefs_runtime_uninstall sets_runtime_uninstall stages_runtime_uninstall actors_runtime_uninstall libmlloaders_runtime_uninstall
 
-sdk_inventor: libmlutil libmlmath libDWP libDPP libplayprint libDPPGen gentables gengroup genscene genmedia genmakefile genppscript gendpp dumpgroup dumpscene dumpmedia dumpdpp libmlert_inventor props roles_inventor mediarefs_inventor sets_inventor stages_inventor actors_inventor libmlloaders_inventor
+sdk_inventor: libmlutil libmlmath libDWP libDPP libplayprint libDPPGen gentables gengroup genscene genmedia genmakefile genppscript gendpp genant dumpgroup dumpscene dumpmedia dumpdpp libmlert_inventor props roles_inventor mediarefs_inventor sets_inventor stages_inventor actors_inventor libmlloaders_inventor
 
-sdk_inventor_clean: libmlutil_clean libmlmath_clean libDWP_clean libDPP_clean libplayprint_clean libDPPGen_clean gentables_clean gengroup_clean genscene_clean genmedia_clean genmakefile_clean genppscript_clean gendpp_clean dumpgroup_clean dumpscene_clean dumpmedia_clean dumpdpp_clean libmlert_inventor_clean props_clean roles_inventor_clean mediarefs_inventor_clean sets_inventor_clean stages_inventor_clean actors_inventor_clean libmlloaders_inventor_clean
+sdk_inventor_clean: libmlutil_clean libmlmath_clean libDWP_clean libDPP_clean libplayprint_clean libDPPGen_clean gentables_clean gengroup_clean genscene_clean genmedia_clean genmakefile_clean genppscript_clean gendpp_clean genant_clean dumpgroup_clean dumpscene_clean dumpmedia_clean dumpdpp_clean libmlert_inventor_clean props_clean roles_inventor_clean mediarefs_inventor_clean sets_inventor_clean stages_inventor_clean actors_inventor_clean libmlloaders_inventor_clean
 
-sdk_inventor_clobber: libmlutil_clobber libmlmath_clobber libDWP_clobber libDPP_clobber libplayprint_clobber libDPPGen_clobber gentables_clobber gengroup_clobber genscene_clobber genmedia_clobber genmakefile_clobber genppscript_clobber gendpp_clobber dumpgroup_clobber dumpscene_clobber dumpmedia_clobber dumpdpp_clobber libmlert_inventor_clobber props_clobber roles_inventor_clobber mediarefs_inventor_clobber sets_inventor_clobber stages_inventor_clobber actors_inventor_clobber libmlloaders_inventor_clobber
+sdk_inventor_clobber: libmlutil_clobber libmlmath_clobber libDWP_clobber libDPP_clobber libplayprint_clobber libDPPGen_clobber gentables_clobber gengroup_clobber genscene_clobber genmedia_clobber genmakefile_clobber genppscript_clobber gendpp_clobber genant_clobber dumpgroup_clobber dumpscene_clobber dumpmedia_clobber dumpdpp_clobber libmlert_inventor_clobber props_clobber roles_inventor_clobber mediarefs_inventor_clobber sets_inventor_clobber stages_inventor_clobber actors_inventor_clobber libmlloaders_inventor_clobber
 
-sdk_inventor_install: libmlutil_install libmlmath_install libDWP_install libDPP_install libplayprint_install libDPPGen_install gentables_install gengroup_install genscene_install genmedia_install genmakefile_install genppscript_install gendpp_install dumpgroup_install dumpscene_install dumpmedia_install dumpdpp_install libmlert_inventor_install props_install roles_inventor_install mediarefs_inventor_install sets_inventor_install stages_inventor_install actors_inventor_install libmlloaders_inventor_install
+sdk_inventor_install: libmlutil_install libmlmath_install libDWP_install libDPP_install libplayprint_install libDPPGen_install gentables_install gengroup_install genscene_install genmedia_install genmakefile_install genppscript_install gendpp_install genant_install dumpgroup_install dumpscene_install dumpmedia_install dumpdpp_install libmlert_inventor_install props_install roles_inventor_install mediarefs_inventor_install sets_inventor_install stages_inventor_install actors_inventor_install libmlloaders_inventor_install
 
-sdk_inventor_uninstall: libmlutil_uninstall libmlmath_uninstall libDWP_uninstall libDPP_uninstall libplayprint_uninstall libDPPGen_uninstall gentables_uninstall gengroup_uninstall genscene_uninstall genmedia_uninstall genmakefile_uninstall genppscript_uninstall gendpp_uninstall dumpgroup_uninstall dumpscene_uninstall dumpmedia_uninstall dumpdpp_uninstall libmlert_inventor_uninstall props_uninstall roles_inventor_uninstall mediarefs_inventor_uninstall sets_inventor_uninstall stages_inventor_uninstall actors_inventor_uninstall libmlloaders_inventor_uninstall
+sdk_inventor_uninstall: libmlutil_uninstall libmlmath_uninstall libDWP_uninstall libDPP_uninstall libplayprint_uninstall libDPPGen_uninstall gentables_uninstall gengroup_uninstall genscene_uninstall genmedia_uninstall genmakefile_uninstall genppscript_uninstall gendpp_uninstall genant_uninstall dumpgroup_uninstall dumpscene_uninstall dumpmedia_uninstall dumpdpp_uninstall libmlert_inventor_uninstall props_uninstall roles_inventor_uninstall mediarefs_inventor_uninstall sets_inventor_uninstall stages_inventor_uninstall actors_inventor_uninstall libmlloaders_inventor_uninstall
 
 # Targets for Magic Lantern Authoring Toolkit (ATK)
 
