@@ -1,0 +1,90 @@
+# Run the Continuous Integration builds of all the Magic Lantern repositories,
+# one repository after another in build order, so that every build uses the
+# artifacts that the one before it has just made. Each Continuous Integration
+# workflow builds both the Release and the Debug configuration. The Ubuntu and
+# the Windows builds of a repository run at the same time, and the run stops at
+# the first repository that fails.
+#
+# This workflow only runs when it is started by hand (Actions > Build All CI >
+# Run workflow); it does not run on a push.
+#
+# The token of a workflow can only act in its own repository, so starting the
+# workflows of the other repositories needs a personal access token, saved as
+# the secret MLE_WORKFLOW_TOKEN of this repository. A fine-grained token that
+# has "Actions: Read and write" (and read access to the metadata) for all of the
+# repositories listed below is enough.
+name: Build All CI
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build-all:
+    name: Continuous Integration of all repositories
+    runs-on: ubuntu-24.04
+    timeout-minutes: 360
+    env:
+      GH_TOKEN: ${{ secrets.MLE_WORKFLOW_TOKEN }}
+      ORG: magic-lantern-studio
+      # In build order: each one is built from the artifacts of the ones before.
+      REPOS: >-
+        mle-core-util mle-core-math mle-core-dwp mle-core-dpp mle-core-mlert
+        mle-parts mle-atk mle-loaders mle-players mle-titles
+      WORKFLOWS: >-
+        continuous-integration-ubuntu-24.04.yml
+        continuous-integration-windows-msvc17.yml
+    steps:
+      - name: Build all repositories
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          if [ -z "$GH_TOKEN" ]; then
+            echo "::error::The secret MLE_WORKFLOW_TOKEN is not set. See the comments at the top of this workflow."
+            exit 1
+          fi
+
+          for repo in $REPOS; do
+            echo "::group::$repo"
+            # A minute of slack for the difference between this clock and GitHub's.
+            since=$(date -u -d '1 minute ago' +%Y-%m-%dT%H:%M:%SZ)
+
+            for workflow in $WORKFLOWS; do
+              gh workflow run "$workflow" --repo "$ORG/$repo"
+            done
+
+            # Find the run that each dispatch started.
+            ids=()
+            for workflow in $WORKFLOWS; do
+              id=""
+              for attempt in $(seq 1 30); do
+                id=$(gh run list --repo "$ORG/$repo" --workflow "$workflow" \
+                       --event workflow_dispatch --created ">=$since" --limit 1 \
+                       --json databaseId --jq '.[0].databaseId // empty')
+                [ -n "$id" ] && break
+                sleep 10
+              done
+              if [ -z "$id" ]; then
+                echo "::error::No run of $workflow in $repo was started."
+                exit 1
+              fi
+              echo "$repo $workflow: https://github.com/$ORG/$repo/actions/runs/$id"
+              ids+=("$id")
+            done
+
+            # Wait for all of them, and then stop if any of them failed.
+            failed=0
+            for id in "${ids[@]}"; do
+              gh run watch "$id" --repo "$ORG/$repo" --interval 30 --exit-status > /dev/null || failed=1
+              conclusion=$(gh run view "$id" --repo "$ORG/$repo" --json conclusion --jq .conclusion)
+              echo "$repo run $id: $conclusion"
+            done
+            echo "::endgroup::"
+            if [ "$failed" -ne 0 ]; then
+              echo "::error::The Continuous Integration of $repo failed, so the repositories after it were not built."
+              exit 1
+            fi
+          done
