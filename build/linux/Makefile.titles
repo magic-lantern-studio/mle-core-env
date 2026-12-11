@@ -34,6 +34,12 @@
 # COPYRIGHT_END
 #
 
+# Install every file, even one that CMake takes as up to date. The Debug and
+# Release builds of an executable without a postfix install to the same path;
+# when both were linked in the same second (as in a parallel make), CMake would
+# keep the Debug one installed first and skip the Release one.
+export CMAKE_INSTALL_ALWAYS = 1
+
 # Uber targets.
 all: titles
 
