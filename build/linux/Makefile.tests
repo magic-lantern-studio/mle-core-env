@@ -4,7 +4,7 @@
 #
 # The MIT License (MIT)
 #
-# Copyright (c) 2022-2024 Wizzer Works
+# Copyright (c) 2022-2026 Wizzer Works
 #
 # Permission is hereby granted, free of charge, to any person obtaining a copy
 # of this software and associated documentation files (the "Software"), to deal
@@ -34,159 +34,1378 @@
 # COPYRIGHT_END
 #
 
+# Install every file, even one that CMake takes as up to date. The Debug and
+# Release builds of an executable without a postfix install to the same path;
+# when both were linked in the same second (as in a parallel make), CMake would
+# keep the Debug one installed first and skip the Release one.
+export CMAKE_INSTALL_ALWAYS = 1
+
+# The tests that open windows run under xvfb-run when it is installed, and on
+# $(DISPLAY) otherwise.
+XVFB_RUN := $(shell command -v xvfb-run >/dev/null 2>&1 && echo 'xvfb-run -a -s "-screen 0 1280x1024x24"')
+
 # Uber targets.
-#   Magic Lantern SDK components must be installed prior to running these
-#   tests.
+#   The Magic Lantern SDK (Makefile.cmake) and the titles (Makefile.titles) must
+#   be installed in $(MLE_ROOT) before these tests are built. Each test is built
+#   in Release and Debug; the _check targets run them with ctest.
 all: unittests
 
 clean: unittests_clean
+
+clobber: unittests_clobber
+
+check: unittests_check
 
 install: unittests_install
 
 uninstall: unittests_uninstall
 
-# Targets for Magic Lantern Utility Library Unit Tests
+# Targets for Magic Lantern utility library unit tests.
 
-$(MLE_HOME)/Core/util/linux/test/Makefile:
+$(MLE_HOME)/Core/util/linux/mlutil-test_release/Makefile:
 	@echo ""
-	@echo "***** Running Makefile target libmlutil-test configure *****"
+	@echo "***** Running Makefile target libmlutil-test cmake - Release *****"
 	@echo ""
-	cd $(MLE_HOME)/Core/util/linux/test; libtoolize; aclocal; automake --add-missing; autoconf; ./configure;
+	cd $(MLE_HOME)/Core/util/linux; cmake -Htest -Bmlutil-test_release -G "Unix Makefiles" -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=$(MLE_ROOT) -DCMAKE_PREFIX_PATH="$(MLE_ROOT)";
 
-libmlutil-test_stage: $(MLE_HOME)/Core/util/linux/test/Makefile
+libmlutil-test_stage_release: check_env $(MLE_HOME)/Core/util/linux/mlutil-test_release/Makefile
 
-libmlutil-test: check_env libmlutil-test_stage
+libmlutil-test_release: check_env libmlutil-test_stage_release
 	@echo ""
-	@echo "***** Running Makefile target libmlutil-test *****"
+	@echo "***** Running Makefile target libmlutil-test_release *****"
 	@echo ""
-	cd $(MLE_HOME)/Core/util/linux/test; make;
+	cd $(MLE_HOME)/Core/util/linux/mlutil-test_release; make;
 
-libmlutil-test_clean: check_env libmlutil-test_stage
+libmlutil-test_clean_release: check_env
 	@echo ""
-	@echo "***** Running Makefile target libmlutil-test_clean *****"
+	@echo "***** Running Makefile target libmlutil-test_clean_release *****"
 	@echo ""
-	cd $(MLE_HOME)/Core/util/linux/test; make clean;
+	if test -f $(MLE_HOME)/Core/util/linux/mlutil-test_release/Makefile; then cd $(MLE_HOME)/Core/util/linux/mlutil-test_release; make clean; fi
 
-libmlutil-test_clobber: check_env libmlutil-test_stage libmlutil-test_clean
+libmlutil-test_clobber_release: check_env
 	@echo ""
-	@echo "***** Running Makefile target libmlutil-test_clobber *****"
+	@echo "***** Running Makefile target libmlutil-test_clobber_release *****"
 	@echo ""
-	cd $(MLE_HOME)/Core/util/linux/test; make maintainer-clean;
+	cd $(MLE_HOME)/Core/util/linux; rm -rf mlutil-test_release;
 
-libmlutil-test_install: libmlutil-test
+libmlutil-test_check_release: libmlutil-test_release
 	@echo ""
-	@echo "***** Running Makefile target libmlutil-test_install *****"
+	@echo "***** Running Makefile target libmlutil-test_check_release *****"
 	@echo ""
-#	cd $(MLE_HOME)/Core/util/linux/test; sudo -Eu $(USER) MLE_ROOT=$(MLE_ROOT) make install;
-	cd $(MLE_HOME)/Core/util/linux/test; MLE_ROOT=$(MLE_ROOT) make install;
+	cd $(MLE_HOME)/Core/util/linux/mlutil-test_release; ctest --output-on-failure;
 
-libmlutil-test_uninstall: check_env libmlutil-test_stage
+$(MLE_HOME)/Core/util/linux/mlutil-test_debug/Makefile:
 	@echo ""
-	@echo "***** Running Makefile target libmlutil-test_uninstall *****"
+	@echo "***** Running Makefile target libmlutil-test cmake - Debug *****"
 	@echo ""
-#	cd $(MLE_HOME)/Core/util/linux/libmlutiltest; sudo -Eu $(USER) MLE_ROOT=$(MLE_ROOT) make uninstall;
-	cd $(MLE_HOME)/Core/util/linux/libmlutiltest; MLE_ROOT=$(MLE_ROOT) make uninstall;
+	cd $(MLE_HOME)/Core/util/linux; cmake -Htest -Bmlutil-test_debug -G "Unix Makefiles" -DCMAKE_BUILD_TYPE=Debug -DCMAKE_INSTALL_PREFIX=$(MLE_ROOT) -DCMAKE_PREFIX_PATH="$(MLE_ROOT)";
 
-# Targets for Magic Lantern Math Library Unit Tests
+libmlutil-test_stage_debug: check_env $(MLE_HOME)/Core/util/linux/mlutil-test_debug/Makefile
 
-$(MLE_HOME)/Core/math/linux/libmlmathtest/Makefile:
+libmlutil-test_debug: check_env libmlutil-test_stage_debug
 	@echo ""
-	@echo "***** Running Makefile target libmlmath-test configure *****"
+	@echo "***** Running Makefile target libmlutil-test_debug *****"
 	@echo ""
-	cd $(MLE_HOME)/Core/math/linux/libmlmathtest; libtoolize; aclocal; automake --add-missing --ignore-deps; autoconf; ./configure;
+	cd $(MLE_HOME)/Core/util/linux/mlutil-test_debug; make;
 
-libmlmath-test_stage: $(MLE_HOME)/Core/math/linux/libmlmathtest/Makefile
+libmlutil-test_clean_debug: check_env
+	@echo ""
+	@echo "***** Running Makefile target libmlutil-test_clean_debug *****"
+	@echo ""
+	if test -f $(MLE_HOME)/Core/util/linux/mlutil-test_debug/Makefile; then cd $(MLE_HOME)/Core/util/linux/mlutil-test_debug; make clean; fi
 
-libmlmath-test: check_env libmlmath-test_stage
+libmlutil-test_clobber_debug: check_env
 	@echo ""
-	@echo "***** Running Makefile target libmlmath-test *****"
+	@echo "***** Running Makefile target libmlutil-test_clobber_debug *****"
 	@echo ""
-	cd $(MLE_HOME)/Core/math/linux/libmlmathtest; make;
+	cd $(MLE_HOME)/Core/util/linux; rm -rf mlutil-test_debug;
 
-libmlmath-test_clean: check_env libmlmath-test_stage
+libmlutil-test_check_debug: libmlutil-test_debug
 	@echo ""
-	@echo "***** Running Makefile target libmlmath-test_clean *****"
+	@echo "***** Running Makefile target libmlutil-test_check_debug *****"
 	@echo ""
-	cd $(MLE_HOME)/Core/math/linux/libmlmathtest; make clean;
+	cd $(MLE_HOME)/Core/util/linux/mlutil-test_debug; ctest --output-on-failure;
 
-libmlmath-test_clobber: check_env libmlmath-test_stage libmlmath-test_clean
-	@echo ""
-	@echo "***** Running Makefile target libmlmath-test_clobber *****"
-	@echo ""
-	cd $(MLE_HOME)/Core/math/linux/libmlmathtest; make maintainer-clean;
+libmlutil-test_stage: libmlutil-test_stage_release libmlutil-test_stage_debug
+libmlutil-test: libmlutil-test_release libmlutil-test_debug
+libmlutil-test_clean: libmlutil-test_clean_release libmlutil-test_clean_debug
+libmlutil-test_clobber: libmlutil-test_clobber_release libmlutil-test_clobber_debug
+libmlutil-test_check: libmlutil-test_check_release libmlutil-test_check_debug
 
-libmlmath-test_install: libmlmath-test
-	@echo ""
-	@echo "***** Running Makefile target libmlmath-test_install *****"
-	@echo ""
-#	cd $(MLE_HOME)/Core/math/linux/libmlmathtest; sudo -Eu $(USER) MLE_ROOT=$(MLE_ROOT) make install;
-	cd $(MLE_HOME)/Core/math/linux/libmlmathtest; MLE_ROOT=$(MLE_ROOT) make install;
+# Targets for Magic Lantern math library unit tests.
 
-libmlmath-test_uninstall: check_env libmlmath-test_stage
+$(MLE_HOME)/Core/math/linux/libmlmathtest_release/Makefile:
 	@echo ""
-	@echo "***** Running Makefile target libmlmath-test_uninstall *****"
+	@echo "***** Running Makefile target libmlmath-test cmake - Release *****"
 	@echo ""
-#	cd $(MLE_HOME)/Core/math/linux/libmlmathtest; sudo -Eu $(USER) MLE_ROOT=$(MLE_ROOT) make uninstall;
-	cd $(MLE_HOME)/Core/math/linux/libmlmathtest; MLE_ROOT=$(MLE_ROOT) make uninstall;
+	cd $(MLE_HOME)/Core/math/linux; cmake -Hlibmlmathtest -Blibmlmathtest_release -G "Unix Makefiles" -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=$(MLE_ROOT) -DCMAKE_PREFIX_PATH="$(MLE_ROOT)";
 
-# Targets for Magic Lantern Runtime Engine Unit Tests
+libmlmath-test_stage_release: check_env $(MLE_HOME)/Core/math/linux/libmlmathtest_release/Makefile
 
-$(MLE_HOME)/Core/mlert/linux/rehearsal-unittest/Makefile:
+libmlmath-test_release: check_env libmlmath-test_stage_release
 	@echo ""
-	@echo "***** Running Makefile target libmlmath-rehearsal-test configure *****"
+	@echo "***** Running Makefile target libmlmath-test_release *****"
 	@echo ""
-	cd $(MLE_HOME)/Core/mlert/linux/rehearsal-unittest; libtoolize; aclocal; automake --add-missing --ignore-deps; autoconf; ./configure;
+	cd $(MLE_HOME)/Core/math/linux/libmlmathtest_release; make;
 
-$(MLE_HOME)/Core/mlert/linux/runtime-unittest/Makefile:
+libmlmath-test_clean_release: check_env
 	@echo ""
-	@echo "***** Running Makefile target libmlmath-runtime-test configure *****"
+	@echo "***** Running Makefile target libmlmath-test_clean_release *****"
 	@echo ""
-	cd $(MLE_HOME)/Core/mlert/linux/runtime-unittest; libtoolize; aclocal; automake --add-missing --ignore-deps; autoconf; ./configure;
+	if test -f $(MLE_HOME)/Core/math/linux/libmlmathtest_release/Makefile; then cd $(MLE_HOME)/Core/math/linux/libmlmathtest_release; make clean; fi
 
-libmlert-rehearsal-test_stage: $(MLE_HOME)/Core/mlert/linux/rehearsal-unittest/Makefile $(MLE_HOME)/Core/mlert/linux/rehearsal-unittest/Makefile
+libmlmath-test_clobber_release: check_env
+	@echo ""
+	@echo "***** Running Makefile target libmlmath-test_clobber_release *****"
+	@echo ""
+	cd $(MLE_HOME)/Core/math/linux; rm -rf libmlmathtest_release;
 
-libmlert-runtime-test_stage: $(MLE_HOME)/Core/mlert/linux/rehearsal-unittest/Makefile $(MLE_HOME)/Core/mlert/linux/runtime-unittest/Makefile
+libmlmath-test_check_release: libmlmath-test_release
+	@echo ""
+	@echo "***** Running Makefile target libmlmath-test_check_release *****"
+	@echo ""
+	cd $(MLE_HOME)/Core/math/linux/libmlmathtest_release; ctest --output-on-failure;
 
-libmlert-test: check_env libmlert-rehearsal-test_stage libmlert-runtime-test_stage
+$(MLE_HOME)/Core/math/linux/libmlmathtest_debug/Makefile:
 	@echo ""
-	@echo "***** Running Makefile target libmlert-test *****"
+	@echo "***** Running Makefile target libmlmath-test cmake - Debug *****"
 	@echo ""
-	cd $(MLE_HOME)/Core/mlert/linux/rehearsal-unittest; make;
-	cd $(MLE_HOME)/Core/mlert/linux/runtime-unittest; make;
+	cd $(MLE_HOME)/Core/math/linux; cmake -Hlibmlmathtest -Blibmlmathtest_debug -G "Unix Makefiles" -DCMAKE_BUILD_TYPE=Debug -DCMAKE_INSTALL_PREFIX=$(MLE_ROOT) -DCMAKE_PREFIX_PATH="$(MLE_ROOT)";
 
-libmlert-test_clean: check_env libmlert-rehearsal-test_stage libmlert-runtime-test_stage
-	@echo ""
-	@echo "***** Running Makefile target libmlert-test_clean *****"
-	@echo ""
-	cd $(MLE_HOME)/Core/mlert/linux/rehearsal-unittest; make clean;
-	cd $(MLE_HOME)/Core/mlert/linux/runtime-unittest; make clean;
+libmlmath-test_stage_debug: check_env $(MLE_HOME)/Core/math/linux/libmlmathtest_debug/Makefile
 
-libmlert-test_install: check_env libmlert-test
+libmlmath-test_debug: check_env libmlmath-test_stage_debug
 	@echo ""
-	@echo "***** Running Makefile target libmlert-test_install *****"
+	@echo "***** Running Makefile target libmlmath-test_debug *****"
 	@echo ""
-#	cd $(MLE_HOME)/Core/mlert/linux/rehearsal-unittest; sudo -Eu $(USER) MLE_ROOT=$(MLE_ROOT) make install;
-#	cd $(MLE_HOME)/Core/mlert/linux/runtime-unittest; sudo -Eu $(USER) MLE_ROOT=$(MLE_ROOT) make install;
-	cd $(MLE_HOME)/Core/mlert/linux/rehearsal-unittest; MLE_ROOT=$(MLE_ROOT) make install;
-	cd $(MLE_HOME)/Core/mlert/linux/runtime-unittest; MLE_ROOT=$(MLE_ROOT) make install;
+	cd $(MLE_HOME)/Core/math/linux/libmlmathtest_debug; make;
 
-libmlert-test_uninstall: check_env libmlert-test_stage
+libmlmath-test_clean_debug: check_env
 	@echo ""
-	@echo "***** Running Makefile target libmlert-test_uninstall *****"
+	@echo "***** Running Makefile target libmlmath-test_clean_debug *****"
 	@echo ""
-#	cd $(MLE_HOME)/Core/mlert/linux/rehearsal-unittest; sudo -Eu $(USER) MLE_ROOT=$(MLE_ROOT) make uninstall;
-#	cd $(MLE_HOME)/Core/mlert/linux/runtime-unittest; sudo -Eu $(USER) MLE_ROOT=$(MLE_ROOT) make uninstall;
-	cd $(MLE_HOME)/Core/mlert/linux/rehearsal-unittest; MLE_ROOT=$(MLE_ROOT) make uninstall;
-	cd $(MLE_HOME)/Core/mlert/linux/runtime-unittest; MLE_ROOT=$(MLE_ROOT) make uninstall;
+	if test -f $(MLE_HOME)/Core/math/linux/libmlmathtest_debug/Makefile; then cd $(MLE_HOME)/Core/math/linux/libmlmathtest_debug; make clean; fi
+
+libmlmath-test_clobber_debug: check_env
+	@echo ""
+	@echo "***** Running Makefile target libmlmath-test_clobber_debug *****"
+	@echo ""
+	cd $(MLE_HOME)/Core/math/linux; rm -rf libmlmathtest_debug;
+
+libmlmath-test_check_debug: libmlmath-test_debug
+	@echo ""
+	@echo "***** Running Makefile target libmlmath-test_check_debug *****"
+	@echo ""
+	cd $(MLE_HOME)/Core/math/linux/libmlmathtest_debug; ctest --output-on-failure;
+
+libmlmath-test_stage: libmlmath-test_stage_release libmlmath-test_stage_debug
+libmlmath-test: libmlmath-test_release libmlmath-test_debug
+libmlmath-test_clean: libmlmath-test_clean_release libmlmath-test_clean_debug
+libmlmath-test_clobber: libmlmath-test_clobber_release libmlmath-test_clobber_debug
+libmlmath-test_check: libmlmath-test_check_release libmlmath-test_check_debug
+
+# Targets for Magic Lantern Digital Workprint library unit tests.
+
+$(MLE_HOME)/DigitalWorkprint/test/linux/libDWP-test_release/Makefile:
+	@echo ""
+	@echo "***** Running Makefile target libDWP-test cmake - Release *****"
+	@echo ""
+	cd $(MLE_HOME)/DigitalWorkprint/test/linux; cmake -HlibDWP-test -BlibDWP-test_release -G "Unix Makefiles" -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=$(MLE_ROOT) -DCMAKE_PREFIX_PATH="$(MLE_ROOT)";
+
+libDWP-test_stage_release: check_env $(MLE_HOME)/DigitalWorkprint/test/linux/libDWP-test_release/Makefile
+
+libDWP-test_release: check_env libDWP-test_stage_release
+	@echo ""
+	@echo "***** Running Makefile target libDWP-test_release *****"
+	@echo ""
+	cd $(MLE_HOME)/DigitalWorkprint/test/linux/libDWP-test_release; make;
+
+libDWP-test_clean_release: check_env
+	@echo ""
+	@echo "***** Running Makefile target libDWP-test_clean_release *****"
+	@echo ""
+	if test -f $(MLE_HOME)/DigitalWorkprint/test/linux/libDWP-test_release/Makefile; then cd $(MLE_HOME)/DigitalWorkprint/test/linux/libDWP-test_release; make clean; fi
+
+libDWP-test_clobber_release: check_env
+	@echo ""
+	@echo "***** Running Makefile target libDWP-test_clobber_release *****"
+	@echo ""
+	cd $(MLE_HOME)/DigitalWorkprint/test/linux; rm -rf libDWP-test_release;
+
+libDWP-test_check_release: libDWP-test_release
+	@echo ""
+	@echo "***** Running Makefile target libDWP-test_check_release *****"
+	@echo ""
+	cd $(MLE_HOME)/DigitalWorkprint/test/linux/libDWP-test_release; ctest --output-on-failure;
+
+$(MLE_HOME)/DigitalWorkprint/test/linux/libDWP-test_debug/Makefile:
+	@echo ""
+	@echo "***** Running Makefile target libDWP-test cmake - Debug *****"
+	@echo ""
+	cd $(MLE_HOME)/DigitalWorkprint/test/linux; cmake -HlibDWP-test -BlibDWP-test_debug -G "Unix Makefiles" -DCMAKE_BUILD_TYPE=Debug -DCMAKE_INSTALL_PREFIX=$(MLE_ROOT) -DCMAKE_PREFIX_PATH="$(MLE_ROOT)";
+
+libDWP-test_stage_debug: check_env $(MLE_HOME)/DigitalWorkprint/test/linux/libDWP-test_debug/Makefile
+
+libDWP-test_debug: check_env libDWP-test_stage_debug
+	@echo ""
+	@echo "***** Running Makefile target libDWP-test_debug *****"
+	@echo ""
+	cd $(MLE_HOME)/DigitalWorkprint/test/linux/libDWP-test_debug; make;
+
+libDWP-test_clean_debug: check_env
+	@echo ""
+	@echo "***** Running Makefile target libDWP-test_clean_debug *****"
+	@echo ""
+	if test -f $(MLE_HOME)/DigitalWorkprint/test/linux/libDWP-test_debug/Makefile; then cd $(MLE_HOME)/DigitalWorkprint/test/linux/libDWP-test_debug; make clean; fi
+
+libDWP-test_clobber_debug: check_env
+	@echo ""
+	@echo "***** Running Makefile target libDWP-test_clobber_debug *****"
+	@echo ""
+	cd $(MLE_HOME)/DigitalWorkprint/test/linux; rm -rf libDWP-test_debug;
+
+libDWP-test_check_debug: libDWP-test_debug
+	@echo ""
+	@echo "***** Running Makefile target libDWP-test_check_debug *****"
+	@echo ""
+	cd $(MLE_HOME)/DigitalWorkprint/test/linux/libDWP-test_debug; ctest --output-on-failure;
+
+libDWP-test_stage: libDWP-test_stage_release libDWP-test_stage_debug
+libDWP-test: libDWP-test_release libDWP-test_debug
+libDWP-test_clean: libDWP-test_clean_release libDWP-test_clean_debug
+libDWP-test_clobber: libDWP-test_clobber_release libDWP-test_clobber_debug
+libDWP-test_check: libDWP-test_check_release libDWP-test_check_debug
+
+# Targets for Magic Lantern Digital Playprint library unit tests.
+
+$(MLE_HOME)/DigitalPlayprint/test/linux/libDPP-test_release/Makefile:
+	@echo ""
+	@echo "***** Running Makefile target libDPP-test cmake - Release *****"
+	@echo ""
+	cd $(MLE_HOME)/DigitalPlayprint/test/linux; cmake -HlibDPP-test -BlibDPP-test_release -G "Unix Makefiles" -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=$(MLE_ROOT) -DCMAKE_PREFIX_PATH="$(MLE_ROOT)";
+
+libDPP-test_stage_release: check_env $(MLE_HOME)/DigitalPlayprint/test/linux/libDPP-test_release/Makefile
+
+libDPP-test_release: check_env libDPP-test_stage_release
+	@echo ""
+	@echo "***** Running Makefile target libDPP-test_release *****"
+	@echo ""
+	cd $(MLE_HOME)/DigitalPlayprint/test/linux/libDPP-test_release; make;
+
+libDPP-test_clean_release: check_env
+	@echo ""
+	@echo "***** Running Makefile target libDPP-test_clean_release *****"
+	@echo ""
+	if test -f $(MLE_HOME)/DigitalPlayprint/test/linux/libDPP-test_release/Makefile; then cd $(MLE_HOME)/DigitalPlayprint/test/linux/libDPP-test_release; make clean; fi
+
+libDPP-test_clobber_release: check_env
+	@echo ""
+	@echo "***** Running Makefile target libDPP-test_clobber_release *****"
+	@echo ""
+	cd $(MLE_HOME)/DigitalPlayprint/test/linux; rm -rf libDPP-test_release;
+
+libDPP-test_check_release: libDPP-test_release
+	@echo ""
+	@echo "***** Running Makefile target libDPP-test_check_release *****"
+	@echo ""
+	cd $(MLE_HOME)/DigitalPlayprint/test/linux/libDPP-test_release; ctest --output-on-failure;
+
+$(MLE_HOME)/DigitalPlayprint/test/linux/libDPP-test_debug/Makefile:
+	@echo ""
+	@echo "***** Running Makefile target libDPP-test cmake - Debug *****"
+	@echo ""
+	cd $(MLE_HOME)/DigitalPlayprint/test/linux; cmake -HlibDPP-test -BlibDPP-test_debug -G "Unix Makefiles" -DCMAKE_BUILD_TYPE=Debug -DCMAKE_INSTALL_PREFIX=$(MLE_ROOT) -DCMAKE_PREFIX_PATH="$(MLE_ROOT)";
+
+libDPP-test_stage_debug: check_env $(MLE_HOME)/DigitalPlayprint/test/linux/libDPP-test_debug/Makefile
+
+libDPP-test_debug: check_env libDPP-test_stage_debug
+	@echo ""
+	@echo "***** Running Makefile target libDPP-test_debug *****"
+	@echo ""
+	cd $(MLE_HOME)/DigitalPlayprint/test/linux/libDPP-test_debug; make;
+
+libDPP-test_clean_debug: check_env
+	@echo ""
+	@echo "***** Running Makefile target libDPP-test_clean_debug *****"
+	@echo ""
+	if test -f $(MLE_HOME)/DigitalPlayprint/test/linux/libDPP-test_debug/Makefile; then cd $(MLE_HOME)/DigitalPlayprint/test/linux/libDPP-test_debug; make clean; fi
+
+libDPP-test_clobber_debug: check_env
+	@echo ""
+	@echo "***** Running Makefile target libDPP-test_clobber_debug *****"
+	@echo ""
+	cd $(MLE_HOME)/DigitalPlayprint/test/linux; rm -rf libDPP-test_debug;
+
+libDPP-test_check_debug: libDPP-test_debug
+	@echo ""
+	@echo "***** Running Makefile target libDPP-test_check_debug *****"
+	@echo ""
+	cd $(MLE_HOME)/DigitalPlayprint/test/linux/libDPP-test_debug; ctest --output-on-failure;
+
+libDPP-test_stage: libDPP-test_stage_release libDPP-test_stage_debug
+libDPP-test: libDPP-test_release libDPP-test_debug
+libDPP-test_clean: libDPP-test_clean_release libDPP-test_clean_debug
+libDPP-test_clobber: libDPP-test_clobber_release libDPP-test_clobber_debug
+libDPP-test_check: libDPP-test_check_release libDPP-test_check_debug
+
+# Targets for Magic Lantern Runtime Engine unit tests.
+
+$(MLE_HOME)/Core/mlert/test/linux/libMLERT-test_runtime_release/Makefile:
+	@echo ""
+	@echo "***** Running Makefile target libmlert-test_runtime cmake - Release *****"
+	@echo ""
+	cd $(MLE_HOME)/Core/mlert/test/linux; cmake -HlibMLERT-test -BlibMLERT-test_runtime_release -G "Unix Makefiles" -DCMAKE_BUILD_TYPE=Release -DMLERT_FLAVOR=runtime -DCMAKE_INSTALL_PREFIX=$(MLE_ROOT) -DCMAKE_PREFIX_PATH="$(MLE_ROOT)";
+
+libmlert-test_runtime_stage_release: check_env $(MLE_HOME)/Core/mlert/test/linux/libMLERT-test_runtime_release/Makefile
+
+libmlert-test_runtime_release: check_env libmlert-test_runtime_stage_release
+	@echo ""
+	@echo "***** Running Makefile target libmlert-test_runtime_release *****"
+	@echo ""
+	cd $(MLE_HOME)/Core/mlert/test/linux/libMLERT-test_runtime_release; make;
+
+libmlert-test_runtime_clean_release: check_env
+	@echo ""
+	@echo "***** Running Makefile target libmlert-test_runtime_clean_release *****"
+	@echo ""
+	if test -f $(MLE_HOME)/Core/mlert/test/linux/libMLERT-test_runtime_release/Makefile; then cd $(MLE_HOME)/Core/mlert/test/linux/libMLERT-test_runtime_release; make clean; fi
+
+libmlert-test_runtime_clobber_release: check_env
+	@echo ""
+	@echo "***** Running Makefile target libmlert-test_runtime_clobber_release *****"
+	@echo ""
+	cd $(MLE_HOME)/Core/mlert/test/linux; rm -rf libMLERT-test_runtime_release;
+
+libmlert-test_runtime_check_release: libmlert-test_runtime_release
+	@echo ""
+	@echo "***** Running Makefile target libmlert-test_runtime_check_release *****"
+	@echo ""
+	cd $(MLE_HOME)/Core/mlert/test/linux/libMLERT-test_runtime_release; ctest --output-on-failure;
+
+$(MLE_HOME)/Core/mlert/test/linux/libMLERT-test_runtime_debug/Makefile:
+	@echo ""
+	@echo "***** Running Makefile target libmlert-test_runtime cmake - Debug *****"
+	@echo ""
+	cd $(MLE_HOME)/Core/mlert/test/linux; cmake -HlibMLERT-test -BlibMLERT-test_runtime_debug -G "Unix Makefiles" -DCMAKE_BUILD_TYPE=Debug -DMLERT_FLAVOR=runtime -DCMAKE_INSTALL_PREFIX=$(MLE_ROOT) -DCMAKE_PREFIX_PATH="$(MLE_ROOT)";
+
+libmlert-test_runtime_stage_debug: check_env $(MLE_HOME)/Core/mlert/test/linux/libMLERT-test_runtime_debug/Makefile
+
+libmlert-test_runtime_debug: check_env libmlert-test_runtime_stage_debug
+	@echo ""
+	@echo "***** Running Makefile target libmlert-test_runtime_debug *****"
+	@echo ""
+	cd $(MLE_HOME)/Core/mlert/test/linux/libMLERT-test_runtime_debug; make;
+
+libmlert-test_runtime_clean_debug: check_env
+	@echo ""
+	@echo "***** Running Makefile target libmlert-test_runtime_clean_debug *****"
+	@echo ""
+	if test -f $(MLE_HOME)/Core/mlert/test/linux/libMLERT-test_runtime_debug/Makefile; then cd $(MLE_HOME)/Core/mlert/test/linux/libMLERT-test_runtime_debug; make clean; fi
+
+libmlert-test_runtime_clobber_debug: check_env
+	@echo ""
+	@echo "***** Running Makefile target libmlert-test_runtime_clobber_debug *****"
+	@echo ""
+	cd $(MLE_HOME)/Core/mlert/test/linux; rm -rf libMLERT-test_runtime_debug;
+
+libmlert-test_runtime_check_debug: libmlert-test_runtime_debug
+	@echo ""
+	@echo "***** Running Makefile target libmlert-test_runtime_check_debug *****"
+	@echo ""
+	cd $(MLE_HOME)/Core/mlert/test/linux/libMLERT-test_runtime_debug; ctest --output-on-failure;
+
+libmlert-test_runtime_stage: libmlert-test_runtime_stage_release libmlert-test_runtime_stage_debug
+libmlert-test_runtime: libmlert-test_runtime_release libmlert-test_runtime_debug
+libmlert-test_runtime_clean: libmlert-test_runtime_clean_release libmlert-test_runtime_clean_debug
+libmlert-test_runtime_clobber: libmlert-test_runtime_clobber_release libmlert-test_runtime_clobber_debug
+libmlert-test_runtime_check: libmlert-test_runtime_check_release libmlert-test_runtime_check_debug
+
+$(MLE_HOME)/Core/mlert/test/linux/libMLERT-test_rehearsal_release/Makefile:
+	@echo ""
+	@echo "***** Running Makefile target libmlert-test_rehearsal cmake - Release *****"
+	@echo ""
+	cd $(MLE_HOME)/Core/mlert/test/linux; cmake -HlibMLERT-test -BlibMLERT-test_rehearsal_release -G "Unix Makefiles" -DCMAKE_BUILD_TYPE=Release -DMLERT_FLAVOR=rehearsal -DCMAKE_INSTALL_PREFIX=$(MLE_ROOT) -DCMAKE_PREFIX_PATH="$(MLE_ROOT)";
+
+libmlert-test_rehearsal_stage_release: check_env $(MLE_HOME)/Core/mlert/test/linux/libMLERT-test_rehearsal_release/Makefile
+
+libmlert-test_rehearsal_release: check_env libmlert-test_rehearsal_stage_release
+	@echo ""
+	@echo "***** Running Makefile target libmlert-test_rehearsal_release *****"
+	@echo ""
+	cd $(MLE_HOME)/Core/mlert/test/linux/libMLERT-test_rehearsal_release; make;
+
+libmlert-test_rehearsal_clean_release: check_env
+	@echo ""
+	@echo "***** Running Makefile target libmlert-test_rehearsal_clean_release *****"
+	@echo ""
+	if test -f $(MLE_HOME)/Core/mlert/test/linux/libMLERT-test_rehearsal_release/Makefile; then cd $(MLE_HOME)/Core/mlert/test/linux/libMLERT-test_rehearsal_release; make clean; fi
+
+libmlert-test_rehearsal_clobber_release: check_env
+	@echo ""
+	@echo "***** Running Makefile target libmlert-test_rehearsal_clobber_release *****"
+	@echo ""
+	cd $(MLE_HOME)/Core/mlert/test/linux; rm -rf libMLERT-test_rehearsal_release;
+
+libmlert-test_rehearsal_check_release: libmlert-test_rehearsal_release
+	@echo ""
+	@echo "***** Running Makefile target libmlert-test_rehearsal_check_release *****"
+	@echo ""
+	cd $(MLE_HOME)/Core/mlert/test/linux/libMLERT-test_rehearsal_release; ctest --output-on-failure;
+
+$(MLE_HOME)/Core/mlert/test/linux/libMLERT-test_rehearsal_debug/Makefile:
+	@echo ""
+	@echo "***** Running Makefile target libmlert-test_rehearsal cmake - Debug *****"
+	@echo ""
+	cd $(MLE_HOME)/Core/mlert/test/linux; cmake -HlibMLERT-test -BlibMLERT-test_rehearsal_debug -G "Unix Makefiles" -DCMAKE_BUILD_TYPE=Debug -DMLERT_FLAVOR=rehearsal -DCMAKE_INSTALL_PREFIX=$(MLE_ROOT) -DCMAKE_PREFIX_PATH="$(MLE_ROOT)";
+
+libmlert-test_rehearsal_stage_debug: check_env $(MLE_HOME)/Core/mlert/test/linux/libMLERT-test_rehearsal_debug/Makefile
+
+libmlert-test_rehearsal_debug: check_env libmlert-test_rehearsal_stage_debug
+	@echo ""
+	@echo "***** Running Makefile target libmlert-test_rehearsal_debug *****"
+	@echo ""
+	cd $(MLE_HOME)/Core/mlert/test/linux/libMLERT-test_rehearsal_debug; make;
+
+libmlert-test_rehearsal_clean_debug: check_env
+	@echo ""
+	@echo "***** Running Makefile target libmlert-test_rehearsal_clean_debug *****"
+	@echo ""
+	if test -f $(MLE_HOME)/Core/mlert/test/linux/libMLERT-test_rehearsal_debug/Makefile; then cd $(MLE_HOME)/Core/mlert/test/linux/libMLERT-test_rehearsal_debug; make clean; fi
+
+libmlert-test_rehearsal_clobber_debug: check_env
+	@echo ""
+	@echo "***** Running Makefile target libmlert-test_rehearsal_clobber_debug *****"
+	@echo ""
+	cd $(MLE_HOME)/Core/mlert/test/linux; rm -rf libMLERT-test_rehearsal_debug;
+
+libmlert-test_rehearsal_check_debug: libmlert-test_rehearsal_debug
+	@echo ""
+	@echo "***** Running Makefile target libmlert-test_rehearsal_check_debug *****"
+	@echo ""
+	cd $(MLE_HOME)/Core/mlert/test/linux/libMLERT-test_rehearsal_debug; ctest --output-on-failure;
+
+libmlert-test_rehearsal_stage: libmlert-test_rehearsal_stage_release libmlert-test_rehearsal_stage_debug
+libmlert-test_rehearsal: libmlert-test_rehearsal_release libmlert-test_rehearsal_debug
+libmlert-test_rehearsal_clean: libmlert-test_rehearsal_clean_release libmlert-test_rehearsal_clean_debug
+libmlert-test_rehearsal_clobber: libmlert-test_rehearsal_clobber_release libmlert-test_rehearsal_clobber_debug
+libmlert-test_rehearsal_check: libmlert-test_rehearsal_check_release libmlert-test_rehearsal_check_debug
+
+$(MLE_HOME)/Core/mlert/test/linux/libMLERT-test_inventor_release/Makefile:
+	@echo ""
+	@echo "***** Running Makefile target libmlert-test_inventor cmake - Release *****"
+	@echo ""
+	cd $(MLE_HOME)/Core/mlert/test/linux; cmake -HlibMLERT-test -BlibMLERT-test_inventor_release -G "Unix Makefiles" -DCMAKE_BUILD_TYPE=Release -DMLERT_FLAVOR=inventor -DCMAKE_INSTALL_PREFIX=$(MLE_ROOT) -DCMAKE_PREFIX_PATH="$(MLE_ROOT)";
+
+libmlert-test_inventor_stage_release: check_env $(MLE_HOME)/Core/mlert/test/linux/libMLERT-test_inventor_release/Makefile
+
+libmlert-test_inventor_release: check_env libmlert-test_inventor_stage_release
+	@echo ""
+	@echo "***** Running Makefile target libmlert-test_inventor_release *****"
+	@echo ""
+	cd $(MLE_HOME)/Core/mlert/test/linux/libMLERT-test_inventor_release; make;
+
+libmlert-test_inventor_clean_release: check_env
+	@echo ""
+	@echo "***** Running Makefile target libmlert-test_inventor_clean_release *****"
+	@echo ""
+	if test -f $(MLE_HOME)/Core/mlert/test/linux/libMLERT-test_inventor_release/Makefile; then cd $(MLE_HOME)/Core/mlert/test/linux/libMLERT-test_inventor_release; make clean; fi
+
+libmlert-test_inventor_clobber_release: check_env
+	@echo ""
+	@echo "***** Running Makefile target libmlert-test_inventor_clobber_release *****"
+	@echo ""
+	cd $(MLE_HOME)/Core/mlert/test/linux; rm -rf libMLERT-test_inventor_release;
+
+libmlert-test_inventor_check_release: libmlert-test_inventor_release
+	@echo ""
+	@echo "***** Running Makefile target libmlert-test_inventor_check_release *****"
+	@echo ""
+	cd $(MLE_HOME)/Core/mlert/test/linux/libMLERT-test_inventor_release; ctest --output-on-failure;
+
+$(MLE_HOME)/Core/mlert/test/linux/libMLERT-test_inventor_debug/Makefile:
+	@echo ""
+	@echo "***** Running Makefile target libmlert-test_inventor cmake - Debug *****"
+	@echo ""
+	cd $(MLE_HOME)/Core/mlert/test/linux; cmake -HlibMLERT-test -BlibMLERT-test_inventor_debug -G "Unix Makefiles" -DCMAKE_BUILD_TYPE=Debug -DMLERT_FLAVOR=inventor -DCMAKE_INSTALL_PREFIX=$(MLE_ROOT) -DCMAKE_PREFIX_PATH="$(MLE_ROOT)";
+
+libmlert-test_inventor_stage_debug: check_env $(MLE_HOME)/Core/mlert/test/linux/libMLERT-test_inventor_debug/Makefile
+
+libmlert-test_inventor_debug: check_env libmlert-test_inventor_stage_debug
+	@echo ""
+	@echo "***** Running Makefile target libmlert-test_inventor_debug *****"
+	@echo ""
+	cd $(MLE_HOME)/Core/mlert/test/linux/libMLERT-test_inventor_debug; make;
+
+libmlert-test_inventor_clean_debug: check_env
+	@echo ""
+	@echo "***** Running Makefile target libmlert-test_inventor_clean_debug *****"
+	@echo ""
+	if test -f $(MLE_HOME)/Core/mlert/test/linux/libMLERT-test_inventor_debug/Makefile; then cd $(MLE_HOME)/Core/mlert/test/linux/libMLERT-test_inventor_debug; make clean; fi
+
+libmlert-test_inventor_clobber_debug: check_env
+	@echo ""
+	@echo "***** Running Makefile target libmlert-test_inventor_clobber_debug *****"
+	@echo ""
+	cd $(MLE_HOME)/Core/mlert/test/linux; rm -rf libMLERT-test_inventor_debug;
+
+libmlert-test_inventor_check_debug: libmlert-test_inventor_debug
+	@echo ""
+	@echo "***** Running Makefile target libmlert-test_inventor_check_debug *****"
+	@echo ""
+	cd $(MLE_HOME)/Core/mlert/test/linux/libMLERT-test_inventor_debug; ctest --output-on-failure;
+
+libmlert-test_inventor_stage: libmlert-test_inventor_stage_release libmlert-test_inventor_stage_debug
+libmlert-test_inventor: libmlert-test_inventor_release libmlert-test_inventor_debug
+libmlert-test_inventor_clean: libmlert-test_inventor_clean_release libmlert-test_inventor_clean_debug
+libmlert-test_inventor_clobber: libmlert-test_inventor_clobber_release libmlert-test_inventor_clobber_debug
+libmlert-test_inventor_check: libmlert-test_inventor_check_release libmlert-test_inventor_check_debug
+
+libmlert-test: libmlert-test_runtime libmlert-test_rehearsal libmlert-test_inventor
+libmlert-test_stage: libmlert-test_runtime_stage libmlert-test_rehearsal_stage libmlert-test_inventor_stage
+libmlert-test_clean: libmlert-test_runtime_clean libmlert-test_rehearsal_clean libmlert-test_inventor_clean
+libmlert-test_clobber: libmlert-test_runtime_clobber libmlert-test_rehearsal_clobber libmlert-test_inventor_clobber
+libmlert-test_check: libmlert-test_runtime_check libmlert-test_rehearsal_check libmlert-test_inventor_check
+
+# Targets for Magic Lantern Authoring Toolkit unit tests (with the tests of the stage).
+
+$(MLE_HOME)/ATK/test/linux/libAtk-test_release/Makefile:
+	@echo ""
+	@echo "***** Running Makefile target libmleatk-test cmake - Release *****"
+	@echo ""
+	cd $(MLE_HOME)/ATK/test/linux; cmake -HlibAtk-test -BlibAtk-test_release -G "Unix Makefiles" -DCMAKE_BUILD_TYPE=Release -DATK_STAGE_TESTS=ON -DCMAKE_INSTALL_PREFIX=$(MLE_ROOT) -DCMAKE_PREFIX_PATH="$(MLE_ROOT)";
+
+libmleatk-test_stage_release: check_env $(MLE_HOME)/ATK/test/linux/libAtk-test_release/Makefile
+
+libmleatk-test_release: check_env libmleatk-test_stage_release
+	@echo ""
+	@echo "***** Running Makefile target libmleatk-test_release *****"
+	@echo ""
+	cd $(MLE_HOME)/ATK/test/linux/libAtk-test_release; make;
+
+libmleatk-test_clean_release: check_env
+	@echo ""
+	@echo "***** Running Makefile target libmleatk-test_clean_release *****"
+	@echo ""
+	if test -f $(MLE_HOME)/ATK/test/linux/libAtk-test_release/Makefile; then cd $(MLE_HOME)/ATK/test/linux/libAtk-test_release; make clean; fi
+
+libmleatk-test_clobber_release: check_env
+	@echo ""
+	@echo "***** Running Makefile target libmleatk-test_clobber_release *****"
+	@echo ""
+	cd $(MLE_HOME)/ATK/test/linux; rm -rf libAtk-test_release;
+
+libmleatk-test_check_release: libmleatk-test_release
+	@echo ""
+	@echo "***** Running Makefile target libmleatk-test_check_release *****"
+	@echo ""
+	cd $(MLE_HOME)/ATK/test/linux/libAtk-test_release; $(XVFB_RUN) ctest --output-on-failure;
+
+$(MLE_HOME)/ATK/test/linux/libAtk-test_debug/Makefile:
+	@echo ""
+	@echo "***** Running Makefile target libmleatk-test cmake - Debug *****"
+	@echo ""
+	cd $(MLE_HOME)/ATK/test/linux; cmake -HlibAtk-test -BlibAtk-test_debug -G "Unix Makefiles" -DCMAKE_BUILD_TYPE=Debug -DATK_STAGE_TESTS=ON -DCMAKE_INSTALL_PREFIX=$(MLE_ROOT) -DCMAKE_PREFIX_PATH="$(MLE_ROOT)";
+
+libmleatk-test_stage_debug: check_env $(MLE_HOME)/ATK/test/linux/libAtk-test_debug/Makefile
+
+libmleatk-test_debug: check_env libmleatk-test_stage_debug
+	@echo ""
+	@echo "***** Running Makefile target libmleatk-test_debug *****"
+	@echo ""
+	cd $(MLE_HOME)/ATK/test/linux/libAtk-test_debug; make;
+
+libmleatk-test_clean_debug: check_env
+	@echo ""
+	@echo "***** Running Makefile target libmleatk-test_clean_debug *****"
+	@echo ""
+	if test -f $(MLE_HOME)/ATK/test/linux/libAtk-test_debug/Makefile; then cd $(MLE_HOME)/ATK/test/linux/libAtk-test_debug; make clean; fi
+
+libmleatk-test_clobber_debug: check_env
+	@echo ""
+	@echo "***** Running Makefile target libmleatk-test_clobber_debug *****"
+	@echo ""
+	cd $(MLE_HOME)/ATK/test/linux; rm -rf libAtk-test_debug;
+
+libmleatk-test_check_debug: libmleatk-test_debug
+	@echo ""
+	@echo "***** Running Makefile target libmleatk-test_check_debug *****"
+	@echo ""
+	cd $(MLE_HOME)/ATK/test/linux/libAtk-test_debug; $(XVFB_RUN) ctest --output-on-failure;
+
+libmleatk-test_stage: libmleatk-test_stage_release libmleatk-test_stage_debug
+libmleatk-test: libmleatk-test_release libmleatk-test_debug
+libmleatk-test_clean: libmleatk-test_clean_release libmleatk-test_clean_debug
+libmleatk-test_clobber: libmleatk-test_clobber_release libmleatk-test_clobber_debug
+libmleatk-test_check: libmleatk-test_check_release libmleatk-test_check_debug
+
+# Targets for Magic Lantern loaders unit tests.
+
+$(MLE_HOME)/Loaders/test/linux/libLoaders-test_runtime_release/Makefile:
+	@echo ""
+	@echo "***** Running Makefile target libmlloaders-test_runtime cmake - Release *****"
+	@echo ""
+	cd $(MLE_HOME)/Loaders/test/linux; cmake -HlibLoaders-test -BlibLoaders-test_runtime_release -G "Unix Makefiles" -DCMAKE_BUILD_TYPE=Release -DLOADERS_FLAVOR=runtime -DCMAKE_INSTALL_PREFIX=$(MLE_ROOT) -DCMAKE_PREFIX_PATH="$(MLE_ROOT)";
+
+libmlloaders-test_runtime_stage_release: check_env $(MLE_HOME)/Loaders/test/linux/libLoaders-test_runtime_release/Makefile
+
+libmlloaders-test_runtime_release: check_env libmlloaders-test_runtime_stage_release
+	@echo ""
+	@echo "***** Running Makefile target libmlloaders-test_runtime_release *****"
+	@echo ""
+	cd $(MLE_HOME)/Loaders/test/linux/libLoaders-test_runtime_release; make;
+
+libmlloaders-test_runtime_clean_release: check_env
+	@echo ""
+	@echo "***** Running Makefile target libmlloaders-test_runtime_clean_release *****"
+	@echo ""
+	if test -f $(MLE_HOME)/Loaders/test/linux/libLoaders-test_runtime_release/Makefile; then cd $(MLE_HOME)/Loaders/test/linux/libLoaders-test_runtime_release; make clean; fi
+
+libmlloaders-test_runtime_clobber_release: check_env
+	@echo ""
+	@echo "***** Running Makefile target libmlloaders-test_runtime_clobber_release *****"
+	@echo ""
+	cd $(MLE_HOME)/Loaders/test/linux; rm -rf libLoaders-test_runtime_release;
+
+libmlloaders-test_runtime_check_release: libmlloaders-test_runtime_release
+	@echo ""
+	@echo "***** Running Makefile target libmlloaders-test_runtime_check_release *****"
+	@echo ""
+	cd $(MLE_HOME)/Loaders/test/linux/libLoaders-test_runtime_release; ctest --output-on-failure;
+
+$(MLE_HOME)/Loaders/test/linux/libLoaders-test_runtime_debug/Makefile:
+	@echo ""
+	@echo "***** Running Makefile target libmlloaders-test_runtime cmake - Debug *****"
+	@echo ""
+	cd $(MLE_HOME)/Loaders/test/linux; cmake -HlibLoaders-test -BlibLoaders-test_runtime_debug -G "Unix Makefiles" -DCMAKE_BUILD_TYPE=Debug -DLOADERS_FLAVOR=runtime -DCMAKE_INSTALL_PREFIX=$(MLE_ROOT) -DCMAKE_PREFIX_PATH="$(MLE_ROOT)";
+
+libmlloaders-test_runtime_stage_debug: check_env $(MLE_HOME)/Loaders/test/linux/libLoaders-test_runtime_debug/Makefile
+
+libmlloaders-test_runtime_debug: check_env libmlloaders-test_runtime_stage_debug
+	@echo ""
+	@echo "***** Running Makefile target libmlloaders-test_runtime_debug *****"
+	@echo ""
+	cd $(MLE_HOME)/Loaders/test/linux/libLoaders-test_runtime_debug; make;
+
+libmlloaders-test_runtime_clean_debug: check_env
+	@echo ""
+	@echo "***** Running Makefile target libmlloaders-test_runtime_clean_debug *****"
+	@echo ""
+	if test -f $(MLE_HOME)/Loaders/test/linux/libLoaders-test_runtime_debug/Makefile; then cd $(MLE_HOME)/Loaders/test/linux/libLoaders-test_runtime_debug; make clean; fi
+
+libmlloaders-test_runtime_clobber_debug: check_env
+	@echo ""
+	@echo "***** Running Makefile target libmlloaders-test_runtime_clobber_debug *****"
+	@echo ""
+	cd $(MLE_HOME)/Loaders/test/linux; rm -rf libLoaders-test_runtime_debug;
+
+libmlloaders-test_runtime_check_debug: libmlloaders-test_runtime_debug
+	@echo ""
+	@echo "***** Running Makefile target libmlloaders-test_runtime_check_debug *****"
+	@echo ""
+	cd $(MLE_HOME)/Loaders/test/linux/libLoaders-test_runtime_debug; ctest --output-on-failure;
+
+libmlloaders-test_runtime_stage: libmlloaders-test_runtime_stage_release libmlloaders-test_runtime_stage_debug
+libmlloaders-test_runtime: libmlloaders-test_runtime_release libmlloaders-test_runtime_debug
+libmlloaders-test_runtime_clean: libmlloaders-test_runtime_clean_release libmlloaders-test_runtime_clean_debug
+libmlloaders-test_runtime_clobber: libmlloaders-test_runtime_clobber_release libmlloaders-test_runtime_clobber_debug
+libmlloaders-test_runtime_check: libmlloaders-test_runtime_check_release libmlloaders-test_runtime_check_debug
+
+$(MLE_HOME)/Loaders/test/linux/libLoaders-test_rehearsal_release/Makefile:
+	@echo ""
+	@echo "***** Running Makefile target libmlloaders-test_rehearsal cmake - Release *****"
+	@echo ""
+	cd $(MLE_HOME)/Loaders/test/linux; cmake -HlibLoaders-test -BlibLoaders-test_rehearsal_release -G "Unix Makefiles" -DCMAKE_BUILD_TYPE=Release -DLOADERS_FLAVOR=rehearsal -DCMAKE_INSTALL_PREFIX=$(MLE_ROOT) -DCMAKE_PREFIX_PATH="$(MLE_ROOT)";
+
+libmlloaders-test_rehearsal_stage_release: check_env $(MLE_HOME)/Loaders/test/linux/libLoaders-test_rehearsal_release/Makefile
+
+libmlloaders-test_rehearsal_release: check_env libmlloaders-test_rehearsal_stage_release
+	@echo ""
+	@echo "***** Running Makefile target libmlloaders-test_rehearsal_release *****"
+	@echo ""
+	cd $(MLE_HOME)/Loaders/test/linux/libLoaders-test_rehearsal_release; make;
+
+libmlloaders-test_rehearsal_clean_release: check_env
+	@echo ""
+	@echo "***** Running Makefile target libmlloaders-test_rehearsal_clean_release *****"
+	@echo ""
+	if test -f $(MLE_HOME)/Loaders/test/linux/libLoaders-test_rehearsal_release/Makefile; then cd $(MLE_HOME)/Loaders/test/linux/libLoaders-test_rehearsal_release; make clean; fi
+
+libmlloaders-test_rehearsal_clobber_release: check_env
+	@echo ""
+	@echo "***** Running Makefile target libmlloaders-test_rehearsal_clobber_release *****"
+	@echo ""
+	cd $(MLE_HOME)/Loaders/test/linux; rm -rf libLoaders-test_rehearsal_release;
+
+libmlloaders-test_rehearsal_check_release: libmlloaders-test_rehearsal_release
+	@echo ""
+	@echo "***** Running Makefile target libmlloaders-test_rehearsal_check_release *****"
+	@echo ""
+	cd $(MLE_HOME)/Loaders/test/linux/libLoaders-test_rehearsal_release; ctest --output-on-failure;
+
+$(MLE_HOME)/Loaders/test/linux/libLoaders-test_rehearsal_debug/Makefile:
+	@echo ""
+	@echo "***** Running Makefile target libmlloaders-test_rehearsal cmake - Debug *****"
+	@echo ""
+	cd $(MLE_HOME)/Loaders/test/linux; cmake -HlibLoaders-test -BlibLoaders-test_rehearsal_debug -G "Unix Makefiles" -DCMAKE_BUILD_TYPE=Debug -DLOADERS_FLAVOR=rehearsal -DCMAKE_INSTALL_PREFIX=$(MLE_ROOT) -DCMAKE_PREFIX_PATH="$(MLE_ROOT)";
+
+libmlloaders-test_rehearsal_stage_debug: check_env $(MLE_HOME)/Loaders/test/linux/libLoaders-test_rehearsal_debug/Makefile
+
+libmlloaders-test_rehearsal_debug: check_env libmlloaders-test_rehearsal_stage_debug
+	@echo ""
+	@echo "***** Running Makefile target libmlloaders-test_rehearsal_debug *****"
+	@echo ""
+	cd $(MLE_HOME)/Loaders/test/linux/libLoaders-test_rehearsal_debug; make;
+
+libmlloaders-test_rehearsal_clean_debug: check_env
+	@echo ""
+	@echo "***** Running Makefile target libmlloaders-test_rehearsal_clean_debug *****"
+	@echo ""
+	if test -f $(MLE_HOME)/Loaders/test/linux/libLoaders-test_rehearsal_debug/Makefile; then cd $(MLE_HOME)/Loaders/test/linux/libLoaders-test_rehearsal_debug; make clean; fi
+
+libmlloaders-test_rehearsal_clobber_debug: check_env
+	@echo ""
+	@echo "***** Running Makefile target libmlloaders-test_rehearsal_clobber_debug *****"
+	@echo ""
+	cd $(MLE_HOME)/Loaders/test/linux; rm -rf libLoaders-test_rehearsal_debug;
+
+libmlloaders-test_rehearsal_check_debug: libmlloaders-test_rehearsal_debug
+	@echo ""
+	@echo "***** Running Makefile target libmlloaders-test_rehearsal_check_debug *****"
+	@echo ""
+	cd $(MLE_HOME)/Loaders/test/linux/libLoaders-test_rehearsal_debug; ctest --output-on-failure;
+
+libmlloaders-test_rehearsal_stage: libmlloaders-test_rehearsal_stage_release libmlloaders-test_rehearsal_stage_debug
+libmlloaders-test_rehearsal: libmlloaders-test_rehearsal_release libmlloaders-test_rehearsal_debug
+libmlloaders-test_rehearsal_clean: libmlloaders-test_rehearsal_clean_release libmlloaders-test_rehearsal_clean_debug
+libmlloaders-test_rehearsal_clobber: libmlloaders-test_rehearsal_clobber_release libmlloaders-test_rehearsal_clobber_debug
+libmlloaders-test_rehearsal_check: libmlloaders-test_rehearsal_check_release libmlloaders-test_rehearsal_check_debug
+
+$(MLE_HOME)/Loaders/test/linux/libLoaders-test_inventor_release/Makefile:
+	@echo ""
+	@echo "***** Running Makefile target libmlloaders-test_inventor cmake - Release *****"
+	@echo ""
+	cd $(MLE_HOME)/Loaders/test/linux; cmake -HlibLoaders-test -BlibLoaders-test_inventor_release -G "Unix Makefiles" -DCMAKE_BUILD_TYPE=Release -DLOADERS_FLAVOR=inventor -DCMAKE_INSTALL_PREFIX=$(MLE_ROOT) -DCMAKE_PREFIX_PATH="$(MLE_ROOT)";
+
+libmlloaders-test_inventor_stage_release: check_env $(MLE_HOME)/Loaders/test/linux/libLoaders-test_inventor_release/Makefile
+
+libmlloaders-test_inventor_release: check_env libmlloaders-test_inventor_stage_release
+	@echo ""
+	@echo "***** Running Makefile target libmlloaders-test_inventor_release *****"
+	@echo ""
+	cd $(MLE_HOME)/Loaders/test/linux/libLoaders-test_inventor_release; make;
+
+libmlloaders-test_inventor_clean_release: check_env
+	@echo ""
+	@echo "***** Running Makefile target libmlloaders-test_inventor_clean_release *****"
+	@echo ""
+	if test -f $(MLE_HOME)/Loaders/test/linux/libLoaders-test_inventor_release/Makefile; then cd $(MLE_HOME)/Loaders/test/linux/libLoaders-test_inventor_release; make clean; fi
+
+libmlloaders-test_inventor_clobber_release: check_env
+	@echo ""
+	@echo "***** Running Makefile target libmlloaders-test_inventor_clobber_release *****"
+	@echo ""
+	cd $(MLE_HOME)/Loaders/test/linux; rm -rf libLoaders-test_inventor_release;
+
+libmlloaders-test_inventor_check_release: libmlloaders-test_inventor_release
+	@echo ""
+	@echo "***** Running Makefile target libmlloaders-test_inventor_check_release *****"
+	@echo ""
+	cd $(MLE_HOME)/Loaders/test/linux/libLoaders-test_inventor_release; ctest --output-on-failure;
+
+$(MLE_HOME)/Loaders/test/linux/libLoaders-test_inventor_debug/Makefile:
+	@echo ""
+	@echo "***** Running Makefile target libmlloaders-test_inventor cmake - Debug *****"
+	@echo ""
+	cd $(MLE_HOME)/Loaders/test/linux; cmake -HlibLoaders-test -BlibLoaders-test_inventor_debug -G "Unix Makefiles" -DCMAKE_BUILD_TYPE=Debug -DLOADERS_FLAVOR=inventor -DCMAKE_INSTALL_PREFIX=$(MLE_ROOT) -DCMAKE_PREFIX_PATH="$(MLE_ROOT)";
+
+libmlloaders-test_inventor_stage_debug: check_env $(MLE_HOME)/Loaders/test/linux/libLoaders-test_inventor_debug/Makefile
+
+libmlloaders-test_inventor_debug: check_env libmlloaders-test_inventor_stage_debug
+	@echo ""
+	@echo "***** Running Makefile target libmlloaders-test_inventor_debug *****"
+	@echo ""
+	cd $(MLE_HOME)/Loaders/test/linux/libLoaders-test_inventor_debug; make;
+
+libmlloaders-test_inventor_clean_debug: check_env
+	@echo ""
+	@echo "***** Running Makefile target libmlloaders-test_inventor_clean_debug *****"
+	@echo ""
+	if test -f $(MLE_HOME)/Loaders/test/linux/libLoaders-test_inventor_debug/Makefile; then cd $(MLE_HOME)/Loaders/test/linux/libLoaders-test_inventor_debug; make clean; fi
+
+libmlloaders-test_inventor_clobber_debug: check_env
+	@echo ""
+	@echo "***** Running Makefile target libmlloaders-test_inventor_clobber_debug *****"
+	@echo ""
+	cd $(MLE_HOME)/Loaders/test/linux; rm -rf libLoaders-test_inventor_debug;
+
+libmlloaders-test_inventor_check_debug: libmlloaders-test_inventor_debug
+	@echo ""
+	@echo "***** Running Makefile target libmlloaders-test_inventor_check_debug *****"
+	@echo ""
+	cd $(MLE_HOME)/Loaders/test/linux/libLoaders-test_inventor_debug; ctest --output-on-failure;
+
+libmlloaders-test_inventor_stage: libmlloaders-test_inventor_stage_release libmlloaders-test_inventor_stage_debug
+libmlloaders-test_inventor: libmlloaders-test_inventor_release libmlloaders-test_inventor_debug
+libmlloaders-test_inventor_clean: libmlloaders-test_inventor_clean_release libmlloaders-test_inventor_clean_debug
+libmlloaders-test_inventor_clobber: libmlloaders-test_inventor_clobber_release libmlloaders-test_inventor_clobber_debug
+libmlloaders-test_inventor_check: libmlloaders-test_inventor_check_release libmlloaders-test_inventor_check_debug
+
+libmlloaders-test: libmlloaders-test_runtime libmlloaders-test_rehearsal libmlloaders-test_inventor
+libmlloaders-test_stage: libmlloaders-test_runtime_stage libmlloaders-test_rehearsal_stage libmlloaders-test_inventor_stage
+libmlloaders-test_clean: libmlloaders-test_runtime_clean libmlloaders-test_rehearsal_clean libmlloaders-test_inventor_clean
+libmlloaders-test_clobber: libmlloaders-test_runtime_clobber libmlloaders-test_rehearsal_clobber libmlloaders-test_inventor_clobber
+libmlloaders-test_check: libmlloaders-test_runtime_check libmlloaders-test_rehearsal_check libmlloaders-test_inventor_check
+
+# Targets for Magic Lantern parts unit tests.
+
+$(MLE_HOME)/Parts/test/linux/libParts-test_runtime_release/Makefile:
+	@echo ""
+	@echo "***** Running Makefile target parts-test_runtime cmake - Release *****"
+	@echo ""
+	cd $(MLE_HOME)/Parts/test/linux; cmake -HlibParts-test -BlibParts-test_runtime_release -G "Unix Makefiles" -DCMAKE_BUILD_TYPE=Release -DPARTS_FLAVOR=runtime -DCMAKE_INSTALL_PREFIX=$(MLE_ROOT) -DCMAKE_PREFIX_PATH="$(MLE_ROOT)";
+
+parts-test_runtime_stage_release: check_env $(MLE_HOME)/Parts/test/linux/libParts-test_runtime_release/Makefile
+
+parts-test_runtime_release: check_env parts-test_runtime_stage_release
+	@echo ""
+	@echo "***** Running Makefile target parts-test_runtime_release *****"
+	@echo ""
+	cd $(MLE_HOME)/Parts/test/linux/libParts-test_runtime_release; make;
+
+parts-test_runtime_clean_release: check_env
+	@echo ""
+	@echo "***** Running Makefile target parts-test_runtime_clean_release *****"
+	@echo ""
+	if test -f $(MLE_HOME)/Parts/test/linux/libParts-test_runtime_release/Makefile; then cd $(MLE_HOME)/Parts/test/linux/libParts-test_runtime_release; make clean; fi
+
+parts-test_runtime_clobber_release: check_env
+	@echo ""
+	@echo "***** Running Makefile target parts-test_runtime_clobber_release *****"
+	@echo ""
+	cd $(MLE_HOME)/Parts/test/linux; rm -rf libParts-test_runtime_release;
+
+parts-test_runtime_check_release: parts-test_runtime_release
+	@echo ""
+	@echo "***** Running Makefile target parts-test_runtime_check_release *****"
+	@echo ""
+	cd $(MLE_HOME)/Parts/test/linux/libParts-test_runtime_release; $(XVFB_RUN) ctest --output-on-failure;
+
+$(MLE_HOME)/Parts/test/linux/libParts-test_runtime_debug/Makefile:
+	@echo ""
+	@echo "***** Running Makefile target parts-test_runtime cmake - Debug *****"
+	@echo ""
+	cd $(MLE_HOME)/Parts/test/linux; cmake -HlibParts-test -BlibParts-test_runtime_debug -G "Unix Makefiles" -DCMAKE_BUILD_TYPE=Debug -DPARTS_FLAVOR=runtime -DCMAKE_INSTALL_PREFIX=$(MLE_ROOT) -DCMAKE_PREFIX_PATH="$(MLE_ROOT)";
+
+parts-test_runtime_stage_debug: check_env $(MLE_HOME)/Parts/test/linux/libParts-test_runtime_debug/Makefile
+
+parts-test_runtime_debug: check_env parts-test_runtime_stage_debug
+	@echo ""
+	@echo "***** Running Makefile target parts-test_runtime_debug *****"
+	@echo ""
+	cd $(MLE_HOME)/Parts/test/linux/libParts-test_runtime_debug; make;
+
+parts-test_runtime_clean_debug: check_env
+	@echo ""
+	@echo "***** Running Makefile target parts-test_runtime_clean_debug *****"
+	@echo ""
+	if test -f $(MLE_HOME)/Parts/test/linux/libParts-test_runtime_debug/Makefile; then cd $(MLE_HOME)/Parts/test/linux/libParts-test_runtime_debug; make clean; fi
+
+parts-test_runtime_clobber_debug: check_env
+	@echo ""
+	@echo "***** Running Makefile target parts-test_runtime_clobber_debug *****"
+	@echo ""
+	cd $(MLE_HOME)/Parts/test/linux; rm -rf libParts-test_runtime_debug;
+
+parts-test_runtime_check_debug: parts-test_runtime_debug
+	@echo ""
+	@echo "***** Running Makefile target parts-test_runtime_check_debug *****"
+	@echo ""
+	cd $(MLE_HOME)/Parts/test/linux/libParts-test_runtime_debug; $(XVFB_RUN) ctest --output-on-failure;
+
+parts-test_runtime_stage: parts-test_runtime_stage_release parts-test_runtime_stage_debug
+parts-test_runtime: parts-test_runtime_release parts-test_runtime_debug
+parts-test_runtime_clean: parts-test_runtime_clean_release parts-test_runtime_clean_debug
+parts-test_runtime_clobber: parts-test_runtime_clobber_release parts-test_runtime_clobber_debug
+parts-test_runtime_check: parts-test_runtime_check_release parts-test_runtime_check_debug
+
+$(MLE_HOME)/Parts/test/linux/libParts-test_rehearsal_release/Makefile:
+	@echo ""
+	@echo "***** Running Makefile target parts-test_rehearsal cmake - Release *****"
+	@echo ""
+	cd $(MLE_HOME)/Parts/test/linux; cmake -HlibParts-test -BlibParts-test_rehearsal_release -G "Unix Makefiles" -DCMAKE_BUILD_TYPE=Release -DPARTS_FLAVOR=rehearsal -DCMAKE_INSTALL_PREFIX=$(MLE_ROOT) -DCMAKE_PREFIX_PATH="$(MLE_ROOT)";
+
+parts-test_rehearsal_stage_release: check_env $(MLE_HOME)/Parts/test/linux/libParts-test_rehearsal_release/Makefile
+
+parts-test_rehearsal_release: check_env parts-test_rehearsal_stage_release
+	@echo ""
+	@echo "***** Running Makefile target parts-test_rehearsal_release *****"
+	@echo ""
+	cd $(MLE_HOME)/Parts/test/linux/libParts-test_rehearsal_release; make;
+
+parts-test_rehearsal_clean_release: check_env
+	@echo ""
+	@echo "***** Running Makefile target parts-test_rehearsal_clean_release *****"
+	@echo ""
+	if test -f $(MLE_HOME)/Parts/test/linux/libParts-test_rehearsal_release/Makefile; then cd $(MLE_HOME)/Parts/test/linux/libParts-test_rehearsal_release; make clean; fi
+
+parts-test_rehearsal_clobber_release: check_env
+	@echo ""
+	@echo "***** Running Makefile target parts-test_rehearsal_clobber_release *****"
+	@echo ""
+	cd $(MLE_HOME)/Parts/test/linux; rm -rf libParts-test_rehearsal_release;
+
+parts-test_rehearsal_check_release: parts-test_rehearsal_release
+	@echo ""
+	@echo "***** Running Makefile target parts-test_rehearsal_check_release *****"
+	@echo ""
+	cd $(MLE_HOME)/Parts/test/linux/libParts-test_rehearsal_release; $(XVFB_RUN) ctest --output-on-failure;
+
+$(MLE_HOME)/Parts/test/linux/libParts-test_rehearsal_debug/Makefile:
+	@echo ""
+	@echo "***** Running Makefile target parts-test_rehearsal cmake - Debug *****"
+	@echo ""
+	cd $(MLE_HOME)/Parts/test/linux; cmake -HlibParts-test -BlibParts-test_rehearsal_debug -G "Unix Makefiles" -DCMAKE_BUILD_TYPE=Debug -DPARTS_FLAVOR=rehearsal -DCMAKE_INSTALL_PREFIX=$(MLE_ROOT) -DCMAKE_PREFIX_PATH="$(MLE_ROOT)";
+
+parts-test_rehearsal_stage_debug: check_env $(MLE_HOME)/Parts/test/linux/libParts-test_rehearsal_debug/Makefile
+
+parts-test_rehearsal_debug: check_env parts-test_rehearsal_stage_debug
+	@echo ""
+	@echo "***** Running Makefile target parts-test_rehearsal_debug *****"
+	@echo ""
+	cd $(MLE_HOME)/Parts/test/linux/libParts-test_rehearsal_debug; make;
+
+parts-test_rehearsal_clean_debug: check_env
+	@echo ""
+	@echo "***** Running Makefile target parts-test_rehearsal_clean_debug *****"
+	@echo ""
+	if test -f $(MLE_HOME)/Parts/test/linux/libParts-test_rehearsal_debug/Makefile; then cd $(MLE_HOME)/Parts/test/linux/libParts-test_rehearsal_debug; make clean; fi
+
+parts-test_rehearsal_clobber_debug: check_env
+	@echo ""
+	@echo "***** Running Makefile target parts-test_rehearsal_clobber_debug *****"
+	@echo ""
+	cd $(MLE_HOME)/Parts/test/linux; rm -rf libParts-test_rehearsal_debug;
+
+parts-test_rehearsal_check_debug: parts-test_rehearsal_debug
+	@echo ""
+	@echo "***** Running Makefile target parts-test_rehearsal_check_debug *****"
+	@echo ""
+	cd $(MLE_HOME)/Parts/test/linux/libParts-test_rehearsal_debug; $(XVFB_RUN) ctest --output-on-failure;
+
+parts-test_rehearsal_stage: parts-test_rehearsal_stage_release parts-test_rehearsal_stage_debug
+parts-test_rehearsal: parts-test_rehearsal_release parts-test_rehearsal_debug
+parts-test_rehearsal_clean: parts-test_rehearsal_clean_release parts-test_rehearsal_clean_debug
+parts-test_rehearsal_clobber: parts-test_rehearsal_clobber_release parts-test_rehearsal_clobber_debug
+parts-test_rehearsal_check: parts-test_rehearsal_check_release parts-test_rehearsal_check_debug
+
+$(MLE_HOME)/Parts/test/linux/libParts-test_inventor_release/Makefile:
+	@echo ""
+	@echo "***** Running Makefile target parts-test_inventor cmake - Release *****"
+	@echo ""
+	cd $(MLE_HOME)/Parts/test/linux; cmake -HlibParts-test -BlibParts-test_inventor_release -G "Unix Makefiles" -DCMAKE_BUILD_TYPE=Release -DPARTS_FLAVOR=inventor -DCMAKE_INSTALL_PREFIX=$(MLE_ROOT) -DCMAKE_PREFIX_PATH="$(MLE_ROOT)";
+
+parts-test_inventor_stage_release: check_env $(MLE_HOME)/Parts/test/linux/libParts-test_inventor_release/Makefile
+
+parts-test_inventor_release: check_env parts-test_inventor_stage_release
+	@echo ""
+	@echo "***** Running Makefile target parts-test_inventor_release *****"
+	@echo ""
+	cd $(MLE_HOME)/Parts/test/linux/libParts-test_inventor_release; make;
+
+parts-test_inventor_clean_release: check_env
+	@echo ""
+	@echo "***** Running Makefile target parts-test_inventor_clean_release *****"
+	@echo ""
+	if test -f $(MLE_HOME)/Parts/test/linux/libParts-test_inventor_release/Makefile; then cd $(MLE_HOME)/Parts/test/linux/libParts-test_inventor_release; make clean; fi
+
+parts-test_inventor_clobber_release: check_env
+	@echo ""
+	@echo "***** Running Makefile target parts-test_inventor_clobber_release *****"
+	@echo ""
+	cd $(MLE_HOME)/Parts/test/linux; rm -rf libParts-test_inventor_release;
+
+parts-test_inventor_check_release: parts-test_inventor_release
+	@echo ""
+	@echo "***** Running Makefile target parts-test_inventor_check_release *****"
+	@echo ""
+	cd $(MLE_HOME)/Parts/test/linux/libParts-test_inventor_release; $(XVFB_RUN) ctest --output-on-failure;
+
+$(MLE_HOME)/Parts/test/linux/libParts-test_inventor_debug/Makefile:
+	@echo ""
+	@echo "***** Running Makefile target parts-test_inventor cmake - Debug *****"
+	@echo ""
+	cd $(MLE_HOME)/Parts/test/linux; cmake -HlibParts-test -BlibParts-test_inventor_debug -G "Unix Makefiles" -DCMAKE_BUILD_TYPE=Debug -DPARTS_FLAVOR=inventor -DCMAKE_INSTALL_PREFIX=$(MLE_ROOT) -DCMAKE_PREFIX_PATH="$(MLE_ROOT)";
+
+parts-test_inventor_stage_debug: check_env $(MLE_HOME)/Parts/test/linux/libParts-test_inventor_debug/Makefile
+
+parts-test_inventor_debug: check_env parts-test_inventor_stage_debug
+	@echo ""
+	@echo "***** Running Makefile target parts-test_inventor_debug *****"
+	@echo ""
+	cd $(MLE_HOME)/Parts/test/linux/libParts-test_inventor_debug; make;
+
+parts-test_inventor_clean_debug: check_env
+	@echo ""
+	@echo "***** Running Makefile target parts-test_inventor_clean_debug *****"
+	@echo ""
+	if test -f $(MLE_HOME)/Parts/test/linux/libParts-test_inventor_debug/Makefile; then cd $(MLE_HOME)/Parts/test/linux/libParts-test_inventor_debug; make clean; fi
+
+parts-test_inventor_clobber_debug: check_env
+	@echo ""
+	@echo "***** Running Makefile target parts-test_inventor_clobber_debug *****"
+	@echo ""
+	cd $(MLE_HOME)/Parts/test/linux; rm -rf libParts-test_inventor_debug;
+
+parts-test_inventor_check_debug: parts-test_inventor_debug
+	@echo ""
+	@echo "***** Running Makefile target parts-test_inventor_check_debug *****"
+	@echo ""
+	cd $(MLE_HOME)/Parts/test/linux/libParts-test_inventor_debug; $(XVFB_RUN) ctest --output-on-failure;
+
+parts-test_inventor_stage: parts-test_inventor_stage_release parts-test_inventor_stage_debug
+parts-test_inventor: parts-test_inventor_release parts-test_inventor_debug
+parts-test_inventor_clean: parts-test_inventor_clean_release parts-test_inventor_clean_debug
+parts-test_inventor_clobber: parts-test_inventor_clobber_release parts-test_inventor_clobber_debug
+parts-test_inventor_check: parts-test_inventor_check_release parts-test_inventor_check_debug
+
+parts-test: parts-test_runtime parts-test_rehearsal parts-test_inventor
+parts-test_stage: parts-test_runtime_stage parts-test_rehearsal_stage parts-test_inventor_stage
+parts-test_clean: parts-test_runtime_clean parts-test_rehearsal_clean parts-test_inventor_clean
+parts-test_clobber: parts-test_runtime_clobber parts-test_rehearsal_clobber parts-test_inventor_clobber
+parts-test_check: parts-test_runtime_check parts-test_rehearsal_check parts-test_inventor_check
+
+# Targets for Magic Lantern Rehearsal Player unit tests.
+
+$(MLE_HOME)/Players/test/linux/playerTest_release/Makefile:
+	@echo ""
+	@echo "***** Running Makefile target players-test cmake - Release *****"
+	@echo ""
+	cd $(MLE_HOME)/Players/test/linux; cmake -HplayerTest -BplayerTest_release -G "Unix Makefiles" -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=$(MLE_ROOT) -DCMAKE_PREFIX_PATH="$(MLE_ROOT)";
+
+players-test_stage_release: check_env $(MLE_HOME)/Players/test/linux/playerTest_release/Makefile
+
+players-test_release: check_env players-test_stage_release
+	@echo ""
+	@echo "***** Running Makefile target players-test_release *****"
+	@echo ""
+	cd $(MLE_HOME)/Players/test/linux/playerTest_release; make;
+
+players-test_clean_release: check_env
+	@echo ""
+	@echo "***** Running Makefile target players-test_clean_release *****"
+	@echo ""
+	if test -f $(MLE_HOME)/Players/test/linux/playerTest_release/Makefile; then cd $(MLE_HOME)/Players/test/linux/playerTest_release; make clean; fi
+
+players-test_clobber_release: check_env
+	@echo ""
+	@echo "***** Running Makefile target players-test_clobber_release *****"
+	@echo ""
+	cd $(MLE_HOME)/Players/test/linux; rm -rf playerTest_release;
+
+players-test_check_release: players-test_release
+	@echo ""
+	@echo "***** Running Makefile target players-test_check_release *****"
+	@echo ""
+	cd $(MLE_HOME)/Players/test/linux/playerTest_release; $(XVFB_RUN) ctest --output-on-failure;
+
+$(MLE_HOME)/Players/test/linux/playerTest_debug/Makefile:
+	@echo ""
+	@echo "***** Running Makefile target players-test cmake - Debug *****"
+	@echo ""
+	cd $(MLE_HOME)/Players/test/linux; cmake -HplayerTest -BplayerTest_debug -G "Unix Makefiles" -DCMAKE_BUILD_TYPE=Debug -DPLAYER_PROGRAM=$(MLE_HOME)/Players/rehearsal/build/player_debug/player -DCMAKE_INSTALL_PREFIX=$(MLE_ROOT) -DCMAKE_PREFIX_PATH="$(MLE_ROOT)";
+
+players-test_stage_debug: check_env $(MLE_HOME)/Players/test/linux/playerTest_debug/Makefile
+
+players-test_debug: check_env players-test_stage_debug
+	@echo ""
+	@echo "***** Running Makefile target players-test_debug *****"
+	@echo ""
+	cd $(MLE_HOME)/Players/test/linux/playerTest_debug; make;
+
+players-test_clean_debug: check_env
+	@echo ""
+	@echo "***** Running Makefile target players-test_clean_debug *****"
+	@echo ""
+	if test -f $(MLE_HOME)/Players/test/linux/playerTest_debug/Makefile; then cd $(MLE_HOME)/Players/test/linux/playerTest_debug; make clean; fi
+
+players-test_clobber_debug: check_env
+	@echo ""
+	@echo "***** Running Makefile target players-test_clobber_debug *****"
+	@echo ""
+	cd $(MLE_HOME)/Players/test/linux; rm -rf playerTest_debug;
+
+players-test_check_debug: players-test_debug
+	@echo ""
+	@echo "***** Running Makefile target players-test_check_debug *****"
+	@echo ""
+	cd $(MLE_HOME)/Players/test/linux/playerTest_debug; $(XVFB_RUN) ctest --output-on-failure;
+
+players-test_stage: players-test_stage_release players-test_stage_debug
+players-test: players-test_release players-test_debug
+players-test_clean: players-test_clean_release players-test_clean_debug
+players-test_clobber: players-test_clobber_release players-test_clobber_debug
+players-test_check: players-test_check_release players-test_check_debug
+
+# Targets for the Test Title, a runtime title with Actors, Roles and a Set for
+# the titles unit tests (Titles/test/linux/testTitle), and its Actor, Role and
+# Set as modules for the Rehearsal Player.
+
+$(MLE_HOME)/Titles/test/linux/testTitle_release/Makefile:
+	@echo ""
+	@echo "***** Running Makefile target testTitle cmake - Release *****"
+	@echo ""
+	cd $(MLE_HOME)/Titles/test/linux; cmake -HtestTitle -BtestTitle_release -G "Unix Makefiles" -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=$(MLE_ROOT) -DCMAKE_PREFIX_PATH="$(MLE_ROOT)";
+
+testTitle_stage_release: check_env $(MLE_HOME)/Titles/test/linux/testTitle_release/Makefile
+
+testTitle_release: check_env testTitle_stage_release
+	@echo ""
+	@echo "***** Running Makefile target testTitle_release *****"
+	@echo ""
+	cd $(MLE_HOME)/Titles/test/linux/testTitle_release; make;
+
+testTitle_clean_release: check_env
+	@echo ""
+	@echo "***** Running Makefile target testTitle_clean_release *****"
+	@echo ""
+	if test -f $(MLE_HOME)/Titles/test/linux/testTitle_release/Makefile; then cd $(MLE_HOME)/Titles/test/linux/testTitle_release; make clean; fi
+
+testTitle_clobber_release: check_env
+	@echo ""
+	@echo "***** Running Makefile target testTitle_clobber_release *****"
+	@echo ""
+	cd $(MLE_HOME)/Titles/test/linux; rm -rf testTitle_release;
+
+testTitle_install_release: testTitle_release
+	@echo ""
+	@echo "***** Running Makefile target testTitle_install_release *****"
+	@echo ""
+	cd $(MLE_HOME)/Titles/test/linux/testTitle_release; make install;
+
+testTitle_uninstall_release: check_env
+	@echo ""
+	@echo "***** Running Makefile target testTitle_uninstall_release *****"
+	@echo ""
+	if test -f $(MLE_HOME)/Titles/test/linux/testTitle_release/install_manifest.txt; then cd $(MLE_HOME)/Titles/test/linux/testTitle_release; xargs rm -vf < install_manifest.txt; fi
+
+$(MLE_HOME)/Titles/test/linux/testTitle_debug/Makefile:
+	@echo ""
+	@echo "***** Running Makefile target testTitle cmake - Debug *****"
+	@echo ""
+	cd $(MLE_HOME)/Titles/test/linux; cmake -HtestTitle -BtestTitle_debug -G "Unix Makefiles" -DCMAKE_BUILD_TYPE=Debug -DCMAKE_INSTALL_PREFIX=$(MLE_ROOT) -DCMAKE_PREFIX_PATH="$(MLE_ROOT)";
+
+testTitle_stage_debug: check_env $(MLE_HOME)/Titles/test/linux/testTitle_debug/Makefile
+
+testTitle_debug: check_env testTitle_stage_debug
+	@echo ""
+	@echo "***** Running Makefile target testTitle_debug *****"
+	@echo ""
+	cd $(MLE_HOME)/Titles/test/linux/testTitle_debug; make;
+
+testTitle_clean_debug: check_env
+	@echo ""
+	@echo "***** Running Makefile target testTitle_clean_debug *****"
+	@echo ""
+	if test -f $(MLE_HOME)/Titles/test/linux/testTitle_debug/Makefile; then cd $(MLE_HOME)/Titles/test/linux/testTitle_debug; make clean; fi
+
+testTitle_clobber_debug: check_env
+	@echo ""
+	@echo "***** Running Makefile target testTitle_clobber_debug *****"
+	@echo ""
+	cd $(MLE_HOME)/Titles/test/linux; rm -rf testTitle_debug;
+
+testTitle_install_debug: testTitle_debug
+	@echo ""
+	@echo "***** Running Makefile target testTitle_install_debug *****"
+	@echo ""
+	cd $(MLE_HOME)/Titles/test/linux/testTitle_debug; make install;
+
+testTitle_uninstall_debug: check_env
+	@echo ""
+	@echo "***** Running Makefile target testTitle_uninstall_debug *****"
+	@echo ""
+	if test -f $(MLE_HOME)/Titles/test/linux/testTitle_debug/install_manifest.txt; then cd $(MLE_HOME)/Titles/test/linux/testTitle_debug; xargs rm -vf < install_manifest.txt; fi
+
+testTitle_stage: testTitle_stage_release testTitle_stage_debug
+testTitle: testTitle_release testTitle_debug
+testTitle_clean: testTitle_clean_release testTitle_clean_debug
+testTitle_clobber: testTitle_clobber_release testTitle_clobber_debug
+testTitle_install: testTitle_install_debug testTitle_install_release
+testTitle_uninstall: testTitle_uninstall_release testTitle_uninstall_debug
+
+$(MLE_HOME)/Titles/test/linux/testTitleRehearsal_release/Makefile:
+	@echo ""
+	@echo "***** Running Makefile target testTitleRehearsal cmake - Release *****"
+	@echo ""
+	cd $(MLE_HOME)/Titles/test/linux; cmake -HtestTitle/rehearsal -BtestTitleRehearsal_release -G "Unix Makefiles" -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=$(MLE_ROOT) -DCMAKE_PREFIX_PATH="$(MLE_ROOT)";
+
+testTitleRehearsal_stage_release: check_env $(MLE_HOME)/Titles/test/linux/testTitleRehearsal_release/Makefile
+
+testTitleRehearsal_release: check_env testTitleRehearsal_stage_release
+	@echo ""
+	@echo "***** Running Makefile target testTitleRehearsal_release *****"
+	@echo ""
+	cd $(MLE_HOME)/Titles/test/linux/testTitleRehearsal_release; make;
+
+testTitleRehearsal_clean_release: check_env
+	@echo ""
+	@echo "***** Running Makefile target testTitleRehearsal_clean_release *****"
+	@echo ""
+	if test -f $(MLE_HOME)/Titles/test/linux/testTitleRehearsal_release/Makefile; then cd $(MLE_HOME)/Titles/test/linux/testTitleRehearsal_release; make clean; fi
+
+testTitleRehearsal_clobber_release: check_env
+	@echo ""
+	@echo "***** Running Makefile target testTitleRehearsal_clobber_release *****"
+	@echo ""
+	cd $(MLE_HOME)/Titles/test/linux; rm -rf testTitleRehearsal_release;
+
+testTitleRehearsal_install_release: testTitleRehearsal_release
+	@echo ""
+	@echo "***** Running Makefile target testTitleRehearsal_install_release *****"
+	@echo ""
+	cd $(MLE_HOME)/Titles/test/linux/testTitleRehearsal_release; make install;
+
+testTitleRehearsal_uninstall_release: check_env
+	@echo ""
+	@echo "***** Running Makefile target testTitleRehearsal_uninstall_release *****"
+	@echo ""
+	if test -f $(MLE_HOME)/Titles/test/linux/testTitleRehearsal_release/install_manifest.txt; then cd $(MLE_HOME)/Titles/test/linux/testTitleRehearsal_release; make uninstall; fi
+
+$(MLE_HOME)/Titles/test/linux/testTitleRehearsal_debug/Makefile:
+	@echo ""
+	@echo "***** Running Makefile target testTitleRehearsal cmake - Debug *****"
+	@echo ""
+	cd $(MLE_HOME)/Titles/test/linux; cmake -HtestTitle/rehearsal -BtestTitleRehearsal_debug -G "Unix Makefiles" -DCMAKE_BUILD_TYPE=Debug -DCMAKE_INSTALL_PREFIX=$(MLE_ROOT) -DCMAKE_PREFIX_PATH="$(MLE_ROOT)";
+
+testTitleRehearsal_stage_debug: check_env $(MLE_HOME)/Titles/test/linux/testTitleRehearsal_debug/Makefile
+
+testTitleRehearsal_debug: check_env testTitleRehearsal_stage_debug
+	@echo ""
+	@echo "***** Running Makefile target testTitleRehearsal_debug *****"
+	@echo ""
+	cd $(MLE_HOME)/Titles/test/linux/testTitleRehearsal_debug; make;
+
+testTitleRehearsal_clean_debug: check_env
+	@echo ""
+	@echo "***** Running Makefile target testTitleRehearsal_clean_debug *****"
+	@echo ""
+	if test -f $(MLE_HOME)/Titles/test/linux/testTitleRehearsal_debug/Makefile; then cd $(MLE_HOME)/Titles/test/linux/testTitleRehearsal_debug; make clean; fi
+
+testTitleRehearsal_clobber_debug: check_env
+	@echo ""
+	@echo "***** Running Makefile target testTitleRehearsal_clobber_debug *****"
+	@echo ""
+	cd $(MLE_HOME)/Titles/test/linux; rm -rf testTitleRehearsal_debug;
+
+testTitleRehearsal_install_debug: testTitleRehearsal_debug
+	@echo ""
+	@echo "***** Running Makefile target testTitleRehearsal_install_debug *****"
+	@echo ""
+	cd $(MLE_HOME)/Titles/test/linux/testTitleRehearsal_debug; make install;
+
+testTitleRehearsal_uninstall_debug: check_env
+	@echo ""
+	@echo "***** Running Makefile target testTitleRehearsal_uninstall_debug *****"
+	@echo ""
+	if test -f $(MLE_HOME)/Titles/test/linux/testTitleRehearsal_debug/install_manifest.txt; then cd $(MLE_HOME)/Titles/test/linux/testTitleRehearsal_debug; make uninstall; fi
+
+testTitleRehearsal_stage: testTitleRehearsal_stage_release testTitleRehearsal_stage_debug
+testTitleRehearsal: testTitleRehearsal_release testTitleRehearsal_debug
+testTitleRehearsal_clean: testTitleRehearsal_clean_release testTitleRehearsal_clean_debug
+testTitleRehearsal_clobber: testTitleRehearsal_clobber_release testTitleRehearsal_clobber_debug
+testTitleRehearsal_install: testTitleRehearsal_install_debug testTitleRehearsal_install_release
+testTitleRehearsal_uninstall: testTitleRehearsal_uninstall_release testTitleRehearsal_uninstall_debug
+
+# Targets for the titles unit tests. They need the Test Title, and the titles
+# of Makefile.titles, installed in $(MLE_ROOT). The installed testTitle is the
+# one that the tests run, so each check installs the testTitle of its build type
+# first.
+
+$(MLE_HOME)/Titles/test/linux/titleTest_release/Makefile:
+	@echo ""
+	@echo "***** Running Makefile target titles-test cmake - Release *****"
+	@echo ""
+	cd $(MLE_HOME)/Titles/test/linux; cmake -HtitleTest -BtitleTest_release -G "Unix Makefiles" -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=$(MLE_ROOT) -DCMAKE_PREFIX_PATH="$(MLE_ROOT)";
+
+titles-test_stage_release: check_env testTitle_install_release testTitleRehearsal_install_release $(MLE_HOME)/Titles/test/linux/titleTest_release/Makefile
+
+titles-test_release: check_env titles-test_stage_release
+	@echo ""
+	@echo "***** Running Makefile target titles-test_release *****"
+	@echo ""
+	cd $(MLE_HOME)/Titles/test/linux/titleTest_release; make;
+
+titles-test_clean_release: check_env
+	@echo ""
+	@echo "***** Running Makefile target titles-test_clean_release *****"
+	@echo ""
+	if test -f $(MLE_HOME)/Titles/test/linux/titleTest_release/Makefile; then cd $(MLE_HOME)/Titles/test/linux/titleTest_release; make clean; fi
+
+titles-test_clobber_release: check_env
+	@echo ""
+	@echo "***** Running Makefile target titles-test_clobber_release *****"
+	@echo ""
+	cd $(MLE_HOME)/Titles/test/linux; rm -rf titleTest_release;
+
+titles-test_check_release: titles-test_release
+	@echo ""
+	@echo "***** Running Makefile target titles-test_check_release *****"
+	@echo ""
+	cd $(MLE_HOME)/Titles/test/linux/testTitle_release; make install;
+	cd $(MLE_HOME)/Titles/test/linux/titleTest_release; $(XVFB_RUN) ctest --output-on-failure;
+
+$(MLE_HOME)/Titles/test/linux/titleTest_debug/Makefile:
+	@echo ""
+	@echo "***** Running Makefile target titles-test cmake - Debug *****"
+	@echo ""
+	cd $(MLE_HOME)/Titles/test/linux; cmake -HtitleTest -BtitleTest_debug -G "Unix Makefiles" -DCMAKE_BUILD_TYPE=Debug -DCMAKE_INSTALL_PREFIX=$(MLE_ROOT) -DCMAKE_PREFIX_PATH="$(MLE_ROOT)";
+
+titles-test_stage_debug: check_env testTitle_install_debug testTitleRehearsal_install_debug $(MLE_HOME)/Titles/test/linux/titleTest_debug/Makefile
+
+titles-test_debug: check_env titles-test_stage_debug
+	@echo ""
+	@echo "***** Running Makefile target titles-test_debug *****"
+	@echo ""
+	cd $(MLE_HOME)/Titles/test/linux/titleTest_debug; make;
+
+titles-test_clean_debug: check_env
+	@echo ""
+	@echo "***** Running Makefile target titles-test_clean_debug *****"
+	@echo ""
+	if test -f $(MLE_HOME)/Titles/test/linux/titleTest_debug/Makefile; then cd $(MLE_HOME)/Titles/test/linux/titleTest_debug; make clean; fi
+
+titles-test_clobber_debug: check_env
+	@echo ""
+	@echo "***** Running Makefile target titles-test_clobber_debug *****"
+	@echo ""
+	cd $(MLE_HOME)/Titles/test/linux; rm -rf titleTest_debug;
+
+titles-test_check_debug: titles-test_debug
+	@echo ""
+	@echo "***** Running Makefile target titles-test_check_debug *****"
+	@echo ""
+	cd $(MLE_HOME)/Titles/test/linux/testTitle_debug; make install;
+	cd $(MLE_HOME)/Titles/test/linux/titleTest_debug; $(XVFB_RUN) ctest --output-on-failure;
+
+titles-test_stage: titles-test_stage_release titles-test_stage_debug
+titles-test: titles-test_release titles-test_debug
+titles-test_clean: titles-test_clean_release titles-test_clean_debug
+titles-test_clobber: titles-test_clobber_release titles-test_clobber_debug
+titles-test_check: titles-test_check_release titles-test_check_debug
 
 # Magic Lantern Studio Unit Tests
-unittests: libmlmath-test libmlert-test
 
-unittests_clean: libmlmath-test_clean libmlert-test_clean
+unittests: libmlutil-test libmlmath-test libDWP-test libDPP-test libmlert-test libmleatk-test libmlloaders-test parts-test players-test titles-test
 
-unittests_install: libmlmath-test_install libmlert-test_install
+unittests_clean: libmlutil-test_clean libmlmath-test_clean libDWP-test_clean libDPP-test_clean libmlert-test_clean libmleatk-test_clean libmlloaders-test_clean parts-test_clean players-test_clean titles-test_clean testTitle_clean testTitleRehearsal_clean
 
-unittests_uninstall: libmlmath-test_uninstall libmlert-test_uninstall
+unittests_clobber: libmlutil-test_clobber libmlmath-test_clobber libDWP-test_clobber libDPP-test_clobber libmlert-test_clobber libmleatk-test_clobber libmlloaders-test_clobber parts-test_clobber players-test_clobber titles-test_clobber testTitle_clobber testTitleRehearsal_clobber
+
+unittests_check: libmlutil-test_check libmlmath-test_check libDWP-test_check libDPP-test_check libmlert-test_check libmleatk-test_check libmlloaders-test_check parts-test_check players-test_check titles-test_check
+
+unittests_install: testTitle_install testTitleRehearsal_install
+
+unittests_uninstall: testTitle_uninstall testTitleRehearsal_uninstall
 
 .PHONY: check_MLE_HOME check_MLE_ROOT check_MLE_WORKPRINTS
 
