@@ -1,0 +1,85 @@
+# Run the Unit Tests workflows of all the Magic Lantern repositories. They
+# only use the artifacts that the Continuous Integration builds make, and not
+# each other's, so they all start at the same time. This waits for all of them
+# and fails if any of them failed.
+#
+# A run started by hand tests the newest Continuous Integration build of each
+# repository, so run Build All CI first, and wait for it to finish, to test
+# builds that are current.
+#
+# This workflow only runs when it is started by hand (Actions > Run All Unit
+# Tests > Run workflow); it does not run on a push.
+#
+# Like Build All CI, it starts workflows in the other repositories, so it needs
+# the secret MLE_WORKFLOW_TOKEN of this repository: a personal access token
+# that has "Actions: Read and write" for all of the repositories listed below.
+name: Run All Unit Tests
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  run-all:
+    name: Unit Tests of all repositories
+    runs-on: ubuntu-24.04
+    timeout-minutes: 360
+    env:
+      GH_TOKEN: ${{ secrets.MLE_WORKFLOW_TOKEN }}
+      ORG: magic-lantern-studio
+      WORKFLOW: unit-tests-ubuntu-24.04.yml
+      REPOS: >-
+        mle-core-util mle-core-math mle-core-dwp mle-core-dpp mle-core-mlert
+        mle-parts mle-atk mle-loaders mle-players mle-titles
+    steps:
+      - name: Run the unit tests of all repositories
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          if [ -z "$GH_TOKEN" ]; then
+            echo "::error::The secret MLE_WORKFLOW_TOKEN is not set. See the comments at the top of this workflow."
+            exit 1
+          fi
+
+          # A minute of slack for the difference between this clock and GitHub's.
+          since=$(date -u -d '1 minute ago' +%Y-%m-%dT%H:%M:%SZ)
+
+          for repo in $REPOS; do
+            gh workflow run "$WORKFLOW" --repo "$ORG/$repo"
+          done
+
+          # Find the run that each dispatch started.
+          declare -A ids
+          for repo in $REPOS; do
+            id=""
+            for attempt in $(seq 1 30); do
+              id=$(gh run list --repo "$ORG/$repo" --workflow "$WORKFLOW" \
+                     --event workflow_dispatch --created ">=$since" --limit 1 \
+                     --json databaseId --jq '.[0].databaseId // empty')
+              [ -n "$id" ] && break
+              sleep 10
+            done
+            if [ -z "$id" ]; then
+              echo "::error::No run of $WORKFLOW in $repo was started."
+              exit 1
+            fi
+            echo "$repo: https://github.com/$ORG/$repo/actions/runs/$id"
+            ids[$repo]=$id
+          done
+
+          # Wait for all of them, and report each one.
+          failed=0
+          for repo in $REPOS; do
+            id=${ids[$repo]}
+            gh run watch "$id" --repo "$ORG/$repo" --interval 30 --exit-status > /dev/null || true
+            conclusion=$(gh run view "$id" --repo "$ORG/$repo" --json conclusion --jq .conclusion)
+            echo "$repo run $id: $conclusion"
+            if [ "$conclusion" != "success" ]; then
+              echo "::error::The unit tests of $repo did not succeed ($conclusion): https://github.com/$ORG/$repo/actions/runs/$id"
+              failed=1
+            fi
+          done
+          exit $failed
