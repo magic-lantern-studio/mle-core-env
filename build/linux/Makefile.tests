@@ -278,6 +278,25 @@ libDWP-test_check: libDWP-test_check_release libDWP-test_check_debug
 
 # Targets for Magic Lantern Digital Playprint library unit tests.
 
+# The tests of the mastering tools run the tools installed in $(MLE_ROOT)/bin.
+# The _check targets install them first with Makefile.cmake (from the directory
+# of this makefile), which also builds and installs the libraries that they
+# need. DPP_TOOLS can be set to install fewer of them.
+DPP_TOOLS ?= gentables gengroup genscene genmedia genmakefile genppscript gendpp genant dumpgroup dumpscene dumpmedia dumpdpp
+MAKEFILE_CMAKE := $(dir $(abspath $(lastword $(MAKEFILE_LIST))))Makefile.cmake
+
+dpp-tools_install_release: check_env
+	@echo ""
+	@echo "***** Running Makefile target dpp-tools_install_release *****"
+	@echo ""
+	$(MAKE) -f $(MAKEFILE_CMAKE) $(addsuffix _install_release,$(DPP_TOOLS))
+
+dpp-tools_install_debug: check_env
+	@echo ""
+	@echo "***** Running Makefile target dpp-tools_install_debug *****"
+	@echo ""
+	$(MAKE) -f $(MAKEFILE_CMAKE) $(addsuffix _install_debug,$(DPP_TOOLS))
+
 $(MLE_HOME)/DigitalPlayprint/test/linux/libDPP-test_release/Makefile:
 	@echo ""
 	@echo "***** Running Makefile target libDPP-test cmake - Release *****"
@@ -304,7 +323,7 @@ libDPP-test_clobber_release: check_env
 	@echo ""
 	cd $(MLE_HOME)/DigitalPlayprint/test/linux; rm -rf libDPP-test_release;
 
-libDPP-test_check_release: libDPP-test_release
+libDPP-test_check_release: libDPP-test_release dpp-tools_install_release
 	@echo ""
 	@echo "***** Running Makefile target libDPP-test_check_release *****"
 	@echo ""
@@ -336,7 +355,7 @@ libDPP-test_clobber_debug: check_env
 	@echo ""
 	cd $(MLE_HOME)/DigitalPlayprint/test/linux; rm -rf libDPP-test_debug;
 
-libDPP-test_check_debug: libDPP-test_debug
+libDPP-test_check_debug: libDPP-test_debug dpp-tools_install_debug
 	@echo ""
 	@echo "***** Running Makefile target libDPP-test_check_debug *****"
 	@echo ""
