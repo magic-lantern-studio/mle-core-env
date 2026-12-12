@@ -1,0 +1,118 @@
+# Generate the API pages (the gh-pages branch) of all the Magic Lantern
+# repositories again, from the sources on their default branches. Each
+# repository is done by its own job: doxygen/generate.sh of its gh-pages branch
+# is run, and the result is committed and pushed if the pages changed, which
+# makes GitHub Pages publish them.
+#
+# The generator only knows the headers and sources that it is told about. A new
+# directory or file may need to be added to doxygen/Doxyfile or doxygen/*.cfg
+# of the gh-pages branch.
+#
+# This workflow only runs when it is started by hand (Actions > Generate All
+# Docs > Run workflow); it does not run on a push.
+#
+# It pushes to the other repositories, so it needs the secret
+# MLE_WORKFLOW_TOKEN of this repository: a personal access token that has
+# "Contents: Read and write" for all of the repositories listed below.
+name: Generate All Docs
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# Two runs must not push the same branch at the same time.
+concurrency:
+  group: generate-all-docs
+
+jobs:
+  generate:
+    name: ${{ matrix.repo }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        repo:
+          - mle-core-util
+          - mle-core-math
+          - mle-core-dwp
+          - mle-core-dpp
+          - mle-core-mlert
+          - mle-parts
+          - mle-loaders
+          - mle-players
+          - mle-titles
+    env:
+      ORG: magic-lantern-studio
+    steps:
+      - name: Check the token
+        env:
+          TOKEN: ${{ secrets.MLE_WORKFLOW_TOKEN }}
+        run: |
+          if [ -z "$TOKEN" ]; then
+            echo "::error::The secret MLE_WORKFLOW_TOKEN is not set. See the comments at the top of this workflow."
+            exit 1
+          fi
+
+      - name: Check out the sources
+        uses: actions/checkout@v4
+        with:
+          repository: ${{ env.ORG }}/${{ matrix.repo }}
+          token: ${{ secrets.MLE_WORKFLOW_TOKEN }}
+          path: src
+
+      - name: Check out the gh-pages branch
+        uses: actions/checkout@v4
+        with:
+          repository: ${{ env.ORG }}/${{ matrix.repo }}
+          ref: gh-pages
+          token: ${{ secrets.MLE_WORKFLOW_TOKEN }}
+          path: pages
+
+      - name: Install Doxygen
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y doxygen
+          doxygen --version
+
+      - name: Generate the pages
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          sh pages/doxygen/generate.sh "$GITHUB_WORKSPACE/src" 2>&1 | tee doxygen.log
+
+          # Doxygen only warns when a file that it is told to read is gone.
+          if grep -F "is not a readable file or directory" doxygen.log; then
+            echo "::error::A file that the generator lists is not in the sources."
+            exit 1
+          fi
+
+          # The pages must not show the paths of the system that made them.
+          if grep -rlF --exclude-dir=.git "$GITHUB_WORKSPACE" pages; then
+            echo "::error::The pages listed above contain paths of this runner."
+            exit 1
+          fi
+
+      - name: Commit and push the pages
+        shell: bash
+        working-directory: pages
+        run: |
+          set -euo pipefail
+
+          git add -A
+
+          # The man page archives differ on every run, by their file times only.
+          if git diff --cached --quiet -- . ':(exclude,glob)**/*.tar.gz'; then
+            echo "::notice::The pages of ${{ matrix.repo }} are current."
+            exit 0
+          fi
+
+          sha=$(git -C ../src rev-parse --short HEAD)
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -q -m "Generate the API pages again from $sha"
+          git push origin gh-pages
+          echo "::notice::The pages of ${{ matrix.repo }} were updated from $sha."
