@@ -44,6 +44,7 @@ jobs:
           - mle-loaders
           - mle-players
           - mle-titles
+          - mle-atk
     env:
       ORG: magic-lantern-studio
     steps:
