@@ -34,11 +34,17 @@
 # COPYRIGHT_END
 #
 
-# Install every file, even one that CMake takes as up to date. The Debug and
-# Release builds of an executable without a postfix install to the same path;
-# when both were linked in the same second (as in a parallel make), CMake would
-# keep the Debug one installed first and skip the Release one.
-export CMAKE_INSTALL_ALWAYS = 1
+# Install every file of a program, even one that CMake takes as up to date. The
+# Debug and Release builds of an executable have no postfix, so they install to
+# the same path; when both were linked in the same second (as in a parallel
+# make), CMake would keep the Debug one installed first and skip the Release
+# one.
+#
+# This is only for the programs, in the install rule of each one, which sets
+# CMAKE_INSTALL_ALWAYS for its own `make install`. Installing every file gives
+# the headers and libraries a new time each time, and then everything built
+# with them is built again whenever anything is installed again. Libraries have
+# a postfix, so they do not need it.
 
 # Uber targets.
 #   studio targets includes sdk, inventor targets
@@ -48,7 +54,7 @@ clean: studio_clean inventor_clean
 
 install: studio_install inventor_install
 
-uninstall: studio_uninstall inventor_uninstall
+uninstall: inventor_uninstall studio_uninstall
 
 # Targets for Magic Lantern utility library.
 
@@ -594,7 +600,7 @@ gentables_install_release: gentables_release
 	@echo ""
 	@echo "***** Running Makefile target gentables_install_release *****"
 	@echo ""
-	cd $(MLE_HOME)/DigitalPlayprint/master/linux/gentables_release; make install;
+	cd $(MLE_HOME)/DigitalPlayprint/master/linux/gentables_release; CMAKE_INSTALL_ALWAYS=1 make install;
 
 gentables_uninstall_release: check_env
 	@echo ""
@@ -632,7 +638,7 @@ gentables_install_debug: gentables_debug
 	@echo ""
 	@echo "***** Running Makefile target gentables_install_debug *****"
 	@echo ""
-	cd $(MLE_HOME)/DigitalPlayprint/master/linux/gentables_debug; make install;
+	cd $(MLE_HOME)/DigitalPlayprint/master/linux/gentables_debug; CMAKE_INSTALL_ALWAYS=1 make install;
 
 gentables_uninstall_debug: check_env
 	@echo ""
@@ -679,7 +685,7 @@ gengroup_install_release: gengroup_release
 	@echo ""
 	@echo "***** Running Makefile target gengroup_install_release *****"
 	@echo ""
-	cd $(MLE_HOME)/DigitalPlayprint/master/linux/gengroup_release; make install;
+	cd $(MLE_HOME)/DigitalPlayprint/master/linux/gengroup_release; CMAKE_INSTALL_ALWAYS=1 make install;
 
 gengroup_uninstall_release: check_env
 	@echo ""
@@ -717,7 +723,7 @@ gengroup_install_debug: gengroup_debug
 	@echo ""
 	@echo "***** Running Makefile target gengroup_install_debug *****"
 	@echo ""
-	cd $(MLE_HOME)/DigitalPlayprint/master/linux/gengroup_debug; make install;
+	cd $(MLE_HOME)/DigitalPlayprint/master/linux/gengroup_debug; CMAKE_INSTALL_ALWAYS=1 make install;
 
 gengroup_uninstall_debug: check_env
 	@echo ""
@@ -764,7 +770,7 @@ genscene_install_release: genscene_release
 	@echo ""
 	@echo "***** Running Makefile target genscene_install_release *****"
 	@echo ""
-	cd $(MLE_HOME)/DigitalPlayprint/master/linux/genscene_release; make install;
+	cd $(MLE_HOME)/DigitalPlayprint/master/linux/genscene_release; CMAKE_INSTALL_ALWAYS=1 make install;
 
 genscene_uninstall_release: check_env
 	@echo ""
@@ -802,7 +808,7 @@ genscene_install_debug: genscene_debug
 	@echo ""
 	@echo "***** Running Makefile target genscene_install_debug *****"
 	@echo ""
-	cd $(MLE_HOME)/DigitalPlayprint/master/linux/genscene_debug; make install;
+	cd $(MLE_HOME)/DigitalPlayprint/master/linux/genscene_debug; CMAKE_INSTALL_ALWAYS=1 make install;
 
 genscene_uninstall_debug: check_env
 	@echo ""
@@ -849,7 +855,7 @@ genmedia_install_release: genmedia_release
 	@echo ""
 	@echo "***** Running Makefile target genmedia_install_release *****"
 	@echo ""
-	cd $(MLE_HOME)/DigitalPlayprint/master/linux/genmedia_release; make install;
+	cd $(MLE_HOME)/DigitalPlayprint/master/linux/genmedia_release; CMAKE_INSTALL_ALWAYS=1 make install;
 
 genmedia_uninstall_release: check_env
 	@echo ""
@@ -887,7 +893,7 @@ genmedia_install_debug: genmedia_debug
 	@echo ""
 	@echo "***** Running Makefile target genmedia_install_debug *****"
 	@echo ""
-	cd $(MLE_HOME)/DigitalPlayprint/master/linux/genmedia_debug; make install;
+	cd $(MLE_HOME)/DigitalPlayprint/master/linux/genmedia_debug; CMAKE_INSTALL_ALWAYS=1 make install;
 
 genmedia_uninstall_debug: check_env
 	@echo ""
@@ -934,7 +940,7 @@ genmakefile_install_release: genmakefile_release
 	@echo ""
 	@echo "***** Running Makefile target genmakefile_install_release *****"
 	@echo ""
-	cd $(MLE_HOME)/DigitalPlayprint/master/linux/genmakefile_release; make install;
+	cd $(MLE_HOME)/DigitalPlayprint/master/linux/genmakefile_release; CMAKE_INSTALL_ALWAYS=1 make install;
 
 genmakefile_uninstall_release: check_env
 	@echo ""
@@ -972,7 +978,7 @@ genmakefile_install_debug: genmakefile_debug
 	@echo ""
 	@echo "***** Running Makefile target genmakefile_install_debug *****"
 	@echo ""
-	cd $(MLE_HOME)/DigitalPlayprint/master/linux/genmakefile_debug; make install;
+	cd $(MLE_HOME)/DigitalPlayprint/master/linux/genmakefile_debug; CMAKE_INSTALL_ALWAYS=1 make install;
 
 genmakefile_uninstall_debug: check_env
 	@echo ""
@@ -1019,7 +1025,7 @@ genppscript_install_release: genppscript_release
 	@echo ""
 	@echo "***** Running Makefile target genppscript_install_release *****"
 	@echo ""
-	cd $(MLE_HOME)/DigitalPlayprint/master/linux/genppscript_release; make install;
+	cd $(MLE_HOME)/DigitalPlayprint/master/linux/genppscript_release; CMAKE_INSTALL_ALWAYS=1 make install;
 
 genppscript_uninstall_release: check_env
 	@echo ""
@@ -1057,7 +1063,7 @@ genppscript_install_debug: genppscript_debug
 	@echo ""
 	@echo "***** Running Makefile target genppscript_install_debug *****"
 	@echo ""
-	cd $(MLE_HOME)/DigitalPlayprint/master/linux/genppscript_debug; make install;
+	cd $(MLE_HOME)/DigitalPlayprint/master/linux/genppscript_debug; CMAKE_INSTALL_ALWAYS=1 make install;
 
 genppscript_uninstall_debug: check_env
 	@echo ""
@@ -1104,7 +1110,7 @@ gendpp_install_release: gendpp_release
 	@echo ""
 	@echo "***** Running Makefile target gendpp_install_release *****"
 	@echo ""
-	cd $(MLE_HOME)/DigitalPlayprint/master/linux/gendpp_release; make install;
+	cd $(MLE_HOME)/DigitalPlayprint/master/linux/gendpp_release; CMAKE_INSTALL_ALWAYS=1 make install;
 
 gendpp_uninstall_release: check_env
 	@echo ""
@@ -1142,7 +1148,7 @@ gendpp_install_debug: gendpp_debug
 	@echo ""
 	@echo "***** Running Makefile target gendpp_install_debug *****"
 	@echo ""
-	cd $(MLE_HOME)/DigitalPlayprint/master/linux/gendpp_debug; make install;
+	cd $(MLE_HOME)/DigitalPlayprint/master/linux/gendpp_debug; CMAKE_INSTALL_ALWAYS=1 make install;
 
 gendpp_uninstall_debug: check_env
 	@echo ""
@@ -1189,7 +1195,7 @@ dumpgroup_install_release: dumpgroup_release
 	@echo ""
 	@echo "***** Running Makefile target dumpgroup_install_release *****"
 	@echo ""
-	cd $(MLE_HOME)/DigitalPlayprint/master/linux/dumpgroup_release; make install;
+	cd $(MLE_HOME)/DigitalPlayprint/master/linux/dumpgroup_release; CMAKE_INSTALL_ALWAYS=1 make install;
 
 dumpgroup_uninstall_release: check_env
 	@echo ""
@@ -1227,7 +1233,7 @@ dumpgroup_install_debug: dumpgroup_debug
 	@echo ""
 	@echo "***** Running Makefile target dumpgroup_install_debug *****"
 	@echo ""
-	cd $(MLE_HOME)/DigitalPlayprint/master/linux/dumpgroup_debug; make install;
+	cd $(MLE_HOME)/DigitalPlayprint/master/linux/dumpgroup_debug; CMAKE_INSTALL_ALWAYS=1 make install;
 
 dumpgroup_uninstall_debug: check_env
 	@echo ""
@@ -1274,7 +1280,7 @@ dumpscene_install_release: dumpscene_release
 	@echo ""
 	@echo "***** Running Makefile target dumpscene_install_release *****"
 	@echo ""
-	cd $(MLE_HOME)/DigitalPlayprint/master/linux/dumpscene_release; make install;
+	cd $(MLE_HOME)/DigitalPlayprint/master/linux/dumpscene_release; CMAKE_INSTALL_ALWAYS=1 make install;
 
 dumpscene_uninstall_release: check_env
 	@echo ""
@@ -1312,7 +1318,7 @@ dumpscene_install_debug: dumpscene_debug
 	@echo ""
 	@echo "***** Running Makefile target dumpscene_install_debug *****"
 	@echo ""
-	cd $(MLE_HOME)/DigitalPlayprint/master/linux/dumpscene_debug; make install;
+	cd $(MLE_HOME)/DigitalPlayprint/master/linux/dumpscene_debug; CMAKE_INSTALL_ALWAYS=1 make install;
 
 dumpscene_uninstall_debug: check_env
 	@echo ""
@@ -1359,7 +1365,7 @@ dumpmedia_install_release: dumpmedia_release
 	@echo ""
 	@echo "***** Running Makefile target dumpmedia_install_release *****"
 	@echo ""
-	cd $(MLE_HOME)/DigitalPlayprint/master/linux/dumpmedia_release; make install;
+	cd $(MLE_HOME)/DigitalPlayprint/master/linux/dumpmedia_release; CMAKE_INSTALL_ALWAYS=1 make install;
 
 dumpmedia_uninstall_release: check_env
 	@echo ""
@@ -1397,7 +1403,7 @@ dumpmedia_install_debug: dumpmedia_debug
 	@echo ""
 	@echo "***** Running Makefile target dumpmedia_install_debug *****"
 	@echo ""
-	cd $(MLE_HOME)/DigitalPlayprint/master/linux/dumpmedia_debug; make install;
+	cd $(MLE_HOME)/DigitalPlayprint/master/linux/dumpmedia_debug; CMAKE_INSTALL_ALWAYS=1 make install;
 
 dumpmedia_uninstall_debug: check_env
 	@echo ""
@@ -1444,7 +1450,7 @@ dumpdpp_install_release: dumpdpp_release
 	@echo ""
 	@echo "***** Running Makefile target dumpdpp_install_release *****"
 	@echo ""
-	cd $(MLE_HOME)/DigitalPlayprint/master/linux/dumpdpp_release; make install;
+	cd $(MLE_HOME)/DigitalPlayprint/master/linux/dumpdpp_release; CMAKE_INSTALL_ALWAYS=1 make install;
 
 dumpdpp_uninstall_release: check_env
 	@echo ""
@@ -1482,7 +1488,7 @@ dumpdpp_install_debug: dumpdpp_debug
 	@echo ""
 	@echo "***** Running Makefile target dumpdpp_install_debug *****"
 	@echo ""
-	cd $(MLE_HOME)/DigitalPlayprint/master/linux/dumpdpp_debug; make install;
+	cd $(MLE_HOME)/DigitalPlayprint/master/linux/dumpdpp_debug; CMAKE_INSTALL_ALWAYS=1 make install;
 
 dumpdpp_uninstall_debug: check_env
 	@echo ""
@@ -1529,7 +1535,7 @@ genant_install_release: genant_release
 	@echo ""
 	@echo "***** Running Makefile target genant_install_release *****"
 	@echo ""
-	cd $(MLE_HOME)/DigitalPlayprint/master/linux/genant_release; make install;
+	cd $(MLE_HOME)/DigitalPlayprint/master/linux/genant_release; CMAKE_INSTALL_ALWAYS=1 make install;
 
 genant_uninstall_release: check_env
 	@echo ""
@@ -1567,7 +1573,7 @@ genant_install_debug: genant_debug
 	@echo ""
 	@echo "***** Running Makefile target genant_install_debug *****"
 	@echo ""
-	cd $(MLE_HOME)/DigitalPlayprint/master/linux/genant_debug; make install;
+	cd $(MLE_HOME)/DigitalPlayprint/master/linux/genant_debug; CMAKE_INSTALL_ALWAYS=1 make install;
 
 genant_uninstall_debug: check_env
 	@echo ""
@@ -1592,7 +1598,7 @@ master_clobber: libDPPGen_clobber gentables_clobber gengroup_clobber genscene_cl
 
 master_install: libDPPGen_install gentables_install gengroup_install genscene_install genmedia_install genmakefile_install genppscript_install gendpp_install genant_install dumpgroup_install dumpscene_install dumpmedia_install dumpdpp_install
 
-master_uninstall: libDPPGen_uninstall gentables_uninstall gengroup_uninstall genscene_uninstall genmedia_uninstall genmakefile_uninstall genppscript_uninstall gendpp_uninstall genant_uninstall dumpgroup_uninstall dumpscene_uninstall dumpmedia_uninstall dumpdpp_uninstall
+master_uninstall: dumpdpp_uninstall dumpmedia_uninstall dumpscene_uninstall dumpgroup_uninstall genant_uninstall gendpp_uninstall genppscript_uninstall genmakefile_uninstall genmedia_uninstall genscene_uninstall gengroup_uninstall gentables_uninstall libDPPGen_uninstall
 
 # Targets for Magic Lantern Runtime Engine libraries.
 
@@ -3259,7 +3265,7 @@ players_install_release: players_release
 	@echo ""
 	@echo "***** Running Makefile target players_install_release *****"
 	@echo ""
-	cd $(MLE_HOME)/Players/rehearsal/build/player_release; make install;
+	cd $(MLE_HOME)/Players/rehearsal/build/player_release; CMAKE_INSTALL_ALWAYS=1 make install;
 
 players_uninstall_release: check_env
 	@echo ""
@@ -3297,7 +3303,7 @@ players_install_debug: players_debug
 	@echo ""
 	@echo "***** Running Makefile target players_install_debug *****"
 	@echo ""
-	cd $(MLE_HOME)/Players/rehearsal/build/player_debug; make install;
+	cd $(MLE_HOME)/Players/rehearsal/build/player_debug; CMAKE_INSTALL_ALWAYS=1 make install;
 
 players_uninstall_debug: check_env
 	@echo ""
@@ -3323,7 +3329,14 @@ sdk_clobber: libmlutil_clobber libmlmath_clobber libDWP_clobber libDPP_clobber l
 
 sdk_install: libmlutil_install libmlmath_install libDWP_install libDPP_install libplayprint_install libDPPGen_install gentables_install gengroup_install genscene_install genmedia_install genmakefile_install genppscript_install gendpp_install genant_install dumpgroup_install dumpscene_install dumpmedia_install dumpdpp_install libmlert_install props_install roles_install mediarefs_install sets_install stages_install actors_install libmlloaders_install libmleatk_install
 
-sdk_uninstall: libmlutil_uninstall libmlmath_uninstall libDWP_uninstall libDPP_uninstall libplayprint_uninstall libDPPGen_uninstall gentables_uninstall gengroup_uninstall genscene_uninstall genmedia_uninstall genmakefile_uninstall genppscript_uninstall gendpp_uninstall genant_uninstall dumpgroup_uninstall dumpscene_uninstall dumpmedia_uninstall dumpdpp_uninstall libmlert_uninstall props_uninstall roles_uninstall mediarefs_uninstall sets_uninstall stages_uninstall actors_uninstall libmlloaders_uninstall libmleatk_uninstall
+# The core libraries (utility, math, DWP and DPP) are uninstalled last, after
+# everything that is built with them; a build directory that is out of date
+# configures again when it is uninstalled, and then needs them.
+core_uninstall: libDPP_uninstall libDWP_uninstall libmlmath_uninstall libmlutil_uninstall
+
+sdk_uninstall: sdk_components_uninstall core_uninstall
+sdk_components_uninstall: libmleatk_uninstall libmlloaders_uninstall actors_uninstall stages_uninstall sets_uninstall mediarefs_uninstall roles_uninstall props_uninstall libmlert_uninstall dumpdpp_uninstall dumpmedia_uninstall dumpscene_uninstall dumpgroup_uninstall genant_uninstall gendpp_uninstall genppscript_uninstall genmakefile_uninstall genmedia_uninstall genscene_uninstall gengroup_uninstall gentables_uninstall libDPPGen_uninstall libplayprint_uninstall
+
 
 sdk_rehearsal: libmlutil libmlmath libDWP libDPP libmlert_rehearsal props roles_rehearsal mediarefs_rehearsal sets_rehearsal stages_rehearsal actors_rehearsal libmleatk libmlloaders_rehearsal players
 
@@ -3333,7 +3346,9 @@ sdk_rehearsal_clobber: libmlutil_clobber libmlmath_clobber libDWP_clobber libDPP
 
 sdk_rehearsal_install: libmlutil_install libmlmath_install libDWP_install libDPP_install libmlert_rehearsal_install props_install roles_rehearsal_install mediarefs_rehearsal_install sets_rehearsal_install stages_rehearsal_install actors_rehearsal_install libmleatk_install libmlloaders_rehearsal_install players_install
 
-sdk_rehearsal_uninstall: libmlutil_uninstall libmlmath_uninstall libDWP_uninstall libDPP_uninstall libmlert_rehearsal_uninstall props_uninstall roles_rehearsal_uninstall mediarefs_rehearsal_uninstall sets_rehearsal_uninstall stages_rehearsal_uninstall actors_rehearsal_uninstall libmleatk_uninstall libmlloaders_rehearsal_uninstall players_uninstall
+sdk_rehearsal_uninstall: sdk_rehearsal_components_uninstall core_uninstall
+sdk_rehearsal_components_uninstall: players_uninstall libmlloaders_rehearsal_uninstall libmleatk_uninstall actors_rehearsal_uninstall stages_rehearsal_uninstall sets_rehearsal_uninstall mediarefs_rehearsal_uninstall roles_rehearsal_uninstall props_uninstall libmlert_rehearsal_uninstall
+
 
 sdk_runtime: libmlutil libmlmath libDWP libDPP libplayprint libDPPGen gentables gengroup genscene genmedia genmakefile genppscript gendpp genant dumpgroup dumpscene dumpmedia dumpdpp libmlert_runtime props roles_runtime mediarefs_runtime sets_runtime stages_runtime actors_runtime libmlloaders_runtime
 
@@ -3343,7 +3358,9 @@ sdk_runtime_clobber: libmlutil_clobber libmlmath_clobber libDWP_clobber libDPP_c
 
 sdk_runtime_install: libmlutil_install libmlmath_install libDWP_install libDPP_install libplayprint_install libDPPGen_install gentables_install gengroup_install genscene_install genmedia_install genmakefile_install genppscript_install gendpp_install genant_install dumpgroup_install dumpscene_install dumpmedia_install dumpdpp_install libmlert_runtime_install props_install roles_runtime_install mediarefs_runtime_install sets_runtime_install stages_runtime_install actors_runtime_install libmlloaders_runtime_install
 
-sdk_runtime_uninstall: libmlutil_uninstall libmlmath_uninstall libDWP_uninstall libDPP_uninstall libplayprint_uninstall libDPPGen_uninstall gentables_uninstall gengroup_uninstall genscene_uninstall genmedia_uninstall genmakefile_uninstall genppscript_uninstall gendpp_uninstall genant_uninstall dumpgroup_uninstall dumpscene_uninstall dumpmedia_uninstall dumpdpp_uninstall libmlert_runtime_uninstall props_uninstall roles_runtime_uninstall mediarefs_runtime_uninstall sets_runtime_uninstall stages_runtime_uninstall actors_runtime_uninstall libmlloaders_runtime_uninstall
+sdk_runtime_uninstall: sdk_runtime_components_uninstall core_uninstall
+sdk_runtime_components_uninstall: libmlloaders_runtime_uninstall actors_runtime_uninstall stages_runtime_uninstall sets_runtime_uninstall mediarefs_runtime_uninstall roles_runtime_uninstall props_uninstall libmlert_runtime_uninstall dumpdpp_uninstall dumpmedia_uninstall dumpscene_uninstall dumpgroup_uninstall genant_uninstall gendpp_uninstall genppscript_uninstall genmakefile_uninstall genmedia_uninstall genscene_uninstall gengroup_uninstall gentables_uninstall libDPPGen_uninstall libplayprint_uninstall
+
 
 sdk_inventor: libmlutil libmlmath libDWP libDPP libplayprint libDPPGen gentables gengroup genscene genmedia genmakefile genppscript gendpp genant dumpgroup dumpscene dumpmedia dumpdpp libmlert_inventor props roles_inventor mediarefs_inventor sets_inventor stages_inventor actors_inventor libmlloaders_inventor
 
@@ -3353,7 +3370,9 @@ sdk_inventor_clobber: libmlutil_clobber libmlmath_clobber libDWP_clobber libDPP_
 
 sdk_inventor_install: libmlutil_install libmlmath_install libDWP_install libDPP_install libplayprint_install libDPPGen_install gentables_install gengroup_install genscene_install genmedia_install genmakefile_install genppscript_install gendpp_install genant_install dumpgroup_install dumpscene_install dumpmedia_install dumpdpp_install libmlert_inventor_install props_install roles_inventor_install mediarefs_inventor_install sets_inventor_install stages_inventor_install actors_inventor_install libmlloaders_inventor_install
 
-sdk_inventor_uninstall: libmlutil_uninstall libmlmath_uninstall libDWP_uninstall libDPP_uninstall libplayprint_uninstall libDPPGen_uninstall gentables_uninstall gengroup_uninstall genscene_uninstall genmedia_uninstall genmakefile_uninstall genppscript_uninstall gendpp_uninstall genant_uninstall dumpgroup_uninstall dumpscene_uninstall dumpmedia_uninstall dumpdpp_uninstall libmlert_inventor_uninstall props_uninstall roles_inventor_uninstall mediarefs_inventor_uninstall sets_inventor_uninstall stages_inventor_uninstall actors_inventor_uninstall libmlloaders_inventor_uninstall
+sdk_inventor_uninstall: sdk_inventor_components_uninstall core_uninstall
+sdk_inventor_components_uninstall: libmlloaders_inventor_uninstall actors_inventor_uninstall stages_inventor_uninstall sets_inventor_uninstall mediarefs_inventor_uninstall roles_inventor_uninstall props_uninstall libmlert_inventor_uninstall dumpdpp_uninstall dumpmedia_uninstall dumpscene_uninstall dumpgroup_uninstall genant_uninstall gendpp_uninstall genppscript_uninstall genmakefile_uninstall genmedia_uninstall genscene_uninstall gengroup_uninstall gentables_uninstall libDPPGen_uninstall libplayprint_uninstall
+
 
 # Targets for Magic Lantern Authoring Toolkit (ATK)
 
@@ -3707,7 +3726,7 @@ studio_clobber: sdk_rehearsal_clobber sdk_runtime_clobber libmleatk_clobber play
 
 studio_install: sdk_rehearsal_install sdk_runtime_install libmleatk_install players_install
 
-studio_uninstall: sdk_rehearsal_uninstall sdk_runtime_uninstall libmleatk_uninstall players_uninstall
+studio_uninstall: players_uninstall libmleatk_uninstall sdk_runtime_components_uninstall sdk_rehearsal_components_uninstall core_uninstall
 
 # Rehearsal components
 rehearsal: libmlert_rehearsal props roles_rehearsal mediarefs_rehearsal sets_rehearsal stages_rehearsal actors_rehearsal
@@ -3718,7 +3737,7 @@ rehearsal_clobber: libmlert_rehearsal_clobber props_clobber roles_rehearsal_clob
 
 rehearsal_install: libmlert_rehearsal_install props_install roles_rehearsal_install mediarefs_rehearsal_install sets_rehearsal_install stages_rehearsal_install actors_rehearsal_install
 
-rehearsal_uninstall: libmlert_rehearsal_uninstall props_uninstall roles_rehearsal_uninstall mediarefs_rehearsal_uninstall sets_rehearsal_uninstall stages_rehearsal_uninstall actors_rehearsal_uninstall
+rehearsal_uninstall: actors_rehearsal_uninstall stages_rehearsal_uninstall sets_rehearsal_uninstall mediarefs_rehearsal_uninstall roles_rehearsal_uninstall props_uninstall libmlert_rehearsal_uninstall
 
 # Inventor DPP Runtime components
 
@@ -3730,7 +3749,7 @@ runtime_clobber: libmlert_runtime_clobber props_clobber roles_runtime_clobber me
 
 runtime_install: libmlert_runtime_install props_install roles_runtime_install mediarefs_runtime_install sets_runtime_install stages_runtime_install actors_runtime_install
 
-runtime_uninstall: libmlert_runtime_uninstall props_uninstall roles_runtime_uninstall mediarefs_runtime_uninstall sets_runtime_uninstall stages_runtime_uninstall actors_runtime_uninstall
+runtime_uninstall: actors_runtime_uninstall stages_runtime_uninstall sets_runtime_uninstall mediarefs_runtime_uninstall roles_runtime_uninstall props_uninstall libmlert_runtime_uninstall
 
 # Inventor DWP Runtime components
 
@@ -3742,7 +3761,7 @@ inventor_clobber: libmlert_inventor_clobber props_clobber roles_inventor_clobber
 
 inventor_install: libmlert_inventor_install props_install roles_inventor_install mediarefs_inventor_install sets_inventor_install stages_inventor_install actors_inventor_install libmlloaders_inventor_install
 
-inventor_uninstall: libmlert_inventor_uninstall props_uninstall roles_inventor_uninstall mediarefs_inventor_uninstall sets_inventor_uninstall stages_inventor_uninstall actors_inventor_uninstall libmlloaders_inventor_uninstall
+inventor_uninstall: libmlloaders_inventor_uninstall actors_inventor_uninstall stages_inventor_uninstall sets_inventor_uninstall mediarefs_inventor_uninstall roles_inventor_uninstall props_uninstall libmlert_inventor_uninstall
 
 .PHONY: check_MLE_HOME check_MLE_ROOT check_MLE_WORKPRINTS
 
