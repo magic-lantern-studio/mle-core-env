@@ -52,6 +52,8 @@ all: studio inventor
 
 clean: studio_clean inventor_clean
 
+clobber: studio_clobber inventor_clobber
+
 install: studio_install inventor_install
 
 uninstall: inventor_uninstall studio_uninstall
@@ -94,7 +96,7 @@ libmlutil_uninstall_release: check_env
 	@echo ""
 	@echo "***** Running Makefile target libmlutil_uninstall_release *****"
 	@echo ""
-	if test -f $(MLE_HOME)/Core/util/linux/mlutil_release/install_manifest.txt; then cd $(MLE_HOME)/Core/util/linux/mlutil_release; make uninstall; fi
+	if test -f $(MLE_HOME)/Core/util/linux/mlutil_release/install_manifest.txt; then cd $(MLE_HOME)/Core/util/linux/mlutil_release; make uninstall/fast; fi
 
 $(MLE_HOME)/Core/util/linux/mlutil_debug/Makefile:
 	@echo ""
@@ -132,7 +134,7 @@ libmlutil_uninstall_debug: check_env
 	@echo ""
 	@echo "***** Running Makefile target libmlutil_uninstall_debug *****"
 	@echo ""
-	if test -f $(MLE_HOME)/Core/util/linux/mlutil_debug/install_manifest.txt; then cd $(MLE_HOME)/Core/util/linux/mlutil_debug; make uninstall; fi
+	if test -f $(MLE_HOME)/Core/util/linux/mlutil_debug/install_manifest.txt; then cd $(MLE_HOME)/Core/util/linux/mlutil_debug; make uninstall/fast; fi
 
 libmlutil_stage: libmlutil_stage_release libmlutil_stage_debug
 libmlutil: libmlutil_release libmlutil_debug
@@ -179,7 +181,7 @@ libmlmath_uninstall_release: check_env
 	@echo ""
 	@echo "***** Running Makefile target libmlmath_uninstall_release *****"
 	@echo ""
-	if test -f $(MLE_HOME)/Core/math/linux/libmlmath_release/install_manifest.txt; then cd $(MLE_HOME)/Core/math/linux/libmlmath_release; make uninstall; fi
+	if test -f $(MLE_HOME)/Core/math/linux/libmlmath_release/install_manifest.txt; then cd $(MLE_HOME)/Core/math/linux/libmlmath_release; make uninstall/fast; fi
 
 $(MLE_HOME)/Core/math/linux/libmlmath_debug/Makefile:
 	@echo ""
@@ -217,7 +219,7 @@ libmlmath_uninstall_debug: check_env
 	@echo ""
 	@echo "***** Running Makefile target libmlmath_uninstall_debug *****"
 	@echo ""
-	if test -f $(MLE_HOME)/Core/math/linux/libmlmath_debug/install_manifest.txt; then cd $(MLE_HOME)/Core/math/linux/libmlmath_debug; make uninstall; fi
+	if test -f $(MLE_HOME)/Core/math/linux/libmlmath_debug/install_manifest.txt; then cd $(MLE_HOME)/Core/math/linux/libmlmath_debug; make uninstall/fast; fi
 
 libmlmath_stage: libmlmath_stage_release libmlmath_stage_debug
 libmlmath: libmlmath_release libmlmath_debug
@@ -264,7 +266,7 @@ libDWP_uninstall_release: check_env
 	@echo ""
 	@echo "***** Running Makefile target libDWP_uninstall_release *****"
 	@echo ""
-	if test -f $(MLE_HOME)/DigitalWorkprint/lib/dwp_release/install_manifest.txt; then cd $(MLE_HOME)/DigitalWorkprint/lib/dwp_release; make uninstall; fi
+	if test -f $(MLE_HOME)/DigitalWorkprint/lib/dwp_release/install_manifest.txt; then cd $(MLE_HOME)/DigitalWorkprint/lib/dwp_release; make uninstall/fast; fi
 
 $(MLE_HOME)/DigitalWorkprint/lib/dwp_debug/Makefile:
 	@echo ""
@@ -302,7 +304,7 @@ libDWP_uninstall_debug: check_env
 	@echo ""
 	@echo "***** Running Makefile target libDWP_uninstall_debug *****"
 	@echo ""
-	if test -f $(MLE_HOME)/DigitalWorkprint/lib/dwp_debug/install_manifest.txt; then cd $(MLE_HOME)/DigitalWorkprint/lib/dwp_debug; make uninstall; fi
+	if test -f $(MLE_HOME)/DigitalWorkprint/lib/dwp_debug/install_manifest.txt; then cd $(MLE_HOME)/DigitalWorkprint/lib/dwp_debug; make uninstall/fast; fi
 
 libDWP_stage: libDWP_stage_release libDWP_stage_debug
 libDWP: libDWP_release libDWP_debug
@@ -349,7 +351,7 @@ libDPP_uninstall_release: check_env
 	@echo ""
 	@echo "***** Running Makefile target libDPP_uninstall_release *****"
 	@echo ""
-	if test -f $(MLE_HOME)/DigitalPlayprint/lib/dpp_release/install_manifest.txt; then cd $(MLE_HOME)/DigitalPlayprint/lib/dpp_release; make uninstall; fi
+	if test -f $(MLE_HOME)/DigitalPlayprint/lib/dpp_release/install_manifest.txt; then cd $(MLE_HOME)/DigitalPlayprint/lib/dpp_release; make uninstall/fast; fi
 
 $(MLE_HOME)/DigitalPlayprint/lib/dpp_debug/Makefile:
 	@echo ""
@@ -387,7 +389,7 @@ libDPP_uninstall_debug: check_env
 	@echo ""
 	@echo "***** Running Makefile target libDPP_uninstall_debug *****"
 	@echo ""
-	if test -f $(MLE_HOME)/DigitalPlayprint/lib/dpp_debug/install_manifest.txt; then cd $(MLE_HOME)/DigitalPlayprint/lib/dpp_debug; make uninstall; fi
+	if test -f $(MLE_HOME)/DigitalPlayprint/lib/dpp_debug/install_manifest.txt; then cd $(MLE_HOME)/DigitalPlayprint/lib/dpp_debug; make uninstall/fast; fi
 
 libDPP_stage: libDPP_stage_release libDPP_stage_debug
 libDPP: libDPP_release libDPP_debug
@@ -434,7 +436,7 @@ libplayprint_uninstall_release: check_env
 	@echo ""
 	@echo "***** Running Makefile target libplayprint_uninstall_release *****"
 	@echo ""
-	if test -f $(MLE_HOME)/DigitalPlayprint/runtime/playprint_release/install_manifest.txt; then cd $(MLE_HOME)/DigitalPlayprint/runtime/playprint_release; make uninstall; fi
+	if test -f $(MLE_HOME)/DigitalPlayprint/runtime/playprint_release/install_manifest.txt; then cd $(MLE_HOME)/DigitalPlayprint/runtime/playprint_release; make uninstall/fast; fi
 
 $(MLE_HOME)/DigitalPlayprint/runtime/playprint_debug/Makefile:
 	@echo ""
@@ -472,7 +474,7 @@ libplayprint_uninstall_debug: check_env
 	@echo ""
 	@echo "***** Running Makefile target libplayprint_uninstall_debug *****"
 	@echo ""
-	if test -f $(MLE_HOME)/DigitalPlayprint/runtime/playprint_debug/install_manifest.txt; then cd $(MLE_HOME)/DigitalPlayprint/runtime/playprint_debug; make uninstall; fi
+	if test -f $(MLE_HOME)/DigitalPlayprint/runtime/playprint_debug/install_manifest.txt; then cd $(MLE_HOME)/DigitalPlayprint/runtime/playprint_debug; make uninstall/fast; fi
 
 libplayprint_stage: libplayprint_stage_release libplayprint_stage_debug
 libplayprint: libplayprint_release libplayprint_debug
@@ -493,7 +495,7 @@ $(MLE_HOME)/DigitalPlayprint/master/master_release/Makefile:
 
 libDPPGen_stage_release: check_env $(MLE_HOME)/DigitalPlayprint/master/master_release/Makefile
 
-libDPPGen_release: check_env libDPP_install_release libDPPGen_stage_release
+libDPPGen_release: check_env libDPP_install_release libplayprint_install_release libDPPGen_stage_release
 	@echo ""
 	@echo "***** Running Makefile target libDPPGen_release *****"
 	@echo ""
@@ -521,7 +523,7 @@ libDPPGen_uninstall_release: check_env
 	@echo ""
 	@echo "***** Running Makefile target libDPPGen_uninstall_release *****"
 	@echo ""
-	if test -f $(MLE_HOME)/DigitalPlayprint/master/master_release/install_manifest.txt; then cd $(MLE_HOME)/DigitalPlayprint/master/master_release; make uninstall; fi
+	if test -f $(MLE_HOME)/DigitalPlayprint/master/master_release/install_manifest.txt; then cd $(MLE_HOME)/DigitalPlayprint/master/master_release; make uninstall/fast; fi
 
 $(MLE_HOME)/DigitalPlayprint/master/master_debug/Makefile:
 	@echo ""
@@ -531,7 +533,7 @@ $(MLE_HOME)/DigitalPlayprint/master/master_debug/Makefile:
 
 libDPPGen_stage_debug: check_env $(MLE_HOME)/DigitalPlayprint/master/master_debug/Makefile
 
-libDPPGen_debug: check_env libDPP_install_debug libDPPGen_stage_debug
+libDPPGen_debug: check_env libDPP_install_debug libplayprint_install_debug libDPPGen_stage_debug
 	@echo ""
 	@echo "***** Running Makefile target libDPPGen_debug *****"
 	@echo ""
@@ -559,7 +561,7 @@ libDPPGen_uninstall_debug: check_env
 	@echo ""
 	@echo "***** Running Makefile target libDPPGen_uninstall_debug *****"
 	@echo ""
-	if test -f $(MLE_HOME)/DigitalPlayprint/master/master_debug/install_manifest.txt; then cd $(MLE_HOME)/DigitalPlayprint/master/master_debug; make uninstall; fi
+	if test -f $(MLE_HOME)/DigitalPlayprint/master/master_debug/install_manifest.txt; then cd $(MLE_HOME)/DigitalPlayprint/master/master_debug; make uninstall/fast; fi
 
 libDPPGen_stage: libDPPGen_stage_release libDPPGen_stage_debug
 libDPPGen: libDPPGen_release libDPPGen_debug
@@ -1638,7 +1640,7 @@ libmlert_rehearsal_uninstall_release: check_env
 	@echo ""
 	@echo "***** Running Makefile target libmlert_rehearsal_uninstall_release *****"
 	@echo ""
-	if test -f $(MLE_HOME)/Core/mlert/linux/mlert_rehearsal_release/install_manifest.txt; then cd $(MLE_HOME)/Core/mlert/linux/mlert_rehearsal_release; make uninstall; fi
+	if test -f $(MLE_HOME)/Core/mlert/linux/mlert_rehearsal_release/install_manifest.txt; then cd $(MLE_HOME)/Core/mlert/linux/mlert_rehearsal_release; make uninstall/fast; fi
 
 $(MLE_HOME)/Core/mlert/linux/mlert_rehearsal_debug/Makefile:
 	@echo ""
@@ -1676,7 +1678,7 @@ libmlert_rehearsal_uninstall_debug: check_env
 	@echo ""
 	@echo "***** Running Makefile target libmlert_rehearsal_uninstall_debug *****"
 	@echo ""
-	if test -f $(MLE_HOME)/Core/mlert/linux/mlert_rehearsal_debug/install_manifest.txt; then cd $(MLE_HOME)/Core/mlert/linux/mlert_rehearsal_debug; make uninstall; fi
+	if test -f $(MLE_HOME)/Core/mlert/linux/mlert_rehearsal_debug/install_manifest.txt; then cd $(MLE_HOME)/Core/mlert/linux/mlert_rehearsal_debug; make uninstall/fast; fi
 
 libmlert_rehearsal_stage: libmlert_rehearsal_stage_release libmlert_rehearsal_stage_debug
 libmlert_rehearsal: libmlert_rehearsal_release libmlert_rehearsal_debug
@@ -1721,7 +1723,7 @@ libmlert_runtime_uninstall_release: check_env
 	@echo ""
 	@echo "***** Running Makefile target libmlert_runtime_uninstall_release *****"
 	@echo ""
-	if test -f $(MLE_HOME)/Core/mlert/linux/mlert_runtime_release/install_manifest.txt; then cd $(MLE_HOME)/Core/mlert/linux/mlert_runtime_release; make uninstall; fi
+	if test -f $(MLE_HOME)/Core/mlert/linux/mlert_runtime_release/install_manifest.txt; then cd $(MLE_HOME)/Core/mlert/linux/mlert_runtime_release; make uninstall/fast; fi
 
 $(MLE_HOME)/Core/mlert/linux/mlert_runtime_debug/Makefile:
 	@echo ""
@@ -1759,7 +1761,7 @@ libmlert_runtime_uninstall_debug: check_env
 	@echo ""
 	@echo "***** Running Makefile target libmlert_runtime_uninstall_debug *****"
 	@echo ""
-	if test -f $(MLE_HOME)/Core/mlert/linux/mlert_runtime_debug/install_manifest.txt; then cd $(MLE_HOME)/Core/mlert/linux/mlert_runtime_debug; make uninstall; fi
+	if test -f $(MLE_HOME)/Core/mlert/linux/mlert_runtime_debug/install_manifest.txt; then cd $(MLE_HOME)/Core/mlert/linux/mlert_runtime_debug; make uninstall/fast; fi
 
 libmlert_runtime_stage: libmlert_runtime_stage_release libmlert_runtime_stage_debug
 libmlert_runtime: libmlert_runtime_release libmlert_runtime_debug
@@ -1804,7 +1806,7 @@ libmlert_inventor_uninstall_release: check_env
 	@echo ""
 	@echo "***** Running Makefile target libmlert_inventor_uninstall_release *****"
 	@echo ""
-	if test -f $(MLE_HOME)/Core/mlert/linux/mlert_inventor_release/install_manifest.txt; then cd $(MLE_HOME)/Core/mlert/linux/mlert_inventor_release; make uninstall; fi
+	if test -f $(MLE_HOME)/Core/mlert/linux/mlert_inventor_release/install_manifest.txt; then cd $(MLE_HOME)/Core/mlert/linux/mlert_inventor_release; make uninstall/fast; fi
 
 $(MLE_HOME)/Core/mlert/linux/mlert_inventor_debug/Makefile:
 	@echo ""
@@ -1842,7 +1844,7 @@ libmlert_inventor_uninstall_debug: check_env
 	@echo ""
 	@echo "***** Running Makefile target libmlert_inventor_uninstall_debug *****"
 	@echo ""
-	if test -f $(MLE_HOME)/Core/mlert/linux/mlert_inventor_debug/install_manifest.txt; then cd $(MLE_HOME)/Core/mlert/linux/mlert_inventor_debug; make uninstall; fi
+	if test -f $(MLE_HOME)/Core/mlert/linux/mlert_inventor_debug/install_manifest.txt; then cd $(MLE_HOME)/Core/mlert/linux/mlert_inventor_debug; make uninstall/fast; fi
 
 libmlert_inventor_stage: libmlert_inventor_stage_release libmlert_inventor_stage_debug
 libmlert_inventor: libmlert_inventor_release libmlert_inventor_debug
@@ -1896,7 +1898,7 @@ props_uninstall_release: check_env
 	@echo ""
 	@echo "***** Running Makefile target props_uninstall_release *****"
 	@echo ""
-	if test -f $(MLE_HOME)/Parts/props/props_release/install_manifest.txt; then cd $(MLE_HOME)/Parts/props/props_release; make uninstall; fi
+	if test -f $(MLE_HOME)/Parts/props/props_release/install_manifest.txt; then cd $(MLE_HOME)/Parts/props/props_release; make uninstall/fast; fi
 
 $(MLE_HOME)/Parts/props/props_debug/Makefile:
 	@echo ""
@@ -1934,7 +1936,7 @@ props_uninstall_debug: check_env
 	@echo ""
 	@echo "***** Running Makefile target props_uninstall_debug *****"
 	@echo ""
-	if test -f $(MLE_HOME)/Parts/props/props_debug/install_manifest.txt; then cd $(MLE_HOME)/Parts/props/props_debug; make uninstall; fi
+	if test -f $(MLE_HOME)/Parts/props/props_debug/install_manifest.txt; then cd $(MLE_HOME)/Parts/props/props_debug; make uninstall/fast; fi
 
 props_stage: props_stage_release props_stage_debug
 props: props_release props_debug
@@ -1981,7 +1983,7 @@ roles_rehearsal_uninstall_release: check_env
 	@echo ""
 	@echo "***** Running Makefile target roles_rehearsal_uninstall_release *****"
 	@echo ""
-	if test -f $(MLE_HOME)/Parts/roles/inventor/build/linux/ivrole_rehearsal_release/install_manifest.txt; then cd $(MLE_HOME)/Parts/roles/inventor/build/linux/ivrole_rehearsal_release; make uninstall; fi
+	if test -f $(MLE_HOME)/Parts/roles/inventor/build/linux/ivrole_rehearsal_release/install_manifest.txt; then cd $(MLE_HOME)/Parts/roles/inventor/build/linux/ivrole_rehearsal_release; make uninstall/fast; fi
 
 $(MLE_HOME)/Parts/roles/inventor/build/linux/ivrole_rehearsal_debug/Makefile:
 	@echo ""
@@ -2019,7 +2021,7 @@ roles_rehearsal_uninstall_debug: check_env
 	@echo ""
 	@echo "***** Running Makefile target roles_rehearsal_uninstall_debug *****"
 	@echo ""
-	if test -f $(MLE_HOME)/Parts/roles/inventor/build/linux/ivrole_rehearsal_debug/install_manifest.txt; then cd $(MLE_HOME)/Parts/roles/inventor/build/linux/ivrole_rehearsal_debug; make uninstall; fi
+	if test -f $(MLE_HOME)/Parts/roles/inventor/build/linux/ivrole_rehearsal_debug/install_manifest.txt; then cd $(MLE_HOME)/Parts/roles/inventor/build/linux/ivrole_rehearsal_debug; make uninstall/fast; fi
 
 roles_rehearsal_stage: roles_rehearsal_stage_release roles_rehearsal_stage_debug
 roles_rehearsal: roles_rehearsal_release roles_rehearsal_debug
@@ -2064,7 +2066,7 @@ roles_runtime_uninstall_release: check_env
 	@echo ""
 	@echo "***** Running Makefile target roles_runtime_uninstall_release *****"
 	@echo ""
-	if test -f $(MLE_HOME)/Parts/roles/inventor/build/linux/ivrole_runtime_release/install_manifest.txt; then cd $(MLE_HOME)/Parts/roles/inventor/build/linux/ivrole_runtime_release; make uninstall; fi
+	if test -f $(MLE_HOME)/Parts/roles/inventor/build/linux/ivrole_runtime_release/install_manifest.txt; then cd $(MLE_HOME)/Parts/roles/inventor/build/linux/ivrole_runtime_release; make uninstall/fast; fi
 
 $(MLE_HOME)/Parts/roles/inventor/build/linux/ivrole_runtime_debug/Makefile:
 	@echo ""
@@ -2102,7 +2104,7 @@ roles_runtime_uninstall_debug: check_env
 	@echo ""
 	@echo "***** Running Makefile target roles_runtime_uninstall_debug *****"
 	@echo ""
-	if test -f $(MLE_HOME)/Parts/roles/inventor/build/linux/ivrole_runtime_debug/install_manifest.txt; then cd $(MLE_HOME)/Parts/roles/inventor/build/linux/ivrole_runtime_debug; make uninstall; fi
+	if test -f $(MLE_HOME)/Parts/roles/inventor/build/linux/ivrole_runtime_debug/install_manifest.txt; then cd $(MLE_HOME)/Parts/roles/inventor/build/linux/ivrole_runtime_debug; make uninstall/fast; fi
 
 roles_runtime_stage: roles_runtime_stage_release roles_runtime_stage_debug
 roles_runtime: roles_runtime_release roles_runtime_debug
@@ -2147,7 +2149,7 @@ roles_inventor_uninstall_release: check_env
 	@echo ""
 	@echo "***** Running Makefile target roles_inventor_uninstall_release *****"
 	@echo ""
-	if test -f $(MLE_HOME)/Parts/roles/inventor/build/linux/ivrole_inventor_release/install_manifest.txt; then cd $(MLE_HOME)/Parts/roles/inventor/build/linux/ivrole_inventor_release; make uninstall; fi
+	if test -f $(MLE_HOME)/Parts/roles/inventor/build/linux/ivrole_inventor_release/install_manifest.txt; then cd $(MLE_HOME)/Parts/roles/inventor/build/linux/ivrole_inventor_release; make uninstall/fast; fi
 
 $(MLE_HOME)/Parts/roles/inventor/build/linux/ivrole_inventor_debug/Makefile:
 	@echo ""
@@ -2185,7 +2187,7 @@ roles_inventor_uninstall_debug: check_env
 	@echo ""
 	@echo "***** Running Makefile target roles_inventor_uninstall_debug *****"
 	@echo ""
-	if test -f $(MLE_HOME)/Parts/roles/inventor/build/linux/ivrole_inventor_debug/install_manifest.txt; then cd $(MLE_HOME)/Parts/roles/inventor/build/linux/ivrole_inventor_debug; make uninstall; fi
+	if test -f $(MLE_HOME)/Parts/roles/inventor/build/linux/ivrole_inventor_debug/install_manifest.txt; then cd $(MLE_HOME)/Parts/roles/inventor/build/linux/ivrole_inventor_debug; make uninstall/fast; fi
 
 roles_inventor_stage: roles_inventor_stage_release roles_inventor_stage_debug
 roles_inventor: roles_inventor_release roles_inventor_debug
@@ -2239,7 +2241,7 @@ mediarefs_rehearsal_uninstall_release: check_env
 	@echo ""
 	@echo "***** Running Makefile target mediarefs_rehearsal_uninstall_release *****"
 	@echo ""
-	if test -f $(MLE_HOME)/Parts/mediaref/inventor/build/linux/ivmref_rehearsal_release/install_manifest.txt; then cd $(MLE_HOME)/Parts/mediaref/inventor/build/linux/ivmref_rehearsal_release; make uninstall; fi
+	if test -f $(MLE_HOME)/Parts/mediaref/inventor/build/linux/ivmref_rehearsal_release/install_manifest.txt; then cd $(MLE_HOME)/Parts/mediaref/inventor/build/linux/ivmref_rehearsal_release; make uninstall/fast; fi
 
 $(MLE_HOME)/Parts/mediaref/inventor/build/linux/ivmref_rehearsal_debug/Makefile:
 	@echo ""
@@ -2277,7 +2279,7 @@ mediarefs_rehearsal_uninstall_debug: check_env
 	@echo ""
 	@echo "***** Running Makefile target mediarefs_rehearsal_uninstall_debug *****"
 	@echo ""
-	if test -f $(MLE_HOME)/Parts/mediaref/inventor/build/linux/ivmref_rehearsal_debug/install_manifest.txt; then cd $(MLE_HOME)/Parts/mediaref/inventor/build/linux/ivmref_rehearsal_debug; make uninstall; fi
+	if test -f $(MLE_HOME)/Parts/mediaref/inventor/build/linux/ivmref_rehearsal_debug/install_manifest.txt; then cd $(MLE_HOME)/Parts/mediaref/inventor/build/linux/ivmref_rehearsal_debug; make uninstall/fast; fi
 
 mediarefs_rehearsal_stage: mediarefs_rehearsal_stage_release mediarefs_rehearsal_stage_debug
 mediarefs_rehearsal: mediarefs_rehearsal_release mediarefs_rehearsal_debug
@@ -2322,7 +2324,7 @@ mediarefs_runtime_uninstall_release: check_env
 	@echo ""
 	@echo "***** Running Makefile target mediarefs_runtime_uninstall_release *****"
 	@echo ""
-	if test -f $(MLE_HOME)/Parts/mediaref/inventor/build/linux/ivmref_runtime_release/install_manifest.txt; then cd $(MLE_HOME)/Parts/mediaref/inventor/build/linux/ivmref_runtime_release; make uninstall; fi
+	if test -f $(MLE_HOME)/Parts/mediaref/inventor/build/linux/ivmref_runtime_release/install_manifest.txt; then cd $(MLE_HOME)/Parts/mediaref/inventor/build/linux/ivmref_runtime_release; make uninstall/fast; fi
 
 $(MLE_HOME)/Parts/mediaref/inventor/build/linux/ivmref_runtime_debug/Makefile:
 	@echo ""
@@ -2360,7 +2362,7 @@ mediarefs_runtime_uninstall_debug: check_env
 	@echo ""
 	@echo "***** Running Makefile target mediarefs_runtime_uninstall_debug *****"
 	@echo ""
-	if test -f $(MLE_HOME)/Parts/mediaref/inventor/build/linux/ivmref_runtime_debug/install_manifest.txt; then cd $(MLE_HOME)/Parts/mediaref/inventor/build/linux/ivmref_runtime_debug; make uninstall; fi
+	if test -f $(MLE_HOME)/Parts/mediaref/inventor/build/linux/ivmref_runtime_debug/install_manifest.txt; then cd $(MLE_HOME)/Parts/mediaref/inventor/build/linux/ivmref_runtime_debug; make uninstall/fast; fi
 
 mediarefs_runtime_stage: mediarefs_runtime_stage_release mediarefs_runtime_stage_debug
 mediarefs_runtime: mediarefs_runtime_release mediarefs_runtime_debug
@@ -2405,7 +2407,7 @@ mediarefs_inventor_uninstall_release: check_env
 	@echo ""
 	@echo "***** Running Makefile target mediarefs_inventor_uninstall_release *****"
 	@echo ""
-	if test -f $(MLE_HOME)/Parts/mediaref/inventor/build/linux/ivmref_inventor_release/install_manifest.txt; then cd $(MLE_HOME)/Parts/mediaref/inventor/build/linux/ivmref_inventor_release; make uninstall; fi
+	if test -f $(MLE_HOME)/Parts/mediaref/inventor/build/linux/ivmref_inventor_release/install_manifest.txt; then cd $(MLE_HOME)/Parts/mediaref/inventor/build/linux/ivmref_inventor_release; make uninstall/fast; fi
 
 $(MLE_HOME)/Parts/mediaref/inventor/build/linux/ivmref_inventor_debug/Makefile:
 	@echo ""
@@ -2443,7 +2445,7 @@ mediarefs_inventor_uninstall_debug: check_env
 	@echo ""
 	@echo "***** Running Makefile target mediarefs_inventor_uninstall_debug *****"
 	@echo ""
-	if test -f $(MLE_HOME)/Parts/mediaref/inventor/build/linux/ivmref_inventor_debug/install_manifest.txt; then cd $(MLE_HOME)/Parts/mediaref/inventor/build/linux/ivmref_inventor_debug; make uninstall; fi
+	if test -f $(MLE_HOME)/Parts/mediaref/inventor/build/linux/ivmref_inventor_debug/install_manifest.txt; then cd $(MLE_HOME)/Parts/mediaref/inventor/build/linux/ivmref_inventor_debug; make uninstall/fast; fi
 
 mediarefs_inventor_stage: mediarefs_inventor_stage_release mediarefs_inventor_stage_debug
 mediarefs_inventor: mediarefs_inventor_release mediarefs_inventor_debug
@@ -2497,7 +2499,7 @@ sets_rehearsal_uninstall_release: check_env
 	@echo ""
 	@echo "***** Running Makefile target sets_rehearsal_uninstall_release *****"
 	@echo ""
-	if test -f $(MLE_HOME)/Parts/sets/inventor/build/ivset_rehearsal_release/install_manifest.txt; then cd $(MLE_HOME)/Parts/sets/inventor/build/ivset_rehearsal_release; make uninstall; fi
+	if test -f $(MLE_HOME)/Parts/sets/inventor/build/ivset_rehearsal_release/install_manifest.txt; then cd $(MLE_HOME)/Parts/sets/inventor/build/ivset_rehearsal_release; make uninstall/fast; fi
 
 $(MLE_HOME)/Parts/sets/inventor/build/ivset_rehearsal_debug/Makefile:
 	@echo ""
@@ -2535,7 +2537,7 @@ sets_rehearsal_uninstall_debug: check_env
 	@echo ""
 	@echo "***** Running Makefile target sets_rehearsal_uninstall_debug *****"
 	@echo ""
-	if test -f $(MLE_HOME)/Parts/sets/inventor/build/ivset_rehearsal_debug/install_manifest.txt; then cd $(MLE_HOME)/Parts/sets/inventor/build/ivset_rehearsal_debug; make uninstall; fi
+	if test -f $(MLE_HOME)/Parts/sets/inventor/build/ivset_rehearsal_debug/install_manifest.txt; then cd $(MLE_HOME)/Parts/sets/inventor/build/ivset_rehearsal_debug; make uninstall/fast; fi
 
 sets_rehearsal_stage: sets_rehearsal_stage_release sets_rehearsal_stage_debug
 sets_rehearsal: sets_rehearsal_release sets_rehearsal_debug
@@ -2580,7 +2582,7 @@ sets_runtime_uninstall_release: check_env
 	@echo ""
 	@echo "***** Running Makefile target sets_runtime_uninstall_release *****"
 	@echo ""
-	if test -f $(MLE_HOME)/Parts/sets/inventor/build/ivset_runtime_release/install_manifest.txt; then cd $(MLE_HOME)/Parts/sets/inventor/build/ivset_runtime_release; make uninstall; fi
+	if test -f $(MLE_HOME)/Parts/sets/inventor/build/ivset_runtime_release/install_manifest.txt; then cd $(MLE_HOME)/Parts/sets/inventor/build/ivset_runtime_release; make uninstall/fast; fi
 
 $(MLE_HOME)/Parts/sets/inventor/build/ivset_runtime_debug/Makefile:
 	@echo ""
@@ -2618,7 +2620,7 @@ sets_runtime_uninstall_debug: check_env
 	@echo ""
 	@echo "***** Running Makefile target sets_runtime_uninstall_debug *****"
 	@echo ""
-	if test -f $(MLE_HOME)/Parts/sets/inventor/build/ivset_runtime_debug/install_manifest.txt; then cd $(MLE_HOME)/Parts/sets/inventor/build/ivset_runtime_debug; make uninstall; fi
+	if test -f $(MLE_HOME)/Parts/sets/inventor/build/ivset_runtime_debug/install_manifest.txt; then cd $(MLE_HOME)/Parts/sets/inventor/build/ivset_runtime_debug; make uninstall/fast; fi
 
 sets_runtime_stage: sets_runtime_stage_release sets_runtime_stage_debug
 sets_runtime: sets_runtime_release sets_runtime_debug
@@ -2663,7 +2665,7 @@ sets_inventor_uninstall_release: check_env
 	@echo ""
 	@echo "***** Running Makefile target sets_inventor_uninstall_release *****"
 	@echo ""
-	if test -f $(MLE_HOME)/Parts/sets/inventor/build/ivset_inventor_release/install_manifest.txt; then cd $(MLE_HOME)/Parts/sets/inventor/build/ivset_inventor_release; make uninstall; fi
+	if test -f $(MLE_HOME)/Parts/sets/inventor/build/ivset_inventor_release/install_manifest.txt; then cd $(MLE_HOME)/Parts/sets/inventor/build/ivset_inventor_release; make uninstall/fast; fi
 
 $(MLE_HOME)/Parts/sets/inventor/build/ivset_inventor_debug/Makefile:
 	@echo ""
@@ -2701,7 +2703,7 @@ sets_inventor_uninstall_debug: check_env
 	@echo ""
 	@echo "***** Running Makefile target sets_inventor_uninstall_debug *****"
 	@echo ""
-	if test -f $(MLE_HOME)/Parts/sets/inventor/build/ivset_inventor_debug/install_manifest.txt; then cd $(MLE_HOME)/Parts/sets/inventor/build/ivset_inventor_debug; make uninstall; fi
+	if test -f $(MLE_HOME)/Parts/sets/inventor/build/ivset_inventor_debug/install_manifest.txt; then cd $(MLE_HOME)/Parts/sets/inventor/build/ivset_inventor_debug; make uninstall/fast; fi
 
 sets_inventor_stage: sets_inventor_stage_release sets_inventor_stage_debug
 sets_inventor: sets_inventor_release sets_inventor_debug
@@ -2755,7 +2757,7 @@ stages_rehearsal_uninstall_release: check_env
 	@echo ""
 	@echo "***** Running Makefile target stages_rehearsal_uninstall_release *****"
 	@echo ""
-	if test -f $(MLE_HOME)/Parts/stages/inventor/build/linux/ivstage_rehearsal_release/install_manifest.txt; then cd $(MLE_HOME)/Parts/stages/inventor/build/linux/ivstage_rehearsal_release; make uninstall; fi
+	if test -f $(MLE_HOME)/Parts/stages/inventor/build/linux/ivstage_rehearsal_release/install_manifest.txt; then cd $(MLE_HOME)/Parts/stages/inventor/build/linux/ivstage_rehearsal_release; make uninstall/fast; fi
 
 $(MLE_HOME)/Parts/stages/inventor/build/linux/ivstage_rehearsal_debug/Makefile:
 	@echo ""
@@ -2793,7 +2795,7 @@ stages_rehearsal_uninstall_debug: check_env
 	@echo ""
 	@echo "***** Running Makefile target stages_rehearsal_uninstall_debug *****"
 	@echo ""
-	if test -f $(MLE_HOME)/Parts/stages/inventor/build/linux/ivstage_rehearsal_debug/install_manifest.txt; then cd $(MLE_HOME)/Parts/stages/inventor/build/linux/ivstage_rehearsal_debug; make uninstall; fi
+	if test -f $(MLE_HOME)/Parts/stages/inventor/build/linux/ivstage_rehearsal_debug/install_manifest.txt; then cd $(MLE_HOME)/Parts/stages/inventor/build/linux/ivstage_rehearsal_debug; make uninstall/fast; fi
 
 stages_rehearsal_stage: stages_rehearsal_stage_release stages_rehearsal_stage_debug
 stages_rehearsal: stages_rehearsal_release stages_rehearsal_debug
@@ -2838,7 +2840,7 @@ stages_runtime_uninstall_release: check_env
 	@echo ""
 	@echo "***** Running Makefile target stages_runtime_uninstall_release *****"
 	@echo ""
-	if test -f $(MLE_HOME)/Parts/stages/inventor/build/linux/ivstage_runtime_release/install_manifest.txt; then cd $(MLE_HOME)/Parts/stages/inventor/build/linux/ivstage_runtime_release; make uninstall; fi
+	if test -f $(MLE_HOME)/Parts/stages/inventor/build/linux/ivstage_runtime_release/install_manifest.txt; then cd $(MLE_HOME)/Parts/stages/inventor/build/linux/ivstage_runtime_release; make uninstall/fast; fi
 
 $(MLE_HOME)/Parts/stages/inventor/build/linux/ivstage_runtime_debug/Makefile:
 	@echo ""
@@ -2876,7 +2878,7 @@ stages_runtime_uninstall_debug: check_env
 	@echo ""
 	@echo "***** Running Makefile target stages_runtime_uninstall_debug *****"
 	@echo ""
-	if test -f $(MLE_HOME)/Parts/stages/inventor/build/linux/ivstage_runtime_debug/install_manifest.txt; then cd $(MLE_HOME)/Parts/stages/inventor/build/linux/ivstage_runtime_debug; make uninstall; fi
+	if test -f $(MLE_HOME)/Parts/stages/inventor/build/linux/ivstage_runtime_debug/install_manifest.txt; then cd $(MLE_HOME)/Parts/stages/inventor/build/linux/ivstage_runtime_debug; make uninstall/fast; fi
 
 stages_runtime_stage: stages_runtime_stage_release stages_runtime_stage_debug
 stages_runtime: stages_runtime_release stages_runtime_debug
@@ -2921,7 +2923,7 @@ stages_inventor_uninstall_release: check_env
 	@echo ""
 	@echo "***** Running Makefile target stages_inventor_uninstall_release *****"
 	@echo ""
-	if test -f $(MLE_HOME)/Parts/stages/inventor/build/linux/ivstage_inventor_release/install_manifest.txt; then cd $(MLE_HOME)/Parts/stages/inventor/build/linux/ivstage_inventor_release; make uninstall; fi
+	if test -f $(MLE_HOME)/Parts/stages/inventor/build/linux/ivstage_inventor_release/install_manifest.txt; then cd $(MLE_HOME)/Parts/stages/inventor/build/linux/ivstage_inventor_release; make uninstall/fast; fi
 
 $(MLE_HOME)/Parts/stages/inventor/build/linux/ivstage_inventor_debug/Makefile:
 	@echo ""
@@ -2959,7 +2961,7 @@ stages_inventor_uninstall_debug: check_env
 	@echo ""
 	@echo "***** Running Makefile target stages_inventor_uninstall_debug *****"
 	@echo ""
-	if test -f $(MLE_HOME)/Parts/stages/inventor/build/linux/ivstage_inventor_debug/install_manifest.txt; then cd $(MLE_HOME)/Parts/stages/inventor/build/linux/ivstage_inventor_debug; make uninstall; fi
+	if test -f $(MLE_HOME)/Parts/stages/inventor/build/linux/ivstage_inventor_debug/install_manifest.txt; then cd $(MLE_HOME)/Parts/stages/inventor/build/linux/ivstage_inventor_debug; make uninstall/fast; fi
 
 stages_inventor_stage: stages_inventor_stage_release stages_inventor_stage_debug
 stages_inventor: stages_inventor_release stages_inventor_debug
@@ -3013,7 +3015,7 @@ actors_rehearsal_uninstall_release: check_env
 	@echo ""
 	@echo "***** Running Makefile target actors_rehearsal_uninstall_release *****"
 	@echo ""
-	if test -f $(MLE_HOME)/Parts/actors/inventor/build/linux/ivactor_rehearsal_release/install_manifest.txt; then cd $(MLE_HOME)/Parts/actors/inventor/build/linux/ivactor_rehearsal_release; make uninstall; fi
+	if test -f $(MLE_HOME)/Parts/actors/inventor/build/linux/ivactor_rehearsal_release/install_manifest.txt; then cd $(MLE_HOME)/Parts/actors/inventor/build/linux/ivactor_rehearsal_release; make uninstall/fast; fi
 
 $(MLE_HOME)/Parts/actors/inventor/build/linux/ivactor_rehearsal_debug/Makefile:
 	@echo ""
@@ -3051,7 +3053,7 @@ actors_rehearsal_uninstall_debug: check_env
 	@echo ""
 	@echo "***** Running Makefile target actors_rehearsal_uninstall_debug *****"
 	@echo ""
-	if test -f $(MLE_HOME)/Parts/actors/inventor/build/linux/ivactor_rehearsal_debug/install_manifest.txt; then cd $(MLE_HOME)/Parts/actors/inventor/build/linux/ivactor_rehearsal_debug; make uninstall; fi
+	if test -f $(MLE_HOME)/Parts/actors/inventor/build/linux/ivactor_rehearsal_debug/install_manifest.txt; then cd $(MLE_HOME)/Parts/actors/inventor/build/linux/ivactor_rehearsal_debug; make uninstall/fast; fi
 
 actors_rehearsal_stage: actors_rehearsal_stage_release actors_rehearsal_stage_debug
 actors_rehearsal: actors_rehearsal_release actors_rehearsal_debug
@@ -3096,7 +3098,7 @@ actors_runtime_uninstall_release: check_env
 	@echo ""
 	@echo "***** Running Makefile target actors_runtime_uninstall_release *****"
 	@echo ""
-	if test -f $(MLE_HOME)/Parts/actors/inventor/build/linux/ivactor_runtime_release/install_manifest.txt; then cd $(MLE_HOME)/Parts/actors/inventor/build/linux/ivactor_runtime_release; make uninstall; fi
+	if test -f $(MLE_HOME)/Parts/actors/inventor/build/linux/ivactor_runtime_release/install_manifest.txt; then cd $(MLE_HOME)/Parts/actors/inventor/build/linux/ivactor_runtime_release; make uninstall/fast; fi
 
 $(MLE_HOME)/Parts/actors/inventor/build/linux/ivactor_runtime_debug/Makefile:
 	@echo ""
@@ -3134,7 +3136,7 @@ actors_runtime_uninstall_debug: check_env
 	@echo ""
 	@echo "***** Running Makefile target actors_runtime_uninstall_debug *****"
 	@echo ""
-	if test -f $(MLE_HOME)/Parts/actors/inventor/build/linux/ivactor_runtime_debug/install_manifest.txt; then cd $(MLE_HOME)/Parts/actors/inventor/build/linux/ivactor_runtime_debug; make uninstall; fi
+	if test -f $(MLE_HOME)/Parts/actors/inventor/build/linux/ivactor_runtime_debug/install_manifest.txt; then cd $(MLE_HOME)/Parts/actors/inventor/build/linux/ivactor_runtime_debug; make uninstall/fast; fi
 
 actors_runtime_stage: actors_runtime_stage_release actors_runtime_stage_debug
 actors_runtime: actors_runtime_release actors_runtime_debug
@@ -3179,7 +3181,7 @@ actors_inventor_uninstall_release: check_env
 	@echo ""
 	@echo "***** Running Makefile target actors_inventor_uninstall_release *****"
 	@echo ""
-	if test -f $(MLE_HOME)/Parts/actors/inventor/build/linux/ivactor_inventor_release/install_manifest.txt; then cd $(MLE_HOME)/Parts/actors/inventor/build/linux/ivactor_inventor_release; make uninstall; fi
+	if test -f $(MLE_HOME)/Parts/actors/inventor/build/linux/ivactor_inventor_release/install_manifest.txt; then cd $(MLE_HOME)/Parts/actors/inventor/build/linux/ivactor_inventor_release; make uninstall/fast; fi
 
 $(MLE_HOME)/Parts/actors/inventor/build/linux/ivactor_inventor_debug/Makefile:
 	@echo ""
@@ -3217,7 +3219,7 @@ actors_inventor_uninstall_debug: check_env
 	@echo ""
 	@echo "***** Running Makefile target actors_inventor_uninstall_debug *****"
 	@echo ""
-	if test -f $(MLE_HOME)/Parts/actors/inventor/build/linux/ivactor_inventor_debug/install_manifest.txt; then cd $(MLE_HOME)/Parts/actors/inventor/build/linux/ivactor_inventor_debug; make uninstall; fi
+	if test -f $(MLE_HOME)/Parts/actors/inventor/build/linux/ivactor_inventor_debug/install_manifest.txt; then cd $(MLE_HOME)/Parts/actors/inventor/build/linux/ivactor_inventor_debug; make uninstall/fast; fi
 
 actors_inventor_stage: actors_inventor_stage_release actors_inventor_stage_debug
 actors_inventor: actors_inventor_release actors_inventor_debug
@@ -3412,7 +3414,7 @@ libmleatk_uninstall_release: check_env
 	@echo ""
 	@echo "***** Running Makefile target libmleatk_uninstall_release *****"
 	@echo ""
-	if test -f $(MLE_HOME)/ATK/linux/mleatk_release/install_manifest.txt; then cd $(MLE_HOME)/ATK/linux/mleatk_release; make uninstall; fi
+	if test -f $(MLE_HOME)/ATK/linux/mleatk_release/install_manifest.txt; then cd $(MLE_HOME)/ATK/linux/mleatk_release; make uninstall/fast; fi
 
 $(MLE_HOME)/ATK/linux/mleatk_debug/Makefile:
 	@echo ""
@@ -3450,7 +3452,7 @@ libmleatk_uninstall_debug: check_env
 	@echo ""
 	@echo "***** Running Makefile target libmleatk_uninstall_debug *****"
 	@echo ""
-	if test -f $(MLE_HOME)/ATK/linux/mleatk_debug/install_manifest.txt; then cd $(MLE_HOME)/ATK/linux/mleatk_debug; make uninstall; fi
+	if test -f $(MLE_HOME)/ATK/linux/mleatk_debug/install_manifest.txt; then cd $(MLE_HOME)/ATK/linux/mleatk_debug; make uninstall/fast; fi
 
 libmleatk_stage: libmleatk_stage_release libmleatk_stage_debug
 libmleatk: libmleatk_release libmleatk_debug
@@ -3497,7 +3499,7 @@ libmlloaders_rehearsal_uninstall_release: check_env
 	@echo ""
 	@echo "***** Running Makefile target libmlloaders_rehearsal_uninstall_release *****"
 	@echo ""
-	if test -f $(MLE_HOME)/Loaders/build/loaders_rehearsal_release/install_manifest.txt; then cd $(MLE_HOME)/Loaders/build/loaders_rehearsal_release; make uninstall; fi
+	if test -f $(MLE_HOME)/Loaders/build/loaders_rehearsal_release/install_manifest.txt; then cd $(MLE_HOME)/Loaders/build/loaders_rehearsal_release; make uninstall/fast; fi
 
 $(MLE_HOME)/Loaders/build/loaders_rehearsal_debug/Makefile:
 	@echo ""
@@ -3535,7 +3537,7 @@ libmlloaders_rehearsal_uninstall_debug: check_env
 	@echo ""
 	@echo "***** Running Makefile target libmlloaders_rehearsal_uninstall_debug *****"
 	@echo ""
-	if test -f $(MLE_HOME)/Loaders/build/loaders_rehearsal_debug/install_manifest.txt; then cd $(MLE_HOME)/Loaders/build/loaders_rehearsal_debug; make uninstall; fi
+	if test -f $(MLE_HOME)/Loaders/build/loaders_rehearsal_debug/install_manifest.txt; then cd $(MLE_HOME)/Loaders/build/loaders_rehearsal_debug; make uninstall/fast; fi
 
 libmlloaders_rehearsal_stage: libmlloaders_rehearsal_stage_release libmlloaders_rehearsal_stage_debug
 libmlloaders_rehearsal: libmlloaders_rehearsal_release libmlloaders_rehearsal_debug
@@ -3580,7 +3582,7 @@ libmlloaders_runtime_uninstall_release: check_env
 	@echo ""
 	@echo "***** Running Makefile target libmlloaders_runtime_uninstall_release *****"
 	@echo ""
-	if test -f $(MLE_HOME)/Loaders/build/loaders_runtime_release/install_manifest.txt; then cd $(MLE_HOME)/Loaders/build/loaders_runtime_release; make uninstall; fi
+	if test -f $(MLE_HOME)/Loaders/build/loaders_runtime_release/install_manifest.txt; then cd $(MLE_HOME)/Loaders/build/loaders_runtime_release; make uninstall/fast; fi
 
 $(MLE_HOME)/Loaders/build/loaders_runtime_debug/Makefile:
 	@echo ""
@@ -3618,7 +3620,7 @@ libmlloaders_runtime_uninstall_debug: check_env
 	@echo ""
 	@echo "***** Running Makefile target libmlloaders_runtime_uninstall_debug *****"
 	@echo ""
-	if test -f $(MLE_HOME)/Loaders/build/loaders_runtime_debug/install_manifest.txt; then cd $(MLE_HOME)/Loaders/build/loaders_runtime_debug; make uninstall; fi
+	if test -f $(MLE_HOME)/Loaders/build/loaders_runtime_debug/install_manifest.txt; then cd $(MLE_HOME)/Loaders/build/loaders_runtime_debug; make uninstall/fast; fi
 
 libmlloaders_runtime_stage: libmlloaders_runtime_stage_release libmlloaders_runtime_stage_debug
 libmlloaders_runtime: libmlloaders_runtime_release libmlloaders_runtime_debug
@@ -3663,7 +3665,7 @@ libmlloaders_inventor_uninstall_release: check_env
 	@echo ""
 	@echo "***** Running Makefile target libmlloaders_inventor_uninstall_release *****"
 	@echo ""
-	if test -f $(MLE_HOME)/Loaders/build/loaders_inventor_release/install_manifest.txt; then cd $(MLE_HOME)/Loaders/build/loaders_inventor_release; make uninstall; fi
+	if test -f $(MLE_HOME)/Loaders/build/loaders_inventor_release/install_manifest.txt; then cd $(MLE_HOME)/Loaders/build/loaders_inventor_release; make uninstall/fast; fi
 
 $(MLE_HOME)/Loaders/build/loaders_inventor_debug/Makefile:
 	@echo ""
@@ -3701,7 +3703,7 @@ libmlloaders_inventor_uninstall_debug: check_env
 	@echo ""
 	@echo "***** Running Makefile target libmlloaders_inventor_uninstall_debug *****"
 	@echo ""
-	if test -f $(MLE_HOME)/Loaders/build/loaders_inventor_debug/install_manifest.txt; then cd $(MLE_HOME)/Loaders/build/loaders_inventor_debug; make uninstall; fi
+	if test -f $(MLE_HOME)/Loaders/build/loaders_inventor_debug/install_manifest.txt; then cd $(MLE_HOME)/Loaders/build/loaders_inventor_debug; make uninstall/fast; fi
 
 libmlloaders_inventor_stage: libmlloaders_inventor_stage_release libmlloaders_inventor_stage_debug
 libmlloaders_inventor: libmlloaders_inventor_release libmlloaders_inventor_debug
