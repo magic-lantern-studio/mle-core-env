@@ -1945,6 +1945,91 @@ props_clobber: props_clobber_release props_clobber_debug
 props_install: props_install_debug props_install_release
 props_uninstall: props_uninstall_release props_uninstall_debug
 
+# Targets for Magic Lantern SDK Packages
+
+$(MLE_HOME)/Parts/packages/linux/packages_release/Makefile:
+	@echo ""
+	@echo "***** Running Makefile target packages cmake - Release *****"
+	@echo ""
+	cd $(MLE_HOME)/Parts/packages/linux; cmake -Hbuild -Bpackages_release -G "Unix Makefiles" -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=$(MLE_ROOT) -DCMAKE_PREFIX_PATH="$(MLE_ROOT)";
+
+packages_stage_release: check_env $(MLE_HOME)/Parts/packages/linux/packages_release/Makefile
+
+packages_release: check_env libmlert_runtime_install_release packages_stage_release
+	@echo ""
+	@echo "***** Running Makefile target packages_release *****"
+	@echo ""
+	cd $(MLE_HOME)/Parts/packages/linux/packages_release; make;
+
+packages_clean_release: check_env
+	@echo ""
+	@echo "***** Running Makefile target packages_clean_release *****"
+	@echo ""
+	if test -f $(MLE_HOME)/Parts/packages/linux/packages_release/Makefile; then cd $(MLE_HOME)/Parts/packages/linux/packages_release; make clean; fi
+
+packages_clobber_release: check_env
+	@echo ""
+	@echo "***** Running Makefile target packages_clobber_release *****"
+	@echo ""
+	cd $(MLE_HOME)/Parts/packages/linux; rm -rf packages_release;
+
+packages_install_release: packages_release
+	@echo ""
+	@echo "***** Running Makefile target packages_install_release *****"
+	@echo ""
+	cd $(MLE_HOME)/Parts/packages/linux/packages_release; make install;
+
+packages_uninstall_release: check_env
+	@echo ""
+	@echo "***** Running Makefile target packages_uninstall_release *****"
+	@echo ""
+	if test -f $(MLE_HOME)/Parts/packages/linux/packages_release/install_manifest.txt; then cd $(MLE_HOME)/Parts/packages/linux/packages_release; make uninstall/fast; fi
+
+$(MLE_HOME)/Parts/packages/linux/packages_debug/Makefile:
+	@echo ""
+	@echo "***** Running Makefile target packages cmake - Debug *****"
+	@echo ""
+	cd $(MLE_HOME)/Parts/packages/linux; cmake -Hbuild -Bpackages_debug -G "Unix Makefiles" -DCMAKE_BUILD_TYPE=Debug -DCMAKE_INSTALL_PREFIX=$(MLE_ROOT) -DCMAKE_PREFIX_PATH="$(MLE_ROOT)";
+
+packages_stage_debug: check_env $(MLE_HOME)/Parts/packages/linux/packages_debug/Makefile
+
+packages_debug: check_env libmlert_runtime_install_debug packages_stage_debug
+	@echo ""
+	@echo "***** Running Makefile target packages_debug *****"
+	@echo ""
+	cd $(MLE_HOME)/Parts/packages/linux/packages_debug; make;
+
+packages_clean_debug: check_env
+	@echo ""
+	@echo "***** Running Makefile target packages_clean_debug *****"
+	@echo ""
+	if test -f $(MLE_HOME)/Parts/packages/linux/packages_debug/Makefile; then cd $(MLE_HOME)/Parts/packages/linux/packages_debug; make clean; fi
+
+packages_clobber_debug: check_env
+	@echo ""
+	@echo "***** Running Makefile target packages_clobber_debug *****"
+	@echo ""
+	cd $(MLE_HOME)/Parts/packages/linux; rm -rf packages_debug;
+
+packages_install_debug: packages_debug
+	@echo ""
+	@echo "***** Running Makefile target packages_install_debug *****"
+	@echo ""
+	cd $(MLE_HOME)/Parts/packages/linux/packages_debug; make install;
+
+packages_uninstall_debug: check_env
+	@echo ""
+	@echo "***** Running Makefile target packages_uninstall_debug *****"
+	@echo ""
+	if test -f $(MLE_HOME)/Parts/packages/linux/packages_debug/install_manifest.txt; then cd $(MLE_HOME)/Parts/packages/linux/packages_debug; make uninstall/fast; fi
+
+packages_stage: packages_stage_release packages_stage_debug
+packages: packages_release packages_debug
+packages_clean: packages_clean_release packages_clean_debug
+packages_clobber: packages_clobber_release packages_clobber_debug
+packages_install: packages_install_debug packages_install_release
+packages_uninstall: packages_uninstall_release packages_uninstall_debug
+
 # Targets for Magic Lantern SDK Roles
 
 $(MLE_HOME)/Parts/roles/inventor/build/linux/ivrole_rehearsal_release/Makefile:
@@ -3323,13 +3408,13 @@ players_uninstall: players_uninstall_release players_uninstall_debug
 # Magic Lantern SDK
 #  sdk build does not include Qt target for Linux. See Makefile.qt.
 
-sdk: libmlutil libmlmath libDWP libDPP libplayprint libDPPGen gentables gengroup genscene genmedia genmakefile genppscript gendpp genant dumpgroup dumpscene dumpmedia dumpdpp libmlert props roles mediarefs sets stages actors libmlloaders libmleatk
+sdk: libmlutil libmlmath libDWP libDPP libplayprint libDPPGen gentables gengroup genscene genmedia genmakefile genppscript gendpp genant dumpgroup dumpscene dumpmedia dumpdpp libmlert props packages roles mediarefs sets stages actors libmlloaders libmleatk
 
-sdk_clean: libmlutil_clean libmlmath_clean libDWP_clean libDPP_clean libplayprint_clean libDPPGen_clean gentables_clean gengroup_clean genscene_clean genmedia_clean genmakefile_clean genppscript_clean gendpp_clean genant_clean dumpgroup_clean dumpscene_clean dumpmedia_clean dumpdpp_clean libmlert_clean props_clean roles_clean mediarefs_clean sets_clean stages_clean actors_clean libmlloaders_clean libmleatk_clean
+sdk_clean: libmlutil_clean libmlmath_clean libDWP_clean libDPP_clean libplayprint_clean libDPPGen_clean gentables_clean gengroup_clean genscene_clean genmedia_clean genmakefile_clean genppscript_clean gendpp_clean genant_clean dumpgroup_clean dumpscene_clean dumpmedia_clean dumpdpp_clean libmlert_clean props_clean packages_clean roles_clean mediarefs_clean sets_clean stages_clean actors_clean libmlloaders_clean libmleatk_clean
 
-sdk_clobber: libmlutil_clobber libmlmath_clobber libDWP_clobber libDPP_clobber libplayprint_clobber libDPPGen_clobber gentables_clobber gengroup_clobber genscene_clobber genmedia_clobber genmakefile_clobber genppscript_clobber gendpp_clobber genant_clobber dumpgroup_clobber dumpscene_clobber dumpmedia_clobber dumpdpp_clobber libmlert_clobber props_clobber roles_clobber mediarefs_clobber sets_clobber stages_clobber actors_clobber libmlloaders_clobber libmleatk_clobber
+sdk_clobber: libmlutil_clobber libmlmath_clobber libDWP_clobber libDPP_clobber libplayprint_clobber libDPPGen_clobber gentables_clobber gengroup_clobber genscene_clobber genmedia_clobber genmakefile_clobber genppscript_clobber gendpp_clobber genant_clobber dumpgroup_clobber dumpscene_clobber dumpmedia_clobber dumpdpp_clobber libmlert_clobber props_clobber packages_clobber roles_clobber mediarefs_clobber sets_clobber stages_clobber actors_clobber libmlloaders_clobber libmleatk_clobber
 
-sdk_install: libmlutil_install libmlmath_install libDWP_install libDPP_install libplayprint_install libDPPGen_install gentables_install gengroup_install genscene_install genmedia_install genmakefile_install genppscript_install gendpp_install genant_install dumpgroup_install dumpscene_install dumpmedia_install dumpdpp_install libmlert_install props_install roles_install mediarefs_install sets_install stages_install actors_install libmlloaders_install libmleatk_install
+sdk_install: libmlutil_install libmlmath_install libDWP_install libDPP_install libplayprint_install libDPPGen_install gentables_install gengroup_install genscene_install genmedia_install genmakefile_install genppscript_install gendpp_install genant_install dumpgroup_install dumpscene_install dumpmedia_install dumpdpp_install libmlert_install props_install packages_install roles_install mediarefs_install sets_install stages_install actors_install libmlloaders_install libmleatk_install
 
 # The core libraries (utility, math, DWP and DPP) are uninstalled last, after
 # everything that is built with them; a build directory that is out of date
@@ -3337,7 +3422,7 @@ sdk_install: libmlutil_install libmlmath_install libDWP_install libDPP_install l
 core_uninstall: libDPP_uninstall libDWP_uninstall libmlmath_uninstall libmlutil_uninstall
 
 sdk_uninstall: sdk_components_uninstall core_uninstall
-sdk_components_uninstall: libmleatk_uninstall libmlloaders_uninstall actors_uninstall stages_uninstall sets_uninstall mediarefs_uninstall roles_uninstall props_uninstall libmlert_uninstall dumpdpp_uninstall dumpmedia_uninstall dumpscene_uninstall dumpgroup_uninstall genant_uninstall gendpp_uninstall genppscript_uninstall genmakefile_uninstall genmedia_uninstall genscene_uninstall gengroup_uninstall gentables_uninstall libDPPGen_uninstall libplayprint_uninstall
+sdk_components_uninstall: libmleatk_uninstall libmlloaders_uninstall actors_uninstall stages_uninstall sets_uninstall mediarefs_uninstall roles_uninstall props_uninstall packages_uninstall libmlert_uninstall dumpdpp_uninstall dumpmedia_uninstall dumpscene_uninstall dumpgroup_uninstall genant_uninstall gendpp_uninstall genppscript_uninstall genmakefile_uninstall genmedia_uninstall genscene_uninstall gengroup_uninstall gentables_uninstall libDPPGen_uninstall libplayprint_uninstall
 
 
 sdk_rehearsal: libmlutil libmlmath libDWP libDPP libmlert_rehearsal props roles_rehearsal mediarefs_rehearsal sets_rehearsal stages_rehearsal actors_rehearsal libmleatk libmlloaders_rehearsal players
@@ -3352,16 +3437,16 @@ sdk_rehearsal_uninstall: sdk_rehearsal_components_uninstall core_uninstall
 sdk_rehearsal_components_uninstall: players_uninstall libmlloaders_rehearsal_uninstall libmleatk_uninstall actors_rehearsal_uninstall stages_rehearsal_uninstall sets_rehearsal_uninstall mediarefs_rehearsal_uninstall roles_rehearsal_uninstall props_uninstall libmlert_rehearsal_uninstall
 
 
-sdk_runtime: libmlutil libmlmath libDWP libDPP libplayprint libDPPGen gentables gengroup genscene genmedia genmakefile genppscript gendpp genant dumpgroup dumpscene dumpmedia dumpdpp libmlert_runtime props roles_runtime mediarefs_runtime sets_runtime stages_runtime actors_runtime libmlloaders_runtime
+sdk_runtime: libmlutil libmlmath libDWP libDPP libplayprint libDPPGen gentables gengroup genscene genmedia genmakefile genppscript gendpp genant dumpgroup dumpscene dumpmedia dumpdpp libmlert_runtime props packages roles_runtime mediarefs_runtime sets_runtime stages_runtime actors_runtime libmlloaders_runtime
 
-sdk_runtime_clean: libmlutil_clean libmlmath_clean libDWP_clean libDPP_clean libplayprint_clean libDPPGen_clean gentables_clean gengroup_clean genscene_clean genmedia_clean genmakefile_clean genppscript_clean gendpp_clean genant_clean dumpgroup_clean dumpscene_clean dumpmedia_clean dumpdpp_clean libmlert_runtime_clean props_clean roles_runtime_clean mediarefs_runtime_clean sets_runtime_clean stages_runtime_clean actors_runtime_clean libmlloaders_runtime_clean
+sdk_runtime_clean: libmlutil_clean libmlmath_clean libDWP_clean libDPP_clean libplayprint_clean libDPPGen_clean gentables_clean gengroup_clean genscene_clean genmedia_clean genmakefile_clean genppscript_clean gendpp_clean genant_clean dumpgroup_clean dumpscene_clean dumpmedia_clean dumpdpp_clean libmlert_runtime_clean props_clean packages_clean roles_runtime_clean mediarefs_runtime_clean sets_runtime_clean stages_runtime_clean actors_runtime_clean libmlloaders_runtime_clean
 
-sdk_runtime_clobber: libmlutil_clobber libmlmath_clobber libDWP_clobber libDPP_clobber libplayprint_clobber libDPPGen_clobber gentables_clobber gengroup_clobber genscene_clobber genmedia_clobber genmakefile_clobber genppscript_clobber gendpp_clobber genant_clobber dumpgroup_clobber dumpscene_clobber dumpmedia_clobber dumpdpp_clobber libmlert_runtime_clobber props_clobber roles_runtime_clobber mediarefs_runtime_clobber sets_runtime_clobber stages_runtime_clobber actors_runtime_clobber libmlloaders_runtime_clobber
+sdk_runtime_clobber: libmlutil_clobber libmlmath_clobber libDWP_clobber libDPP_clobber libplayprint_clobber libDPPGen_clobber gentables_clobber gengroup_clobber genscene_clobber genmedia_clobber genmakefile_clobber genppscript_clobber gendpp_clobber genant_clobber dumpgroup_clobber dumpscene_clobber dumpmedia_clobber dumpdpp_clobber libmlert_runtime_clobber props_clobber packages_clobber roles_runtime_clobber mediarefs_runtime_clobber sets_runtime_clobber stages_runtime_clobber actors_runtime_clobber libmlloaders_runtime_clobber
 
-sdk_runtime_install: libmlutil_install libmlmath_install libDWP_install libDPP_install libplayprint_install libDPPGen_install gentables_install gengroup_install genscene_install genmedia_install genmakefile_install genppscript_install gendpp_install genant_install dumpgroup_install dumpscene_install dumpmedia_install dumpdpp_install libmlert_runtime_install props_install roles_runtime_install mediarefs_runtime_install sets_runtime_install stages_runtime_install actors_runtime_install libmlloaders_runtime_install
+sdk_runtime_install: libmlutil_install libmlmath_install libDWP_install libDPP_install libplayprint_install libDPPGen_install gentables_install gengroup_install genscene_install genmedia_install genmakefile_install genppscript_install gendpp_install genant_install dumpgroup_install dumpscene_install dumpmedia_install dumpdpp_install libmlert_runtime_install props_install packages_install roles_runtime_install mediarefs_runtime_install sets_runtime_install stages_runtime_install actors_runtime_install libmlloaders_runtime_install
 
 sdk_runtime_uninstall: sdk_runtime_components_uninstall core_uninstall
-sdk_runtime_components_uninstall: libmlloaders_runtime_uninstall actors_runtime_uninstall stages_runtime_uninstall sets_runtime_uninstall mediarefs_runtime_uninstall roles_runtime_uninstall props_uninstall libmlert_runtime_uninstall dumpdpp_uninstall dumpmedia_uninstall dumpscene_uninstall dumpgroup_uninstall genant_uninstall gendpp_uninstall genppscript_uninstall genmakefile_uninstall genmedia_uninstall genscene_uninstall gengroup_uninstall gentables_uninstall libDPPGen_uninstall libplayprint_uninstall
+sdk_runtime_components_uninstall: libmlloaders_runtime_uninstall actors_runtime_uninstall stages_runtime_uninstall sets_runtime_uninstall mediarefs_runtime_uninstall roles_runtime_uninstall props_uninstall packages_uninstall libmlert_runtime_uninstall dumpdpp_uninstall dumpmedia_uninstall dumpscene_uninstall dumpgroup_uninstall genant_uninstall gendpp_uninstall genppscript_uninstall genmakefile_uninstall genmedia_uninstall genscene_uninstall gengroup_uninstall gentables_uninstall libDPPGen_uninstall libplayprint_uninstall
 
 
 sdk_inventor: libmlutil libmlmath libDWP libDPP libplayprint libDPPGen gentables gengroup genscene genmedia genmakefile genppscript gendpp genant dumpgroup dumpscene dumpmedia dumpdpp libmlert_inventor props roles_inventor mediarefs_inventor sets_inventor stages_inventor actors_inventor libmlloaders_inventor
@@ -3743,15 +3828,15 @@ rehearsal_uninstall: actors_rehearsal_uninstall stages_rehearsal_uninstall sets_
 
 # Inventor DPP Runtime components
 
-runtime: libmlert_runtime props roles_runtime mediarefs_runtime sets_runtime stages_runtime actors_runtime
+runtime: libmlert_runtime props packages roles_runtime mediarefs_runtime sets_runtime stages_runtime actors_runtime
 
-runtime_clean: libmlert_runtime_clean props_clean roles_runtime_clean mediarefs_runtime_clean sets_runtime_clean stages_runtime_clean actors_runtime_clean
+runtime_clean: libmlert_runtime_clean props_clean packages_clean roles_runtime_clean mediarefs_runtime_clean sets_runtime_clean stages_runtime_clean actors_runtime_clean
 
-runtime_clobber: libmlert_runtime_clobber props_clobber roles_runtime_clobber mediarefs_runtime_clobber sets_runtime_clobber stages_runtime_clobber actors_runtime_clobber
+runtime_clobber: libmlert_runtime_clobber props_clobber packages_clobber roles_runtime_clobber mediarefs_runtime_clobber sets_runtime_clobber stages_runtime_clobber actors_runtime_clobber
 
-runtime_install: libmlert_runtime_install props_install roles_runtime_install mediarefs_runtime_install sets_runtime_install stages_runtime_install actors_runtime_install
+runtime_install: libmlert_runtime_install props_install packages_install roles_runtime_install mediarefs_runtime_install sets_runtime_install stages_runtime_install actors_runtime_install
 
-runtime_uninstall: actors_runtime_uninstall stages_runtime_uninstall sets_runtime_uninstall mediarefs_runtime_uninstall roles_runtime_uninstall props_uninstall libmlert_runtime_uninstall
+runtime_uninstall: actors_runtime_uninstall stages_runtime_uninstall sets_runtime_uninstall mediarefs_runtime_uninstall roles_runtime_uninstall props_uninstall packages_uninstall libmlert_runtime_uninstall
 
 # Inventor DWP Runtime components
 
