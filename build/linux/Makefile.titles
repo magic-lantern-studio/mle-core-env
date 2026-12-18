@@ -4,7 +4,7 @@
 #
 # The MIT License (MIT)
 #
-# Copyright (c) 2020-2024 Wizzer Works
+# Copyright (c) 2020-2026 Wizzer Works
 #
 # Permission is hereby granted, free of charge, to any person obtaining a copy
 # of this software and associated documentation files (the "Software"), to deal
@@ -51,7 +51,7 @@ uninstall: titles_uninstall
 
 # Targets for Magic Lantern SDK Titles
 
-# HelloWorld title wich dispalys the string "Hello World!".
+# HelloWorld title which dispalys the string "Hello World!".
 
 $(MLE_HOME)/Titles/helloWorld/rehearsal/build/linux/LabelWidget_release/Makefile:
 	@echo ""
