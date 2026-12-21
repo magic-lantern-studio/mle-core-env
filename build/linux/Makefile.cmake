@@ -3552,7 +3552,7 @@ $(MLE_HOME)/Loaders/build/loaders_rehearsal_release/Makefile:
 	@echo ""
 	@echo "***** Running Makefile target libmlloaders_rehearsal cmake - Release *****"
 	@echo ""
-	cd $(MLE_HOME)/Loaders/build; cmake -Hrehearsal -Bloaders_rehearsal_release -G "Unix Makefiles" -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=$(MLE_ROOT) -DCMAKE_PREFIX_PATH="$(MLE_ROOT)" -DWITH_LOG4CXX=ON;
+	cd $(MLE_HOME)/Loaders/build; cmake -Hrehearsal -Bloaders_rehearsal_release -G "Unix Makefiles" -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=$(MLE_ROOT) -DCMAKE_PREFIX_PATH="$(MLE_ROOT)";
 
 libmlloaders_rehearsal_stage_release: check_env $(MLE_HOME)/Loaders/build/loaders_rehearsal_release/Makefile
 
@@ -3590,7 +3590,7 @@ $(MLE_HOME)/Loaders/build/loaders_rehearsal_debug/Makefile:
 	@echo ""
 	@echo "***** Running Makefile target libmlloaders_rehearsal cmake - Debug *****"
 	@echo ""
-	cd $(MLE_HOME)/Loaders/build; cmake -Hrehearsal -Bloaders_rehearsal_debug -G "Unix Makefiles" -DCMAKE_BUILD_TYPE=Debug -DCMAKE_INSTALL_PREFIX=$(MLE_ROOT) -DCMAKE_PREFIX_PATH="$(MLE_ROOT)" -DWITH_LOG4CXX=ON;
+	cd $(MLE_HOME)/Loaders/build; cmake -Hrehearsal -Bloaders_rehearsal_debug -G "Unix Makefiles" -DCMAKE_BUILD_TYPE=Debug -DCMAKE_INSTALL_PREFIX=$(MLE_ROOT) -DCMAKE_PREFIX_PATH="$(MLE_ROOT)";
 
 libmlloaders_rehearsal_stage_debug: check_env $(MLE_HOME)/Loaders/build/loaders_rehearsal_debug/Makefile
 
