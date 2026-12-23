@@ -1,25 +1,19 @@
-# Download base image Ubuntu 16.04
-FROM ubuntu:22.04
+# Download base image Ubuntu 24.04
+FROM ubuntu:24.04
+
+# Do not ask questions while installing packages.
+ENV DEBIAN_FRONTEND=noninteractive
 
 # Install the build environment dependencies
-RUN apt-get update && apt-get install -y \
-    autoconf \
-    autoconf-archive \
-    autoconf-doc \
-    autogen \
-    automake \
+RUN apt-get update && apt-get install -y --no-install-recommends \
     build-essential \
+    ca-certificates \
     cmake \
     curl \
     doxygen \
     freeglut3-dev \
-    g++ \
-    gawk \
-    gettext \
     git \
-    gnu-standards \
     libboost-dev \
-    libboost-all-dev \
     libfreeimage-dev \
     libgif-dev \
     libglu1-mesa-dev \
@@ -27,56 +21,53 @@ RUN apt-get update && apt-get install -y \
     libmotif-dev \
     libsndfile1-dev \
     libtiff-dev \
-    libtool \
+    libx11-dev \
+    libxi-dev \
     libxmu-dev \
     libxpm-dev \
     libxt-dev \
     libzstd-dev \
     mesa-common-dev \
+    pkg-config \
+    python3-dev \
     tree && \
     rm -rf /var/lib/apt/lists/*
 
 # Establish a build workspace location
-ENV BUILD_ROOT /magiclantern
+ENV BUILD_ROOT=/magiclantern
 WORKDIR $BUILD_ROOT
-RUN mkdir $BUILD_ROOT/Projects && \
-    mkdir $BUILD_ROOT/Projects/MagicLanternStudio && \
-    mkdir $BUILD_ROOT/Projects/Github-MagicLantern && \
-    mkdir $BUILD_ROOT/Downloads && \
-    mkdir $BUILD_ROOT/bin && \
-    mkdir /opt/MagicLantern
-
-# Copy packages into BUILD_ROOT
-COPY linux/makerules.tgz $BUILD_ROOT/Downloads
-
-# Install Google repo command
-#RUN curl https://storage.googleapis.com/git-repo-downloads/repo > $BUILD_ROOT/bin/repo && \
-#    chmod a+x $BUILD_ROOT/bin/repo
-#ENV PATH $BUILD_ROOT/bin:$PATH
+RUN mkdir -p $BUILD_ROOT/Projects/MagicLanternStudio \
+             $BUILD_ROOT/Projects/Github-MagicLantern \
+             $BUILD_ROOT/Downloads \
+             $BUILD_ROOT/bin \
+             /opt/MagicLantern
 
 # Install Coin3D libraries (libCoin.so, libSoXt.so, libsimage.so)
 RUN cd $BUILD_ROOT/Projects && \
     git clone --recurse-submodules --branch magiclantern https://github.com/magic-lantern-studio/coin coin && \
-    cmake -Hcoin -Bcoin_build -G "Unix Makefiles" -DCMAKE_INSTALL_PREFIX=/usr/local -DCMAKE_BUILD_TYPE=Release -DCOIN_BUILD_DOCUMENTATION=OFF && \
-    cd coin_build && \
-    make install && \
-    cd $BUILD_ROOT/Projects && \
+    cmake -S coin -B coin_build -G "Unix Makefiles" -DCMAKE_INSTALL_PREFIX=/usr/local -DCMAKE_BUILD_TYPE=Release -DCOIN_BUILD_DOCUMENTATION=OFF -DCOIN_BUILD_TESTS=OFF && \
+    cmake --build coin_build --parallel $(nproc) && \
+    cmake --install coin_build && \
     git clone --recurse-submodules --branch magiclantern https://github.com/magic-lantern-studio/soxt soxt && \
-    cmake -Hsoxt -Bsoxt_build -G "Unix Makefiles" -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=/usr/local -DCMAKE_PREFIX_PATH="/usr/local" -DSOXT_BUILD_DOCUMENTATION=OFF && \
-    cd soxt_build && \
-    make install && \
+    cmake -S soxt -B soxt_build -G "Unix Makefiles" -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=/usr/local -DCMAKE_PREFIX_PATH="/usr/local" -DSOXT_BUILD_DOCUMENTATION=OFF -DSOXT_BUILD_TESTS=OFF && \
+    cmake --build soxt_build --parallel $(nproc) && \
+    cmake --install soxt_build && \
+    git clone --recurse-submodules --branch magiclantern https://github.com/magic-lantern-studio/simage simage && \
+    cmake -S simage -B simage_build -G "Unix Makefiles" -DCMAKE_INSTALL_PREFIX=/usr/local -DCMAKE_BUILD_TYPE=Release -DSIMAGE_BUILD_DOCUMENTATION=OFF && \
+    cmake --build simage_build --parallel $(nproc) && \
+    cmake --install simage_build && \
+    ldconfig && \
     cd $BUILD_ROOT/Projects && \
-    git clone --recurse-submodules https://github.com/magic-lantern-studio/simage simage && \
-    cmake -Hsimage -Bsimage_build -G "Unix Makefiles" -DCMAKE_INSTALL_PREFIX=/usr/local -DCMAKE_BUILD_TYPE=Release -DSIMAGE_BUILD_DOCUMENTATION=OFF && \
-    cd simage_build && \
-    make install
+    rm -rf coin coin_build soxt soxt_build simage simage_build
 
 # Define environment variables
-ENV MLE_HOME $BUILD_ROOT/Projects/MagicLanternStudio
-ENV MLE_ROOT /opt/MagicLantern
-ENV MLE_WORKPRINTS $BUILD_ROOT/Projects/MagicLanternStudio
+ENV MLE_HOME=$BUILD_ROOT/Projects/MagicLanternStudio
+ENV MLE_ROOT=/opt/MagicLantern
+ENV MLE_WORKPRINTS=$BUILD_ROOT/Projects/MagicLanternStudio
 
-# Build Magic Langern SDK
+# Build Magic Lantern SDK with CMake (Makefile.cmake), and the mtea title
+# (Makefile.titles). The *_clobber targets remove the build directories again to
+# keep the image small.
 RUN cd $BUILD_ROOT/Projects/Github-MagicLantern && \
     git clone https://github.com/magic-lantern-studio/mle-core-env.git && \
     git clone https://github.com/magic-lantern-studio/mle-core-util.git && \
@@ -91,17 +82,16 @@ RUN cd $BUILD_ROOT/Projects/Github-MagicLantern && \
     git clone https://github.com/magic-lantern-studio/mle-studio.git && \
     git clone https://github.com/magic-lantern-studio/mle-titles.git && \
     ./mle-core-env/bin/scripts/stagemle.sh && \
-    mkdir /opt/MagicLantern/include && \
-    tar xzf $BUILD_ROOT/Downloads/makerules.tgz -C /opt/MagicLantern/include && \
     cd $MLE_HOME/build/linux && \
-    make sdk_rehearsal_install && \
-    make sdk_rehearsal_clean && \
-    make sdk_runtime_install && \
-    make sdk_runtime_clean && \
-    make -f Makefile.titles mtea_install
+    make -f Makefile.cmake studio_install && \
+    make -f Makefile.cmake studio_clobber && \
+    make -f Makefile.titles mtea_install && \
+    make -f Makefile.titles mtea_clobber
 
 # Update PATH
-ENV PATH $MLE_ROOT/bin:$PATH
+ENV PATH=$MLE_ROOT/bin:$PATH
 
-# Set LD_LIBRARY_PATH
-ENV LD_LIBRARY_PATH $MLE_ROOT/lib:$MLE_ROOT/lib/mle/rehearsal:/usr/local/lib
+# Set LD_LIBRARY_PATH. The rehearsal, runtime and inventor libraries have the
+# same names, so only the rehearsal ones are on the path; add lib/runtime or
+# lib/inventor in front of it to use those instead.
+ENV LD_LIBRARY_PATH=$MLE_ROOT/lib:$MLE_ROOT/lib/rehearsal:/usr/local/lib
