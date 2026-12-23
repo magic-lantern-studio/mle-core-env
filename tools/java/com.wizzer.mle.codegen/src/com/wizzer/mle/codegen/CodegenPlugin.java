@@ -42,7 +42,6 @@ package com.wizzer.mle.codegen;
 // Import standard Java classes.
 import java.util.*;
 import java.net.URL;
-import java.net.MalformedURLException;
 
 // Import Eclipse classes.
 import org.eclipse.core.resources.IWorkspace;
@@ -137,12 +136,10 @@ public class CodegenPlugin extends AbstractUIPlugin
 	 */
 	public ImageDescriptor getImageDescriptor(String name)
 	{
-		try {
-			URL url= new URL(getBundle().getEntry("/"), name);
-			return ImageDescriptor.createFromURL(url);
-		} catch (MalformedURLException e) {
+		URL url = getBundle().getEntry(name);
+		if (url == null)
 			return ImageDescriptor.getMissingImageDescriptor();
-		}
+		return ImageDescriptor.createFromURL(url);
 	}
 	
 	/**

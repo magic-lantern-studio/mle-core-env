@@ -1,36 +1,3 @@
-// COPYRIGHT_BEGIN
-//
-// The MIT License (MIT)
-//
-// Copyright (c) 2000-2020 Wizzer Works
-//
-// Permission is hereby granted, free of charge, to any person obtaining a copy
-// of this software and associated documentation files (the "Software"), to deal
-// in the Software without restriction, including without limitation the rights
-// to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-// copies of the Software, and to permit persons to whom the Software is
-// furnished to do so, subject to the following conditions:
-//
-// The above copyright notice and this permission notice shall be included in all
-// copies or substantial portions of the Software.
-//
-// THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-// IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-// FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-// AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-// LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-// OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-// SOFTWARE.
-//
-//  For information concerning this header file, contact Mark S. Millard,
-//  of Wizzer Works at msm@wizzerworks.com.
-//
-//  More information concerning Wizzer Works may be found at
-//
-//      http://www.wizzerworks.com
-//
-// COPYRIGHT_END
-
 package com.wizzer.mle.codegen;
 
 import com.wizzer.mle.codegen.*;
@@ -47,10 +14,9 @@ public class ReleaseMakefileTemplate
   }
 
   public final String NL = nl == null ? (System.getProperties().getProperty("line.separator")) : nl;
-  protected final String TEXT_1 = "##########################################################################" + NL + "# -*- Makefile -*-" + NL + "#" + NL + "# The MIT License (MIT)" + NL + "#" + NL + "# Copyright (c) 2000-2020 Wizzer Works" + NL + "#" + NL + "# Permission is hereby granted, free of charge, to any person obtaining a copy" + NL + "# of this software and associated documentation files (the \"Software\"), to deal" + NL + "# in the Software without restriction, including without limitation the rights" + NL + "# to use, copy, modify, merge, publish, distribute, sublicense, and/or sell" + NL + "# copies of the Software, and to permit persons to whom the Software is" + NL + "# furnished to do so, subject to the following conditions:" +  NL + "#" + NL + "# The above copyright notice and this permission notice shall be included in all" + NL + "# copies or substantial portions of the Software." + NL + "#" + NL + "# THE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR" + NL + "# IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY," + NL + "# FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE" + NL + "# AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER" + NL + "# LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM," + NL + "# OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE" + NL + "# SOFTWARE." + NL + "#" + NL + "#  For information concerning this header file, contact Mark S. Millard," + NL + "#  of Wizzer Works at msm@wizzerworks.com." + NL + "#" + NL + "#  More information concerning Wizzer Works may be found at" + NL + "#" + NL + "#      http://www.wizzerworks.com" + NL + "#" + NL + "##########################################################################" + NL;
-  protected final String TEXT_2 = "" + NL + "#" + NL + "# Type of platform to build for." + NL + "#" + NL + "ifndef PLATFORM" + NL + "PLATFORM = win32" + NL + "endif" + NL + "" + NL + "#" + NL + "# Set which configuration this is..." + NL + "#" + NL + "CONFIGURATION = Win32Release" + NL + "" + NL + "ISM_DEPTH = ../.." + NL + "LEAF_DEPTH = .." + NL + "" + NL + "#" + NL + "# Turn off dependency generation. Note that sbr2dep.exe is currently" + NL + "# broken." + NL + "#" + NL + "NODEPENDS = 1" + NL + "" + NL + "LCXXDEFS = \\" + NL + "\t-DML_MATH_DEBUG=0 \\" + NL + "\t-DML_FIXED_POINT=0 \\" + NL + "\t-DMLE_NOT_DLL \\" + NL + "\t$(NULL)" + NL + "" + NL + "LCXXOPTS = \\" + NL + "\t-Gz -Zp4 -FD \\" + NL + "\t$(NULL)" + NL + "" + NL + "LRCOPTS = \\" + NL + "\t-l 0x409 \\" + NL + "\t$(NULL)" + NL + "" + NL + "LLDOPTS = \\" + NL + "\t-libpath:$(MLE_ROOT)/";
-  protected final String TEXT_3 = " \\" + NL + "\t-libpath:$(MLE_ROOT)/lib/brender \\" + NL + "\t-libpath:$(BRENDER_ROOT)/lib \\" + NL + "\t$(NULL)" + NL + "" + NL + "LLDLIBS = \\" + NL + "\tactors.lib \\" + NL + "\tbrroles.lib \\" + NL + "\tbrsets.lib \\" + NL + "\tbrmrefs.lib \\" + NL + "\tbrstage.lib \\" + NL + "\tpcstage.lib \\" + NL + "\tplayprint.lib \\" + NL + "\tmlmath.lib \\" + NL + "\tmlert.lib \\" + NL + "\t$(NULL)" + NL + "" + NL + "#" + NL + "# Set the style of debug information. Turn on incremental" + NL + "# linking." + NL + "#" + NL + "DEBUG_INFO = PDB" + NL + "INCREMENTAL_LINK = 1" + NL + "" + NL + "#" + NL + "# The actual work of building is in the directory above, in a file" + NL + "# called \"leafdefs\"." + NL + "#" + NL + "include $(LEAF_DEPTH)/leafdefs" + NL + "" + NL + "#" + NL + "# Set the warning level." + NL + "#" + NL + "WARN_LEVEL = -W3" + NL + "" + NL + "#" + NL + "# Set the style of C runtime library." + NL + "#" + NL + "LIBC_STYLE = -ML" + NL + "LIBC_STYLE_DEFS =";
-  protected final String TEXT_4 = NL;
+  protected final String TEXT_1 = "##########################################################################" + NL + "# -*- Makefile -*-" + NL + "#" + NL + "# The MIT License (MIT)" + NL + "#" + NL + "# Copyright (c) 2000-2020 Wizzer Works" + NL + "#" + NL + "# Permission is hereby granted, free of charge, to any person obtaining a copy" + NL + "# of this software and associated documentation files (the \"Software\"), to deal" + NL + "# in the Software without restriction, including without limitation the rights" + NL + "# to use, copy, modify, merge, publish, distribute, sublicense, and/or sell" + NL + "# copies of the Software, and to permit persons to whom the Software is" + NL + "# furnished to do so, subject to the following conditions:" + NL + "#" + NL + "# The above copyright notice and this permission notice shall be included in all" + NL + "# copies or substantial portions of the Software." + NL + "#" + NL + "# THE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR" + NL + "# IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY," + NL + "# FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE" + NL + "# AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER" + NL + "# LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM," + NL + "# OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE" + NL + "# SOFTWARE." + NL + "#" + NL + "#  For information concerning this header file, contact Mark S. Millard," + NL + "#  of Wizzer Works at msm@wizzerworks.com." + NL + "#" + NL + "#  More information concerning Wizzer Works may be found at" + NL + "#" + NL + "#      http://www.wizzerworks.com" + NL + "#" + NL + "##########################################################################" + NL + "" + NL + "#" + NL + "# Type of platform to build for." + NL + "#" + NL + "ifndef PLATFORM" + NL + "PLATFORM = win32" + NL + "endif" + NL + "" + NL + "#" + NL + "# Set which configuration this is..." + NL + "#" + NL + "CONFIGURATION = Win32Release" + NL + "" + NL + "ISM_DEPTH = ../.." + NL + "LEAF_DEPTH = .." + NL + "" + NL + "#" + NL + "# Turn off dependency generation. Note that sbr2dep.exe is currently" + NL + "# broken." + NL + "#" + NL + "NODEPENDS = 1" + NL + "" + NL + "LCXXDEFS = \\" + NL + "\t-DML_MATH_DEBUG=0 \\" + NL + "\t-DML_FIXED_POINT=0 \\" + NL + "\t-DMLE_NOT_DLL \\" + NL + "\t$(NULL)" + NL + "" + NL + "LCXXOPTS = \\" + NL + "\t-Gz -Zp4 -FD \\" + NL + "\t$(NULL)" + NL + "" + NL + "LRCOPTS = \\" + NL + "\t-l 0x409 \\" + NL + "\t$(NULL)" + NL + "" + NL + "LLDOPTS = \\" + NL + "\t-libpath:$(MLE_ROOT)/";
+  protected final String TEXT_2 = " \\" + NL + "\t-libpath:$(MLE_ROOT)/lib/brender \\" + NL + "\t-libpath:$(BRENDER_ROOT)/lib \\" + NL + "\t$(NULL)" + NL + "" + NL + "LLDLIBS = \\" + NL + "\tactors.lib \\" + NL + "\tbrroles.lib \\" + NL + "\tbrsets.lib \\" + NL + "\tbrmrefs.lib \\" + NL + "\tbrstage.lib \\" + NL + "\tpcstage.lib \\" + NL + "\tplayprint.lib \\" + NL + "\tmlmath.lib \\" + NL + "\tmlert.lib \\" + NL + "\t$(NULL)" + NL + "" + NL + "#" + NL + "# Set the style of debug information. Turn on incremental" + NL + "# linking." + NL + "#" + NL + "DEBUG_INFO = PDB" + NL + "INCREMENTAL_LINK = 1" + NL + "" + NL + "#" + NL + "# The actual work of building is in the directory above, in a file" + NL + "# called \"leafdefs\"." + NL + "#" + NL + "include $(LEAF_DEPTH)/leafdefs" + NL + "" + NL + "#" + NL + "# Set the warning level." + NL + "#" + NL + "WARN_LEVEL = -W3" + NL + "" + NL + "#" + NL + "# Set the style of C runtime library." + NL + "#" + NL + "LIBC_STYLE = -ML" + NL + "LIBC_STYLE_DEFS =";
+  protected final String TEXT_3 = NL;
 
   public String generate(Object argument)
   {
@@ -74,10 +40,9 @@ public class ReleaseMakefileTemplate
     String toc = (String)config.getPropertyValue(IMasteringConfiguration.GENPPSCRIPT_TOC);
     String partsLib = (String)config.getPropertyValue(IMasteringConfiguration.MAKEFILE_PARTS_LIB);
     stringBuffer.append(TEXT_1);
-    stringBuffer.append(TEXT_2);
     stringBuffer.append(partsLib);
+    stringBuffer.append(TEXT_2);
     stringBuffer.append(TEXT_3);
-    stringBuffer.append(TEXT_4);
     return stringBuffer.toString();
   }
 }

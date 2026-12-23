@@ -3,7 +3,6 @@ Bundle-ManifestVersion: 2
 Bundle-Name: Magic Lantern Codegen Plug-in
 Bundle-SymbolicName: com.wizzer.mle.codegen
 Bundle-Version: 1.0.0.qualifier
-Bundle-Localization: plugin
 Bundle-Vendor: Wizzer Works
 Require-Bundle: org.eclipse.core.runtime,
  org.eclipse.core.resources,
@@ -15,5 +14,5 @@ Export-Package: com.wizzer.mle.codegen,
 Bundle-Activator: com.wizzer.mle.codegen.CodegenPlugin
 Bundle-ClassPath: codegen.jar
 Bundle-ActivationPolicy: lazy
-Bundle-RequiredExecutionEnvironment: JavaSE-1.8
+Bundle-RequiredExecutionEnvironment: JavaSE-25
 Automatic-Module-Name: com.wizzer.mle.codegen
