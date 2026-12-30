@@ -85,7 +85,7 @@ public class GenSceneTask extends Task
     // Flag indicating whether to be verbose.
     private boolean m_verbose = false;
     // Tag discriminators.
-    private Vector m_tags = new Vector();
+    private Vector<MleToolTag> m_tags = new Vector<MleToolTag>();
     // The Digital Workprint.
     private MleToolWorkprint m_workprint = null;
     // The SceneID filename.
@@ -172,8 +172,8 @@ public class GenSceneTask extends Task
         
         for (int i = 0; i < m_tags.size(); i++)
         {
-            cmdline.createArgument().setValue(((MleToolTag)m_tags.elementAt(i)).m_value);
-            commandline.append(" " + ((MleToolTag)m_tags.elementAt(i)).m_value);
+            cmdline.createArgument().setValue(m_tags.elementAt(i).m_value);
+            commandline.append(" " + m_tags.elementAt(i).m_value);
         }
         
         if (m_workprint == null)
