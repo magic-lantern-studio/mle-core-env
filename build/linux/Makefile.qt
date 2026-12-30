@@ -34,18 +34,34 @@
 # COPYRIGHT_END
 #
 
+# qmake of the Qt 5 toolchain. Set QMAKE to use another one (for example qmake-qt5).
+QMAKE ?= qmake
+
+# The qmake projects use MLE_ROOT, which must reach every qmake and make that runs.
+export MLE_ROOT
+
 # Uber targets.
 #   studio build includes sdk
 all: qt_rehearsal mtea
 
 clean: qt_rehearsal_clean mtea_clean
 
+clobber: qt_rehearsal_clobber mtea_clobber
+
 install: qt_rehearsal_install mtea_install
 
 uninstall: qt_rehearsal_uninstall mtea_uninstall
 
 # Targets for Magic Lantern utility library.
-libmlutil: check_env
+$(MLE_HOME)/Core/util/qt/build-mlutil-Desktop-Debug/Makefile:
+	@echo ""
+	@echo "***** Running Makefile target libmlutil qmake *****"
+	@echo ""
+	mkdir -p $(MLE_HOME)/Core/util/qt/build-mlutil-Desktop-Debug && cd $(MLE_HOME)/Core/util/qt/build-mlutil-Desktop-Debug && $(QMAKE) $(MLE_HOME)/Core/util/qt/mlutil/mlutil.pro -spec linux-g++ CONFIG+=debug;
+
+libmlutil_stage: check_env check_qt $(MLE_HOME)/Core/util/qt/build-mlutil-Desktop-Debug/Makefile
+
+libmlutil: check_env libmlutil_stage
 	@echo ""
 	@echo "***** Running Makefile target libmlutil *****"
 	@echo ""
@@ -56,6 +72,12 @@ libmlutil_clean: check_env
 	@echo "***** Running Makefile target libmlutil_clean *****"
 	@echo ""
 	cd $(MLE_HOME)/Core/util/qt/build-mlutil-Desktop-Debug; make clean; rm -f libmlutil.so*;
+
+libmlutil_clobber: check_env
+	@echo ""
+	@echo "***** Running Makefile target libmlutil_clobber *****"
+	@echo ""
+	cd $(MLE_HOME)/Core/util/qt; rm -rf build-mlutil-Desktop-Debug;
 
 libmlutil_install: check_env libmlutil
 	@echo ""
@@ -70,7 +92,15 @@ libmlutil_uninstall: check_env
 	cd $(MLE_HOME)/Core/util/qt/build-mlutil-Desktop-Debug; make uninstall;
 
 # Targets of Magic Lantern math library.
-libmlmath: check_env libmlutil_install
+$(MLE_HOME)/Core/math/qt/build-mlmath-Desktop-Debug/Makefile:
+	@echo ""
+	@echo "***** Running Makefile target libmlmath qmake *****"
+	@echo ""
+	mkdir -p $(MLE_HOME)/Core/math/qt/build-mlmath-Desktop-Debug && cd $(MLE_HOME)/Core/math/qt/build-mlmath-Desktop-Debug && $(QMAKE) $(MLE_HOME)/Core/math/qt/mlmath/mlmath.pro -spec linux-g++ CONFIG+=debug;
+
+libmlmath_stage: check_env check_qt $(MLE_HOME)/Core/math/qt/build-mlmath-Desktop-Debug/Makefile
+
+libmlmath: check_env libmlutil_install libmlmath_stage
 	@echo ""
 	@echo "***** Running Makefile target libmlmath *****"
 	@echo ""
@@ -81,6 +111,12 @@ libmlmath_clean: check_env
 	@echo "***** Running Makefile target libmlmath_clean *****"
 	@echo ""
 	cd $(MLE_HOME)/Core/math/qt/build-mlmath-Desktop-Debug; make clean; rm -f libmlmath.so*;
+
+libmlmath_clobber: check_env
+	@echo ""
+	@echo "***** Running Makefile target libmlmath_clobber *****"
+	@echo ""
+	cd $(MLE_HOME)/Core/math/qt; rm -rf build-mlmath-Desktop-Debug;
 
 libmlmath_install: check_env libmlmath
 	@echo ""
@@ -95,7 +131,15 @@ libmlmath_uninstall: check_env
 	cd $(MLE_HOME)/Core/math/qt/build-mlmath-Desktop-Debug; make uninstall;
 
 # Targets for Magic Lantern Digital Workprint library.
-libDWP: check_env libmlutil_install libmlmath_install
+$(MLE_HOME)/DigitalWorkprint/lib/qt/build-DWP-Desktop-Debug/Makefile:
+	@echo ""
+	@echo "***** Running Makefile target libDWP qmake *****"
+	@echo ""
+	mkdir -p $(MLE_HOME)/DigitalWorkprint/lib/qt/build-DWP-Desktop-Debug && cd $(MLE_HOME)/DigitalWorkprint/lib/qt/build-DWP-Desktop-Debug && $(QMAKE) $(MLE_HOME)/DigitalWorkprint/lib/qt/DWP/DWP.pro -spec linux-g++ CONFIG+=debug;
+
+libDWP_stage: check_env check_qt $(MLE_HOME)/DigitalWorkprint/lib/qt/build-DWP-Desktop-Debug/Makefile
+
+libDWP: check_env libmlutil_install libmlmath_install libDWP_stage
 	@echo ""
 	@echo "***** Running Makefile target libDWP *****"
 	@echo ""
@@ -106,6 +150,12 @@ libDWP_clean: check_env
 	@echo "***** Running Makefile target libDWP_clean *****"
 	@echo ""
 	cd $(MLE_HOME)/DigitalWorkprint/lib/qt/build-DWP-Desktop-Debug; make clean; rm -f libDWP.so*;
+
+libDWP_clobber: check_env
+	@echo ""
+	@echo "***** Running Makefile target libDWP_clobber *****"
+	@echo ""
+	cd $(MLE_HOME)/DigitalWorkprint/lib/qt; rm -rf build-DWP-Desktop-Debug;
 
 libDWP_install: check_env libDWP
 	@echo ""
@@ -120,7 +170,15 @@ libDWP_uninstall: check_env
 	cd $(MLE_HOME)/DigitalWorkprint/lib/qt/build-DWP-Desktop-Debug; make uninstall;
 
 # Targets for Magic Lantern Digital Playprint library.
-libDPP: check_env libmlutil_install libmlmath_install libDWP_install
+$(MLE_HOME)/DigitalPlayprint/lib/qt/build-DPP-Desktop-Debug/Makefile:
+	@echo ""
+	@echo "***** Running Makefile target libDPP qmake *****"
+	@echo ""
+	mkdir -p $(MLE_HOME)/DigitalPlayprint/lib/qt/build-DPP-Desktop-Debug && cd $(MLE_HOME)/DigitalPlayprint/lib/qt/build-DPP-Desktop-Debug && $(QMAKE) $(MLE_HOME)/DigitalPlayprint/lib/qt/DPP/DPP.pro -spec linux-g++ CONFIG+=debug;
+
+libDPP_stage: check_env check_qt $(MLE_HOME)/DigitalPlayprint/lib/qt/build-DPP-Desktop-Debug/Makefile
+
+libDPP: check_env libmlutil_install libmlmath_install libDWP_install libDPP_stage
 	@echo ""
 	@echo "***** Running Makefile target libDPP *****"
 	@echo ""
@@ -131,6 +189,12 @@ libDPP_clean: check_env
 	@echo "***** Running Makefile target libDPP_clean *****"
 	@echo ""
 	cd $(MLE_HOME)/DigitalPlayprint/lib/qt/build-DPP-Desktop-Debug; make clean; rm -f libDPP.so* libDPP*.dylib;
+
+libDPP_clobber: check_env
+	@echo ""
+	@echo "***** Running Makefile target libDPP_clobber *****"
+	@echo ""
+	cd $(MLE_HOME)/DigitalPlayprint/lib/qt; rm -rf build-DPP-Desktop-Debug;
 
 libDPP_install: libDPP
 	@echo ""
@@ -145,7 +209,15 @@ libDPP_uninstall: check_env
 	cd $(MLE_HOME)/DigitalPlayprint/lib/qt/build-DPP-Desktop-Debug; make uninstall;
 
 # Targets for Magic Lantern DPPGen mastering library.
-libDPPGen: check_env libmlutil_install libmlmath_install libDWP_install libDPP_install
+$(MLE_HOME)/DigitalPlayprint/master/qt/build-DPPGen-Desktop-Debug/Makefile:
+	@echo ""
+	@echo "***** Running Makefile target libDPPGen qmake *****"
+	@echo ""
+	mkdir -p $(MLE_HOME)/DigitalPlayprint/master/qt/build-DPPGen-Desktop-Debug && cd $(MLE_HOME)/DigitalPlayprint/master/qt/build-DPPGen-Desktop-Debug && $(QMAKE) $(MLE_HOME)/DigitalPlayprint/master/qt/DPPGen/DPPGen.pro -spec linux-g++ CONFIG+=debug;
+
+libDPPGen_stage: check_env check_qt $(MLE_HOME)/DigitalPlayprint/master/qt/build-DPPGen-Desktop-Debug/Makefile
+
+libDPPGen: check_env libmlutil_install libmlmath_install libDWP_install libDPP_install libDPPGen_stage
 	@echo ""
 	@echo "***** Running Makefile target libDPPGen *****"
 	@echo ""
@@ -156,6 +228,12 @@ libDPPGen_clean: check_env
 	@echo "***** Running Makefile target libDPPGen_clean *****"
 	@echo ""
 	cd $(MLE_HOME)/DigitalPlayprint/master/qt/build-DPPGen-Desktop-Debug; make clean; rm -f libDPPGen.so* libDPPGen*.dylib;
+
+libDPPGen_clobber: check_env
+	@echo ""
+	@echo "***** Running Makefile target libDPPGen_clobber *****"
+	@echo ""
+	cd $(MLE_HOME)/DigitalPlayprint/master/qt; rm -rf build-DPPGen-Desktop-Debug;
 
 libDPPGen_install: libDPPGen
 	@echo ""
@@ -170,7 +248,15 @@ libDPPGen_uninstall: check_env
 	cd $(MLE_HOME)/DigitalPlayprint/master/qt/build-DPPGen-Desktop-Debug; make uninstall;
 
 # Targets for Magic Lantern gentables mastering tool.
-gentables: check_env libDPP_install libDPPGen_install
+$(MLE_HOME)/DigitalPlayprint/master/qt/build-gentables-Desktop-Debug/Makefile:
+	@echo ""
+	@echo "***** Running Makefile target gentables qmake *****"
+	@echo ""
+	mkdir -p $(MLE_HOME)/DigitalPlayprint/master/qt/build-gentables-Desktop-Debug && cd $(MLE_HOME)/DigitalPlayprint/master/qt/build-gentables-Desktop-Debug && $(QMAKE) $(MLE_HOME)/DigitalPlayprint/master/qt/gentables/gentables.pro -spec linux-g++ CONFIG+=debug;
+
+gentables_stage: check_env check_qt $(MLE_HOME)/DigitalPlayprint/master/qt/build-gentables-Desktop-Debug/Makefile
+
+gentables: check_env libDPP_install libDPPGen_install gentables_stage
 	@echo ""
 	@echo "***** Running Makefile target gentables *****"
 	@echo ""
@@ -181,6 +267,12 @@ gentables_clean: check_env
 	@echo "***** Running Makefile target gentables_clean *****"
 	@echo ""
 	cd $(MLE_HOME)/DigitalPlayprint/master/qt/build-gentables-Desktop-Debug; make clean; rm -f gentables;
+
+gentables_clobber: check_env
+	@echo ""
+	@echo "***** Running Makefile target gentables_clobber *****"
+	@echo ""
+	cd $(MLE_HOME)/DigitalPlayprint/master/qt; rm -rf build-gentables-Desktop-Debug;
 
 gentables_install: gentables
 	@echo ""
@@ -195,7 +287,15 @@ gentables_uninstall: check_env
 	cd $(MLE_HOME)/DigitalPlayprint/master/qt/build-gentables-Desktop-Debug; make uninstall;
 
 # Targets for Magic Lantern gengroup mastering tool.
-gengroup: check_env libDPP_install libDPPGen_install libplayprint_install
+$(MLE_HOME)/DigitalPlayprint/master/qt/build-gengroup-Desktop-Debug/Makefile:
+	@echo ""
+	@echo "***** Running Makefile target gengroup qmake *****"
+	@echo ""
+	mkdir -p $(MLE_HOME)/DigitalPlayprint/master/qt/build-gengroup-Desktop-Debug && cd $(MLE_HOME)/DigitalPlayprint/master/qt/build-gengroup-Desktop-Debug && $(QMAKE) $(MLE_HOME)/DigitalPlayprint/master/qt/gengroup/gengroup.pro -spec linux-g++ CONFIG+=debug;
+
+gengroup_stage: check_env check_qt $(MLE_HOME)/DigitalPlayprint/master/qt/build-gengroup-Desktop-Debug/Makefile
+
+gengroup: check_env libDPP_install libDPPGen_install libplayprint_install gengroup_stage
 	@echo ""
 	@echo "***** Running Makefile target gengroup *****"
 	@echo ""
@@ -206,6 +306,12 @@ gengroup_clean: check_env
 	@echo "***** Running Makefile target gengroup_clean *****"
 	@echo ""
 	cd $(MLE_HOME)/DigitalPlayprint/master/qt/build-gengroup-Desktop-Debug; make clean; rm -f gengroup;
+
+gengroup_clobber: check_env
+	@echo ""
+	@echo "***** Running Makefile target gengroup_clobber *****"
+	@echo ""
+	cd $(MLE_HOME)/DigitalPlayprint/master/qt; rm -rf build-gengroup-Desktop-Debug;
 
 gengroup_install: gengroup
 	@echo ""
@@ -220,7 +326,15 @@ gengroup_uninstall: check_env
 	cd $(MLE_HOME)/DigitalPlayprint/master/qt/build-gengroup-Desktop-Debug; make uninstall;
 
 # Targets for Magic Lantern genscene mastering tool.
-genscene: check_env libDPP_install libDPPGen_install
+$(MLE_HOME)/DigitalPlayprint/master/qt/build-genscene-Desktop-Debug/Makefile:
+	@echo ""
+	@echo "***** Running Makefile target genscene qmake *****"
+	@echo ""
+	mkdir -p $(MLE_HOME)/DigitalPlayprint/master/qt/build-genscene-Desktop-Debug && cd $(MLE_HOME)/DigitalPlayprint/master/qt/build-genscene-Desktop-Debug && $(QMAKE) $(MLE_HOME)/DigitalPlayprint/master/qt/genscene/genscene.pro -spec linux-g++ CONFIG+=debug;
+
+genscene_stage: check_env check_qt $(MLE_HOME)/DigitalPlayprint/master/qt/build-genscene-Desktop-Debug/Makefile
+
+genscene: check_env libDPP_install libDPPGen_install genscene_stage
 	@echo ""
 	@echo "***** Running Makefile target genscene *****"
 	@echo ""
@@ -231,6 +345,12 @@ genscene_clean: check_env
 	@echo "***** Running Makefile target genscene_clean *****"
 	@echo ""
 	cd $(MLE_HOME)/DigitalPlayprint/master/qt/build-genscene-Desktop-Debug; make clean; rm -f genscene;
+
+genscene_clobber: check_env
+	@echo ""
+	@echo "***** Running Makefile target genscene_clobber *****"
+	@echo ""
+	cd $(MLE_HOME)/DigitalPlayprint/master/qt; rm -rf build-genscene-Desktop-Debug;
 
 genscene_install: genscene
 	@echo ""
@@ -245,7 +365,15 @@ genscene_uninstall: check_env
 	cd $(MLE_HOME)/DigitalPlayprint/master/qt/build-genscene-Desktop-Debug; make uninstall;
 
 # Targets for Magic Lantern genmedia mastering tool.
-genmedia: check_env libDPP_install libDPPGen_install
+$(MLE_HOME)/DigitalPlayprint/master/qt/build-genmedia-Desktop-Debug/Makefile:
+	@echo ""
+	@echo "***** Running Makefile target genmedia qmake *****"
+	@echo ""
+	mkdir -p $(MLE_HOME)/DigitalPlayprint/master/qt/build-genmedia-Desktop-Debug && cd $(MLE_HOME)/DigitalPlayprint/master/qt/build-genmedia-Desktop-Debug && $(QMAKE) $(MLE_HOME)/DigitalPlayprint/master/qt/genmedia/genmedia.pro -spec linux-g++ CONFIG+=debug;
+
+genmedia_stage: check_env check_qt $(MLE_HOME)/DigitalPlayprint/master/qt/build-genmedia-Desktop-Debug/Makefile
+
+genmedia: check_env libDPP_install libDPPGen_install genmedia_stage
 	@echo ""
 	@echo "***** Running Makefile target genmedia *****"
 	@echo ""
@@ -256,6 +384,12 @@ genmedia_clean: check_env
 	@echo "***** Running Makefile target genmedia_clean *****"
 	@echo ""
 	cd $(MLE_HOME)/DigitalPlayprint/master/qt/build-genmedia-Desktop-Debug; make clean; rm -f genmedia;
+
+genmedia_clobber: check_env
+	@echo ""
+	@echo "***** Running Makefile target genmedia_clobber *****"
+	@echo ""
+	cd $(MLE_HOME)/DigitalPlayprint/master/qt; rm -rf build-genmedia-Desktop-Debug;
 
 genmedia_install: genmedia
 	@echo ""
@@ -270,7 +404,15 @@ genmedia_uninstall: check_env
 	cd $(MLE_HOME)/DigitalPlayprint/master/qt/build-genmedia-Desktop-Debug; make uninstall;
 
 # Targets for Magic Lantern genmakefile mastering tool.
-genmakefile: check_env libDPP_install libDPPGen_install
+$(MLE_HOME)/DigitalPlayprint/master/qt/build-genmakefile-Desktop-Debug/Makefile:
+	@echo ""
+	@echo "***** Running Makefile target genmakefile qmake *****"
+	@echo ""
+	mkdir -p $(MLE_HOME)/DigitalPlayprint/master/qt/build-genmakefile-Desktop-Debug && cd $(MLE_HOME)/DigitalPlayprint/master/qt/build-genmakefile-Desktop-Debug && $(QMAKE) $(MLE_HOME)/DigitalPlayprint/master/qt/genmakefile/genmakefile.pro -spec linux-g++ CONFIG+=debug;
+
+genmakefile_stage: check_env check_qt $(MLE_HOME)/DigitalPlayprint/master/qt/build-genmakefile-Desktop-Debug/Makefile
+
+genmakefile: check_env libDPP_install libDPPGen_install genmakefile_stage
 	@echo ""
 	@echo "***** Running Makefile target genmakefile *****"
 	@echo ""
@@ -281,6 +423,12 @@ genmakefile_clean: check_env
 	@echo "***** Running Makefile target genmakefile_clean *****"
 	@echo ""
 	cd $(MLE_HOME)/DigitalPlayprint/master/qt/build-genmakefile-Desktop-Debug; make clean; rm -f genmakefile;
+
+genmakefile_clobber: check_env
+	@echo ""
+	@echo "***** Running Makefile target genmakefile_clobber *****"
+	@echo ""
+	cd $(MLE_HOME)/DigitalPlayprint/master/qt; rm -rf build-genmakefile-Desktop-Debug;
 
 genmakefile_install: genmakefile
 	@echo ""
@@ -295,7 +443,15 @@ genmakefile_uninstall: check_env
 	cd $(MLE_HOME)/DigitalPlayprint/master/qt/build-genmakefile-Desktop-Debug; make uninstall;
 
 # Targets for Magic Lantern genppscript mastering tool.
-genppscript: check_env libDPP_install libDPPGen_install
+$(MLE_HOME)/DigitalPlayprint/master/qt/build-genppscript-Desktop-Debug/Makefile:
+	@echo ""
+	@echo "***** Running Makefile target genppscript qmake *****"
+	@echo ""
+	mkdir -p $(MLE_HOME)/DigitalPlayprint/master/qt/build-genppscript-Desktop-Debug && cd $(MLE_HOME)/DigitalPlayprint/master/qt/build-genppscript-Desktop-Debug && $(QMAKE) $(MLE_HOME)/DigitalPlayprint/master/qt/genppscript/genppscript.pro -spec linux-g++ CONFIG+=debug;
+
+genppscript_stage: check_env check_qt $(MLE_HOME)/DigitalPlayprint/master/qt/build-genppscript-Desktop-Debug/Makefile
+
+genppscript: check_env libDPP_install libDPPGen_install genppscript_stage
 	@echo ""
 	@echo "***** Running Makefile target genppscript *****"
 	@echo ""
@@ -306,6 +462,12 @@ genppscript_clean: check_env
 	@echo "***** Running Makefile target genppscript_clean *****"
 	@echo ""
 	cd $(MLE_HOME)/DigitalPlayprint/master/qt/build-genppscript-Desktop-Debug; make clean; rm -f genppscript;
+
+genppscript_clobber: check_env
+	@echo ""
+	@echo "***** Running Makefile target genppscript_clobber *****"
+	@echo ""
+	cd $(MLE_HOME)/DigitalPlayprint/master/qt; rm -rf build-genppscript-Desktop-Debug;
 
 genppscript_install: genppscript
 	@echo ""
@@ -321,7 +483,15 @@ genppscript_uninstall: check_env
 
 # Targets for Magic Lantern gendpp mastering tool.
 
-gendpp: check_env libDPP_install libDPPGen_install
+$(MLE_HOME)/DigitalPlayprint/master/qt/build-gendpp-Desktop-Debug/Makefile:
+	@echo ""
+	@echo "***** Running Makefile target gendpp qmake *****"
+	@echo ""
+	mkdir -p $(MLE_HOME)/DigitalPlayprint/master/qt/build-gendpp-Desktop-Debug && cd $(MLE_HOME)/DigitalPlayprint/master/qt/build-gendpp-Desktop-Debug && $(QMAKE) $(MLE_HOME)/DigitalPlayprint/master/qt/gendpp/gendpp.pro -spec linux-g++ CONFIG+=debug;
+
+gendpp_stage: check_env check_qt $(MLE_HOME)/DigitalPlayprint/master/qt/build-gendpp-Desktop-Debug/Makefile
+
+gendpp: check_env libDPP_install libDPPGen_install gendpp_stage
 	@echo ""
 	@echo "***** Running Makefile target gendpp *****"
 	@echo ""
@@ -332,6 +502,12 @@ gendpp_clean: check_env
 	@echo "***** Running Makefile target gendpp_clean *****"
 	@echo ""
 	cd $(MLE_HOME)/DigitalPlayprint/master/qt/build-gendpp-Desktop-Debug; make clean; rm -f gendpp;
+
+gendpp_clobber: check_env
+	@echo ""
+	@echo "***** Running Makefile target gendpp_clobber *****"
+	@echo ""
+	cd $(MLE_HOME)/DigitalPlayprint/master/qt; rm -rf build-gendpp-Desktop-Debug;
 
 gendpp_install: gendpp
 	@echo ""
@@ -347,7 +523,15 @@ gendpp_uninstall: check_env
 
 # Targets for Magic Lantern dumpgroup mastering tool.
 
-dumpgroup: check_env libDPP_install libDPPGen_install
+$(MLE_HOME)/DigitalPlayprint/master/qt/build-dumpgroup-Desktop-Debug/Makefile:
+	@echo ""
+	@echo "***** Running Makefile target dumpgroup qmake *****"
+	@echo ""
+	mkdir -p $(MLE_HOME)/DigitalPlayprint/master/qt/build-dumpgroup-Desktop-Debug && cd $(MLE_HOME)/DigitalPlayprint/master/qt/build-dumpgroup-Desktop-Debug && $(QMAKE) $(MLE_HOME)/DigitalPlayprint/master/qt/dumpgroup/dumpgroup.pro -spec linux-g++ CONFIG+=debug;
+
+dumpgroup_stage: check_env check_qt $(MLE_HOME)/DigitalPlayprint/master/qt/build-dumpgroup-Desktop-Debug/Makefile
+
+dumpgroup: check_env libDPP_install libDPPGen_install dumpgroup_stage
 	@echo ""
 	@echo "***** Running Makefile target dumpgroup *****"
 	@echo ""
@@ -358,6 +542,12 @@ dumpgroup_clean: check_env
 	@echo "***** Running Makefile target dumpgroup_clean *****"
 	@echo ""
 	cd $(MLE_HOME)/DigitalPlayprint/master/qt/build-dumpgroup-Desktop-Debug; make clean; rm -f dumscene;
+
+dumpgroup_clobber: check_env
+	@echo ""
+	@echo "***** Running Makefile target dumpgroup_clobber *****"
+	@echo ""
+	cd $(MLE_HOME)/DigitalPlayprint/master/qt; rm -rf build-dumpgroup-Desktop-Debug;
 
 dumpgroup_install: dumpgroup
 	@echo ""
@@ -373,7 +563,15 @@ dumpgroup_uninstall: check_env
 
 # Targets for Magic Lantern dumpscene mastering tool.
 
-dumpscene: check_env libDPP_install libDPPGen_install
+$(MLE_HOME)/DigitalPlayprint/master/qt/build-dumpscene-Desktop-Debug/Makefile:
+	@echo ""
+	@echo "***** Running Makefile target dumpscene qmake *****"
+	@echo ""
+	mkdir -p $(MLE_HOME)/DigitalPlayprint/master/qt/build-dumpscene-Desktop-Debug && cd $(MLE_HOME)/DigitalPlayprint/master/qt/build-dumpscene-Desktop-Debug && $(QMAKE) $(MLE_HOME)/DigitalPlayprint/master/qt/dumpscene/dumpscene.pro -spec linux-g++ CONFIG+=debug;
+
+dumpscene_stage: check_env check_qt $(MLE_HOME)/DigitalPlayprint/master/qt/build-dumpscene-Desktop-Debug/Makefile
+
+dumpscene: check_env libDPP_install libDPPGen_install dumpscene_stage
 	@echo ""
 	@echo "***** Running Makefile target dumpscene *****"
 	@echo ""
@@ -384,6 +582,12 @@ dumpscene_clean: check_env
 	@echo "***** Running Makefile target dumpscene_clean *****"
 	@echo ""
 	cd $(MLE_HOME)/DigitalPlayprint/master/qt/build-dumpscene-Desktop-Debug; make clean; rm -f dumpscene;
+
+dumpscene_clobber: check_env
+	@echo ""
+	@echo "***** Running Makefile target dumpscene_clobber *****"
+	@echo ""
+	cd $(MLE_HOME)/DigitalPlayprint/master/qt; rm -rf build-dumpscene-Desktop-Debug;
 
 dumpscene_install: dumpscene
 	@echo ""
@@ -399,7 +603,15 @@ dumpscene_uninstall: check_env
 
 # Targets for Magic Lantern dumpmedia mastering tool.
 
-dumpmedia: check_env libDPP_install libDPPGen_install
+$(MLE_HOME)/DigitalPlayprint/master/qt/build-dumpmedia-Desktop-Debug/Makefile:
+	@echo ""
+	@echo "***** Running Makefile target dumpmedia qmake *****"
+	@echo ""
+	mkdir -p $(MLE_HOME)/DigitalPlayprint/master/qt/build-dumpmedia-Desktop-Debug && cd $(MLE_HOME)/DigitalPlayprint/master/qt/build-dumpmedia-Desktop-Debug && $(QMAKE) $(MLE_HOME)/DigitalPlayprint/master/qt/dumpmedia/dumpmedia.pro -spec linux-g++ CONFIG+=debug;
+
+dumpmedia_stage: check_env check_qt $(MLE_HOME)/DigitalPlayprint/master/qt/build-dumpmedia-Desktop-Debug/Makefile
+
+dumpmedia: check_env libDPP_install libDPPGen_install dumpmedia_stage
 	@echo ""
 	@echo "***** Running Makefile target dumpmedia *****"
 	@echo ""
@@ -410,6 +622,12 @@ dumpmedia_clean: check_env
 	@echo "***** Running Makefile target dumpmedia_clean *****"
 	@echo ""
 	cd $(MLE_HOME)/DigitalPlayprint/master/qt/build-dumpmedia-Desktop-Debug; make clean; rm -f dumpmedia;
+
+dumpmedia_clobber: check_env
+	@echo ""
+	@echo "***** Running Makefile target dumpmedia_clobber *****"
+	@echo ""
+	cd $(MLE_HOME)/DigitalPlayprint/master/qt; rm -rf build-dumpmedia-Desktop-Debug;
 
 dumpmedia_install: dumpmedia
 	@echo ""
@@ -425,7 +643,15 @@ dumpmedia_uninstall: check_env
 
 # Targets for Magic Lantern dumpdpp mastering tool.
 
-dumpdpp: check_env libDPP_install libDPPGen_install
+$(MLE_HOME)/DigitalPlayprint/master/qt/build-dumpdpp-Desktop-Debug/Makefile:
+	@echo ""
+	@echo "***** Running Makefile target dumpdpp qmake *****"
+	@echo ""
+	mkdir -p $(MLE_HOME)/DigitalPlayprint/master/qt/build-dumpdpp-Desktop-Debug && cd $(MLE_HOME)/DigitalPlayprint/master/qt/build-dumpdpp-Desktop-Debug && $(QMAKE) $(MLE_HOME)/DigitalPlayprint/master/qt/dumpdpp/dumpdpp.pro -spec linux-g++ CONFIG+=debug;
+
+dumpdpp_stage: check_env check_qt $(MLE_HOME)/DigitalPlayprint/master/qt/build-dumpdpp-Desktop-Debug/Makefile
+
+dumpdpp: check_env libDPP_install libDPPGen_install dumpdpp_stage
 	@echo ""
 	@echo "***** Running Makefile target dumpdpp *****"
 	@echo ""
@@ -436,6 +662,12 @@ dumpdpp_clean: check_env
 	@echo "***** Running Makefile target dumpdpp_clean *****"
 	@echo ""
 	cd $(MLE_HOME)/DigitalPlayprint/master/qt/build-dumpdpp-Desktop-Debug; make clean; rm -f dumpdd;
+
+dumpdpp_clobber: check_env
+	@echo ""
+	@echo "***** Running Makefile target dumpdpp_clobber *****"
+	@echo ""
+	cd $(MLE_HOME)/DigitalPlayprint/master/qt; rm -rf build-dumpdpp-Desktop-Debug;
 
 dumpdpp_install: dumpdpp
 	@echo ""
@@ -451,7 +683,15 @@ dumpdpp_uninstall: check_env
 
 # Targets for Magic Lantern playprint mastering library.
 
-libplayprint: check_env libDPP_install libDPPGen_install
+$(MLE_HOME)/DigitalPlayprint/runtime/qt/build-playprint-Desktop-Debug/Makefile:
+	@echo ""
+	@echo "***** Running Makefile target libplayprint qmake *****"
+	@echo ""
+	mkdir -p $(MLE_HOME)/DigitalPlayprint/runtime/qt/build-playprint-Desktop-Debug && cd $(MLE_HOME)/DigitalPlayprint/runtime/qt/build-playprint-Desktop-Debug && $(QMAKE) $(MLE_HOME)/DigitalPlayprint/runtime/qt/playprint/playprint.pro -spec linux-g++ CONFIG+=debug;
+
+libplayprint_stage: check_env check_qt $(MLE_HOME)/DigitalPlayprint/runtime/qt/build-playprint-Desktop-Debug/Makefile
+
+libplayprint: check_env libDPP_install libDPPGen_install libplayprint_stage
 	@echo ""
 	@echo "***** Running Makefile target libplayprint *****"
 	@echo ""
@@ -462,6 +702,12 @@ libplayprint_clean: check_env
 	@echo "***** Running Makefile target libplayprint_clean *****"
 	@echo ""
 	cd $(MLE_HOME)/DigitalPlayprint/runtime/qt/build-playprint-Desktop-Debug; make clean; rm -f libplayprint.so* libplayprint*.dylib;
+
+libplayprint_clobber: check_env
+	@echo ""
+	@echo "***** Running Makefile target libplayprint_clobber *****"
+	@echo ""
+	cd $(MLE_HOME)/DigitalPlayprint/runtime/qt; rm -rf build-playprint-Desktop-Debug;
 
 libplayprint_install: check_env libplayprint
 	@echo ""
@@ -476,7 +722,15 @@ libplayprint_uninstall: check_env
 	cd $(MLE_HOME)/DigitalPlayprint/runtime/qt/build-playprint-Desktop-Debug; make uninstall;
 
 # Targets for Magic Lantern Qt Runtime Engine.
-libmlert_inventor: check_env libmlutil_install
+$(MLE_HOME)/Core/mlert/qt/build-libmlert_inventor-Desktop-Debug/Makefile:
+	@echo ""
+	@echo "***** Running Makefile target libmlert_inventor qmake *****"
+	@echo ""
+	mkdir -p $(MLE_HOME)/Core/mlert/qt/build-libmlert_inventor-Desktop-Debug && cd $(MLE_HOME)/Core/mlert/qt/build-libmlert_inventor-Desktop-Debug && $(QMAKE) $(MLE_HOME)/Core/mlert/qt/libmlert_inventor/libmlert_inventor.pro -spec linux-g++ CONFIG+=debug;
+
+libmlert_inventor_stage: check_env check_qt $(MLE_HOME)/Core/mlert/qt/build-libmlert_inventor-Desktop-Debug/Makefile
+
+libmlert_inventor: check_env libmlutil_install libmlert_inventor_stage
 	@echo ""
 	@echo "***** Running Makefile target libmlert_inventor *****"
 	@echo ""
@@ -487,6 +741,12 @@ libmlert_inventor_clean: check_env
 	@echo "***** Running Makefile target libmlert_inventor_clean *****"
 	@echo ""
 	cd $(MLE_HOME)/Core/mlert/qt/build-libmlert_inventor-Desktop-Debug; make clean;  rm -f libmlert.so*;
+
+libmlert_inventor_clobber: check_env
+	@echo ""
+	@echo "***** Running Makefile target libmlert_inventor_clobber *****"
+	@echo ""
+	cd $(MLE_HOME)/Core/mlert/qt; rm -rf build-libmlert_inventor-Desktop-Debug;
 
 libmlert_inventor_install: check_env
 	@echo ""
@@ -500,7 +760,15 @@ libmlert_inventor_uninstall: check_env
 	@echo ""
 	cd $(MLE_HOME)/Core/mlert/qt/build-libmlert_inventor-Desktop-Debug; make uninstall;
 
-libmlert_rehearsal: check_env libmlutil_install libDWP_install
+$(MLE_HOME)/Core/mlert/qt/build-libmlert_rehearsal-Desktop-Debug/Makefile:
+	@echo ""
+	@echo "***** Running Makefile target libmlert_rehearsal qmake *****"
+	@echo ""
+	mkdir -p $(MLE_HOME)/Core/mlert/qt/build-libmlert_rehearsal-Desktop-Debug && cd $(MLE_HOME)/Core/mlert/qt/build-libmlert_rehearsal-Desktop-Debug && $(QMAKE) $(MLE_HOME)/Core/mlert/qt/libmlert_rehearsal/libmlert_rehearsal.pro -spec linux-g++ CONFIG+=debug;
+
+libmlert_rehearsal_stage: check_env check_qt $(MLE_HOME)/Core/mlert/qt/build-libmlert_rehearsal-Desktop-Debug/Makefile
+
+libmlert_rehearsal: check_env libmlutil_install libDWP_install libmlert_rehearsal_stage
 	@echo ""
 	@echo "***** Running Makefile target libmlert_rehearsal *****"
 	@echo ""
@@ -511,6 +779,12 @@ libmlert_rehearsal_clean: check_env
 	@echo "***** Running Makefile target libmlert_rehearsal_clean *****"
 	@echo ""
 	cd $(MLE_HOME)/Core/mlert/qt/build-libmlert_rehearsal-Desktop-Debug; make clean; rm -f libmlert.so*;
+
+libmlert_rehearsal_clobber: check_env
+	@echo ""
+	@echo "***** Running Makefile target libmlert_rehearsal_clobber *****"
+	@echo ""
+	cd $(MLE_HOME)/Core/mlert/qt; rm -rf build-libmlert_rehearsal-Desktop-Debug;
 
 libmlert_rehearsal_install: check_env libmlert_rehearsal
 	@echo ""
@@ -524,7 +798,15 @@ libmlert_rehearsal_uninstall: check_env
 	@echo ""
 	cd $(MLE_HOME)/Core/mlert/qt/build-libmlert_rehearsal-Desktop-Debug; make uninstall;
 
-libmlert_runtime: check_env libmlutil_install libplayprint_install libmlloaders_runtime_install
+$(MLE_HOME)/Core/mlert/qt/build-libmlert_runtime-Desktop-Debug/Makefile:
+	@echo ""
+	@echo "***** Running Makefile target libmlert_runtime qmake *****"
+	@echo ""
+	mkdir -p $(MLE_HOME)/Core/mlert/qt/build-libmlert_runtime-Desktop-Debug && cd $(MLE_HOME)/Core/mlert/qt/build-libmlert_runtime-Desktop-Debug && $(QMAKE) $(MLE_HOME)/Core/mlert/qt/libmlert_runtime/libmlert_runtime.pro -spec linux-g++ CONFIG+=debug;
+
+libmlert_runtime_stage: check_env check_qt $(MLE_HOME)/Core/mlert/qt/build-libmlert_runtime-Desktop-Debug/Makefile
+
+libmlert_runtime: check_env libmlutil_install libplayprint_install libmlloaders_runtime_install libmlert_runtime_stage
 	@echo ""
 	@echo "***** Running Makefile target libmlert_runtime *****"
 	@echo ""
@@ -535,6 +817,12 @@ libmlert_runtime_clean: check_env
 	@echo "***** Running Makefile target libmlert_runtime_clean *****"
 	@echo ""
 	cd $(MLE_HOME)/Core/mlert/qt/build-libmlert_runtime-Desktop-Debug; make clean; rm -f libmlert.so*;
+
+libmlert_runtime_clobber: check_env
+	@echo ""
+	@echo "***** Running Makefile target libmlert_runtime_clobber *****"
+	@echo ""
+	cd $(MLE_HOME)/Core/mlert/qt; rm -rf build-libmlert_runtime-Desktop-Debug;
 
 libmlert_runtime_install: check_env libmlert_runtime
 	@echo ""
@@ -552,13 +840,23 @@ libmlert: libmlert_rehearsal libmlert_inventor libmlert_runtime
 
 libmlert_clean: libmlert_rehearsal_clean libmlert_inventor_clean libmlert_runtime_clean
 
+libmlert_clobber: libmlert_rehearsal_clobber libmlert_inventor_clobber libmlert_runtime_clobber
+
 libmlert_install: libmlert_rehearsal_install libmlert_inventor_install libmlert_runtime_install
 
 libmlert_uninstall: libmlert_rehearsal_uninstall libmlert_inventor_uninstall libmlert_runtime_uninstall
 
 # Targets for Magic Lantern Rehearsal Player stage.
 
-ivstage_rehearsal: check_env libmlert_rehearsal_install mleprops_install
+$(MLE_HOME)/Parts/stages/inventor/build/qt/build-ivstage_rehearsal-Desktop-Debug/Makefile:
+	@echo ""
+	@echo "***** Running Makefile target ivstage_rehearsal qmake *****"
+	@echo ""
+	mkdir -p $(MLE_HOME)/Parts/stages/inventor/build/qt/build-ivstage_rehearsal-Desktop-Debug && cd $(MLE_HOME)/Parts/stages/inventor/build/qt/build-ivstage_rehearsal-Desktop-Debug && $(QMAKE) $(MLE_HOME)/Parts/stages/inventor/build/qt/ivstage_rehearsal/ivstage_rehearsal.pro -spec linux-g++ CONFIG+=debug;
+
+ivstage_rehearsal_stage: check_env check_qt check_inventor $(MLE_HOME)/Parts/stages/inventor/build/qt/build-ivstage_rehearsal-Desktop-Debug/Makefile
+
+ivstage_rehearsal: check_env libmlert_rehearsal_install mleprops_install ivstage_rehearsal_stage
 	@echo ""
 	@echo "***** Running Makefile target ivstage_rehearsal *****"
 	@echo ""
@@ -569,6 +867,12 @@ ivstage_rehearsal_clean: check_env
 	@echo "***** Running Makefile target ivstage_rehearsal_clean *****"
 	@echo ""
 	cd $(MLE_HOME)/Parts/stages/inventor/build/qt/build-ivstage_rehearsal-Desktop-Debug; make clean; rm -f libMleIvStage.so*;
+
+ivstage_rehearsal_clobber: check_env
+	@echo ""
+	@echo "***** Running Makefile target ivstage_rehearsal_clobber *****"
+	@echo ""
+	cd $(MLE_HOME)/Parts/stages/inventor/build/qt; rm -rf build-ivstage_rehearsal-Desktop-Debug;
 
 ivstage_rehearsal_install: check_env ivstage_rehearsal
 	@echo ""
@@ -582,7 +886,15 @@ ivstage_rehearsal_uninstall: check_env
 	@echo ""
 	cd $(MLE_HOME)/Parts/stages/inventor/build/qt/build-ivstage_rehearsal-Desktop-Debug; make uninstall;
 
-ivstage_inventor: check_env libmlert_inventor_install mleprops_install
+$(MLE_HOME)/Parts/stages/inventor/build/qt/build-ivstage_inventor-Desktop-Debug/Makefile:
+	@echo ""
+	@echo "***** Running Makefile target ivstage_inventor qmake *****"
+	@echo ""
+	mkdir -p $(MLE_HOME)/Parts/stages/inventor/build/qt/build-ivstage_inventor-Desktop-Debug && cd $(MLE_HOME)/Parts/stages/inventor/build/qt/build-ivstage_inventor-Desktop-Debug && $(QMAKE) $(MLE_HOME)/Parts/stages/inventor/build/qt/ivstage_inventor/ivstage_inventor.pro -spec linux-g++ CONFIG+=debug;
+
+ivstage_inventor_stage: check_env check_qt check_inventor $(MLE_HOME)/Parts/stages/inventor/build/qt/build-ivstage_inventor-Desktop-Debug/Makefile
+
+ivstage_inventor: check_env libmlert_inventor_install mleprops_install ivstage_inventor_stage
 	@echo ""
 	@echo "***** Running Makefile target ivstage_inventor *****"
 	@echo ""
@@ -593,6 +905,12 @@ ivstage_inventor_clean: check_env
 	@echo "***** Running Makefile target ivstage_inventor_clean *****"
 	@echo ""
 	cd $(MLE_HOME)/Parts/stages/inventor/build/qt/build-ivstage_inventor-Desktop-Debug; make clean; rm -f libMleIvStage.so*;
+
+ivstage_inventor_clobber: check_env
+	@echo ""
+	@echo "***** Running Makefile target ivstage_inventor_clobber *****"
+	@echo ""
+	cd $(MLE_HOME)/Parts/stages/inventor/build/qt; rm -rf build-ivstage_inventor-Desktop-Debug;
 
 ivstage_inventor_install: check_env ivstage_inventor
 	@echo ""
@@ -606,7 +924,15 @@ ivstage_inventor_uninstall: check_env
 	@echo ""
 	cd $(MLE_HOME)/Parts/stages/inventor/build/qt/build-ivstage_inventor-Desktop-Debug; make uninstall;
 
-ivstage_runtime: check_env libmlert_runtime_install mleprops_install
+$(MLE_HOME)/Parts/stages/inventor/build/qt/build-ivstage_runtime-Desktop-Debug/Makefile:
+	@echo ""
+	@echo "***** Running Makefile target ivstage_runtime qmake *****"
+	@echo ""
+	mkdir -p $(MLE_HOME)/Parts/stages/inventor/build/qt/build-ivstage_runtime-Desktop-Debug && cd $(MLE_HOME)/Parts/stages/inventor/build/qt/build-ivstage_runtime-Desktop-Debug && $(QMAKE) $(MLE_HOME)/Parts/stages/inventor/build/qt/ivstage_runtime/ivstage_runtime.pro -spec linux-g++ CONFIG+=debug;
+
+ivstage_runtime_stage: check_env check_qt check_inventor $(MLE_HOME)/Parts/stages/inventor/build/qt/build-ivstage_runtime-Desktop-Debug/Makefile
+
+ivstage_runtime: check_env libmlert_runtime_install mleprops_install ivstage_runtime_stage
 	@echo ""
 	@echo "***** Running Makefile target ivstage_runtime *****"
 	@echo ""
@@ -617,6 +943,12 @@ ivstage_runtime_clean: check_env
 	@echo "***** Running Makefile target ivstage_runtime_clean *****"
 	@echo ""
 	cd $(MLE_HOME)/Parts/stages/inventor/build/qt/build-ivstage_runtime-Desktop-Debug; make clean; rm -f libMleIvStage.so*;
+
+ivstage_runtime_clobber: check_env
+	@echo ""
+	@echo "***** Running Makefile target ivstage_runtime_clobber *****"
+	@echo ""
+	cd $(MLE_HOME)/Parts/stages/inventor/build/qt; rm -rf build-ivstage_runtime-Desktop-Debug;
 
 ivstage_runtime_install: check_env ivstage_runtime
 	@echo ""
@@ -632,7 +964,15 @@ ivstage_runtime_uninstall: check_env
 
 # Targets for Magic Lantern Rehearsal Player sets.
 
-ivset_rehearsal: check_env libmlert_rehearsal_install
+$(MLE_HOME)/Parts/sets/inventor/build/qt/build-ivset_rehearsal-Desktop-Debug/Makefile:
+	@echo ""
+	@echo "***** Running Makefile target ivset_rehearsal qmake *****"
+	@echo ""
+	mkdir -p $(MLE_HOME)/Parts/sets/inventor/build/qt/build-ivset_rehearsal-Desktop-Debug && cd $(MLE_HOME)/Parts/sets/inventor/build/qt/build-ivset_rehearsal-Desktop-Debug && $(QMAKE) $(MLE_HOME)/Parts/sets/inventor/build/qt/ivset_rehearsal/ivset_rehearsal.pro -spec linux-g++ CONFIG+=debug;
+
+ivset_rehearsal_stage: check_env check_qt check_inventor $(MLE_HOME)/Parts/sets/inventor/build/qt/build-ivset_rehearsal-Desktop-Debug/Makefile
+
+ivset_rehearsal: check_env libmlert_rehearsal_install ivset_rehearsal_stage
 	@echo ""
 	@echo "***** Running Makefile target ivset_rehearsal *****"
 	@echo ""
@@ -643,6 +983,12 @@ ivset_rehearsal_clean: check_env
 	@echo "***** Running Makefile target ivset_rehearsal_clean *****"
 	@echo ""
 	cd $(MLE_HOME)/Parts/sets/inventor/build/qt/build-ivset_rehearsal-Desktop-Debug; make clean; rm -f Iv2dSet/libMle2dSet.so* Iv3dSet/libMle3dSet.so*;
+
+ivset_rehearsal_clobber: check_env
+	@echo ""
+	@echo "***** Running Makefile target ivset_rehearsal_clobber *****"
+	@echo ""
+	cd $(MLE_HOME)/Parts/sets/inventor/build/qt; rm -rf build-ivset_rehearsal-Desktop-Debug;
 
 ivset_rehearsal_install: check_env ivset_rehearsal
 	@echo ""
@@ -656,7 +1002,15 @@ ivset_rehearsal_uninstall: check_env
 	@echo ""
 	cd $(MLE_HOME)/Parts/sets/inventor/build/qt/build-ivset_rehearsal-Desktop-Debug; make uninstall;
 
-ivset_inventor: check_env libmlert_inventor_install
+$(MLE_HOME)/Parts/sets/inventor/build/qt/build-ivset_inventor-Desktop-Debug/Makefile:
+	@echo ""
+	@echo "***** Running Makefile target ivset_inventor qmake *****"
+	@echo ""
+	mkdir -p $(MLE_HOME)/Parts/sets/inventor/build/qt/build-ivset_inventor-Desktop-Debug && cd $(MLE_HOME)/Parts/sets/inventor/build/qt/build-ivset_inventor-Desktop-Debug && $(QMAKE) $(MLE_HOME)/Parts/sets/inventor/build/qt/ivset_inventor/ivset_inventor.pro -spec linux-g++ CONFIG+=debug;
+
+ivset_inventor_stage: check_env check_qt check_inventor $(MLE_HOME)/Parts/sets/inventor/build/qt/build-ivset_inventor-Desktop-Debug/Makefile
+
+ivset_inventor: check_env libmlert_inventor_install ivset_inventor_stage
 	@echo ""
 	@echo "***** Running Makefile target ivset_inventor *****"
 	@echo ""
@@ -667,6 +1021,12 @@ ivset_inventor_clean: check_env
 	@echo "***** Running Makefile target ivset_inventor_clean *****"
 	@echo ""
 	cd $(MLE_HOME)/Parts/sets/inventor/build/qt/build-ivset_inventor-Desktop-Debug; make clean; rm -f Iv2dSet/libMle2dSet.so* Iv3dSet/libMle3dSet.so*;
+
+ivset_inventor_clobber: check_env
+	@echo ""
+	@echo "***** Running Makefile target ivset_inventor_clobber *****"
+	@echo ""
+	cd $(MLE_HOME)/Parts/sets/inventor/build/qt; rm -rf build-ivset_inventor-Desktop-Debug;
 
 ivset_inventor_install: check_env ivset_inventor
 	@echo ""
@@ -680,7 +1040,15 @@ ivset_inventor_uninstall: check_env
 	@echo ""
 	cd $(MLE_HOME)/Parts/sets/inventor/build/qt/build-ivset_inventor-Desktop-Debug; make uninstall;
 
-ivset_runtime: check_env libmlert_runtime_install
+$(MLE_HOME)/Parts/sets/inventor/build/qt/build-ivset_runtime-Desktop-Debug/Makefile:
+	@echo ""
+	@echo "***** Running Makefile target ivset_runtime qmake *****"
+	@echo ""
+	mkdir -p $(MLE_HOME)/Parts/sets/inventor/build/qt/build-ivset_runtime-Desktop-Debug && cd $(MLE_HOME)/Parts/sets/inventor/build/qt/build-ivset_runtime-Desktop-Debug && $(QMAKE) $(MLE_HOME)/Parts/sets/inventor/build/qt/ivset_runtime/ivset_runtime.pro -spec linux-g++ CONFIG+=debug;
+
+ivset_runtime_stage: check_env check_qt check_inventor $(MLE_HOME)/Parts/sets/inventor/build/qt/build-ivset_runtime-Desktop-Debug/Makefile
+
+ivset_runtime: check_env libmlert_runtime_install ivset_runtime_stage
 	@echo ""
 	@echo "***** Running Makefile target ivset_runtime *****"
 	@echo ""
@@ -691,6 +1059,12 @@ ivset_runtime_clean: check_env
 	@echo "***** Running Makefile target ivset_runtime_clean *****"
 	@echo ""
 	cd $(MLE_HOME)/Parts/sets/inventor/build/qt/build-ivset_runtime-Desktop-Debug; make clean; rm -f Iv2dSet/libMle2dSet.so* Iv3dSet/libMle3dSet.so*;
+
+ivset_runtime_clobber: check_env
+	@echo ""
+	@echo "***** Running Makefile target ivset_runtime_clobber *****"
+	@echo ""
+	cd $(MLE_HOME)/Parts/sets/inventor/build/qt; rm -rf build-ivset_runtime-Desktop-Debug;
 
 ivset_runtime_install: check_env ivset_runtime
 	@echo ""
@@ -706,7 +1080,15 @@ ivset_runtime_uninstall: check_env
 
 # Targets for Magic Lantern Rehearsal Player media references.
 
-ivmref_rehearsal: check_env
+$(MLE_HOME)/Parts/mediaref/inventor/build/qt/build-ivmref_rehearsal-Desktop-Debug/Makefile:
+	@echo ""
+	@echo "***** Running Makefile target ivmref_rehearsal qmake *****"
+	@echo ""
+	mkdir -p $(MLE_HOME)/Parts/mediaref/inventor/build/qt/build-ivmref_rehearsal-Desktop-Debug && cd $(MLE_HOME)/Parts/mediaref/inventor/build/qt/build-ivmref_rehearsal-Desktop-Debug && $(QMAKE) $(MLE_HOME)/Parts/mediaref/inventor/build/qt/ivmref_rehearsal/ivmref_rehearsal.pro -spec linux-g++ CONFIG+=debug;
+
+ivmref_rehearsal_stage: check_env check_qt check_inventor $(MLE_HOME)/Parts/mediaref/inventor/build/qt/build-ivmref_rehearsal-Desktop-Debug/Makefile
+
+ivmref_rehearsal: check_env ivmref_rehearsal_stage
 	@echo ""
 	@echo "***** Running Makefile target ivmref_rehearsal *****"
 	@echo ""
@@ -717,6 +1099,12 @@ ivmref_rehearsal_clean: check_env
 	@echo "***** Running Makefile target ivmref_rehearsal_clean *****"
 	@echo ""
 	cd $(MLE_HOME)/Parts/mediaref/inventor/build/qt/build-ivmref_rehearsal-Desktop-Debug; make clean; rm -f Mle2dImageMediaref/libMle2dImageMediaRef.so* Mle3dColorMapMediaref/libMle3dColorMapMediaRef.so* Mle3dModelMediaref/libMle3dModelMediaRef.so* Mle3dTextureMapMediaref/libMle3dTextureMapMediaRef.so*;
+
+ivmref_rehearsal_clobber: check_env
+	@echo ""
+	@echo "***** Running Makefile target ivmref_rehearsal_clobber *****"
+	@echo ""
+	cd $(MLE_HOME)/Parts/mediaref/inventor/build/qt; rm -rf build-ivmref_rehearsal-Desktop-Debug;
 
 ivmref_rehearsal_install: check_env ivmref_rehearsal
 	@echo ""
@@ -730,7 +1118,15 @@ ivmref_rehearsal_uninstall: check_env
 	@echo ""
 	cd $(MLE_HOME)/Parts/mediaref/inventor/build/qt/build-ivmref_rehearsal-Desktop-Debug; make uninstall;
 
-ivmref_inventor: check_env
+$(MLE_HOME)/Parts/mediaref/inventor/build/qt/build-ivmref_inventor-Desktop-Debug/Makefile:
+	@echo ""
+	@echo "***** Running Makefile target ivmref_inventor qmake *****"
+	@echo ""
+	mkdir -p $(MLE_HOME)/Parts/mediaref/inventor/build/qt/build-ivmref_inventor-Desktop-Debug && cd $(MLE_HOME)/Parts/mediaref/inventor/build/qt/build-ivmref_inventor-Desktop-Debug && $(QMAKE) $(MLE_HOME)/Parts/mediaref/inventor/build/qt/ivmref_inventor/ivmref_inventor.pro -spec linux-g++ CONFIG+=debug;
+
+ivmref_inventor_stage: check_env check_qt check_inventor $(MLE_HOME)/Parts/mediaref/inventor/build/qt/build-ivmref_inventor-Desktop-Debug/Makefile
+
+ivmref_inventor: check_env ivmref_inventor_stage
 	@echo ""
 	@echo "***** Running Makefile target ivmref_inventor *****"
 	@echo ""
@@ -741,6 +1137,12 @@ ivmref_inventor_clean: check_env
 	@echo "***** Running Makefile target ivmref_inventor_clean *****"
 	@echo ""
 	cd $(MLE_HOME)/Parts/mediaref/inventor/build/qt/build-ivmref_inventor-Desktop-Debug; make clean; rm -f Mle2dImageMediaref/libMle2dImageMediaRef.so* Mle3dColorMapMediaref/libMle3dColorMapMediaRef.so* Mle3dModelMediaref/libMle3dModelMediaRef.so* Mle3dTextureMapMediaref/libMle3dTextureMapMediaRef.so*;
+
+ivmref_inventor_clobber: check_env
+	@echo ""
+	@echo "***** Running Makefile target ivmref_inventor_clobber *****"
+	@echo ""
+	cd $(MLE_HOME)/Parts/mediaref/inventor/build/qt; rm -rf build-ivmref_inventor-Desktop-Debug;
 
 ivmref_inventor_install: check_env ivmref_inventor
 	@echo ""
@@ -754,7 +1156,15 @@ ivmref_inventor_uninstall: check_env
 	@echo ""
 	cd $(MLE_HOME)/Parts/mediaref/inventor/build/qt/build-ivmref_inventor-Desktop-Debug; make uninstall;
 
-ivmref_runtime: check_env
+$(MLE_HOME)/Parts/mediaref/inventor/build/qt/build-ivmref_runtime-Desktop-Debug/Makefile:
+	@echo ""
+	@echo "***** Running Makefile target ivmref_runtime qmake *****"
+	@echo ""
+	mkdir -p $(MLE_HOME)/Parts/mediaref/inventor/build/qt/build-ivmref_runtime-Desktop-Debug && cd $(MLE_HOME)/Parts/mediaref/inventor/build/qt/build-ivmref_runtime-Desktop-Debug && $(QMAKE) $(MLE_HOME)/Parts/mediaref/inventor/build/qt/ivmref_runtime/ivmref_runtime.pro -spec linux-g++ CONFIG+=debug;
+
+ivmref_runtime_stage: check_env check_qt check_inventor $(MLE_HOME)/Parts/mediaref/inventor/build/qt/build-ivmref_runtime-Desktop-Debug/Makefile
+
+ivmref_runtime: check_env ivmref_runtime_stage
 	@echo ""
 	@echo "***** Running Makefile target ivmref_runtime *****"
 	@echo ""
@@ -765,6 +1175,12 @@ ivmref_runtime_clean: check_env
 	@echo "***** Running Makefile target ivmref_runtime_clean *****"
 	@echo ""
 	cd $(MLE_HOME)/Parts/mediaref/inventor/build/qt/build-ivmref_runtime-Desktop-Debug; make clean; rm -f Mle2dImageMediaref/libMle2dImageMediaRef.so* Mle3dColorMapMediaref/libMle3dColorMapMediaRef.so* Mle3dModelMediaref/libMle3dModelMediaRef.so* Mle3dTextureMapMediaref/libMle3dTextureMapMediaRef.so*;
+
+ivmref_runtime_clobber: check_env
+	@echo ""
+	@echo "***** Running Makefile target ivmref_runtime_clobber *****"
+	@echo ""
+	cd $(MLE_HOME)/Parts/mediaref/inventor/build/qt; rm -rf build-ivmref_runtime-Desktop-Debug;
 
 ivmref_runtime_install: check_env ivmref_runtime
 	@echo ""
@@ -780,7 +1196,15 @@ ivmref_runtime_uninstall: check_env
 
 # Targets for Magic Lantern properties.
 
-mleprops: check_env
+$(MLE_HOME)/Parts/props/qt/build-mleprops-Desktop-Debug/Makefile:
+	@echo ""
+	@echo "***** Running Makefile target mleprops qmake *****"
+	@echo ""
+	mkdir -p $(MLE_HOME)/Parts/props/qt/build-mleprops-Desktop-Debug && cd $(MLE_HOME)/Parts/props/qt/build-mleprops-Desktop-Debug && $(QMAKE) $(MLE_HOME)/Parts/props/qt/mleprops/mleprops.pro -spec linux-g++ CONFIG+=debug;
+
+mleprops_stage: check_env check_qt $(MLE_HOME)/Parts/props/qt/build-mleprops-Desktop-Debug/Makefile
+
+mleprops: check_env mleprops_stage
 	@echo ""
 	@echo "***** Running Makefile target mleprops *****"
 	@echo ""
@@ -791,6 +1215,12 @@ mleprops_clean: check_env
 	@echo "***** Running Makefile target mleprops_clean *****"
 	@echo ""
 	cd $(MLE_HOME)/Parts/props/qt/build-mleprops-Desktop-Debug; make clean;
+
+mleprops_clobber: check_env
+	@echo ""
+	@echo "***** Running Makefile target mleprops_clobber *****"
+	@echo ""
+	cd $(MLE_HOME)/Parts/props/qt; rm -rf build-mleprops-Desktop-Debug;
 
 mleprops_install: check_env mleprops
 	@echo ""
@@ -806,7 +1236,15 @@ mleprops_uninstall: check_env
 
 # Targets for Magic Lantern Rehearsal Player roles.
 
-ivrole_rehearsal: check_env mleprops_install ivmref_rehearsal_install
+$(MLE_HOME)/Parts/roles/inventor/build/qt/build-ivrole_rehearsal-Desktop-Debug/Makefile:
+	@echo ""
+	@echo "***** Running Makefile target ivrole_rehearsal qmake *****"
+	@echo ""
+	mkdir -p $(MLE_HOME)/Parts/roles/inventor/build/qt/build-ivrole_rehearsal-Desktop-Debug && cd $(MLE_HOME)/Parts/roles/inventor/build/qt/build-ivrole_rehearsal-Desktop-Debug && $(QMAKE) $(MLE_HOME)/Parts/roles/inventor/build/qt/ivrole_rehearsal/ivrole_rehearsal.pro -spec linux-g++ CONFIG+=debug;
+
+ivrole_rehearsal_stage: check_env check_qt check_inventor $(MLE_HOME)/Parts/roles/inventor/build/qt/build-ivrole_rehearsal-Desktop-Debug/Makefile
+
+ivrole_rehearsal: check_env mleprops_install ivmref_rehearsal_install ivrole_rehearsal_stage
 	@echo ""
 	@echo "***** Running Makefile target ivrole_rehearsal *****"
 	@echo ""
@@ -817,6 +1255,12 @@ ivrole_rehearsal_clean: check_env
 	@echo "***** Running Makefile target ivrole_rehearsal_clean *****"
 	@echo ""
 	cd $(MLE_HOME)/Parts/roles/inventor/build/qt/build-ivrole_rehearsal-Desktop-Debug; make clean; rm -f ivroles/libivroles.so* MleIv2dImgRole/libMle2dImgRole.so* MleIv2dRole/libMle2dRole.so* MleIv3dRole/libMle3dRole.so*;
+
+ivrole_rehearsal_clobber: check_env
+	@echo ""
+	@echo "***** Running Makefile target ivrole_rehearsal_clobber *****"
+	@echo ""
+	cd $(MLE_HOME)/Parts/roles/inventor/build/qt; rm -rf build-ivrole_rehearsal-Desktop-Debug;
 
 ivrole_rehearsal_install: check_env ivrole_rehearsal
 	@echo ""
@@ -830,7 +1274,15 @@ ivrole_rehearsal_uninstall: check_env
 	@echo ""
 	cd $(MLE_HOME)/Parts/roles/inventor/build/qt/build-ivrole_rehearsal-Desktop-Debug; make uninstall;
 
-ivrole_inventor: check_env mleprops_install ivmref_inventor_install
+$(MLE_HOME)/Parts/roles/inventor/build/qt/build-ivrole_inventor-Desktop-Debug/Makefile:
+	@echo ""
+	@echo "***** Running Makefile target ivrole_inventor qmake *****"
+	@echo ""
+	mkdir -p $(MLE_HOME)/Parts/roles/inventor/build/qt/build-ivrole_inventor-Desktop-Debug && cd $(MLE_HOME)/Parts/roles/inventor/build/qt/build-ivrole_inventor-Desktop-Debug && $(QMAKE) $(MLE_HOME)/Parts/roles/inventor/build/qt/ivrole_inventor/ivrole_inventor.pro -spec linux-g++ CONFIG+=debug;
+
+ivrole_inventor_stage: check_env check_qt check_inventor $(MLE_HOME)/Parts/roles/inventor/build/qt/build-ivrole_inventor-Desktop-Debug/Makefile
+
+ivrole_inventor: check_env mleprops_install ivmref_inventor_install ivrole_inventor_stage
 	@echo ""
 	@echo "***** Running Makefile target ivrole_inventor *****"
 	@echo ""
@@ -841,6 +1293,12 @@ ivrole_inventor_clean: check_env
 	@echo "***** Running Makefile target ivrole_inventor_clean *****"
 	@echo ""
 	cd $(MLE_HOME)/Parts/roles/inventor/build/qt/build-ivrole_inventor-Desktop-Debug; make clean; rm -f ivroles/libivroles.so* MleIv2dImgRole/libMle2dImgRole.so* MleIv2dRole/libMle2dRole.so* MleIv3dRole/libMle3dRole.so*;
+
+ivrole_inventor_clobber: check_env
+	@echo ""
+	@echo "***** Running Makefile target ivrole_inventor_clobber *****"
+	@echo ""
+	cd $(MLE_HOME)/Parts/roles/inventor/build/qt; rm -rf build-ivrole_inventor-Desktop-Debug;
 
 ivrole_inventor_install: check_env ivrole_inventor
 	@echo ""
@@ -854,7 +1312,15 @@ ivrole_inventor_uninstall: check_env
 	@echo ""
 	cd $(MLE_HOME)/Parts/roles/inventor/build/qt/build-ivrole_inventor-Desktop-Debug; make uninstall;
 
-ivrole_runtime: check_env mleprops_install ivmref_runtime_install
+$(MLE_HOME)/Parts/roles/inventor/build/qt/build-ivrole_runtime-Desktop-Debug/Makefile:
+	@echo ""
+	@echo "***** Running Makefile target ivrole_runtime qmake *****"
+	@echo ""
+	mkdir -p $(MLE_HOME)/Parts/roles/inventor/build/qt/build-ivrole_runtime-Desktop-Debug && cd $(MLE_HOME)/Parts/roles/inventor/build/qt/build-ivrole_runtime-Desktop-Debug && $(QMAKE) $(MLE_HOME)/Parts/roles/inventor/build/qt/ivrole_runtime/ivrole_runtime.pro -spec linux-g++ CONFIG+=debug;
+
+ivrole_runtime_stage: check_env check_qt check_inventor $(MLE_HOME)/Parts/roles/inventor/build/qt/build-ivrole_runtime-Desktop-Debug/Makefile
+
+ivrole_runtime: check_env mleprops_install ivmref_runtime_install ivrole_runtime_stage
 	@echo ""
 	@echo "***** Running Makefile target ivrole_runtime *****"
 	@echo ""
@@ -865,6 +1331,12 @@ ivrole_runtime_clean: check_env
 	@echo "***** Running Makefile target ivrole_runtime_clean *****"
 	@echo ""
 	cd $(MLE_HOME)/Parts/roles/inventor/build/qt/build-ivrole_runtime-Desktop-Debug; make clean; rm -f ivroles/libivroles.so* MleIv2dImgRole/libMle2dImgRole.so* MleIv2dRole/libMle2dRole.so* MleIv3dRole/libMle3dRole.so*;
+
+ivrole_runtime_clobber: check_env
+	@echo ""
+	@echo "***** Running Makefile target ivrole_runtime_clobber *****"
+	@echo ""
+	cd $(MLE_HOME)/Parts/roles/inventor/build/qt; rm -rf build-ivrole_runtime-Desktop-Debug;
 
 ivrole_runtime_install: check_env ivrole_runtime
 	@echo ""
@@ -880,7 +1352,15 @@ ivrole_runtime_uninstall: check_env
 
 # Targets for Magic Lantern Rehearsal Player actors.
 
-ivactor_rehearsal: check_env ivrole_rehearsal_install
+$(MLE_HOME)/Parts/actors/inventor/build/qt/build-ivactor_rehearsal-Desktop-Debug/Makefile:
+	@echo ""
+	@echo "***** Running Makefile target ivactor_rehearsal qmake *****"
+	@echo ""
+	mkdir -p $(MLE_HOME)/Parts/actors/inventor/build/qt/build-ivactor_rehearsal-Desktop-Debug && cd $(MLE_HOME)/Parts/actors/inventor/build/qt/build-ivactor_rehearsal-Desktop-Debug && $(QMAKE) $(MLE_HOME)/Parts/actors/inventor/build/qt/ivactor_rehearsal/ivactor_rehearsal.pro -spec linux-g++ CONFIG+=debug;
+
+ivactor_rehearsal_stage: check_env check_qt check_inventor $(MLE_HOME)/Parts/actors/inventor/build/qt/build-ivactor_rehearsal-Desktop-Debug/Makefile
+
+ivactor_rehearsal: check_env ivrole_rehearsal_install ivactor_rehearsal_stage
 	@echo ""
 	@echo "***** Running Makefile target ivactor_rehearsal *****"
 	@echo ""
@@ -891,6 +1371,12 @@ ivactor_rehearsal_clean: check_env
 	@echo "***** Running Makefile target ivactor_rehearsal_clean *****"
 	@echo ""
 	cd $(MLE_HOME)/Parts/actors/inventor/build/qt/build-ivactor_rehearsal-Desktop-Debug; make clean; rm -f Mle2dImageActor/libMle2dImageActor.so* Mle3dCameraActor/libMle3dCameraActor.so* MleEscapeActor/libMleEscapeActor.so*;
+
+ivactor_rehearsal_clobber: check_env
+	@echo ""
+	@echo "***** Running Makefile target ivactor_rehearsal_clobber *****"
+	@echo ""
+	cd $(MLE_HOME)/Parts/actors/inventor/build/qt; rm -rf build-ivactor_rehearsal-Desktop-Debug;
 
 ivactor_rehearsal_install: check_env ivactor_rehearsal
 	@echo ""
@@ -904,7 +1390,15 @@ ivactor_rehearsal_uninstall: check_env
 	@echo ""
 	cd $(MLE_HOME)/Parts/actors/inventor/build/qt/build-ivactor_rehearsal-Desktop-Debug; make uninstall;
 
-ivactor_inventor: check_env ivrole_inventor_install
+$(MLE_HOME)/Parts/actors/inventor/build/qt/build-ivactor_inventor-Desktop-Debug/Makefile:
+	@echo ""
+	@echo "***** Running Makefile target ivactor_inventor qmake *****"
+	@echo ""
+	mkdir -p $(MLE_HOME)/Parts/actors/inventor/build/qt/build-ivactor_inventor-Desktop-Debug && cd $(MLE_HOME)/Parts/actors/inventor/build/qt/build-ivactor_inventor-Desktop-Debug && $(QMAKE) $(MLE_HOME)/Parts/actors/inventor/build/qt/ivactor_inventor/ivactor_inventor.pro -spec linux-g++ CONFIG+=debug;
+
+ivactor_inventor_stage: check_env check_qt check_inventor $(MLE_HOME)/Parts/actors/inventor/build/qt/build-ivactor_inventor-Desktop-Debug/Makefile
+
+ivactor_inventor: check_env ivrole_inventor_install ivactor_inventor_stage
 	@echo ""
 	@echo "***** Running Makefile target ivactor_inventor *****"
 	@echo ""
@@ -915,6 +1409,12 @@ ivactor_inventor_clean: check_env
 	@echo "***** Running Makefile target ivactor_inventor_clean *****"
 	@echo ""
 	cd $(MLE_HOME)/Parts/actors/inventor/build/qt/build-ivactor_inventor-Desktop-Debug; make clean; rm -f Mle2dImageActor/libMle2dImageActor.so* Mle3dCameraActor/libMle3dCameraActor.so* MleEscapeActor/libMleEscapeActor.so*;
+
+ivactor_inventor_clobber: check_env
+	@echo ""
+	@echo "***** Running Makefile target ivactor_inventor_clobber *****"
+	@echo ""
+	cd $(MLE_HOME)/Parts/actors/inventor/build/qt; rm -rf build-ivactor_inventor-Desktop-Debug;
 
 ivactor_inventor_install: check_env ivactor_inventor
 	@echo ""
@@ -928,7 +1428,15 @@ ivactor_inventor_uninstall: check_env
 	@echo ""
 	cd $(MLE_HOME)/Parts/actors/inventor/build/qt/build-ivactor_inventor-Desktop-Debug; make uninstall;
 
-ivactor_runtime: check_env ivrole_runtime_install
+$(MLE_HOME)/Parts/actors/inventor/build/qt/build-ivactor_runtime-Desktop-Debug/Makefile:
+	@echo ""
+	@echo "***** Running Makefile target ivactor_runtime qmake *****"
+	@echo ""
+	mkdir -p $(MLE_HOME)/Parts/actors/inventor/build/qt/build-ivactor_runtime-Desktop-Debug && cd $(MLE_HOME)/Parts/actors/inventor/build/qt/build-ivactor_runtime-Desktop-Debug && $(QMAKE) $(MLE_HOME)/Parts/actors/inventor/build/qt/ivactor_runtime/ivactor_runtime.pro -spec linux-g++ CONFIG+=debug;
+
+ivactor_runtime_stage: check_env check_qt check_inventor $(MLE_HOME)/Parts/actors/inventor/build/qt/build-ivactor_runtime-Desktop-Debug/Makefile
+
+ivactor_runtime: check_env ivrole_runtime_install ivactor_runtime_stage
 	@echo ""
 	@echo "***** Running Makefile target ivactor_runtime *****"
 	@echo ""
@@ -939,6 +1447,12 @@ ivactor_runtime_clean: check_env
 	@echo "***** Running Makefile target ivactor_runtime_clean *****"
 	@echo ""
 	cd $(MLE_HOME)/Parts/actors/inventor/build/qt/build-ivactor_runtime-Desktop-Debug; make clean; rm -f Mle2dImageActor/libMle2dImageActor.so* Mle3dCameraActor/libMle3dCameraActor.so* MleEscapeActor/libMleEscapeActor.so*;
+
+ivactor_runtime_clobber: check_env
+	@echo ""
+	@echo "***** Running Makefile target ivactor_runtime_clobber *****"
+	@echo ""
+	cd $(MLE_HOME)/Parts/actors/inventor/build/qt; rm -rf build-ivactor_runtime-Desktop-Debug;
 
 ivactor_runtime_install: check_env ivactor_runtime
 	@echo ""
@@ -954,7 +1468,15 @@ ivactor_runtime_uninstall: check_env
 
 # Targets for Magic Lantern Rehearsal Player Authoring Toolkit.
 
-libmleatk_rehearsal: check_env libmlutil_install libmlmath_install libDWP_install ivset_rehearsal_install ivrole_rehearsal_install
+$(MLE_HOME)/ATK/rehearsal/build/qt/build-libmleatk_rehearsal-Desktop-Debug/Makefile:
+	@echo ""
+	@echo "***** Running Makefile target libmleatk_rehearsal qmake *****"
+	@echo ""
+	mkdir -p $(MLE_HOME)/ATK/rehearsal/build/qt/build-libmleatk_rehearsal-Desktop-Debug && cd $(MLE_HOME)/ATK/rehearsal/build/qt/build-libmleatk_rehearsal-Desktop-Debug && $(QMAKE) $(MLE_HOME)/ATK/rehearsal/build/qt/libmleatk_rehearsal/libmleatk_rehearsal.pro -spec linux-g++ CONFIG+=debug;
+
+libmleatk_rehearsal_stage: check_env check_qt $(MLE_HOME)/ATK/rehearsal/build/qt/build-libmleatk_rehearsal-Desktop-Debug/Makefile
+
+libmleatk_rehearsal: check_env libmlutil_install libmlmath_install libDWP_install ivset_rehearsal_install ivrole_rehearsal_install libmleatk_rehearsal_stage
 	@echo ""
 	@echo "***** Running Makefile target libmleatk_rehearsal *****"
 	@echo ""
@@ -965,6 +1487,12 @@ libmleatk_rehearsal_clean: check_env
 	@echo "***** Running Makefile target libmleatk_rehearsal_clean *****"
 	@echo ""
 	cd $(MLE_HOME)/ATK/rehearsal/build/qt/build-libmleatk_rehearsal-Desktop-Debug; make clean; rm -f libmleatk.so*;
+
+libmleatk_rehearsal_clobber: check_env
+	@echo ""
+	@echo "***** Running Makefile target libmleatk_rehearsal_clobber *****"
+	@echo ""
+	cd $(MLE_HOME)/ATK/rehearsal/build/qt; rm -rf build-libmleatk_rehearsal-Desktop-Debug;
 
 libmleatk_rehearsal_install: check_env libmleatk_rehearsal
 	@echo ""
@@ -980,7 +1508,15 @@ libmleatk_rehearsal_uninstall: check_env
 
 # Targets for Magic Lantern Rehearsal Player Loaders.
 
-libmlloaders_rehearsal: check_env libmlutil_install libmlmath_install libDWP_install libmleatk_rehearsal_install
+$(MLE_HOME)/Loaders/build/qt/rehearsal/build-libmlloaders_rehearsal-Desktop-Debug/Makefile:
+	@echo ""
+	@echo "***** Running Makefile target libmlloaders_rehearsal qmake *****"
+	@echo ""
+	mkdir -p $(MLE_HOME)/Loaders/build/qt/rehearsal/build-libmlloaders_rehearsal-Desktop-Debug && cd $(MLE_HOME)/Loaders/build/qt/rehearsal/build-libmlloaders_rehearsal-Desktop-Debug && $(QMAKE) $(MLE_HOME)/Loaders/build/qt/rehearsal/libmlloaders_rehearsal/libmlloaders_rehearsal.pro -spec linux-g++ CONFIG+=debug;
+
+libmlloaders_rehearsal_stage: check_env check_qt $(MLE_HOME)/Loaders/build/qt/rehearsal/build-libmlloaders_rehearsal-Desktop-Debug/Makefile
+
+libmlloaders_rehearsal: check_env libmlutil_install libmlmath_install libDWP_install libmleatk_rehearsal_install libmlloaders_rehearsal_stage
 	@echo ""
 	@echo "***** Running Makefile target libmlloaders_rehearsal *****"
 	@echo ""
@@ -991,6 +1527,12 @@ libmlloaders_rehearsal_clean: check_env
 	@echo "***** Running Makefile target libmlloaders_rehearsal_clean *****"
 	@echo ""
 	cd $(MLE_HOME)/Loaders/build/qt/rehearsal/build-libmlloaders_rehearsal-Desktop-Debug; make clean;
+
+libmlloaders_rehearsal_clobber: check_env
+	@echo ""
+	@echo "***** Running Makefile target libmlloaders_rehearsal_clobber *****"
+	@echo ""
+	cd $(MLE_HOME)/Loaders/build/qt/rehearsal; rm -rf build-libmlloaders_rehearsal-Desktop-Debug;
 
 libmlloaders_rehearsal_install: check_env libmlloaders_rehearsal
 	@echo ""
@@ -1004,7 +1546,15 @@ libmlloaders_rehearsal_uninstall: check_env
 	@echo ""
 	cd $(MLE_HOME)/Loaders/build/qt/rehearsal/build-libmlloaders_rehearsal-Desktop-Debug; make uninstall;
 
-libmlloaders_runtime: check_env libmlutil_install libmlmath_install
+$(MLE_HOME)/Loaders/build/qt/runtime/build-libmlloaders_runtime-Desktop-Debug/Makefile:
+	@echo ""
+	@echo "***** Running Makefile target libmlloaders_runtime qmake *****"
+	@echo ""
+	mkdir -p $(MLE_HOME)/Loaders/build/qt/runtime/build-libmlloaders_runtime-Desktop-Debug && cd $(MLE_HOME)/Loaders/build/qt/runtime/build-libmlloaders_runtime-Desktop-Debug && $(QMAKE) $(MLE_HOME)/Loaders/build/qt/runtime/libmlloaders_runtime/libmlloaders_runtime.pro -spec linux-g++ CONFIG+=debug;
+
+libmlloaders_runtime_stage: check_env check_qt $(MLE_HOME)/Loaders/build/qt/runtime/build-libmlloaders_runtime-Desktop-Debug/Makefile
+
+libmlloaders_runtime: check_env libmlutil_install libmlmath_install libmlloaders_runtime_stage
 	@echo ""
 	@echo "***** Running Makefile target libmlloaders_runtime *****"
 	@echo ""
@@ -1015,6 +1565,12 @@ libmlloaders_runtime_clean: check_env
 	@echo "***** Running Makefile target libmlloaders_runtime_clean *****"
 	@echo ""
 	cd $(MLE_HOME)/Loaders/build/qt/runtime/build-libmlloaders_runtime-Desktop-Debug; make clean;
+
+libmlloaders_runtime_clobber: check_env
+	@echo ""
+	@echo "***** Running Makefile target libmlloaders_runtime_clobber *****"
+	@echo ""
+	cd $(MLE_HOME)/Loaders/build/qt/runtime; rm -rf build-libmlloaders_runtime-Desktop-Debug;
 
 libmlloaders_runtime_install: check_env libmlloaders_runtime
 	@echo ""
@@ -1028,7 +1584,15 @@ libmlloaders_runtime_uninstall: check_env
 	@echo ""
 	cd $(MLE_HOME)/Loaders/build/qt/runtime/build-libmlloaders_runtime-Desktop-Debug; make uninstall;
 
-libmlloaders_inventor: check_env libmlutil_install libmlmath_install libDWP_install
+$(MLE_HOME)/Loaders/build/qt/inventor/build-libmlloaders_inventor-Desktop-Debug/Makefile:
+	@echo ""
+	@echo "***** Running Makefile target libmlloaders_inventor qmake *****"
+	@echo ""
+	mkdir -p $(MLE_HOME)/Loaders/build/qt/inventor/build-libmlloaders_inventor-Desktop-Debug && cd $(MLE_HOME)/Loaders/build/qt/inventor/build-libmlloaders_inventor-Desktop-Debug && $(QMAKE) $(MLE_HOME)/Loaders/build/qt/inventor/libmlloaders_inventor/libmlloaders_inventor.pro -spec linux-g++ CONFIG+=debug;
+
+libmlloaders_inventor_stage: check_env check_qt $(MLE_HOME)/Loaders/build/qt/inventor/build-libmlloaders_inventor-Desktop-Debug/Makefile
+
+libmlloaders_inventor: check_env libmlutil_install libmlmath_install libDWP_install libmlloaders_inventor_stage
 	@echo ""
 	@echo "***** Running Makefile target libmlloaders_inventor *****"
 	@echo ""
@@ -1039,6 +1603,12 @@ libmlloaders_inventor_clean: check_env
 	@echo "***** Running Makefile target libmlloaders_inventor_clean *****"
 	@echo ""
 	cd $(MLE_HOME)/Loaders/build/qt/inventor/build-libmlloaders_inventor-Desktop-Debug; make clean;
+
+libmlloaders_inventor_clobber: check_env
+	@echo ""
+	@echo "***** Running Makefile target libmlloaders_inventor_clobber *****"
+	@echo ""
+	cd $(MLE_HOME)/Loaders/build/qt/inventor; rm -rf build-libmlloaders_inventor-Desktop-Debug;
 
 libmlloaders_inventor_install: check_env libmlloaders_inventor
 	@echo ""
@@ -1054,7 +1624,15 @@ libmlloaders_inventor_uninstall: check_env
 
 # Targets for Magic Lantern Qt Stage.
 
-qtstage: check_env libmlert_runtime_install
+$(MLE_HOME)/Parts/stages/build-mleqtstage-Desktop-Debug/Makefile:
+	@echo ""
+	@echo "***** Running Makefile target qtstage qmake *****"
+	@echo ""
+	mkdir -p $(MLE_HOME)/Parts/stages/build-mleqtstage-Desktop-Debug && cd $(MLE_HOME)/Parts/stages/build-mleqtstage-Desktop-Debug && $(QMAKE) $(MLE_HOME)/Parts/stages/qt/mleqtstage.pro -spec linux-g++ CONFIG+=debug;
+
+qtstage_stage: check_env check_qt $(MLE_HOME)/Parts/stages/build-mleqtstage-Desktop-Debug/Makefile
+
+qtstage: check_env libmlert_runtime_install qtstage_stage
 	@echo ""
 	@echo "***** Running Makefile target qtstage *****"
 	@echo ""
@@ -1065,6 +1643,12 @@ qtstage_clean: check_env
 	@echo "***** Running Makefile target qtstage_clean *****"
 	@echo ""
 	cd $(MLE_HOME)/Parts/stages/build-mleqtstage-Desktop-Debug; make clean;
+
+qtstage_clobber: check_env
+	@echo ""
+	@echo "***** Running Makefile target qtstage_clobber *****"
+	@echo ""
+	cd $(MLE_HOME)/Parts/stages; rm -rf build-mleqtstage-Desktop-Debug;
 
 qtstage_install: check_env qtstage
 	@echo ""
@@ -1082,7 +1666,15 @@ qtstage_uninstall: check_env
 
 # Targets for Magic Lantern Qt Set.
 
-qtset: check_env qtstage_install
+$(MLE_HOME)/Parts/sets/build-mleqtset-Desktop-Debug/Makefile:
+	@echo ""
+	@echo "***** Running Makefile target qtset qmake *****"
+	@echo ""
+	mkdir -p $(MLE_HOME)/Parts/sets/build-mleqtset-Desktop-Debug && cd $(MLE_HOME)/Parts/sets/build-mleqtset-Desktop-Debug && $(QMAKE) $(MLE_HOME)/Parts/sets/qt/mleqtset.pro -spec linux-g++ CONFIG+=debug;
+
+qtset_stage: check_env check_qt $(MLE_HOME)/Parts/sets/build-mleqtset-Desktop-Debug/Makefile
+
+qtset: check_env qtstage_install qtset_stage
 	@echo ""
 	@echo "***** Running Makefile target qtset *****"
 	@echo ""
@@ -1093,6 +1685,12 @@ qtset_clean: check_env
 	@echo "***** Running Makefile target qtset_clean *****"
 	@echo ""
 	cd $(MLE_HOME)/Parts/sets/build-mleqtset-Desktop-Debug; make clean;
+
+qtset_clobber: check_env
+	@echo ""
+	@echo "***** Running Makefile target qtset_clobber *****"
+	@echo ""
+	cd $(MLE_HOME)/Parts/sets; rm -rf build-mleqtset-Desktop-Debug;
 
 qtset_install: check_env qtstage
 	@echo ""
@@ -1110,7 +1708,15 @@ qtset_uninstall: check_env
 
 # Targets for Magic Lantern Qt Mediaref.
 
-qtmref: check_env
+$(MLE_HOME)/Parts/mediaref/build-mleqtmref-Desktop-Debug/Makefile:
+	@echo ""
+	@echo "***** Running Makefile target qtmref qmake *****"
+	@echo ""
+	mkdir -p $(MLE_HOME)/Parts/mediaref/build-mleqtmref-Desktop-Debug && cd $(MLE_HOME)/Parts/mediaref/build-mleqtmref-Desktop-Debug && $(QMAKE) $(MLE_HOME)/Parts/mediaref/qt/mleqtmref.pro -spec linux-g++ CONFIG+=debug;
+
+qtmref_stage: check_env check_qt $(MLE_HOME)/Parts/mediaref/build-mleqtmref-Desktop-Debug/Makefile
+
+qtmref: check_env qtmref_stage
 	@echo ""
 	@echo "***** Running Makefile target qtmref *****"
 	@echo ""
@@ -1121,6 +1727,12 @@ qtmref_clean: check_env
 	@echo "***** Running Makefile target qtmref_clean *****"
 	@echo ""
 	cd $(MLE_HOME)/Parts/mediaref/build-mleqtmref-Desktop-Debug; make clean;
+
+qtmref_clobber: check_env
+	@echo ""
+	@echo "***** Running Makefile target qtmref_clobber *****"
+	@echo ""
+	cd $(MLE_HOME)/Parts/mediaref; rm -rf build-mleqtmref-Desktop-Debug;
 
 qtmref_install: check_env qtmref
 	@echo ""
@@ -1138,7 +1750,15 @@ qtmref_uninstall: check_env
 
 # Targets for Magic Lantern Qt Role.
 
-qtrole: check_env
+$(MLE_HOME)/Parts/roles/build-mleqtrole-Desktop-Debug/Makefile:
+	@echo ""
+	@echo "***** Running Makefile target qtrole qmake *****"
+	@echo ""
+	mkdir -p $(MLE_HOME)/Parts/roles/build-mleqtrole-Desktop-Debug && cd $(MLE_HOME)/Parts/roles/build-mleqtrole-Desktop-Debug && $(QMAKE) $(MLE_HOME)/Parts/roles/qt/mleqtrole.pro -spec linux-g++ CONFIG+=debug;
+
+qtrole_stage: check_env check_qt $(MLE_HOME)/Parts/roles/build-mleqtrole-Desktop-Debug/Makefile
+
+qtrole: check_env qtrole_stage
 	@echo ""
 	@echo "***** Running Makefile target qtrole *****"
 	@echo ""
@@ -1149,6 +1769,12 @@ qtrole_clean: check_env
 	@echo "***** Running Makefile target qtrole_clean *****"
 	@echo ""
 	cd $(MLE_HOME)/Parts/roles/build-mleqtrole-Desktop-Debug; make clean;
+
+qtrole_clobber: check_env
+	@echo ""
+	@echo "***** Running Makefile target qtrole_clobber *****"
+	@echo ""
+	cd $(MLE_HOME)/Parts/roles; rm -rf build-mleqtrole-Desktop-Debug;
 
 qtrole_install: check_env
 	@echo ""
@@ -1170,6 +1796,8 @@ qt: qtstage qtset qtmref qtrole
 
 qt_clean: qtstage_clean qtset_clean qtmref_clean qtrole_clean
 
+qt_clobber: qtstage_clobber qtset_clobber qtmref_clobber qtrole_clobber
+
 qt_install: qtstage_install qtset_install qtmref_install qtrole_install
 
 qt_uninstall: qtstage_uninstall qtset_uninstall qtmref_uninstall qtrole_uninstall
@@ -1180,11 +1808,21 @@ qt_rehearsal: libmlutil libmlmath libDWP libDPP mleprops libmlert_rehearsal ivst
 
 qt_rehearsal_clean: libmlutil_clean libmlmath_clean libDWP_clean libDPP_clean mleprops_clean libmlert_rehearsal_clean ivstage_rehearsal_clean ivset_rehearsal_clean ivmref_rehearsal_clean ivrole_rehearsal_clean ivactor_rehearsal_clean libmleatk_rehearsal_clean libmlloaders_rehearsal_clean qt_player_clean
 
+qt_rehearsal_clobber: libmlutil_clobber libmlmath_clobber libDWP_clobber libDPP_clobber mleprops_clobber libmlert_rehearsal_clobber ivstage_rehearsal_clobber ivset_rehearsal_clobber ivmref_rehearsal_clobber ivrole_rehearsal_clobber ivactor_rehearsal_clobber libmleatk_rehearsal_clobber libmlloaders_rehearsal_clobber qt_player_clobber
+
 qt_rehearsal_install: libmlutil_install libmlmath_install libDWP_install libDPP_install mleprops_install libmlert_rehearsal_install ivstage_rehearsal_install ivset_rehearsal_install ivmref_rehearsal_install ivrole_rehearsal_install ivactor_rehearsal_install libmleatk_rehearsal_install libmlloaders_rehearsal_install qt_player_install
 
 qt_rehearsal_uninstall: libmlutil_uninstall libmlmath_uninstall libDWP_uninstall libDPP_uninstall mleprops_uninstall libmlert_rehearsal_uninstall ivstage_rehearsal_uninstall ivset_rehearsal_uninstall ivmref_rehearsal_uninstall ivrole_rehearsal_uninstall ivactor_rehearsal_uninstall libmleatk_rehearsal_uninstall libmlloaders_rehearsal_uninstall qt_player_uninstall
 
-qt_player: check_env ivstage_rehearsal_install libmlloaders_rehearsal_install
+$(MLE_HOME)/Players/rehearsal/build/qt/build-mleplayer-Desktop-Debug/Makefile:
+	@echo ""
+	@echo "***** Running Makefile target qt_player qmake *****"
+	@echo ""
+	mkdir -p $(MLE_HOME)/Players/rehearsal/build/qt/build-mleplayer-Desktop-Debug && cd $(MLE_HOME)/Players/rehearsal/build/qt/build-mleplayer-Desktop-Debug && $(QMAKE) $(MLE_HOME)/Players/rehearsal/build/qt/mleplayer/mleplayer.pro -spec linux-g++ CONFIG+=debug;
+
+qt_player_stage: check_env check_qt check_inventor $(MLE_HOME)/Players/rehearsal/build/qt/build-mleplayer-Desktop-Debug/Makefile
+
+qt_player: check_env ivstage_rehearsal_install libmlloaders_rehearsal_install qt_player_stage
 	@echo ""
 	@echo "***** Running Makefile target qt_player *****"
 	@echo ""
@@ -1195,6 +1833,12 @@ qt_player_clean: check_env
 	@echo "***** Running Makefile target qt_player_clean *****"
 	@echo ""
 	cd $(MLE_HOME)/Players/rehearsal/build/qt/build-mleplayer-Desktop-Debug; make clean; rm -f mleplayer;
+
+qt_player_clobber: check_env
+	@echo ""
+	@echo "***** Running Makefile target qt_player_clobber *****"
+	@echo ""
+	cd $(MLE_HOME)/Players/rehearsal/build/qt; rm -rf build-mleplayer-Desktop-Debug;
 
 qt_player_install: check_env qt_player
 	@echo ""
@@ -1214,6 +1858,8 @@ qt_runtime: libmlutil libmlmath libDWP libDPP libDPPGen gentables gengroup gensc
 
 qt_runtime_clean: libmlutil_clean libmlmath_clean libDWP_clean libDPP_clean libDPPGen_clean gentables_clean gengroup_clean genscene_clean genmedia_clean genmakefile_clean genppscript_clean gendpp_clean libplayprint_clean mleprops_clean libmlert_runtime_clean ivstage_runtime_clean ivset_runtime_clean ivmref_runtime_clean ivrole_runtime_clean ivactor_runtime_clean libmlloaders_runtime_clean
 
+qt_runtime_clobber: libmlutil_clobber libmlmath_clobber libDWP_clobber libDPP_clobber libDPPGen_clobber gentables_clobber gengroup_clobber genscene_clobber genmedia_clobber genmakefile_clobber genppscript_clobber gendpp_clobber libplayprint_clobber mleprops_clobber libmlert_runtime_clobber ivstage_runtime_clobber ivset_runtime_clobber ivmref_runtime_clobber ivrole_runtime_clobber ivactor_runtime_clobber libmlloaders_runtime_clobber
+
 qt_runtime_install: libmlutil_install libmlmath_install libDWP_install libDPP_install libDPPGen_install gentables_install gengroup_install genscene_install genmedia_install genmakefile_install genppscript_install gendpp_install libplayprint_install mleprops_install libmlert_runtime_install ivstage_runtime_install ivset_runtime_install ivmref_runtime_install ivrole_runtime_install ivactor_runtime_install libmlloaders_runtime_install
 
 qt_runtime_uninstall: libmlutil_uninstall libmlmath_uninstall libDWP_uninstall libDPP_uninstall libDPPGen_uninstall gentables_uninstall gengroup_uninstall genscene_uninstall genmedia_uninstall genmakefile_uninstall genppscript_uninstall gendpp_uninstall libplayprint_uninstall mleprops_uninstall libmlert_runtime_uninstall ivstage_runtime_uninstall ivset_runtime_uninstall ivmref_runtime_uninstall ivrole_runtime_uninstall ivactor_runtime_uninstall libmlloaders_runtime_uninstall
@@ -1223,6 +1869,8 @@ qt_runtime_uninstall: libmlutil_uninstall libmlmath_uninstall libDWP_uninstall l
 qt_inventor: libmlutil libmlmath libDWP libDPP libDPPGen gentables gengroup genscene genmedia genmakefile genppscript gendpp libplayprint mleprops libmlert_inventor ivstage_inventor ivset_inventor ivmref_inventor ivrole_inventor ivactor_inventor libmlloaders_inventor
 
 qt_inventor_clean: libmlutil_clean libmlmath_clean libDWP_clean libDPP_clean libDPPGen_clean gentables_clean gengroup_clean genscene_clean genmedia_clean genmakefile_clean genppscript_clean gendpp_clean libplayprint_clean mleprops_clean libmlert_inventor_clean ivstage_inventor_clean ivset_inventor_clean ivmref_inventor_clean ivrole_inventor_clean ivactor_inventor_clean libmlloaders_inventor_clean
+
+qt_inventor_clobber: libmlutil_clobber libmlmath_clobber libDWP_clobber libDPP_clobber libDPPGen_clobber gentables_clobber gengroup_clobber genscene_clobber genmedia_clobber genmakefile_clobber genppscript_clobber gendpp_clobber libplayprint_clobber mleprops_clobber libmlert_inventor_clobber ivstage_inventor_clobber ivset_inventor_clobber ivmref_inventor_clobber ivrole_inventor_clobber ivactor_inventor_clobber libmlloaders_inventor_clobber
 
 qt_inventor_install: libmlutil_install libmlmath_install libDWP_install libDPP_install libDPPGen_install gentables_install gengroup_install genscene_install genmedia_install genmakefile_install genppscript_install gendpp_install libplayprint_install mleprops_install libmlert_inventor_install ivstage_inventor_install ivset_inventor_install ivmref_inventor_install ivrole_inventor_install ivactor_inventor_install libmlloaders_inventor_install
 
@@ -1234,6 +1882,8 @@ sdk_rehearsal: qt_rehearsal
 
 sdk_rehearsal_clean: qt_rehearsal_clean
 
+sdk_rehearsal_clobber: qt_rehearsal_clobber
+
 sdk_rehearsal_install: qt_rehearsal_install
 
 sdk_rehearsal_uninstall: qt_rehearsal_uninstall
@@ -1243,6 +1893,8 @@ sdk_rehearsal_uninstall: qt_rehearsal_uninstall
 sdk_inventor: qt_inventor
 
 sdk_inventor_clean: qt_inventor_clean
+
+sdk_inventor_clobber: qt_inventor_clobber
 
 sdk_inventor_install: qt_inventor_install
 
@@ -1254,13 +1906,23 @@ master: libDPPGen gentables gengroup genscene genmedia genmakefile genppscript g
 
 master_clean: libDPPGen_clean gentables_clean gengroup_clean genscene_clean genmedia_clean genmakefile_clean genppscript_clean gendpp_clean dumpgroup_clean dumpscene_clean dumpmedia_clean dumpdpp_clean
 
+master_clobber: libDPPGen_clobber gentables_clobber gengroup_clobber genscene_clobber genmedia_clobber genmakefile_clobber genppscript_clobber gendpp_clobber dumpgroup_clobber dumpscene_clobber dumpmedia_clobber dumpdpp_clobber
+
 master_install: libDPPGen_install gentables_install gengroup_install genscene_install genmedia_install genmakefile_install genppscript_install gendpp_install dumpgroup_install dumpscene_install dumpmedia_install dumpdpp_install
 
 master_uninstall: libDPPGen_uninstall gentables_uninstall gengroup_uninstall genscene_uninstall genmedia_uninstall genmakefile_uninstall genppscript_uninstall gendpp_uninstall dumpgroup_uninstall dumpscene_uninstall dumpmedia_uninstall dumpdpp_uninstall
 
 # The simple Null title which does nothing.
 
-null: check_env qt
+$(MLE_HOME)/Titles/null/qt/build-null-Desktop-Debug/Makefile:
+	@echo ""
+	@echo "***** Running Makefile target null qmake *****"
+	@echo ""
+	mkdir -p $(MLE_HOME)/Titles/null/qt/build-null-Desktop-Debug && cd $(MLE_HOME)/Titles/null/qt/build-null-Desktop-Debug && $(QMAKE) $(MLE_HOME)/Titles/null/qt/null/null.pro -spec linux-g++ CONFIG+=debug;
+
+null_stage: check_env check_qt $(MLE_HOME)/Titles/null/qt/build-null-Desktop-Debug/Makefile
+
+null: check_env qt null_stage
 	@echo ""
 	@echo "***** Running Makefile target null *****"
 	@echo ""
@@ -1271,6 +1933,12 @@ null_clean: check_env
 	@echo "***** Running Makefile target null_clean *****"
 	@echo ""
 	cd $(MLE_HOME)/Titles/null/qt/build-null-Desktop-Debug; make clean;
+
+null_clobber: check_env
+	@echo ""
+	@echo "***** Running Makefile target null_clobber *****"
+	@echo ""
+	cd $(MLE_HOME)/Titles/null/qt; rm -rf build-null-Desktop-Debug;
 
 null_install: check_env qt_install null
 	@echo ""
@@ -1288,7 +1956,15 @@ null_uninstall: check_env
 
 # The HelloCube title which displays a simple cube.
 
-CubeStage: check_env sdk_inventor_install
+$(MLE_HOME)/Titles/helloCube/qt/stages/build-CubeStage-Desktop-Debug/Makefile:
+	@echo ""
+	@echo "***** Running Makefile target CubeStage qmake *****"
+	@echo ""
+	mkdir -p $(MLE_HOME)/Titles/helloCube/qt/stages/build-CubeStage-Desktop-Debug && cd $(MLE_HOME)/Titles/helloCube/qt/stages/build-CubeStage-Desktop-Debug && $(QMAKE) $(MLE_HOME)/Titles/helloCube/qt/stages/CubeStage/CubeStage.pro -spec linux-g++ CONFIG+=debug;
+
+CubeStage_stage: check_env check_qt $(MLE_HOME)/Titles/helloCube/qt/stages/build-CubeStage-Desktop-Debug/Makefile
+
+CubeStage: check_env sdk_inventor_install CubeStage_stage
 	@echo ""
 	@echo "***** Running Makefile target helloCube CubeStage *****"
 	@echo ""
@@ -1299,6 +1975,12 @@ CubeStage_clean: check_env
 	@echo "***** Running Makefile target helloCube CubeStage_clean *****"
 	@echo ""
 	cd $(MLE_HOME)/Titles/helloCube/qt/stages/build-CubeStage-Desktop-Debug; make clean;
+
+CubeStage_clobber: check_env
+	@echo ""
+	@echo "***** Running Makefile target CubeStage_clobber *****"
+	@echo ""
+	cd $(MLE_HOME)/Titles/helloCube/qt/stages; rm -rf build-CubeStage-Desktop-Debug;
 
 CubeStage_install: check_env CubeStage
 	@echo ""
@@ -1312,7 +1994,15 @@ CubeStage_uninstall: check_env
 	@echo ""
 	cd $(MLE_HOME)/Titles/helloCube/qt/stages/build-CubeStage-Desktop-Debug; make uninstall;
 
-CubeSet: check_env CubeRole_install
+$(MLE_HOME)/Titles/helloCube/qt/sets/build-CubeSet-Desktop-Debug/Makefile:
+	@echo ""
+	@echo "***** Running Makefile target CubeSet qmake *****"
+	@echo ""
+	mkdir -p $(MLE_HOME)/Titles/helloCube/qt/sets/build-CubeSet-Desktop-Debug && cd $(MLE_HOME)/Titles/helloCube/qt/sets/build-CubeSet-Desktop-Debug && $(QMAKE) $(MLE_HOME)/Titles/helloCube/qt/sets/CubeSet/CubeSet.pro -spec linux-g++ CONFIG+=debug;
+
+CubeSet_stage: check_env check_qt $(MLE_HOME)/Titles/helloCube/qt/sets/build-CubeSet-Desktop-Debug/Makefile
+
+CubeSet: check_env CubeRole_install CubeSet_stage
 	@echo ""
 	@echo "***** Running Makefile target helloCube CubeSet *****"
 	@echo ""
@@ -1323,6 +2013,12 @@ CubeSet_clean: check_env
 	@echo "***** Running Makefile target helloCube CubeSet_clean *****"
 	@echo ""
 	cd $(MLE_HOME)/Titles/helloCube/qt/sets/build-CubeSet-Desktop-Debug; make clean;
+
+CubeSet_clobber: check_env
+	@echo ""
+	@echo "***** Running Makefile target CubeSet_clobber *****"
+	@echo ""
+	cd $(MLE_HOME)/Titles/helloCube/qt/sets; rm -rf build-CubeSet-Desktop-Debug;
 
 CubeSet_install: check_env CubeSet
 	@echo ""
@@ -1336,7 +2032,15 @@ CubeSet_uninstall: check_env
 	@echo ""
 	cd $(MLE_HOME)/Titles/helloCube/qt/sets/build-CubeSet-Desktop-Debug; make uninstall;
 
-CubeRole: check_env sdk_inventor_install
+$(MLE_HOME)/Titles/helloCube/qt/roles/build-CubeRole-Desktop-Debug/Makefile:
+	@echo ""
+	@echo "***** Running Makefile target CubeRole qmake *****"
+	@echo ""
+	mkdir -p $(MLE_HOME)/Titles/helloCube/qt/roles/build-CubeRole-Desktop-Debug && cd $(MLE_HOME)/Titles/helloCube/qt/roles/build-CubeRole-Desktop-Debug && $(QMAKE) $(MLE_HOME)/Titles/helloCube/qt/roles/CubeRole/CubeRole.pro -spec linux-g++ CONFIG+=debug;
+
+CubeRole_stage: check_env check_qt $(MLE_HOME)/Titles/helloCube/qt/roles/build-CubeRole-Desktop-Debug/Makefile
+
+CubeRole: check_env sdk_inventor_install CubeRole_stage
 	@echo ""
 	@echo "***** Running Makefile target helloCube CubeRole *****"
 	@echo ""
@@ -1347,6 +2051,12 @@ CubeRole_clean: check_env
 	@echo "***** Running Makefile target helloCube CubeRole_clean *****"
 	@echo ""
 	cd $(MLE_HOME)/Titles/helloCube/qt/roles/build-CubeRole-Desktop-Debug; make clean;
+
+CubeRole_clobber: check_env
+	@echo ""
+	@echo "***** Running Makefile target CubeRole_clobber *****"
+	@echo ""
+	cd $(MLE_HOME)/Titles/helloCube/qt/roles; rm -rf build-CubeRole-Desktop-Debug;
 
 CubeRole_install: check_env CubeRole
 	@echo ""
@@ -1360,7 +2070,15 @@ CubeRole_uninstall: check_env
 	@echo ""
 	cd $(MLE_HOME)/Titles/helloCube/qt/roles/build-CubeRole-Desktop-Debug; make uninstall;
 
-CubeActor: check_env CubeRole_install
+$(MLE_HOME)/Titles/helloCube/qt/actors/build-CubeActor-Desktop-Debug/Makefile:
+	@echo ""
+	@echo "***** Running Makefile target CubeActor qmake *****"
+	@echo ""
+	mkdir -p $(MLE_HOME)/Titles/helloCube/qt/actors/build-CubeActor-Desktop-Debug && cd $(MLE_HOME)/Titles/helloCube/qt/actors/build-CubeActor-Desktop-Debug && $(QMAKE) $(MLE_HOME)/Titles/helloCube/qt/actors/CubeActor/CubeActor.pro -spec linux-g++ CONFIG+=debug;
+
+CubeActor_stage: check_env check_qt $(MLE_HOME)/Titles/helloCube/qt/actors/build-CubeActor-Desktop-Debug/Makefile
+
+CubeActor: check_env CubeRole_install CubeActor_stage
 	@echo ""
 	@echo "***** Running Makefile target helloCube CubeActor *****"
 	@echo ""
@@ -1371,6 +2089,12 @@ CubeActor_clean: check_env
 	@echo "***** Running Makefile target helloCube CubeActor_clean *****"
 	@echo ""
 	cd $(MLE_HOME)/Titles/helloCube/qt/actors/build-CubeActor-Desktop-Debug; make clean;
+
+CubeActor_clobber: check_env
+	@echo ""
+	@echo "***** Running Makefile target CubeActor_clobber *****"
+	@echo ""
+	cd $(MLE_HOME)/Titles/helloCube/qt/actors; rm -rf build-CubeActor-Desktop-Debug;
 
 CubeActor_install: check_env CubeActor
 	@echo ""
@@ -1384,7 +2108,15 @@ CubeActor_uninstall: check_env
 	@echo ""
 	cd $(MLE_HOME)/Titles/helloCube/qt/actors/build-CubeActor-Desktop-Debug; make uninstall;
 
-helloCube: check_env CubeStage_install CubeRole_install CubeSet_install CubeActor_install
+$(MLE_HOME)/Titles/helloCube/qt/build-hellocube-Desktop-Debug/Makefile:
+	@echo ""
+	@echo "***** Running Makefile target helloCube qmake *****"
+	@echo ""
+	mkdir -p $(MLE_HOME)/Titles/helloCube/qt/build-hellocube-Desktop-Debug && cd $(MLE_HOME)/Titles/helloCube/qt/build-hellocube-Desktop-Debug && $(QMAKE) $(MLE_HOME)/Titles/helloCube/qt/hellocube/hellocube.pro -spec linux-g++ CONFIG+=debug;
+
+helloCube_stage: check_env check_qt check_inventor $(MLE_HOME)/Titles/helloCube/qt/build-hellocube-Desktop-Debug/Makefile
+
+helloCube: check_env CubeStage_install CubeRole_install CubeSet_install CubeActor_install helloCube_stage
 	@echo ""
 	@echo "***** Running Makefile target helloCube *****"
 	@echo ""
@@ -1395,6 +2127,12 @@ helloCube_clean: check_env CubeStage_clean CubeSet_clean CubeRole_clean CubeActo
 	@echo "***** Running Makefile target helloCube_clean *****"
 	@echo ""
 	cd $(MLE_HOME)/Titles/helloCube/qt/build-hellocube-Desktop-Debug; make clean;
+
+helloCube_clobber: check_env CubeStage_clobber CubeSet_clobber CubeRole_clobber CubeActor_clobber
+	@echo ""
+	@echo "***** Running Makefile target helloCube_clobber *****"
+	@echo ""
+	cd $(MLE_HOME)/Titles/helloCube/qt; rm -rf build-hellocube-Desktop-Debug;
 
 helloCube_install: check_env helloCube
 	@echo ""
@@ -1410,7 +2148,15 @@ helloCube_uninstall: check_env CubeStage_uninstall CubeSet_uninstall CubeRole_un
 
 # The mtea title displays a moving teapot.
 
-mtea: check_env
+$(MLE_HOME)/Titles/mtea/build/qt/build-SpinnerActor-Desktop-Debug/Makefile:
+	@echo ""
+	@echo "***** Running Makefile target mtea qmake *****"
+	@echo ""
+	mkdir -p $(MLE_HOME)/Titles/mtea/build/qt/build-SpinnerActor-Desktop-Debug && cd $(MLE_HOME)/Titles/mtea/build/qt/build-SpinnerActor-Desktop-Debug && $(QMAKE) $(MLE_HOME)/Titles/mtea/build/qt/SpinnerActor/SpinnerActor.pro -spec linux-g++ CONFIG+=debug;
+
+mtea_stage: check_env check_qt $(MLE_HOME)/Titles/mtea/build/qt/build-SpinnerActor-Desktop-Debug/Makefile
+
+mtea: check_env mtea_stage
 	@echo ""
 	@echo "***** Running Makefile target mtea *****"
 	@echo ""
@@ -1421,6 +2167,12 @@ mtea_clean: check_env
 	@echo "***** Running Makefile target mtea_clean *****"
 	@echo ""
 	cd $(MLE_HOME)/Titles/mtea/build/qt/build-SpinnerActor-Desktop-Debug; make clean;
+
+mtea_clobber: check_env
+	@echo ""
+	@echo "***** Running Makefile target mtea_clobber *****"
+	@echo ""
+	cd $(MLE_HOME)/Titles/mtea/build/qt; rm -rf build-SpinnerActor-Desktop-Debug;
 
 mtea_install: check_env mtea
 	@echo ""
@@ -1439,11 +2191,13 @@ titles: null
 
 titles_clean: null_clean
 
+titles_clobber: null_clobber
+
 titles_install: null_install
 
 titles_uninstall: null_uninstall
 
-.PHONY: check_MLE_HOME check_MLE_ROOT check_MLE_WORKPRINTS
+.PHONY: check_MLE_HOME check_MLE_ROOT check_MLE_WORKPRINTS check_qt check_inventor
 
 # Make sure environment variables are set.
 check_MLE_HOME:
@@ -1467,6 +2221,35 @@ check_MLE_WORKPRINTS:
 check_QT_CC:
 	@if test "$(QT_CC)" = "" ; then \
 	echo "***** QT_CC environment variable not set."; \
+	exit 1; \
+	fi
+
+# Make sure the Qt 5 toolchain is found: qmake (of Qt 5), a C++ compiler and make.
+check_qt:
+	@command -v $(QMAKE) >/dev/null 2>&1 || { \
+	echo "***** $(QMAKE) not found. Install the Qt 5 development tools (for example the qtbase5-dev and qt5-qmake packages), or set QMAKE."; \
+	exit 1; \
+	}
+	@qt_version=`$(QMAKE) -query QT_VERSION 2>/dev/null`; \
+	case "$$qt_version" in \
+	5.*) ;; \
+	*) echo "***** $(QMAKE) is Qt '$$qt_version'; Qt 5 is required. Set QMAKE to the qmake of Qt 5."; exit 1;; \
+	esac
+	@command -v g++ >/dev/null 2>&1 || { echo "***** g++ not found. Install a C++ compiler (for example build-essential)."; exit 1; }
+	@command -v make >/dev/null 2>&1 || { echo "***** make not found."; exit 1; }
+
+# Make sure the Open Inventor libraries and headers (Coin, SoQt and freeimage) are found.
+# The projects look for them in /usr/local, and in the system directories.
+check_inventor:
+	@for lib in Coin SoQt freeimage; do \
+	if ! ( /sbin/ldconfig -p 2>/dev/null || ldconfig -p 2>/dev/null ) | grep -q "lib$$lib\.so" && \
+	   ! ls /usr/local/lib/lib$$lib.so* >/dev/null 2>&1; then \
+	echo "***** lib$$lib.so not found. Build and install Coin and SoQt (into /usr/local), and install freeimage."; \
+	exit 1; \
+	fi; \
+	done
+	@if ! test -f /usr/local/include/Inventor/SoDB.h && ! test -f /usr/include/Inventor/SoDB.h; then \
+	echo "***** The Inventor headers (Inventor/SoDB.h) were not found in /usr/local/include or /usr/include."; \
 	exit 1; \
 	fi
 
