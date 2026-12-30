@@ -98,7 +98,7 @@ libmlutil_clean_release: check_env
 	@echo ""
 	@echo "***** Running Makefile target libmlutil_clean_release *****"
 	@echo ""
-	cd $(MLE_HOME)/Core/util/qt/build-mlutil-Desktop-Release; make clean; rm -f libmlutil.so*;
+	if test -f $(MLE_HOME)/Core/util/qt/build-mlutil-Desktop-Release/Makefile; then cd $(MLE_HOME)/Core/util/qt/build-mlutil-Desktop-Release; make clean; rm -f libmlutil.so*; else echo "Skipping libmlutil_clean_release: $(MLE_HOME)/Core/util/qt/build-mlutil-Desktop-Release has no Makefile."; fi
 
 libmlutil_clobber_release: check_env
 	@echo ""
@@ -116,7 +116,7 @@ libmlutil_uninstall_release: check_env
 	@echo ""
 	@echo "***** Running Makefile target libmlutil_uninstall_release *****"
 	@echo ""
-	cd $(MLE_HOME)/Core/util/qt/build-mlutil-Desktop-Release; make uninstall;
+	if test -f $(MLE_HOME)/Core/util/qt/build-mlutil-Desktop-Release/Makefile; then cd $(MLE_HOME)/Core/util/qt/build-mlutil-Desktop-Release; make uninstall; else echo "Skipping libmlutil_uninstall_release: $(MLE_HOME)/Core/util/qt/build-mlutil-Desktop-Release has no Makefile."; fi
 
 $(MLE_HOME)/Core/util/qt/build-mlutil-Desktop-Debug/Makefile:
 	@echo ""
@@ -136,7 +136,7 @@ libmlutil_clean_debug: check_env
 	@echo ""
 	@echo "***** Running Makefile target libmlutil_clean_debug *****"
 	@echo ""
-	cd $(MLE_HOME)/Core/util/qt/build-mlutil-Desktop-Debug; make clean; rm -f libmlutil.so*;
+	if test -f $(MLE_HOME)/Core/util/qt/build-mlutil-Desktop-Debug/Makefile; then cd $(MLE_HOME)/Core/util/qt/build-mlutil-Desktop-Debug; make clean; rm -f libmlutil.so*; else echo "Skipping libmlutil_clean_debug: $(MLE_HOME)/Core/util/qt/build-mlutil-Desktop-Debug has no Makefile."; fi
 
 libmlutil_clobber_debug: check_env
 	@echo ""
@@ -154,7 +154,7 @@ libmlutil_uninstall_debug: check_env
 	@echo ""
 	@echo "***** Running Makefile target libmlutil_uninstall_debug *****"
 	@echo ""
-	cd $(MLE_HOME)/Core/util/qt/build-mlutil-Desktop-Debug; make uninstall;
+	if test -f $(MLE_HOME)/Core/util/qt/build-mlutil-Desktop-Debug/Makefile; then cd $(MLE_HOME)/Core/util/qt/build-mlutil-Desktop-Debug; make uninstall; else echo "Skipping libmlutil_uninstall_debug: $(MLE_HOME)/Core/util/qt/build-mlutil-Desktop-Debug has no Makefile."; fi
 
 libmlutil_stage: libmlutil_stage_release libmlutil_stage_debug
 
@@ -187,7 +187,7 @@ libmlmath_clean_release: check_env
 	@echo ""
 	@echo "***** Running Makefile target libmlmath_clean_release *****"
 	@echo ""
-	cd $(MLE_HOME)/Core/math/qt/build-mlmath-Desktop-Release; make clean; rm -f libmlmath.so*;
+	if test -f $(MLE_HOME)/Core/math/qt/build-mlmath-Desktop-Release/Makefile; then cd $(MLE_HOME)/Core/math/qt/build-mlmath-Desktop-Release; make clean; rm -f libmlmath.so*; else echo "Skipping libmlmath_clean_release: $(MLE_HOME)/Core/math/qt/build-mlmath-Desktop-Release has no Makefile."; fi
 
 libmlmath_clobber_release: check_env
 	@echo ""
@@ -205,7 +205,7 @@ libmlmath_uninstall_release: check_env
 	@echo ""
 	@echo "***** Running Makefile target libmlmath_uninstall_release *****"
 	@echo ""
-	cd $(MLE_HOME)/Core/math/qt/build-mlmath-Desktop-Release; make uninstall;
+	if test -f $(MLE_HOME)/Core/math/qt/build-mlmath-Desktop-Release/Makefile; then cd $(MLE_HOME)/Core/math/qt/build-mlmath-Desktop-Release; make uninstall; else echo "Skipping libmlmath_uninstall_release: $(MLE_HOME)/Core/math/qt/build-mlmath-Desktop-Release has no Makefile."; fi
 
 $(MLE_HOME)/Core/math/qt/build-mlmath-Desktop-Debug/Makefile:
 	@echo ""
@@ -225,7 +225,7 @@ libmlmath_clean_debug: check_env
 	@echo ""
 	@echo "***** Running Makefile target libmlmath_clean_debug *****"
 	@echo ""
-	cd $(MLE_HOME)/Core/math/qt/build-mlmath-Desktop-Debug; make clean; rm -f libmlmath.so*;
+	if test -f $(MLE_HOME)/Core/math/qt/build-mlmath-Desktop-Debug/Makefile; then cd $(MLE_HOME)/Core/math/qt/build-mlmath-Desktop-Debug; make clean; rm -f libmlmath.so*; else echo "Skipping libmlmath_clean_debug: $(MLE_HOME)/Core/math/qt/build-mlmath-Desktop-Debug has no Makefile."; fi
 
 libmlmath_clobber_debug: check_env
 	@echo ""
@@ -243,7 +243,7 @@ libmlmath_uninstall_debug: check_env
 	@echo ""
 	@echo "***** Running Makefile target libmlmath_uninstall_debug *****"
 	@echo ""
-	cd $(MLE_HOME)/Core/math/qt/build-mlmath-Desktop-Debug; make uninstall;
+	if test -f $(MLE_HOME)/Core/math/qt/build-mlmath-Desktop-Debug/Makefile; then cd $(MLE_HOME)/Core/math/qt/build-mlmath-Desktop-Debug; make uninstall; else echo "Skipping libmlmath_uninstall_debug: $(MLE_HOME)/Core/math/qt/build-mlmath-Desktop-Debug has no Makefile."; fi
 
 libmlmath_stage: libmlmath_stage_release libmlmath_stage_debug
 
@@ -276,7 +276,7 @@ libDWP_clean_release: check_env
 	@echo ""
 	@echo "***** Running Makefile target libDWP_clean_release *****"
 	@echo ""
-	cd $(MLE_HOME)/DigitalWorkprint/lib/qt/build-DWP-Desktop-Release; make clean; rm -f libDWP.so*;
+	if test -f $(MLE_HOME)/DigitalWorkprint/lib/qt/build-DWP-Desktop-Release/Makefile; then cd $(MLE_HOME)/DigitalWorkprint/lib/qt/build-DWP-Desktop-Release; make clean; rm -f libDWP.so*; else echo "Skipping libDWP_clean_release: $(MLE_HOME)/DigitalWorkprint/lib/qt/build-DWP-Desktop-Release has no Makefile."; fi
 
 libDWP_clobber_release: check_env
 	@echo ""
@@ -294,7 +294,7 @@ libDWP_uninstall_release: check_env
 	@echo ""
 	@echo "***** Running Makefile target libDWP_uninstall_release *****"
 	@echo ""
-	cd $(MLE_HOME)/DigitalWorkprint/lib/qt/build-DWP-Desktop-Release; make uninstall;
+	if test -f $(MLE_HOME)/DigitalWorkprint/lib/qt/build-DWP-Desktop-Release/Makefile; then cd $(MLE_HOME)/DigitalWorkprint/lib/qt/build-DWP-Desktop-Release; make uninstall; else echo "Skipping libDWP_uninstall_release: $(MLE_HOME)/DigitalWorkprint/lib/qt/build-DWP-Desktop-Release has no Makefile."; fi
 
 $(MLE_HOME)/DigitalWorkprint/lib/qt/build-DWP-Desktop-Debug/Makefile:
 	@echo ""
@@ -314,7 +314,7 @@ libDWP_clean_debug: check_env
 	@echo ""
 	@echo "***** Running Makefile target libDWP_clean_debug *****"
 	@echo ""
-	cd $(MLE_HOME)/DigitalWorkprint/lib/qt/build-DWP-Desktop-Debug; make clean; rm -f libDWP.so*;
+	if test -f $(MLE_HOME)/DigitalWorkprint/lib/qt/build-DWP-Desktop-Debug/Makefile; then cd $(MLE_HOME)/DigitalWorkprint/lib/qt/build-DWP-Desktop-Debug; make clean; rm -f libDWP.so*; else echo "Skipping libDWP_clean_debug: $(MLE_HOME)/DigitalWorkprint/lib/qt/build-DWP-Desktop-Debug has no Makefile."; fi
 
 libDWP_clobber_debug: check_env
 	@echo ""
@@ -332,7 +332,7 @@ libDWP_uninstall_debug: check_env
 	@echo ""
 	@echo "***** Running Makefile target libDWP_uninstall_debug *****"
 	@echo ""
-	cd $(MLE_HOME)/DigitalWorkprint/lib/qt/build-DWP-Desktop-Debug; make uninstall;
+	if test -f $(MLE_HOME)/DigitalWorkprint/lib/qt/build-DWP-Desktop-Debug/Makefile; then cd $(MLE_HOME)/DigitalWorkprint/lib/qt/build-DWP-Desktop-Debug; make uninstall; else echo "Skipping libDWP_uninstall_debug: $(MLE_HOME)/DigitalWorkprint/lib/qt/build-DWP-Desktop-Debug has no Makefile."; fi
 
 libDWP_stage: libDWP_stage_release libDWP_stage_debug
 
@@ -365,7 +365,7 @@ libDPP_clean_release: check_env
 	@echo ""
 	@echo "***** Running Makefile target libDPP_clean_release *****"
 	@echo ""
-	cd $(MLE_HOME)/DigitalPlayprint/lib/qt/build-DPP-Desktop-Release; make clean; rm -f libDPP.so* libDPP*.dylib;
+	if test -f $(MLE_HOME)/DigitalPlayprint/lib/qt/build-DPP-Desktop-Release/Makefile; then cd $(MLE_HOME)/DigitalPlayprint/lib/qt/build-DPP-Desktop-Release; make clean; rm -f libDPP.so* libDPP*.dylib; else echo "Skipping libDPP_clean_release: $(MLE_HOME)/DigitalPlayprint/lib/qt/build-DPP-Desktop-Release has no Makefile."; fi
 
 libDPP_clobber_release: check_env
 	@echo ""
@@ -383,7 +383,7 @@ libDPP_uninstall_release: check_env
 	@echo ""
 	@echo "***** Running Makefile target libDPP_uninstall_release *****"
 	@echo ""
-	cd $(MLE_HOME)/DigitalPlayprint/lib/qt/build-DPP-Desktop-Release; make uninstall;
+	if test -f $(MLE_HOME)/DigitalPlayprint/lib/qt/build-DPP-Desktop-Release/Makefile; then cd $(MLE_HOME)/DigitalPlayprint/lib/qt/build-DPP-Desktop-Release; make uninstall; else echo "Skipping libDPP_uninstall_release: $(MLE_HOME)/DigitalPlayprint/lib/qt/build-DPP-Desktop-Release has no Makefile."; fi
 
 $(MLE_HOME)/DigitalPlayprint/lib/qt/build-DPP-Desktop-Debug/Makefile:
 	@echo ""
@@ -403,7 +403,7 @@ libDPP_clean_debug: check_env
 	@echo ""
 	@echo "***** Running Makefile target libDPP_clean_debug *****"
 	@echo ""
-	cd $(MLE_HOME)/DigitalPlayprint/lib/qt/build-DPP-Desktop-Debug; make clean; rm -f libDPP.so* libDPP*.dylib;
+	if test -f $(MLE_HOME)/DigitalPlayprint/lib/qt/build-DPP-Desktop-Debug/Makefile; then cd $(MLE_HOME)/DigitalPlayprint/lib/qt/build-DPP-Desktop-Debug; make clean; rm -f libDPP.so* libDPP*.dylib; else echo "Skipping libDPP_clean_debug: $(MLE_HOME)/DigitalPlayprint/lib/qt/build-DPP-Desktop-Debug has no Makefile."; fi
 
 libDPP_clobber_debug: check_env
 	@echo ""
@@ -421,7 +421,7 @@ libDPP_uninstall_debug: check_env
 	@echo ""
 	@echo "***** Running Makefile target libDPP_uninstall_debug *****"
 	@echo ""
-	cd $(MLE_HOME)/DigitalPlayprint/lib/qt/build-DPP-Desktop-Debug; make uninstall;
+	if test -f $(MLE_HOME)/DigitalPlayprint/lib/qt/build-DPP-Desktop-Debug/Makefile; then cd $(MLE_HOME)/DigitalPlayprint/lib/qt/build-DPP-Desktop-Debug; make uninstall; else echo "Skipping libDPP_uninstall_debug: $(MLE_HOME)/DigitalPlayprint/lib/qt/build-DPP-Desktop-Debug has no Makefile."; fi
 
 libDPP_stage: libDPP_stage_release libDPP_stage_debug
 
@@ -454,7 +454,7 @@ libDPPGen_clean_release: check_env
 	@echo ""
 	@echo "***** Running Makefile target libDPPGen_clean_release *****"
 	@echo ""
-	cd $(MLE_HOME)/DigitalPlayprint/master/qt/build-DPPGen-Desktop-Release; make clean; rm -f libDPPGen.so* libDPPGen*.dylib;
+	if test -f $(MLE_HOME)/DigitalPlayprint/master/qt/build-DPPGen-Desktop-Release/Makefile; then cd $(MLE_HOME)/DigitalPlayprint/master/qt/build-DPPGen-Desktop-Release; make clean; rm -f libDPPGen.so* libDPPGen*.dylib; else echo "Skipping libDPPGen_clean_release: $(MLE_HOME)/DigitalPlayprint/master/qt/build-DPPGen-Desktop-Release has no Makefile."; fi
 
 libDPPGen_clobber_release: check_env
 	@echo ""
@@ -472,7 +472,7 @@ libDPPGen_uninstall_release: check_env
 	@echo ""
 	@echo "***** Running Makefile target libDPPGen_uninstall_release *****"
 	@echo ""
-	cd $(MLE_HOME)/DigitalPlayprint/master/qt/build-DPPGen-Desktop-Release; make uninstall;
+	if test -f $(MLE_HOME)/DigitalPlayprint/master/qt/build-DPPGen-Desktop-Release/Makefile; then cd $(MLE_HOME)/DigitalPlayprint/master/qt/build-DPPGen-Desktop-Release; make uninstall; else echo "Skipping libDPPGen_uninstall_release: $(MLE_HOME)/DigitalPlayprint/master/qt/build-DPPGen-Desktop-Release has no Makefile."; fi
 
 $(MLE_HOME)/DigitalPlayprint/master/qt/build-DPPGen-Desktop-Debug/Makefile:
 	@echo ""
@@ -492,7 +492,7 @@ libDPPGen_clean_debug: check_env
 	@echo ""
 	@echo "***** Running Makefile target libDPPGen_clean_debug *****"
 	@echo ""
-	cd $(MLE_HOME)/DigitalPlayprint/master/qt/build-DPPGen-Desktop-Debug; make clean; rm -f libDPPGen.so* libDPPGen*.dylib;
+	if test -f $(MLE_HOME)/DigitalPlayprint/master/qt/build-DPPGen-Desktop-Debug/Makefile; then cd $(MLE_HOME)/DigitalPlayprint/master/qt/build-DPPGen-Desktop-Debug; make clean; rm -f libDPPGen.so* libDPPGen*.dylib; else echo "Skipping libDPPGen_clean_debug: $(MLE_HOME)/DigitalPlayprint/master/qt/build-DPPGen-Desktop-Debug has no Makefile."; fi
 
 libDPPGen_clobber_debug: check_env
 	@echo ""
@@ -510,7 +510,7 @@ libDPPGen_uninstall_debug: check_env
 	@echo ""
 	@echo "***** Running Makefile target libDPPGen_uninstall_debug *****"
 	@echo ""
-	cd $(MLE_HOME)/DigitalPlayprint/master/qt/build-DPPGen-Desktop-Debug; make uninstall;
+	if test -f $(MLE_HOME)/DigitalPlayprint/master/qt/build-DPPGen-Desktop-Debug/Makefile; then cd $(MLE_HOME)/DigitalPlayprint/master/qt/build-DPPGen-Desktop-Debug; make uninstall; else echo "Skipping libDPPGen_uninstall_debug: $(MLE_HOME)/DigitalPlayprint/master/qt/build-DPPGen-Desktop-Debug has no Makefile."; fi
 
 libDPPGen_stage: libDPPGen_stage_release libDPPGen_stage_debug
 
@@ -543,7 +543,7 @@ gentables_clean_release: check_env
 	@echo ""
 	@echo "***** Running Makefile target gentables_clean_release *****"
 	@echo ""
-	cd $(MLE_HOME)/DigitalPlayprint/master/qt/build-gentables-Desktop-Release; make clean; rm -f gentables;
+	if test -f $(MLE_HOME)/DigitalPlayprint/master/qt/build-gentables-Desktop-Release/Makefile; then cd $(MLE_HOME)/DigitalPlayprint/master/qt/build-gentables-Desktop-Release; make clean; rm -f gentables; else echo "Skipping gentables_clean_release: $(MLE_HOME)/DigitalPlayprint/master/qt/build-gentables-Desktop-Release has no Makefile."; fi
 
 gentables_clobber_release: check_env
 	@echo ""
@@ -561,7 +561,7 @@ gentables_uninstall_release: check_env
 	@echo ""
 	@echo "***** Running Makefile target gentables_uninstall_release *****"
 	@echo ""
-	cd $(MLE_HOME)/DigitalPlayprint/master/qt/build-gentables-Desktop-Release; make uninstall;
+	if test -f $(MLE_HOME)/DigitalPlayprint/master/qt/build-gentables-Desktop-Release/Makefile; then cd $(MLE_HOME)/DigitalPlayprint/master/qt/build-gentables-Desktop-Release; make uninstall; else echo "Skipping gentables_uninstall_release: $(MLE_HOME)/DigitalPlayprint/master/qt/build-gentables-Desktop-Release has no Makefile."; fi
 
 $(MLE_HOME)/DigitalPlayprint/master/qt/build-gentables-Desktop-Debug/Makefile:
 	@echo ""
@@ -581,7 +581,7 @@ gentables_clean_debug: check_env
 	@echo ""
 	@echo "***** Running Makefile target gentables_clean_debug *****"
 	@echo ""
-	cd $(MLE_HOME)/DigitalPlayprint/master/qt/build-gentables-Desktop-Debug; make clean; rm -f gentables;
+	if test -f $(MLE_HOME)/DigitalPlayprint/master/qt/build-gentables-Desktop-Debug/Makefile; then cd $(MLE_HOME)/DigitalPlayprint/master/qt/build-gentables-Desktop-Debug; make clean; rm -f gentables; else echo "Skipping gentables_clean_debug: $(MLE_HOME)/DigitalPlayprint/master/qt/build-gentables-Desktop-Debug has no Makefile."; fi
 
 gentables_clobber_debug: check_env
 	@echo ""
@@ -599,7 +599,7 @@ gentables_uninstall_debug: check_env
 	@echo ""
 	@echo "***** Running Makefile target gentables_uninstall_debug *****"
 	@echo ""
-	cd $(MLE_HOME)/DigitalPlayprint/master/qt/build-gentables-Desktop-Debug; make uninstall;
+	if test -f $(MLE_HOME)/DigitalPlayprint/master/qt/build-gentables-Desktop-Debug/Makefile; then cd $(MLE_HOME)/DigitalPlayprint/master/qt/build-gentables-Desktop-Debug; make uninstall; else echo "Skipping gentables_uninstall_debug: $(MLE_HOME)/DigitalPlayprint/master/qt/build-gentables-Desktop-Debug has no Makefile."; fi
 
 gentables_stage: gentables_stage_release gentables_stage_debug
 
@@ -632,7 +632,7 @@ gengroup_clean_release: check_env
 	@echo ""
 	@echo "***** Running Makefile target gengroup_clean_release *****"
 	@echo ""
-	cd $(MLE_HOME)/DigitalPlayprint/master/qt/build-gengroup-Desktop-Release; make clean; rm -f gengroup;
+	if test -f $(MLE_HOME)/DigitalPlayprint/master/qt/build-gengroup-Desktop-Release/Makefile; then cd $(MLE_HOME)/DigitalPlayprint/master/qt/build-gengroup-Desktop-Release; make clean; rm -f gengroup; else echo "Skipping gengroup_clean_release: $(MLE_HOME)/DigitalPlayprint/master/qt/build-gengroup-Desktop-Release has no Makefile."; fi
 
 gengroup_clobber_release: check_env
 	@echo ""
@@ -650,7 +650,7 @@ gengroup_uninstall_release: check_env
 	@echo ""
 	@echo "***** Running Makefile target gengroup_uninstall_release *****"
 	@echo ""
-	cd $(MLE_HOME)/DigitalPlayprint/master/qt/build-gengroup-Desktop-Release; make uninstall;
+	if test -f $(MLE_HOME)/DigitalPlayprint/master/qt/build-gengroup-Desktop-Release/Makefile; then cd $(MLE_HOME)/DigitalPlayprint/master/qt/build-gengroup-Desktop-Release; make uninstall; else echo "Skipping gengroup_uninstall_release: $(MLE_HOME)/DigitalPlayprint/master/qt/build-gengroup-Desktop-Release has no Makefile."; fi
 
 $(MLE_HOME)/DigitalPlayprint/master/qt/build-gengroup-Desktop-Debug/Makefile:
 	@echo ""
@@ -670,7 +670,7 @@ gengroup_clean_debug: check_env
 	@echo ""
 	@echo "***** Running Makefile target gengroup_clean_debug *****"
 	@echo ""
-	cd $(MLE_HOME)/DigitalPlayprint/master/qt/build-gengroup-Desktop-Debug; make clean; rm -f gengroup;
+	if test -f $(MLE_HOME)/DigitalPlayprint/master/qt/build-gengroup-Desktop-Debug/Makefile; then cd $(MLE_HOME)/DigitalPlayprint/master/qt/build-gengroup-Desktop-Debug; make clean; rm -f gengroup; else echo "Skipping gengroup_clean_debug: $(MLE_HOME)/DigitalPlayprint/master/qt/build-gengroup-Desktop-Debug has no Makefile."; fi
 
 gengroup_clobber_debug: check_env
 	@echo ""
@@ -688,7 +688,7 @@ gengroup_uninstall_debug: check_env
 	@echo ""
 	@echo "***** Running Makefile target gengroup_uninstall_debug *****"
 	@echo ""
-	cd $(MLE_HOME)/DigitalPlayprint/master/qt/build-gengroup-Desktop-Debug; make uninstall;
+	if test -f $(MLE_HOME)/DigitalPlayprint/master/qt/build-gengroup-Desktop-Debug/Makefile; then cd $(MLE_HOME)/DigitalPlayprint/master/qt/build-gengroup-Desktop-Debug; make uninstall; else echo "Skipping gengroup_uninstall_debug: $(MLE_HOME)/DigitalPlayprint/master/qt/build-gengroup-Desktop-Debug has no Makefile."; fi
 
 gengroup_stage: gengroup_stage_release gengroup_stage_debug
 
@@ -721,7 +721,7 @@ genscene_clean_release: check_env
 	@echo ""
 	@echo "***** Running Makefile target genscene_clean_release *****"
 	@echo ""
-	cd $(MLE_HOME)/DigitalPlayprint/master/qt/build-genscene-Desktop-Release; make clean; rm -f genscene;
+	if test -f $(MLE_HOME)/DigitalPlayprint/master/qt/build-genscene-Desktop-Release/Makefile; then cd $(MLE_HOME)/DigitalPlayprint/master/qt/build-genscene-Desktop-Release; make clean; rm -f genscene; else echo "Skipping genscene_clean_release: $(MLE_HOME)/DigitalPlayprint/master/qt/build-genscene-Desktop-Release has no Makefile."; fi
 
 genscene_clobber_release: check_env
 	@echo ""
@@ -739,7 +739,7 @@ genscene_uninstall_release: check_env
 	@echo ""
 	@echo "***** Running Makefile target genscene_uninstall_release *****"
 	@echo ""
-	cd $(MLE_HOME)/DigitalPlayprint/master/qt/build-genscene-Desktop-Release; make uninstall;
+	if test -f $(MLE_HOME)/DigitalPlayprint/master/qt/build-genscene-Desktop-Release/Makefile; then cd $(MLE_HOME)/DigitalPlayprint/master/qt/build-genscene-Desktop-Release; make uninstall; else echo "Skipping genscene_uninstall_release: $(MLE_HOME)/DigitalPlayprint/master/qt/build-genscene-Desktop-Release has no Makefile."; fi
 
 $(MLE_HOME)/DigitalPlayprint/master/qt/build-genscene-Desktop-Debug/Makefile:
 	@echo ""
@@ -759,7 +759,7 @@ genscene_clean_debug: check_env
 	@echo ""
 	@echo "***** Running Makefile target genscene_clean_debug *****"
 	@echo ""
-	cd $(MLE_HOME)/DigitalPlayprint/master/qt/build-genscene-Desktop-Debug; make clean; rm -f genscene;
+	if test -f $(MLE_HOME)/DigitalPlayprint/master/qt/build-genscene-Desktop-Debug/Makefile; then cd $(MLE_HOME)/DigitalPlayprint/master/qt/build-genscene-Desktop-Debug; make clean; rm -f genscene; else echo "Skipping genscene_clean_debug: $(MLE_HOME)/DigitalPlayprint/master/qt/build-genscene-Desktop-Debug has no Makefile."; fi
 
 genscene_clobber_debug: check_env
 	@echo ""
@@ -777,7 +777,7 @@ genscene_uninstall_debug: check_env
 	@echo ""
 	@echo "***** Running Makefile target genscene_uninstall_debug *****"
 	@echo ""
-	cd $(MLE_HOME)/DigitalPlayprint/master/qt/build-genscene-Desktop-Debug; make uninstall;
+	if test -f $(MLE_HOME)/DigitalPlayprint/master/qt/build-genscene-Desktop-Debug/Makefile; then cd $(MLE_HOME)/DigitalPlayprint/master/qt/build-genscene-Desktop-Debug; make uninstall; else echo "Skipping genscene_uninstall_debug: $(MLE_HOME)/DigitalPlayprint/master/qt/build-genscene-Desktop-Debug has no Makefile."; fi
 
 genscene_stage: genscene_stage_release genscene_stage_debug
 
@@ -810,7 +810,7 @@ genmedia_clean_release: check_env
 	@echo ""
 	@echo "***** Running Makefile target genmedia_clean_release *****"
 	@echo ""
-	cd $(MLE_HOME)/DigitalPlayprint/master/qt/build-genmedia-Desktop-Release; make clean; rm -f genmedia;
+	if test -f $(MLE_HOME)/DigitalPlayprint/master/qt/build-genmedia-Desktop-Release/Makefile; then cd $(MLE_HOME)/DigitalPlayprint/master/qt/build-genmedia-Desktop-Release; make clean; rm -f genmedia; else echo "Skipping genmedia_clean_release: $(MLE_HOME)/DigitalPlayprint/master/qt/build-genmedia-Desktop-Release has no Makefile."; fi
 
 genmedia_clobber_release: check_env
 	@echo ""
@@ -828,7 +828,7 @@ genmedia_uninstall_release: check_env
 	@echo ""
 	@echo "***** Running Makefile target genmedia_uninstall_release *****"
 	@echo ""
-	cd $(MLE_HOME)/DigitalPlayprint/master/qt/build-genmedia-Desktop-Release; make uninstall;
+	if test -f $(MLE_HOME)/DigitalPlayprint/master/qt/build-genmedia-Desktop-Release/Makefile; then cd $(MLE_HOME)/DigitalPlayprint/master/qt/build-genmedia-Desktop-Release; make uninstall; else echo "Skipping genmedia_uninstall_release: $(MLE_HOME)/DigitalPlayprint/master/qt/build-genmedia-Desktop-Release has no Makefile."; fi
 
 $(MLE_HOME)/DigitalPlayprint/master/qt/build-genmedia-Desktop-Debug/Makefile:
 	@echo ""
@@ -848,7 +848,7 @@ genmedia_clean_debug: check_env
 	@echo ""
 	@echo "***** Running Makefile target genmedia_clean_debug *****"
 	@echo ""
-	cd $(MLE_HOME)/DigitalPlayprint/master/qt/build-genmedia-Desktop-Debug; make clean; rm -f genmedia;
+	if test -f $(MLE_HOME)/DigitalPlayprint/master/qt/build-genmedia-Desktop-Debug/Makefile; then cd $(MLE_HOME)/DigitalPlayprint/master/qt/build-genmedia-Desktop-Debug; make clean; rm -f genmedia; else echo "Skipping genmedia_clean_debug: $(MLE_HOME)/DigitalPlayprint/master/qt/build-genmedia-Desktop-Debug has no Makefile."; fi
 
 genmedia_clobber_debug: check_env
 	@echo ""
@@ -866,7 +866,7 @@ genmedia_uninstall_debug: check_env
 	@echo ""
 	@echo "***** Running Makefile target genmedia_uninstall_debug *****"
 	@echo ""
-	cd $(MLE_HOME)/DigitalPlayprint/master/qt/build-genmedia-Desktop-Debug; make uninstall;
+	if test -f $(MLE_HOME)/DigitalPlayprint/master/qt/build-genmedia-Desktop-Debug/Makefile; then cd $(MLE_HOME)/DigitalPlayprint/master/qt/build-genmedia-Desktop-Debug; make uninstall; else echo "Skipping genmedia_uninstall_debug: $(MLE_HOME)/DigitalPlayprint/master/qt/build-genmedia-Desktop-Debug has no Makefile."; fi
 
 genmedia_stage: genmedia_stage_release genmedia_stage_debug
 
@@ -899,7 +899,7 @@ genmakefile_clean_release: check_env
 	@echo ""
 	@echo "***** Running Makefile target genmakefile_clean_release *****"
 	@echo ""
-	cd $(MLE_HOME)/DigitalPlayprint/master/qt/build-genmakefile-Desktop-Release; make clean; rm -f genmakefile;
+	if test -f $(MLE_HOME)/DigitalPlayprint/master/qt/build-genmakefile-Desktop-Release/Makefile; then cd $(MLE_HOME)/DigitalPlayprint/master/qt/build-genmakefile-Desktop-Release; make clean; rm -f genmakefile; else echo "Skipping genmakefile_clean_release: $(MLE_HOME)/DigitalPlayprint/master/qt/build-genmakefile-Desktop-Release has no Makefile."; fi
 
 genmakefile_clobber_release: check_env
 	@echo ""
@@ -917,7 +917,7 @@ genmakefile_uninstall_release: check_env
 	@echo ""
 	@echo "***** Running Makefile target genmakefile_uninstall_release *****"
 	@echo ""
-	cd $(MLE_HOME)/DigitalPlayprint/master/qt/build-genmakefile-Desktop-Release; make uninstall;
+	if test -f $(MLE_HOME)/DigitalPlayprint/master/qt/build-genmakefile-Desktop-Release/Makefile; then cd $(MLE_HOME)/DigitalPlayprint/master/qt/build-genmakefile-Desktop-Release; make uninstall; else echo "Skipping genmakefile_uninstall_release: $(MLE_HOME)/DigitalPlayprint/master/qt/build-genmakefile-Desktop-Release has no Makefile."; fi
 
 $(MLE_HOME)/DigitalPlayprint/master/qt/build-genmakefile-Desktop-Debug/Makefile:
 	@echo ""
@@ -937,7 +937,7 @@ genmakefile_clean_debug: check_env
 	@echo ""
 	@echo "***** Running Makefile target genmakefile_clean_debug *****"
 	@echo ""
-	cd $(MLE_HOME)/DigitalPlayprint/master/qt/build-genmakefile-Desktop-Debug; make clean; rm -f genmakefile;
+	if test -f $(MLE_HOME)/DigitalPlayprint/master/qt/build-genmakefile-Desktop-Debug/Makefile; then cd $(MLE_HOME)/DigitalPlayprint/master/qt/build-genmakefile-Desktop-Debug; make clean; rm -f genmakefile; else echo "Skipping genmakefile_clean_debug: $(MLE_HOME)/DigitalPlayprint/master/qt/build-genmakefile-Desktop-Debug has no Makefile."; fi
 
 genmakefile_clobber_debug: check_env
 	@echo ""
@@ -955,7 +955,7 @@ genmakefile_uninstall_debug: check_env
 	@echo ""
 	@echo "***** Running Makefile target genmakefile_uninstall_debug *****"
 	@echo ""
-	cd $(MLE_HOME)/DigitalPlayprint/master/qt/build-genmakefile-Desktop-Debug; make uninstall;
+	if test -f $(MLE_HOME)/DigitalPlayprint/master/qt/build-genmakefile-Desktop-Debug/Makefile; then cd $(MLE_HOME)/DigitalPlayprint/master/qt/build-genmakefile-Desktop-Debug; make uninstall; else echo "Skipping genmakefile_uninstall_debug: $(MLE_HOME)/DigitalPlayprint/master/qt/build-genmakefile-Desktop-Debug has no Makefile."; fi
 
 genmakefile_stage: genmakefile_stage_release genmakefile_stage_debug
 
@@ -988,7 +988,7 @@ genppscript_clean_release: check_env
 	@echo ""
 	@echo "***** Running Makefile target genppscript_clean_release *****"
 	@echo ""
-	cd $(MLE_HOME)/DigitalPlayprint/master/qt/build-genppscript-Desktop-Release; make clean; rm -f genppscript;
+	if test -f $(MLE_HOME)/DigitalPlayprint/master/qt/build-genppscript-Desktop-Release/Makefile; then cd $(MLE_HOME)/DigitalPlayprint/master/qt/build-genppscript-Desktop-Release; make clean; rm -f genppscript; else echo "Skipping genppscript_clean_release: $(MLE_HOME)/DigitalPlayprint/master/qt/build-genppscript-Desktop-Release has no Makefile."; fi
 
 genppscript_clobber_release: check_env
 	@echo ""
@@ -1006,7 +1006,7 @@ genppscript_uninstall_release: check_env
 	@echo ""
 	@echo "***** Running Makefile target genppscript_uninstall_release *****"
 	@echo ""
-	cd $(MLE_HOME)/DigitalPlayprint/master/qt/build-genppscript-Desktop-Release; make uninstall;
+	if test -f $(MLE_HOME)/DigitalPlayprint/master/qt/build-genppscript-Desktop-Release/Makefile; then cd $(MLE_HOME)/DigitalPlayprint/master/qt/build-genppscript-Desktop-Release; make uninstall; else echo "Skipping genppscript_uninstall_release: $(MLE_HOME)/DigitalPlayprint/master/qt/build-genppscript-Desktop-Release has no Makefile."; fi
 
 $(MLE_HOME)/DigitalPlayprint/master/qt/build-genppscript-Desktop-Debug/Makefile:
 	@echo ""
@@ -1026,7 +1026,7 @@ genppscript_clean_debug: check_env
 	@echo ""
 	@echo "***** Running Makefile target genppscript_clean_debug *****"
 	@echo ""
-	cd $(MLE_HOME)/DigitalPlayprint/master/qt/build-genppscript-Desktop-Debug; make clean; rm -f genppscript;
+	if test -f $(MLE_HOME)/DigitalPlayprint/master/qt/build-genppscript-Desktop-Debug/Makefile; then cd $(MLE_HOME)/DigitalPlayprint/master/qt/build-genppscript-Desktop-Debug; make clean; rm -f genppscript; else echo "Skipping genppscript_clean_debug: $(MLE_HOME)/DigitalPlayprint/master/qt/build-genppscript-Desktop-Debug has no Makefile."; fi
 
 genppscript_clobber_debug: check_env
 	@echo ""
@@ -1044,7 +1044,7 @@ genppscript_uninstall_debug: check_env
 	@echo ""
 	@echo "***** Running Makefile target genppscript_uninstall_debug *****"
 	@echo ""
-	cd $(MLE_HOME)/DigitalPlayprint/master/qt/build-genppscript-Desktop-Debug; make uninstall;
+	if test -f $(MLE_HOME)/DigitalPlayprint/master/qt/build-genppscript-Desktop-Debug/Makefile; then cd $(MLE_HOME)/DigitalPlayprint/master/qt/build-genppscript-Desktop-Debug; make uninstall; else echo "Skipping genppscript_uninstall_debug: $(MLE_HOME)/DigitalPlayprint/master/qt/build-genppscript-Desktop-Debug has no Makefile."; fi
 
 genppscript_stage: genppscript_stage_release genppscript_stage_debug
 
@@ -1078,7 +1078,7 @@ gendpp_clean_release: check_env
 	@echo ""
 	@echo "***** Running Makefile target gendpp_clean_release *****"
 	@echo ""
-	cd $(MLE_HOME)/DigitalPlayprint/master/qt/build-gendpp-Desktop-Release; make clean; rm -f gendpp;
+	if test -f $(MLE_HOME)/DigitalPlayprint/master/qt/build-gendpp-Desktop-Release/Makefile; then cd $(MLE_HOME)/DigitalPlayprint/master/qt/build-gendpp-Desktop-Release; make clean; rm -f gendpp; else echo "Skipping gendpp_clean_release: $(MLE_HOME)/DigitalPlayprint/master/qt/build-gendpp-Desktop-Release has no Makefile."; fi
 
 gendpp_clobber_release: check_env
 	@echo ""
@@ -1096,7 +1096,7 @@ gendpp_uninstall_release: check_env
 	@echo ""
 	@echo "***** Running Makefile target gendpp_uninstall_release *****"
 	@echo ""
-	cd $(MLE_HOME)/DigitalPlayprint/master/qt/build-gendpp-Desktop-Release; make uninstall;
+	if test -f $(MLE_HOME)/DigitalPlayprint/master/qt/build-gendpp-Desktop-Release/Makefile; then cd $(MLE_HOME)/DigitalPlayprint/master/qt/build-gendpp-Desktop-Release; make uninstall; else echo "Skipping gendpp_uninstall_release: $(MLE_HOME)/DigitalPlayprint/master/qt/build-gendpp-Desktop-Release has no Makefile."; fi
 
 $(MLE_HOME)/DigitalPlayprint/master/qt/build-gendpp-Desktop-Debug/Makefile:
 	@echo ""
@@ -1116,7 +1116,7 @@ gendpp_clean_debug: check_env
 	@echo ""
 	@echo "***** Running Makefile target gendpp_clean_debug *****"
 	@echo ""
-	cd $(MLE_HOME)/DigitalPlayprint/master/qt/build-gendpp-Desktop-Debug; make clean; rm -f gendpp;
+	if test -f $(MLE_HOME)/DigitalPlayprint/master/qt/build-gendpp-Desktop-Debug/Makefile; then cd $(MLE_HOME)/DigitalPlayprint/master/qt/build-gendpp-Desktop-Debug; make clean; rm -f gendpp; else echo "Skipping gendpp_clean_debug: $(MLE_HOME)/DigitalPlayprint/master/qt/build-gendpp-Desktop-Debug has no Makefile."; fi
 
 gendpp_clobber_debug: check_env
 	@echo ""
@@ -1134,7 +1134,7 @@ gendpp_uninstall_debug: check_env
 	@echo ""
 	@echo "***** Running Makefile target gendpp_uninstall_debug *****"
 	@echo ""
-	cd $(MLE_HOME)/DigitalPlayprint/master/qt/build-gendpp-Desktop-Debug; make uninstall;
+	if test -f $(MLE_HOME)/DigitalPlayprint/master/qt/build-gendpp-Desktop-Debug/Makefile; then cd $(MLE_HOME)/DigitalPlayprint/master/qt/build-gendpp-Desktop-Debug; make uninstall; else echo "Skipping gendpp_uninstall_debug: $(MLE_HOME)/DigitalPlayprint/master/qt/build-gendpp-Desktop-Debug has no Makefile."; fi
 
 gendpp_stage: gendpp_stage_release gendpp_stage_debug
 
@@ -1168,7 +1168,7 @@ dumpgroup_clean_release: check_env
 	@echo ""
 	@echo "***** Running Makefile target dumpgroup_clean_release *****"
 	@echo ""
-	cd $(MLE_HOME)/DigitalPlayprint/master/qt/build-dumpgroup-Desktop-Release; make clean; rm -f dumscene;
+	if test -f $(MLE_HOME)/DigitalPlayprint/master/qt/build-dumpgroup-Desktop-Release/Makefile; then cd $(MLE_HOME)/DigitalPlayprint/master/qt/build-dumpgroup-Desktop-Release; make clean; rm -f dumscene; else echo "Skipping dumpgroup_clean_release: $(MLE_HOME)/DigitalPlayprint/master/qt/build-dumpgroup-Desktop-Release has no Makefile."; fi
 
 dumpgroup_clobber_release: check_env
 	@echo ""
@@ -1186,7 +1186,7 @@ dumpgroup_uninstall_release: check_env
 	@echo ""
 	@echo "***** Running Makefile target dumgroup_uninstall *****"
 	@echo ""
-	cd $(MLE_HOME)/DigitalPlayprint/master/qt/build-dumpgroup-Desktop-Release; make uninstall;
+	if test -f $(MLE_HOME)/DigitalPlayprint/master/qt/build-dumpgroup-Desktop-Release/Makefile; then cd $(MLE_HOME)/DigitalPlayprint/master/qt/build-dumpgroup-Desktop-Release; make uninstall; else echo "Skipping dumpgroup_uninstall_release: $(MLE_HOME)/DigitalPlayprint/master/qt/build-dumpgroup-Desktop-Release has no Makefile."; fi
 
 $(MLE_HOME)/DigitalPlayprint/master/qt/build-dumpgroup-Desktop-Debug/Makefile:
 	@echo ""
@@ -1206,7 +1206,7 @@ dumpgroup_clean_debug: check_env
 	@echo ""
 	@echo "***** Running Makefile target dumpgroup_clean_debug *****"
 	@echo ""
-	cd $(MLE_HOME)/DigitalPlayprint/master/qt/build-dumpgroup-Desktop-Debug; make clean; rm -f dumscene;
+	if test -f $(MLE_HOME)/DigitalPlayprint/master/qt/build-dumpgroup-Desktop-Debug/Makefile; then cd $(MLE_HOME)/DigitalPlayprint/master/qt/build-dumpgroup-Desktop-Debug; make clean; rm -f dumscene; else echo "Skipping dumpgroup_clean_debug: $(MLE_HOME)/DigitalPlayprint/master/qt/build-dumpgroup-Desktop-Debug has no Makefile."; fi
 
 dumpgroup_clobber_debug: check_env
 	@echo ""
@@ -1224,7 +1224,7 @@ dumpgroup_uninstall_debug: check_env
 	@echo ""
 	@echo "***** Running Makefile target dumgroup_uninstall *****"
 	@echo ""
-	cd $(MLE_HOME)/DigitalPlayprint/master/qt/build-dumpgroup-Desktop-Debug; make uninstall;
+	if test -f $(MLE_HOME)/DigitalPlayprint/master/qt/build-dumpgroup-Desktop-Debug/Makefile; then cd $(MLE_HOME)/DigitalPlayprint/master/qt/build-dumpgroup-Desktop-Debug; make uninstall; else echo "Skipping dumpgroup_uninstall_debug: $(MLE_HOME)/DigitalPlayprint/master/qt/build-dumpgroup-Desktop-Debug has no Makefile."; fi
 
 dumpgroup_stage: dumpgroup_stage_release dumpgroup_stage_debug
 
@@ -1258,7 +1258,7 @@ dumpscene_clean_release: check_env
 	@echo ""
 	@echo "***** Running Makefile target dumpscene_clean_release *****"
 	@echo ""
-	cd $(MLE_HOME)/DigitalPlayprint/master/qt/build-dumpscene-Desktop-Release; make clean; rm -f dumpscene;
+	if test -f $(MLE_HOME)/DigitalPlayprint/master/qt/build-dumpscene-Desktop-Release/Makefile; then cd $(MLE_HOME)/DigitalPlayprint/master/qt/build-dumpscene-Desktop-Release; make clean; rm -f dumpscene; else echo "Skipping dumpscene_clean_release: $(MLE_HOME)/DigitalPlayprint/master/qt/build-dumpscene-Desktop-Release has no Makefile."; fi
 
 dumpscene_clobber_release: check_env
 	@echo ""
@@ -1276,7 +1276,7 @@ dumpscene_uninstall_release: check_env
 	@echo ""
 	@echo "***** Running Makefile target dumpscene_uninstall_release *****"
 	@echo ""
-	cd $(MLE_HOME)/DigitalPlayprint/master/qt/build-dumpscene-Desktop-Release; make uninstall;
+	if test -f $(MLE_HOME)/DigitalPlayprint/master/qt/build-dumpscene-Desktop-Release/Makefile; then cd $(MLE_HOME)/DigitalPlayprint/master/qt/build-dumpscene-Desktop-Release; make uninstall; else echo "Skipping dumpscene_uninstall_release: $(MLE_HOME)/DigitalPlayprint/master/qt/build-dumpscene-Desktop-Release has no Makefile."; fi
 
 $(MLE_HOME)/DigitalPlayprint/master/qt/build-dumpscene-Desktop-Debug/Makefile:
 	@echo ""
@@ -1296,7 +1296,7 @@ dumpscene_clean_debug: check_env
 	@echo ""
 	@echo "***** Running Makefile target dumpscene_clean_debug *****"
 	@echo ""
-	cd $(MLE_HOME)/DigitalPlayprint/master/qt/build-dumpscene-Desktop-Debug; make clean; rm -f dumpscene;
+	if test -f $(MLE_HOME)/DigitalPlayprint/master/qt/build-dumpscene-Desktop-Debug/Makefile; then cd $(MLE_HOME)/DigitalPlayprint/master/qt/build-dumpscene-Desktop-Debug; make clean; rm -f dumpscene; else echo "Skipping dumpscene_clean_debug: $(MLE_HOME)/DigitalPlayprint/master/qt/build-dumpscene-Desktop-Debug has no Makefile."; fi
 
 dumpscene_clobber_debug: check_env
 	@echo ""
@@ -1314,7 +1314,7 @@ dumpscene_uninstall_debug: check_env
 	@echo ""
 	@echo "***** Running Makefile target dumpscene_uninstall_debug *****"
 	@echo ""
-	cd $(MLE_HOME)/DigitalPlayprint/master/qt/build-dumpscene-Desktop-Debug; make uninstall;
+	if test -f $(MLE_HOME)/DigitalPlayprint/master/qt/build-dumpscene-Desktop-Debug/Makefile; then cd $(MLE_HOME)/DigitalPlayprint/master/qt/build-dumpscene-Desktop-Debug; make uninstall; else echo "Skipping dumpscene_uninstall_debug: $(MLE_HOME)/DigitalPlayprint/master/qt/build-dumpscene-Desktop-Debug has no Makefile."; fi
 
 dumpscene_stage: dumpscene_stage_release dumpscene_stage_debug
 
@@ -1348,7 +1348,7 @@ dumpmedia_clean_release: check_env
 	@echo ""
 	@echo "***** Running Makefile target dumpmedia_clean_release *****"
 	@echo ""
-	cd $(MLE_HOME)/DigitalPlayprint/master/qt/build-dumpmedia-Desktop-Release; make clean; rm -f dumpmedia;
+	if test -f $(MLE_HOME)/DigitalPlayprint/master/qt/build-dumpmedia-Desktop-Release/Makefile; then cd $(MLE_HOME)/DigitalPlayprint/master/qt/build-dumpmedia-Desktop-Release; make clean; rm -f dumpmedia; else echo "Skipping dumpmedia_clean_release: $(MLE_HOME)/DigitalPlayprint/master/qt/build-dumpmedia-Desktop-Release has no Makefile."; fi
 
 dumpmedia_clobber_release: check_env
 	@echo ""
@@ -1366,7 +1366,7 @@ dumpmedia_uninstall_release: check_env
 	@echo ""
 	@echo "***** Running Makefile target dumpmedia_uninstall_release *****"
 	@echo ""
-	cd $(MLE_HOME)/DigitalPlayprint/master/qt/build-dumpmedia-Desktop-Release; make uninstall;
+	if test -f $(MLE_HOME)/DigitalPlayprint/master/qt/build-dumpmedia-Desktop-Release/Makefile; then cd $(MLE_HOME)/DigitalPlayprint/master/qt/build-dumpmedia-Desktop-Release; make uninstall; else echo "Skipping dumpmedia_uninstall_release: $(MLE_HOME)/DigitalPlayprint/master/qt/build-dumpmedia-Desktop-Release has no Makefile."; fi
 
 $(MLE_HOME)/DigitalPlayprint/master/qt/build-dumpmedia-Desktop-Debug/Makefile:
 	@echo ""
@@ -1386,7 +1386,7 @@ dumpmedia_clean_debug: check_env
 	@echo ""
 	@echo "***** Running Makefile target dumpmedia_clean_debug *****"
 	@echo ""
-	cd $(MLE_HOME)/DigitalPlayprint/master/qt/build-dumpmedia-Desktop-Debug; make clean; rm -f dumpmedia;
+	if test -f $(MLE_HOME)/DigitalPlayprint/master/qt/build-dumpmedia-Desktop-Debug/Makefile; then cd $(MLE_HOME)/DigitalPlayprint/master/qt/build-dumpmedia-Desktop-Debug; make clean; rm -f dumpmedia; else echo "Skipping dumpmedia_clean_debug: $(MLE_HOME)/DigitalPlayprint/master/qt/build-dumpmedia-Desktop-Debug has no Makefile."; fi
 
 dumpmedia_clobber_debug: check_env
 	@echo ""
@@ -1404,7 +1404,7 @@ dumpmedia_uninstall_debug: check_env
 	@echo ""
 	@echo "***** Running Makefile target dumpmedia_uninstall_debug *****"
 	@echo ""
-	cd $(MLE_HOME)/DigitalPlayprint/master/qt/build-dumpmedia-Desktop-Debug; make uninstall;
+	if test -f $(MLE_HOME)/DigitalPlayprint/master/qt/build-dumpmedia-Desktop-Debug/Makefile; then cd $(MLE_HOME)/DigitalPlayprint/master/qt/build-dumpmedia-Desktop-Debug; make uninstall; else echo "Skipping dumpmedia_uninstall_debug: $(MLE_HOME)/DigitalPlayprint/master/qt/build-dumpmedia-Desktop-Debug has no Makefile."; fi
 
 dumpmedia_stage: dumpmedia_stage_release dumpmedia_stage_debug
 
@@ -1438,7 +1438,7 @@ dumpdpp_clean_release: check_env
 	@echo ""
 	@echo "***** Running Makefile target dumpdpp_clean_release *****"
 	@echo ""
-	cd $(MLE_HOME)/DigitalPlayprint/master/qt/build-dumpdpp-Desktop-Release; make clean; rm -f dumpdd;
+	if test -f $(MLE_HOME)/DigitalPlayprint/master/qt/build-dumpdpp-Desktop-Release/Makefile; then cd $(MLE_HOME)/DigitalPlayprint/master/qt/build-dumpdpp-Desktop-Release; make clean; rm -f dumpdd; else echo "Skipping dumpdpp_clean_release: $(MLE_HOME)/DigitalPlayprint/master/qt/build-dumpdpp-Desktop-Release has no Makefile."; fi
 
 dumpdpp_clobber_release: check_env
 	@echo ""
@@ -1456,7 +1456,7 @@ dumpdpp_uninstall_release: check_env
 	@echo ""
 	@echo "***** Running Makefile target dumpdpp_uninstall_release *****"
 	@echo ""
-	cd $(MLE_HOME)/DigitalPlayprint/master/qt/build-dumpdpp-Desktop-Release; make uninstall;
+	if test -f $(MLE_HOME)/DigitalPlayprint/master/qt/build-dumpdpp-Desktop-Release/Makefile; then cd $(MLE_HOME)/DigitalPlayprint/master/qt/build-dumpdpp-Desktop-Release; make uninstall; else echo "Skipping dumpdpp_uninstall_release: $(MLE_HOME)/DigitalPlayprint/master/qt/build-dumpdpp-Desktop-Release has no Makefile."; fi
 
 $(MLE_HOME)/DigitalPlayprint/master/qt/build-dumpdpp-Desktop-Debug/Makefile:
 	@echo ""
@@ -1476,7 +1476,7 @@ dumpdpp_clean_debug: check_env
 	@echo ""
 	@echo "***** Running Makefile target dumpdpp_clean_debug *****"
 	@echo ""
-	cd $(MLE_HOME)/DigitalPlayprint/master/qt/build-dumpdpp-Desktop-Debug; make clean; rm -f dumpdd;
+	if test -f $(MLE_HOME)/DigitalPlayprint/master/qt/build-dumpdpp-Desktop-Debug/Makefile; then cd $(MLE_HOME)/DigitalPlayprint/master/qt/build-dumpdpp-Desktop-Debug; make clean; rm -f dumpdd; else echo "Skipping dumpdpp_clean_debug: $(MLE_HOME)/DigitalPlayprint/master/qt/build-dumpdpp-Desktop-Debug has no Makefile."; fi
 
 dumpdpp_clobber_debug: check_env
 	@echo ""
@@ -1494,7 +1494,7 @@ dumpdpp_uninstall_debug: check_env
 	@echo ""
 	@echo "***** Running Makefile target dumpdpp_uninstall_debug *****"
 	@echo ""
-	cd $(MLE_HOME)/DigitalPlayprint/master/qt/build-dumpdpp-Desktop-Debug; make uninstall;
+	if test -f $(MLE_HOME)/DigitalPlayprint/master/qt/build-dumpdpp-Desktop-Debug/Makefile; then cd $(MLE_HOME)/DigitalPlayprint/master/qt/build-dumpdpp-Desktop-Debug; make uninstall; else echo "Skipping dumpdpp_uninstall_debug: $(MLE_HOME)/DigitalPlayprint/master/qt/build-dumpdpp-Desktop-Debug has no Makefile."; fi
 
 dumpdpp_stage: dumpdpp_stage_release dumpdpp_stage_debug
 
@@ -1528,7 +1528,7 @@ libplayprint_clean_release: check_env
 	@echo ""
 	@echo "***** Running Makefile target libplayprint_clean_release *****"
 	@echo ""
-	cd $(MLE_HOME)/DigitalPlayprint/runtime/qt/build-playprint-Desktop-Release; make clean; rm -f libplayprint.so* libplayprint*.dylib;
+	if test -f $(MLE_HOME)/DigitalPlayprint/runtime/qt/build-playprint-Desktop-Release/Makefile; then cd $(MLE_HOME)/DigitalPlayprint/runtime/qt/build-playprint-Desktop-Release; make clean; rm -f libplayprint.so* libplayprint*.dylib; else echo "Skipping libplayprint_clean_release: $(MLE_HOME)/DigitalPlayprint/runtime/qt/build-playprint-Desktop-Release has no Makefile."; fi
 
 libplayprint_clobber_release: check_env
 	@echo ""
@@ -1546,7 +1546,7 @@ libplayprint_uninstall_release: check_env
 	@echo ""
 	@echo "***** Running Makefile target libplayprint_uninstall_release *****"
 	@echo ""
-	cd $(MLE_HOME)/DigitalPlayprint/runtime/qt/build-playprint-Desktop-Release; make uninstall;
+	if test -f $(MLE_HOME)/DigitalPlayprint/runtime/qt/build-playprint-Desktop-Release/Makefile; then cd $(MLE_HOME)/DigitalPlayprint/runtime/qt/build-playprint-Desktop-Release; make uninstall; else echo "Skipping libplayprint_uninstall_release: $(MLE_HOME)/DigitalPlayprint/runtime/qt/build-playprint-Desktop-Release has no Makefile."; fi
 
 $(MLE_HOME)/DigitalPlayprint/runtime/qt/build-playprint-Desktop-Debug/Makefile:
 	@echo ""
@@ -1566,7 +1566,7 @@ libplayprint_clean_debug: check_env
 	@echo ""
 	@echo "***** Running Makefile target libplayprint_clean_debug *****"
 	@echo ""
-	cd $(MLE_HOME)/DigitalPlayprint/runtime/qt/build-playprint-Desktop-Debug; make clean; rm -f libplayprint.so* libplayprint*.dylib;
+	if test -f $(MLE_HOME)/DigitalPlayprint/runtime/qt/build-playprint-Desktop-Debug/Makefile; then cd $(MLE_HOME)/DigitalPlayprint/runtime/qt/build-playprint-Desktop-Debug; make clean; rm -f libplayprint.so* libplayprint*.dylib; else echo "Skipping libplayprint_clean_debug: $(MLE_HOME)/DigitalPlayprint/runtime/qt/build-playprint-Desktop-Debug has no Makefile."; fi
 
 libplayprint_clobber_debug: check_env
 	@echo ""
@@ -1584,7 +1584,7 @@ libplayprint_uninstall_debug: check_env
 	@echo ""
 	@echo "***** Running Makefile target libplayprint_uninstall_debug *****"
 	@echo ""
-	cd $(MLE_HOME)/DigitalPlayprint/runtime/qt/build-playprint-Desktop-Debug; make uninstall;
+	if test -f $(MLE_HOME)/DigitalPlayprint/runtime/qt/build-playprint-Desktop-Debug/Makefile; then cd $(MLE_HOME)/DigitalPlayprint/runtime/qt/build-playprint-Desktop-Debug; make uninstall; else echo "Skipping libplayprint_uninstall_debug: $(MLE_HOME)/DigitalPlayprint/runtime/qt/build-playprint-Desktop-Debug has no Makefile."; fi
 
 libplayprint_stage: libplayprint_stage_release libplayprint_stage_debug
 
@@ -1617,7 +1617,7 @@ libmlert_inventor_clean_release: check_env
 	@echo ""
 	@echo "***** Running Makefile target libmlert_inventor_clean_release *****"
 	@echo ""
-	cd $(MLE_HOME)/Core/mlert/qt/build-libmlert_inventor-Desktop-Release; make clean;  rm -f libmlert.so*;
+	if test -f $(MLE_HOME)/Core/mlert/qt/build-libmlert_inventor-Desktop-Release/Makefile; then cd $(MLE_HOME)/Core/mlert/qt/build-libmlert_inventor-Desktop-Release; make clean;  rm -f libmlert.so*; else echo "Skipping libmlert_inventor_clean_release: $(MLE_HOME)/Core/mlert/qt/build-libmlert_inventor-Desktop-Release has no Makefile."; fi
 
 libmlert_inventor_clobber_release: check_env
 	@echo ""
@@ -1635,7 +1635,7 @@ libmlert_inventor_uninstall_release: check_env
 	@echo ""
 	@echo "***** Running Makefile target libmlert_inventor_uninstall_release *****"
 	@echo ""
-	cd $(MLE_HOME)/Core/mlert/qt/build-libmlert_inventor-Desktop-Release; make uninstall;
+	if test -f $(MLE_HOME)/Core/mlert/qt/build-libmlert_inventor-Desktop-Release/Makefile; then cd $(MLE_HOME)/Core/mlert/qt/build-libmlert_inventor-Desktop-Release; make uninstall; else echo "Skipping libmlert_inventor_uninstall_release: $(MLE_HOME)/Core/mlert/qt/build-libmlert_inventor-Desktop-Release has no Makefile."; fi
 
 $(MLE_HOME)/Core/mlert/qt/build-libmlert_inventor-Desktop-Debug/Makefile:
 	@echo ""
@@ -1655,7 +1655,7 @@ libmlert_inventor_clean_debug: check_env
 	@echo ""
 	@echo "***** Running Makefile target libmlert_inventor_clean_debug *****"
 	@echo ""
-	cd $(MLE_HOME)/Core/mlert/qt/build-libmlert_inventor-Desktop-Debug; make clean;  rm -f libmlert.so*;
+	if test -f $(MLE_HOME)/Core/mlert/qt/build-libmlert_inventor-Desktop-Debug/Makefile; then cd $(MLE_HOME)/Core/mlert/qt/build-libmlert_inventor-Desktop-Debug; make clean;  rm -f libmlert.so*; else echo "Skipping libmlert_inventor_clean_debug: $(MLE_HOME)/Core/mlert/qt/build-libmlert_inventor-Desktop-Debug has no Makefile."; fi
 
 libmlert_inventor_clobber_debug: check_env
 	@echo ""
@@ -1673,7 +1673,7 @@ libmlert_inventor_uninstall_debug: check_env
 	@echo ""
 	@echo "***** Running Makefile target libmlert_inventor_uninstall_debug *****"
 	@echo ""
-	cd $(MLE_HOME)/Core/mlert/qt/build-libmlert_inventor-Desktop-Debug; make uninstall;
+	if test -f $(MLE_HOME)/Core/mlert/qt/build-libmlert_inventor-Desktop-Debug/Makefile; then cd $(MLE_HOME)/Core/mlert/qt/build-libmlert_inventor-Desktop-Debug; make uninstall; else echo "Skipping libmlert_inventor_uninstall_debug: $(MLE_HOME)/Core/mlert/qt/build-libmlert_inventor-Desktop-Debug has no Makefile."; fi
 
 libmlert_inventor_stage: libmlert_inventor_stage_release libmlert_inventor_stage_debug
 
@@ -1705,7 +1705,7 @@ libmlert_rehearsal_clean_release: check_env
 	@echo ""
 	@echo "***** Running Makefile target libmlert_rehearsal_clean_release *****"
 	@echo ""
-	cd $(MLE_HOME)/Core/mlert/qt/build-libmlert_rehearsal-Desktop-Release; make clean; rm -f libmlert.so*;
+	if test -f $(MLE_HOME)/Core/mlert/qt/build-libmlert_rehearsal-Desktop-Release/Makefile; then cd $(MLE_HOME)/Core/mlert/qt/build-libmlert_rehearsal-Desktop-Release; make clean; rm -f libmlert.so*; else echo "Skipping libmlert_rehearsal_clean_release: $(MLE_HOME)/Core/mlert/qt/build-libmlert_rehearsal-Desktop-Release has no Makefile."; fi
 
 libmlert_rehearsal_clobber_release: check_env
 	@echo ""
@@ -1723,7 +1723,7 @@ libmlert_rehearsal_uninstall_release: check_env
 	@echo ""
 	@echo "***** Running Makefile target libmlert_rehearsal_uninstall_release *****"
 	@echo ""
-	cd $(MLE_HOME)/Core/mlert/qt/build-libmlert_rehearsal-Desktop-Release; make uninstall;
+	if test -f $(MLE_HOME)/Core/mlert/qt/build-libmlert_rehearsal-Desktop-Release/Makefile; then cd $(MLE_HOME)/Core/mlert/qt/build-libmlert_rehearsal-Desktop-Release; make uninstall; else echo "Skipping libmlert_rehearsal_uninstall_release: $(MLE_HOME)/Core/mlert/qt/build-libmlert_rehearsal-Desktop-Release has no Makefile."; fi
 
 $(MLE_HOME)/Core/mlert/qt/build-libmlert_rehearsal-Desktop-Debug/Makefile:
 	@echo ""
@@ -1743,7 +1743,7 @@ libmlert_rehearsal_clean_debug: check_env
 	@echo ""
 	@echo "***** Running Makefile target libmlert_rehearsal_clean_debug *****"
 	@echo ""
-	cd $(MLE_HOME)/Core/mlert/qt/build-libmlert_rehearsal-Desktop-Debug; make clean; rm -f libmlert.so*;
+	if test -f $(MLE_HOME)/Core/mlert/qt/build-libmlert_rehearsal-Desktop-Debug/Makefile; then cd $(MLE_HOME)/Core/mlert/qt/build-libmlert_rehearsal-Desktop-Debug; make clean; rm -f libmlert.so*; else echo "Skipping libmlert_rehearsal_clean_debug: $(MLE_HOME)/Core/mlert/qt/build-libmlert_rehearsal-Desktop-Debug has no Makefile."; fi
 
 libmlert_rehearsal_clobber_debug: check_env
 	@echo ""
@@ -1761,7 +1761,7 @@ libmlert_rehearsal_uninstall_debug: check_env
 	@echo ""
 	@echo "***** Running Makefile target libmlert_rehearsal_uninstall_debug *****"
 	@echo ""
-	cd $(MLE_HOME)/Core/mlert/qt/build-libmlert_rehearsal-Desktop-Debug; make uninstall;
+	if test -f $(MLE_HOME)/Core/mlert/qt/build-libmlert_rehearsal-Desktop-Debug/Makefile; then cd $(MLE_HOME)/Core/mlert/qt/build-libmlert_rehearsal-Desktop-Debug; make uninstall; else echo "Skipping libmlert_rehearsal_uninstall_debug: $(MLE_HOME)/Core/mlert/qt/build-libmlert_rehearsal-Desktop-Debug has no Makefile."; fi
 
 libmlert_rehearsal_stage: libmlert_rehearsal_stage_release libmlert_rehearsal_stage_debug
 
@@ -1793,7 +1793,7 @@ libmlert_runtime_clean_release: check_env
 	@echo ""
 	@echo "***** Running Makefile target libmlert_runtime_clean_release *****"
 	@echo ""
-	cd $(MLE_HOME)/Core/mlert/qt/build-libmlert_runtime-Desktop-Release; make clean; rm -f libmlert.so*;
+	if test -f $(MLE_HOME)/Core/mlert/qt/build-libmlert_runtime-Desktop-Release/Makefile; then cd $(MLE_HOME)/Core/mlert/qt/build-libmlert_runtime-Desktop-Release; make clean; rm -f libmlert.so*; else echo "Skipping libmlert_runtime_clean_release: $(MLE_HOME)/Core/mlert/qt/build-libmlert_runtime-Desktop-Release has no Makefile."; fi
 
 libmlert_runtime_clobber_release: check_env
 	@echo ""
@@ -1811,7 +1811,7 @@ libmlert_runtime_uninstall_release: check_env
 	@echo ""
 	@echo "***** Running Makefile target libmlert_runtime_uninstall_release *****"
 	@echo ""
-	cd $(MLE_HOME)/Core/mlert/qt/build-libmlert_runtime-Desktop-Release; make uninstall;
+	if test -f $(MLE_HOME)/Core/mlert/qt/build-libmlert_runtime-Desktop-Release/Makefile; then cd $(MLE_HOME)/Core/mlert/qt/build-libmlert_runtime-Desktop-Release; make uninstall; else echo "Skipping libmlert_runtime_uninstall_release: $(MLE_HOME)/Core/mlert/qt/build-libmlert_runtime-Desktop-Release has no Makefile."; fi
 
 $(MLE_HOME)/Core/mlert/qt/build-libmlert_runtime-Desktop-Debug/Makefile:
 	@echo ""
@@ -1831,7 +1831,7 @@ libmlert_runtime_clean_debug: check_env
 	@echo ""
 	@echo "***** Running Makefile target libmlert_runtime_clean_debug *****"
 	@echo ""
-	cd $(MLE_HOME)/Core/mlert/qt/build-libmlert_runtime-Desktop-Debug; make clean; rm -f libmlert.so*;
+	if test -f $(MLE_HOME)/Core/mlert/qt/build-libmlert_runtime-Desktop-Debug/Makefile; then cd $(MLE_HOME)/Core/mlert/qt/build-libmlert_runtime-Desktop-Debug; make clean; rm -f libmlert.so*; else echo "Skipping libmlert_runtime_clean_debug: $(MLE_HOME)/Core/mlert/qt/build-libmlert_runtime-Desktop-Debug has no Makefile."; fi
 
 libmlert_runtime_clobber_debug: check_env
 	@echo ""
@@ -1849,7 +1849,7 @@ libmlert_runtime_uninstall_debug: check_env
 	@echo ""
 	@echo "***** Running Makefile target libmlert_runtime_uninstall_debug *****"
 	@echo ""
-	cd $(MLE_HOME)/Core/mlert/qt/build-libmlert_runtime-Desktop-Debug; make uninstall;
+	if test -f $(MLE_HOME)/Core/mlert/qt/build-libmlert_runtime-Desktop-Debug/Makefile; then cd $(MLE_HOME)/Core/mlert/qt/build-libmlert_runtime-Desktop-Debug; make uninstall; else echo "Skipping libmlert_runtime_uninstall_debug: $(MLE_HOME)/Core/mlert/qt/build-libmlert_runtime-Desktop-Debug has no Makefile."; fi
 
 libmlert_runtime_stage: libmlert_runtime_stage_release libmlert_runtime_stage_debug
 
@@ -1893,7 +1893,7 @@ ivstage_rehearsal_clean_release: check_env
 	@echo ""
 	@echo "***** Running Makefile target ivstage_rehearsal_clean_release *****"
 	@echo ""
-	cd $(MLE_HOME)/Parts/stages/inventor/build/qt/build-ivstage_rehearsal-Desktop-Release; make clean; rm -f libMleIvStage.so*;
+	if test -f $(MLE_HOME)/Parts/stages/inventor/build/qt/build-ivstage_rehearsal-Desktop-Release/Makefile; then cd $(MLE_HOME)/Parts/stages/inventor/build/qt/build-ivstage_rehearsal-Desktop-Release; make clean; rm -f libMleIvStage.so*; else echo "Skipping ivstage_rehearsal_clean_release: $(MLE_HOME)/Parts/stages/inventor/build/qt/build-ivstage_rehearsal-Desktop-Release has no Makefile."; fi
 
 ivstage_rehearsal_clobber_release: check_env
 	@echo ""
@@ -1911,7 +1911,7 @@ ivstage_rehearsal_uninstall_release: check_env
 	@echo ""
 	@echo "***** Running Makefile target ivstage_rehearsal_uninstall_release *****"
 	@echo ""
-	cd $(MLE_HOME)/Parts/stages/inventor/build/qt/build-ivstage_rehearsal-Desktop-Release; make uninstall;
+	if test -f $(MLE_HOME)/Parts/stages/inventor/build/qt/build-ivstage_rehearsal-Desktop-Release/Makefile; then cd $(MLE_HOME)/Parts/stages/inventor/build/qt/build-ivstage_rehearsal-Desktop-Release; make uninstall; else echo "Skipping ivstage_rehearsal_uninstall_release: $(MLE_HOME)/Parts/stages/inventor/build/qt/build-ivstage_rehearsal-Desktop-Release has no Makefile."; fi
 
 $(MLE_HOME)/Parts/stages/inventor/build/qt/build-ivstage_rehearsal-Desktop-Debug/Makefile:
 	@echo ""
@@ -1931,7 +1931,7 @@ ivstage_rehearsal_clean_debug: check_env
 	@echo ""
 	@echo "***** Running Makefile target ivstage_rehearsal_clean_debug *****"
 	@echo ""
-	cd $(MLE_HOME)/Parts/stages/inventor/build/qt/build-ivstage_rehearsal-Desktop-Debug; make clean; rm -f libMleIvStage.so*;
+	if test -f $(MLE_HOME)/Parts/stages/inventor/build/qt/build-ivstage_rehearsal-Desktop-Debug/Makefile; then cd $(MLE_HOME)/Parts/stages/inventor/build/qt/build-ivstage_rehearsal-Desktop-Debug; make clean; rm -f libMleIvStage.so*; else echo "Skipping ivstage_rehearsal_clean_debug: $(MLE_HOME)/Parts/stages/inventor/build/qt/build-ivstage_rehearsal-Desktop-Debug has no Makefile."; fi
 
 ivstage_rehearsal_clobber_debug: check_env
 	@echo ""
@@ -1949,7 +1949,7 @@ ivstage_rehearsal_uninstall_debug: check_env
 	@echo ""
 	@echo "***** Running Makefile target ivstage_rehearsal_uninstall_debug *****"
 	@echo ""
-	cd $(MLE_HOME)/Parts/stages/inventor/build/qt/build-ivstage_rehearsal-Desktop-Debug; make uninstall;
+	if test -f $(MLE_HOME)/Parts/stages/inventor/build/qt/build-ivstage_rehearsal-Desktop-Debug/Makefile; then cd $(MLE_HOME)/Parts/stages/inventor/build/qt/build-ivstage_rehearsal-Desktop-Debug; make uninstall; else echo "Skipping ivstage_rehearsal_uninstall_debug: $(MLE_HOME)/Parts/stages/inventor/build/qt/build-ivstage_rehearsal-Desktop-Debug has no Makefile."; fi
 
 ivstage_rehearsal_stage: ivstage_rehearsal_stage_release ivstage_rehearsal_stage_debug
 
@@ -1981,7 +1981,7 @@ ivstage_inventor_clean_release: check_env
 	@echo ""
 	@echo "***** Running Makefile target ivstage_inventor_clean_release *****"
 	@echo ""
-	cd $(MLE_HOME)/Parts/stages/inventor/build/qt/build-ivstage_inventor-Desktop-Release; make clean; rm -f libMleIvStage.so*;
+	if test -f $(MLE_HOME)/Parts/stages/inventor/build/qt/build-ivstage_inventor-Desktop-Release/Makefile; then cd $(MLE_HOME)/Parts/stages/inventor/build/qt/build-ivstage_inventor-Desktop-Release; make clean; rm -f libMleIvStage.so*; else echo "Skipping ivstage_inventor_clean_release: $(MLE_HOME)/Parts/stages/inventor/build/qt/build-ivstage_inventor-Desktop-Release has no Makefile."; fi
 
 ivstage_inventor_clobber_release: check_env
 	@echo ""
@@ -1999,7 +1999,7 @@ ivstage_inventor_uninstall_release: check_env
 	@echo ""
 	@echo "***** Running Makefile target ivstage_inventor_uninstall_release *****"
 	@echo ""
-	cd $(MLE_HOME)/Parts/stages/inventor/build/qt/build-ivstage_inventor-Desktop-Release; make uninstall;
+	if test -f $(MLE_HOME)/Parts/stages/inventor/build/qt/build-ivstage_inventor-Desktop-Release/Makefile; then cd $(MLE_HOME)/Parts/stages/inventor/build/qt/build-ivstage_inventor-Desktop-Release; make uninstall; else echo "Skipping ivstage_inventor_uninstall_release: $(MLE_HOME)/Parts/stages/inventor/build/qt/build-ivstage_inventor-Desktop-Release has no Makefile."; fi
 
 $(MLE_HOME)/Parts/stages/inventor/build/qt/build-ivstage_inventor-Desktop-Debug/Makefile:
 	@echo ""
@@ -2019,7 +2019,7 @@ ivstage_inventor_clean_debug: check_env
 	@echo ""
 	@echo "***** Running Makefile target ivstage_inventor_clean_debug *****"
 	@echo ""
-	cd $(MLE_HOME)/Parts/stages/inventor/build/qt/build-ivstage_inventor-Desktop-Debug; make clean; rm -f libMleIvStage.so*;
+	if test -f $(MLE_HOME)/Parts/stages/inventor/build/qt/build-ivstage_inventor-Desktop-Debug/Makefile; then cd $(MLE_HOME)/Parts/stages/inventor/build/qt/build-ivstage_inventor-Desktop-Debug; make clean; rm -f libMleIvStage.so*; else echo "Skipping ivstage_inventor_clean_debug: $(MLE_HOME)/Parts/stages/inventor/build/qt/build-ivstage_inventor-Desktop-Debug has no Makefile."; fi
 
 ivstage_inventor_clobber_debug: check_env
 	@echo ""
@@ -2037,7 +2037,7 @@ ivstage_inventor_uninstall_debug: check_env
 	@echo ""
 	@echo "***** Running Makefile target ivstage_inventor_uninstall_debug *****"
 	@echo ""
-	cd $(MLE_HOME)/Parts/stages/inventor/build/qt/build-ivstage_inventor-Desktop-Debug; make uninstall;
+	if test -f $(MLE_HOME)/Parts/stages/inventor/build/qt/build-ivstage_inventor-Desktop-Debug/Makefile; then cd $(MLE_HOME)/Parts/stages/inventor/build/qt/build-ivstage_inventor-Desktop-Debug; make uninstall; else echo "Skipping ivstage_inventor_uninstall_debug: $(MLE_HOME)/Parts/stages/inventor/build/qt/build-ivstage_inventor-Desktop-Debug has no Makefile."; fi
 
 ivstage_inventor_stage: ivstage_inventor_stage_release ivstage_inventor_stage_debug
 
@@ -2069,7 +2069,7 @@ ivstage_runtime_clean_release: check_env
 	@echo ""
 	@echo "***** Running Makefile target ivstage_runtime_clean_release *****"
 	@echo ""
-	cd $(MLE_HOME)/Parts/stages/inventor/build/qt/build-ivstage_runtime-Desktop-Release; make clean; rm -f libMleIvStage.so*;
+	if test -f $(MLE_HOME)/Parts/stages/inventor/build/qt/build-ivstage_runtime-Desktop-Release/Makefile; then cd $(MLE_HOME)/Parts/stages/inventor/build/qt/build-ivstage_runtime-Desktop-Release; make clean; rm -f libMleIvStage.so*; else echo "Skipping ivstage_runtime_clean_release: $(MLE_HOME)/Parts/stages/inventor/build/qt/build-ivstage_runtime-Desktop-Release has no Makefile."; fi
 
 ivstage_runtime_clobber_release: check_env
 	@echo ""
@@ -2087,7 +2087,7 @@ ivstage_runtime_uninstall_release: check_env
 	@echo ""
 	@echo "***** Running Makefile target ivstage_runtime_uninstall_release *****"
 	@echo ""
-	cd $(MLE_HOME)/Parts/stages/inventor/build/qt/build-ivstage_inventor-Desktop-Release; make uninstall;
+	if test -f $(MLE_HOME)/Parts/stages/inventor/build/qt/build-ivstage_inventor-Desktop-Release/Makefile; then cd $(MLE_HOME)/Parts/stages/inventor/build/qt/build-ivstage_inventor-Desktop-Release; make uninstall; else echo "Skipping ivstage_runtime_uninstall_release: $(MLE_HOME)/Parts/stages/inventor/build/qt/build-ivstage_inventor-Desktop-Release has no Makefile."; fi
 
 $(MLE_HOME)/Parts/stages/inventor/build/qt/build-ivstage_runtime-Desktop-Debug/Makefile:
 	@echo ""
@@ -2107,7 +2107,7 @@ ivstage_runtime_clean_debug: check_env
 	@echo ""
 	@echo "***** Running Makefile target ivstage_runtime_clean_debug *****"
 	@echo ""
-	cd $(MLE_HOME)/Parts/stages/inventor/build/qt/build-ivstage_runtime-Desktop-Debug; make clean; rm -f libMleIvStage.so*;
+	if test -f $(MLE_HOME)/Parts/stages/inventor/build/qt/build-ivstage_runtime-Desktop-Debug/Makefile; then cd $(MLE_HOME)/Parts/stages/inventor/build/qt/build-ivstage_runtime-Desktop-Debug; make clean; rm -f libMleIvStage.so*; else echo "Skipping ivstage_runtime_clean_debug: $(MLE_HOME)/Parts/stages/inventor/build/qt/build-ivstage_runtime-Desktop-Debug has no Makefile."; fi
 
 ivstage_runtime_clobber_debug: check_env
 	@echo ""
@@ -2125,7 +2125,7 @@ ivstage_runtime_uninstall_debug: check_env
 	@echo ""
 	@echo "***** Running Makefile target ivstage_runtime_uninstall_debug *****"
 	@echo ""
-	cd $(MLE_HOME)/Parts/stages/inventor/build/qt/build-ivstage_inventor-Desktop-Debug; make uninstall;
+	if test -f $(MLE_HOME)/Parts/stages/inventor/build/qt/build-ivstage_inventor-Desktop-Debug/Makefile; then cd $(MLE_HOME)/Parts/stages/inventor/build/qt/build-ivstage_inventor-Desktop-Debug; make uninstall; else echo "Skipping ivstage_runtime_uninstall_debug: $(MLE_HOME)/Parts/stages/inventor/build/qt/build-ivstage_inventor-Desktop-Debug has no Makefile."; fi
 
 ivstage_runtime_stage: ivstage_runtime_stage_release ivstage_runtime_stage_debug
 
@@ -2159,7 +2159,7 @@ ivset_rehearsal_clean_release: check_env
 	@echo ""
 	@echo "***** Running Makefile target ivset_rehearsal_clean_release *****"
 	@echo ""
-	cd $(MLE_HOME)/Parts/sets/inventor/build/qt/build-ivset_rehearsal-Desktop-Release; make clean; rm -f Iv2dSet/libMle2dSet.so* Iv3dSet/libMle3dSet.so*;
+	if test -f $(MLE_HOME)/Parts/sets/inventor/build/qt/build-ivset_rehearsal-Desktop-Release/Makefile; then cd $(MLE_HOME)/Parts/sets/inventor/build/qt/build-ivset_rehearsal-Desktop-Release; make clean; rm -f Iv2dSet/libMle2dSet.so* Iv3dSet/libMle3dSet.so*; else echo "Skipping ivset_rehearsal_clean_release: $(MLE_HOME)/Parts/sets/inventor/build/qt/build-ivset_rehearsal-Desktop-Release has no Makefile."; fi
 
 ivset_rehearsal_clobber_release: check_env
 	@echo ""
@@ -2177,7 +2177,7 @@ ivset_rehearsal_uninstall_release: check_env
 	@echo ""
 	@echo "***** Running Makefile target ivset_rehearsal_uninstall_release *****"
 	@echo ""
-	cd $(MLE_HOME)/Parts/sets/inventor/build/qt/build-ivset_rehearsal-Desktop-Release; make uninstall;
+	if test -f $(MLE_HOME)/Parts/sets/inventor/build/qt/build-ivset_rehearsal-Desktop-Release/Makefile; then cd $(MLE_HOME)/Parts/sets/inventor/build/qt/build-ivset_rehearsal-Desktop-Release; make uninstall; else echo "Skipping ivset_rehearsal_uninstall_release: $(MLE_HOME)/Parts/sets/inventor/build/qt/build-ivset_rehearsal-Desktop-Release has no Makefile."; fi
 
 $(MLE_HOME)/Parts/sets/inventor/build/qt/build-ivset_rehearsal-Desktop-Debug/Makefile:
 	@echo ""
@@ -2197,7 +2197,7 @@ ivset_rehearsal_clean_debug: check_env
 	@echo ""
 	@echo "***** Running Makefile target ivset_rehearsal_clean_debug *****"
 	@echo ""
-	cd $(MLE_HOME)/Parts/sets/inventor/build/qt/build-ivset_rehearsal-Desktop-Debug; make clean; rm -f Iv2dSet/libMle2dSet.so* Iv3dSet/libMle3dSet.so*;
+	if test -f $(MLE_HOME)/Parts/sets/inventor/build/qt/build-ivset_rehearsal-Desktop-Debug/Makefile; then cd $(MLE_HOME)/Parts/sets/inventor/build/qt/build-ivset_rehearsal-Desktop-Debug; make clean; rm -f Iv2dSet/libMle2dSet.so* Iv3dSet/libMle3dSet.so*; else echo "Skipping ivset_rehearsal_clean_debug: $(MLE_HOME)/Parts/sets/inventor/build/qt/build-ivset_rehearsal-Desktop-Debug has no Makefile."; fi
 
 ivset_rehearsal_clobber_debug: check_env
 	@echo ""
@@ -2215,7 +2215,7 @@ ivset_rehearsal_uninstall_debug: check_env
 	@echo ""
 	@echo "***** Running Makefile target ivset_rehearsal_uninstall_debug *****"
 	@echo ""
-	cd $(MLE_HOME)/Parts/sets/inventor/build/qt/build-ivset_rehearsal-Desktop-Debug; make uninstall;
+	if test -f $(MLE_HOME)/Parts/sets/inventor/build/qt/build-ivset_rehearsal-Desktop-Debug/Makefile; then cd $(MLE_HOME)/Parts/sets/inventor/build/qt/build-ivset_rehearsal-Desktop-Debug; make uninstall; else echo "Skipping ivset_rehearsal_uninstall_debug: $(MLE_HOME)/Parts/sets/inventor/build/qt/build-ivset_rehearsal-Desktop-Debug has no Makefile."; fi
 
 ivset_rehearsal_stage: ivset_rehearsal_stage_release ivset_rehearsal_stage_debug
 
@@ -2247,7 +2247,7 @@ ivset_inventor_clean_release: check_env
 	@echo ""
 	@echo "***** Running Makefile target ivset_inventor_clean_release *****"
 	@echo ""
-	cd $(MLE_HOME)/Parts/sets/inventor/build/qt/build-ivset_inventor-Desktop-Release; make clean; rm -f Iv2dSet/libMle2dSet.so* Iv3dSet/libMle3dSet.so*;
+	if test -f $(MLE_HOME)/Parts/sets/inventor/build/qt/build-ivset_inventor-Desktop-Release/Makefile; then cd $(MLE_HOME)/Parts/sets/inventor/build/qt/build-ivset_inventor-Desktop-Release; make clean; rm -f Iv2dSet/libMle2dSet.so* Iv3dSet/libMle3dSet.so*; else echo "Skipping ivset_inventor_clean_release: $(MLE_HOME)/Parts/sets/inventor/build/qt/build-ivset_inventor-Desktop-Release has no Makefile."; fi
 
 ivset_inventor_clobber_release: check_env
 	@echo ""
@@ -2265,7 +2265,7 @@ ivset_inventor_uninstall_release: check_env
 	@echo ""
 	@echo "***** Running Makefile target ivset_inventor_uninstall_release *****"
 	@echo ""
-	cd $(MLE_HOME)/Parts/sets/inventor/build/qt/build-ivset_inventor-Desktop-Release; make uninstall;
+	if test -f $(MLE_HOME)/Parts/sets/inventor/build/qt/build-ivset_inventor-Desktop-Release/Makefile; then cd $(MLE_HOME)/Parts/sets/inventor/build/qt/build-ivset_inventor-Desktop-Release; make uninstall; else echo "Skipping ivset_inventor_uninstall_release: $(MLE_HOME)/Parts/sets/inventor/build/qt/build-ivset_inventor-Desktop-Release has no Makefile."; fi
 
 $(MLE_HOME)/Parts/sets/inventor/build/qt/build-ivset_inventor-Desktop-Debug/Makefile:
 	@echo ""
@@ -2285,7 +2285,7 @@ ivset_inventor_clean_debug: check_env
 	@echo ""
 	@echo "***** Running Makefile target ivset_inventor_clean_debug *****"
 	@echo ""
-	cd $(MLE_HOME)/Parts/sets/inventor/build/qt/build-ivset_inventor-Desktop-Debug; make clean; rm -f Iv2dSet/libMle2dSet.so* Iv3dSet/libMle3dSet.so*;
+	if test -f $(MLE_HOME)/Parts/sets/inventor/build/qt/build-ivset_inventor-Desktop-Debug/Makefile; then cd $(MLE_HOME)/Parts/sets/inventor/build/qt/build-ivset_inventor-Desktop-Debug; make clean; rm -f Iv2dSet/libMle2dSet.so* Iv3dSet/libMle3dSet.so*; else echo "Skipping ivset_inventor_clean_debug: $(MLE_HOME)/Parts/sets/inventor/build/qt/build-ivset_inventor-Desktop-Debug has no Makefile."; fi
 
 ivset_inventor_clobber_debug: check_env
 	@echo ""
@@ -2303,7 +2303,7 @@ ivset_inventor_uninstall_debug: check_env
 	@echo ""
 	@echo "***** Running Makefile target ivset_inventor_uninstall_debug *****"
 	@echo ""
-	cd $(MLE_HOME)/Parts/sets/inventor/build/qt/build-ivset_inventor-Desktop-Debug; make uninstall;
+	if test -f $(MLE_HOME)/Parts/sets/inventor/build/qt/build-ivset_inventor-Desktop-Debug/Makefile; then cd $(MLE_HOME)/Parts/sets/inventor/build/qt/build-ivset_inventor-Desktop-Debug; make uninstall; else echo "Skipping ivset_inventor_uninstall_debug: $(MLE_HOME)/Parts/sets/inventor/build/qt/build-ivset_inventor-Desktop-Debug has no Makefile."; fi
 
 ivset_inventor_stage: ivset_inventor_stage_release ivset_inventor_stage_debug
 
@@ -2335,7 +2335,7 @@ ivset_runtime_clean_release: check_env
 	@echo ""
 	@echo "***** Running Makefile target ivset_runtime_clean_release *****"
 	@echo ""
-	cd $(MLE_HOME)/Parts/sets/inventor/build/qt/build-ivset_runtime-Desktop-Release; make clean; rm -f Iv2dSet/libMle2dSet.so* Iv3dSet/libMle3dSet.so*;
+	if test -f $(MLE_HOME)/Parts/sets/inventor/build/qt/build-ivset_runtime-Desktop-Release/Makefile; then cd $(MLE_HOME)/Parts/sets/inventor/build/qt/build-ivset_runtime-Desktop-Release; make clean; rm -f Iv2dSet/libMle2dSet.so* Iv3dSet/libMle3dSet.so*; else echo "Skipping ivset_runtime_clean_release: $(MLE_HOME)/Parts/sets/inventor/build/qt/build-ivset_runtime-Desktop-Release has no Makefile."; fi
 
 ivset_runtime_clobber_release: check_env
 	@echo ""
@@ -2353,7 +2353,7 @@ ivset_runtime_uninstall_release: check_env
 	@echo ""
 	@echo "***** Running Makefile target ivset_runtime_uninstall_release *****"
 	@echo ""
-	cd $(MLE_HOME)/Parts/sets/inventor/build/qt/build-ivset_inventor-Desktop-Release; make uninstall;
+	if test -f $(MLE_HOME)/Parts/sets/inventor/build/qt/build-ivset_inventor-Desktop-Release/Makefile; then cd $(MLE_HOME)/Parts/sets/inventor/build/qt/build-ivset_inventor-Desktop-Release; make uninstall; else echo "Skipping ivset_runtime_uninstall_release: $(MLE_HOME)/Parts/sets/inventor/build/qt/build-ivset_inventor-Desktop-Release has no Makefile."; fi
 
 $(MLE_HOME)/Parts/sets/inventor/build/qt/build-ivset_runtime-Desktop-Debug/Makefile:
 	@echo ""
@@ -2373,7 +2373,7 @@ ivset_runtime_clean_debug: check_env
 	@echo ""
 	@echo "***** Running Makefile target ivset_runtime_clean_debug *****"
 	@echo ""
-	cd $(MLE_HOME)/Parts/sets/inventor/build/qt/build-ivset_runtime-Desktop-Debug; make clean; rm -f Iv2dSet/libMle2dSet.so* Iv3dSet/libMle3dSet.so*;
+	if test -f $(MLE_HOME)/Parts/sets/inventor/build/qt/build-ivset_runtime-Desktop-Debug/Makefile; then cd $(MLE_HOME)/Parts/sets/inventor/build/qt/build-ivset_runtime-Desktop-Debug; make clean; rm -f Iv2dSet/libMle2dSet.so* Iv3dSet/libMle3dSet.so*; else echo "Skipping ivset_runtime_clean_debug: $(MLE_HOME)/Parts/sets/inventor/build/qt/build-ivset_runtime-Desktop-Debug has no Makefile."; fi
 
 ivset_runtime_clobber_debug: check_env
 	@echo ""
@@ -2391,7 +2391,7 @@ ivset_runtime_uninstall_debug: check_env
 	@echo ""
 	@echo "***** Running Makefile target ivset_runtime_uninstall_debug *****"
 	@echo ""
-	cd $(MLE_HOME)/Parts/sets/inventor/build/qt/build-ivset_inventor-Desktop-Debug; make uninstall;
+	if test -f $(MLE_HOME)/Parts/sets/inventor/build/qt/build-ivset_inventor-Desktop-Debug/Makefile; then cd $(MLE_HOME)/Parts/sets/inventor/build/qt/build-ivset_inventor-Desktop-Debug; make uninstall; else echo "Skipping ivset_runtime_uninstall_debug: $(MLE_HOME)/Parts/sets/inventor/build/qt/build-ivset_inventor-Desktop-Debug has no Makefile."; fi
 
 ivset_runtime_stage: ivset_runtime_stage_release ivset_runtime_stage_debug
 
@@ -2425,7 +2425,7 @@ ivmref_rehearsal_clean_release: check_env
 	@echo ""
 	@echo "***** Running Makefile target ivmref_rehearsal_clean_release *****"
 	@echo ""
-	cd $(MLE_HOME)/Parts/mediaref/inventor/build/qt/build-ivmref_rehearsal-Desktop-Release; make clean; rm -f Mle2dImageMediaref/libMle2dImageMediaRef.so* Mle3dColorMapMediaref/libMle3dColorMapMediaRef.so* Mle3dModelMediaref/libMle3dModelMediaRef.so* Mle3dTextureMapMediaref/libMle3dTextureMapMediaRef.so*;
+	if test -f $(MLE_HOME)/Parts/mediaref/inventor/build/qt/build-ivmref_rehearsal-Desktop-Release/Makefile; then cd $(MLE_HOME)/Parts/mediaref/inventor/build/qt/build-ivmref_rehearsal-Desktop-Release; make clean; rm -f Mle2dImageMediaref/libMle2dImageMediaRef.so* Mle3dColorMapMediaref/libMle3dColorMapMediaRef.so* Mle3dModelMediaref/libMle3dModelMediaRef.so* Mle3dTextureMapMediaref/libMle3dTextureMapMediaRef.so*; else echo "Skipping ivmref_rehearsal_clean_release: $(MLE_HOME)/Parts/mediaref/inventor/build/qt/build-ivmref_rehearsal-Desktop-Release has no Makefile."; fi
 
 ivmref_rehearsal_clobber_release: check_env
 	@echo ""
@@ -2443,7 +2443,7 @@ ivmref_rehearsal_uninstall_release: check_env
 	@echo ""
 	@echo "***** Running Makefile target ivmref_rehearsal_uninstall_release *****"
 	@echo ""
-	cd $(MLE_HOME)/Parts/mediaref/inventor/build/qt/build-ivmref_rehearsal-Desktop-Release; make uninstall;
+	if test -f $(MLE_HOME)/Parts/mediaref/inventor/build/qt/build-ivmref_rehearsal-Desktop-Release/Makefile; then cd $(MLE_HOME)/Parts/mediaref/inventor/build/qt/build-ivmref_rehearsal-Desktop-Release; make uninstall; else echo "Skipping ivmref_rehearsal_uninstall_release: $(MLE_HOME)/Parts/mediaref/inventor/build/qt/build-ivmref_rehearsal-Desktop-Release has no Makefile."; fi
 
 $(MLE_HOME)/Parts/mediaref/inventor/build/qt/build-ivmref_rehearsal-Desktop-Debug/Makefile:
 	@echo ""
@@ -2463,7 +2463,7 @@ ivmref_rehearsal_clean_debug: check_env
 	@echo ""
 	@echo "***** Running Makefile target ivmref_rehearsal_clean_debug *****"
 	@echo ""
-	cd $(MLE_HOME)/Parts/mediaref/inventor/build/qt/build-ivmref_rehearsal-Desktop-Debug; make clean; rm -f Mle2dImageMediaref/libMle2dImageMediaRef.so* Mle3dColorMapMediaref/libMle3dColorMapMediaRef.so* Mle3dModelMediaref/libMle3dModelMediaRef.so* Mle3dTextureMapMediaref/libMle3dTextureMapMediaRef.so*;
+	if test -f $(MLE_HOME)/Parts/mediaref/inventor/build/qt/build-ivmref_rehearsal-Desktop-Debug/Makefile; then cd $(MLE_HOME)/Parts/mediaref/inventor/build/qt/build-ivmref_rehearsal-Desktop-Debug; make clean; rm -f Mle2dImageMediaref/libMle2dImageMediaRef.so* Mle3dColorMapMediaref/libMle3dColorMapMediaRef.so* Mle3dModelMediaref/libMle3dModelMediaRef.so* Mle3dTextureMapMediaref/libMle3dTextureMapMediaRef.so*; else echo "Skipping ivmref_rehearsal_clean_debug: $(MLE_HOME)/Parts/mediaref/inventor/build/qt/build-ivmref_rehearsal-Desktop-Debug has no Makefile."; fi
 
 ivmref_rehearsal_clobber_debug: check_env
 	@echo ""
@@ -2481,7 +2481,7 @@ ivmref_rehearsal_uninstall_debug: check_env
 	@echo ""
 	@echo "***** Running Makefile target ivmref_rehearsal_uninstall_debug *****"
 	@echo ""
-	cd $(MLE_HOME)/Parts/mediaref/inventor/build/qt/build-ivmref_rehearsal-Desktop-Debug; make uninstall;
+	if test -f $(MLE_HOME)/Parts/mediaref/inventor/build/qt/build-ivmref_rehearsal-Desktop-Debug/Makefile; then cd $(MLE_HOME)/Parts/mediaref/inventor/build/qt/build-ivmref_rehearsal-Desktop-Debug; make uninstall; else echo "Skipping ivmref_rehearsal_uninstall_debug: $(MLE_HOME)/Parts/mediaref/inventor/build/qt/build-ivmref_rehearsal-Desktop-Debug has no Makefile."; fi
 
 ivmref_rehearsal_stage: ivmref_rehearsal_stage_release ivmref_rehearsal_stage_debug
 
@@ -2513,7 +2513,7 @@ ivmref_inventor_clean_release: check_env
 	@echo ""
 	@echo "***** Running Makefile target ivmref_inventor_clean_release *****"
 	@echo ""
-	cd $(MLE_HOME)/Parts/mediaref/inventor/build/qt/build-ivmref_inventor-Desktop-Release; make clean; rm -f Mle2dImageMediaref/libMle2dImageMediaRef.so* Mle3dColorMapMediaref/libMle3dColorMapMediaRef.so* Mle3dModelMediaref/libMle3dModelMediaRef.so* Mle3dTextureMapMediaref/libMle3dTextureMapMediaRef.so*;
+	if test -f $(MLE_HOME)/Parts/mediaref/inventor/build/qt/build-ivmref_inventor-Desktop-Release/Makefile; then cd $(MLE_HOME)/Parts/mediaref/inventor/build/qt/build-ivmref_inventor-Desktop-Release; make clean; rm -f Mle2dImageMediaref/libMle2dImageMediaRef.so* Mle3dColorMapMediaref/libMle3dColorMapMediaRef.so* Mle3dModelMediaref/libMle3dModelMediaRef.so* Mle3dTextureMapMediaref/libMle3dTextureMapMediaRef.so*; else echo "Skipping ivmref_inventor_clean_release: $(MLE_HOME)/Parts/mediaref/inventor/build/qt/build-ivmref_inventor-Desktop-Release has no Makefile."; fi
 
 ivmref_inventor_clobber_release: check_env
 	@echo ""
@@ -2531,7 +2531,7 @@ ivmref_inventor_uninstall_release: check_env
 	@echo ""
 	@echo "***** Running Makefile target ivmref_inventor_uninstall_release *****"
 	@echo ""
-	cd $(MLE_HOME)/Parts/mediaref/inventor/build/qt/build-ivmref_inventor-Desktop-Release; make uninstall;
+	if test -f $(MLE_HOME)/Parts/mediaref/inventor/build/qt/build-ivmref_inventor-Desktop-Release/Makefile; then cd $(MLE_HOME)/Parts/mediaref/inventor/build/qt/build-ivmref_inventor-Desktop-Release; make uninstall; else echo "Skipping ivmref_inventor_uninstall_release: $(MLE_HOME)/Parts/mediaref/inventor/build/qt/build-ivmref_inventor-Desktop-Release has no Makefile."; fi
 
 $(MLE_HOME)/Parts/mediaref/inventor/build/qt/build-ivmref_inventor-Desktop-Debug/Makefile:
 	@echo ""
@@ -2551,7 +2551,7 @@ ivmref_inventor_clean_debug: check_env
 	@echo ""
 	@echo "***** Running Makefile target ivmref_inventor_clean_debug *****"
 	@echo ""
-	cd $(MLE_HOME)/Parts/mediaref/inventor/build/qt/build-ivmref_inventor-Desktop-Debug; make clean; rm -f Mle2dImageMediaref/libMle2dImageMediaRef.so* Mle3dColorMapMediaref/libMle3dColorMapMediaRef.so* Mle3dModelMediaref/libMle3dModelMediaRef.so* Mle3dTextureMapMediaref/libMle3dTextureMapMediaRef.so*;
+	if test -f $(MLE_HOME)/Parts/mediaref/inventor/build/qt/build-ivmref_inventor-Desktop-Debug/Makefile; then cd $(MLE_HOME)/Parts/mediaref/inventor/build/qt/build-ivmref_inventor-Desktop-Debug; make clean; rm -f Mle2dImageMediaref/libMle2dImageMediaRef.so* Mle3dColorMapMediaref/libMle3dColorMapMediaRef.so* Mle3dModelMediaref/libMle3dModelMediaRef.so* Mle3dTextureMapMediaref/libMle3dTextureMapMediaRef.so*; else echo "Skipping ivmref_inventor_clean_debug: $(MLE_HOME)/Parts/mediaref/inventor/build/qt/build-ivmref_inventor-Desktop-Debug has no Makefile."; fi
 
 ivmref_inventor_clobber_debug: check_env
 	@echo ""
@@ -2569,7 +2569,7 @@ ivmref_inventor_uninstall_debug: check_env
 	@echo ""
 	@echo "***** Running Makefile target ivmref_inventor_uninstall_debug *****"
 	@echo ""
-	cd $(MLE_HOME)/Parts/mediaref/inventor/build/qt/build-ivmref_inventor-Desktop-Debug; make uninstall;
+	if test -f $(MLE_HOME)/Parts/mediaref/inventor/build/qt/build-ivmref_inventor-Desktop-Debug/Makefile; then cd $(MLE_HOME)/Parts/mediaref/inventor/build/qt/build-ivmref_inventor-Desktop-Debug; make uninstall; else echo "Skipping ivmref_inventor_uninstall_debug: $(MLE_HOME)/Parts/mediaref/inventor/build/qt/build-ivmref_inventor-Desktop-Debug has no Makefile."; fi
 
 ivmref_inventor_stage: ivmref_inventor_stage_release ivmref_inventor_stage_debug
 
@@ -2601,7 +2601,7 @@ ivmref_runtime_clean_release: check_env
 	@echo ""
 	@echo "***** Running Makefile target ivmref_runtime_clean_release *****"
 	@echo ""
-	cd $(MLE_HOME)/Parts/mediaref/inventor/build/qt/build-ivmref_runtime-Desktop-Release; make clean; rm -f Mle2dImageMediaref/libMle2dImageMediaRef.so* Mle3dColorMapMediaref/libMle3dColorMapMediaRef.so* Mle3dModelMediaref/libMle3dModelMediaRef.so* Mle3dTextureMapMediaref/libMle3dTextureMapMediaRef.so*;
+	if test -f $(MLE_HOME)/Parts/mediaref/inventor/build/qt/build-ivmref_runtime-Desktop-Release/Makefile; then cd $(MLE_HOME)/Parts/mediaref/inventor/build/qt/build-ivmref_runtime-Desktop-Release; make clean; rm -f Mle2dImageMediaref/libMle2dImageMediaRef.so* Mle3dColorMapMediaref/libMle3dColorMapMediaRef.so* Mle3dModelMediaref/libMle3dModelMediaRef.so* Mle3dTextureMapMediaref/libMle3dTextureMapMediaRef.so*; else echo "Skipping ivmref_runtime_clean_release: $(MLE_HOME)/Parts/mediaref/inventor/build/qt/build-ivmref_runtime-Desktop-Release has no Makefile."; fi
 
 ivmref_runtime_clobber_release: check_env
 	@echo ""
@@ -2619,7 +2619,7 @@ ivmref_runtime_uninstall_release: check_env
 	@echo ""
 	@echo "***** Running Makefile target ivmref_runtime_uninstall_release *****"
 	@echo ""
-	cd $(MLE_HOME)/Parts/mediaref/inventor/build/qt/build-ivmref_runtime-Desktop-Release; make uninstall;
+	if test -f $(MLE_HOME)/Parts/mediaref/inventor/build/qt/build-ivmref_runtime-Desktop-Release/Makefile; then cd $(MLE_HOME)/Parts/mediaref/inventor/build/qt/build-ivmref_runtime-Desktop-Release; make uninstall; else echo "Skipping ivmref_runtime_uninstall_release: $(MLE_HOME)/Parts/mediaref/inventor/build/qt/build-ivmref_runtime-Desktop-Release has no Makefile."; fi
 
 $(MLE_HOME)/Parts/mediaref/inventor/build/qt/build-ivmref_runtime-Desktop-Debug/Makefile:
 	@echo ""
@@ -2639,7 +2639,7 @@ ivmref_runtime_clean_debug: check_env
 	@echo ""
 	@echo "***** Running Makefile target ivmref_runtime_clean_debug *****"
 	@echo ""
-	cd $(MLE_HOME)/Parts/mediaref/inventor/build/qt/build-ivmref_runtime-Desktop-Debug; make clean; rm -f Mle2dImageMediaref/libMle2dImageMediaRef.so* Mle3dColorMapMediaref/libMle3dColorMapMediaRef.so* Mle3dModelMediaref/libMle3dModelMediaRef.so* Mle3dTextureMapMediaref/libMle3dTextureMapMediaRef.so*;
+	if test -f $(MLE_HOME)/Parts/mediaref/inventor/build/qt/build-ivmref_runtime-Desktop-Debug/Makefile; then cd $(MLE_HOME)/Parts/mediaref/inventor/build/qt/build-ivmref_runtime-Desktop-Debug; make clean; rm -f Mle2dImageMediaref/libMle2dImageMediaRef.so* Mle3dColorMapMediaref/libMle3dColorMapMediaRef.so* Mle3dModelMediaref/libMle3dModelMediaRef.so* Mle3dTextureMapMediaref/libMle3dTextureMapMediaRef.so*; else echo "Skipping ivmref_runtime_clean_debug: $(MLE_HOME)/Parts/mediaref/inventor/build/qt/build-ivmref_runtime-Desktop-Debug has no Makefile."; fi
 
 ivmref_runtime_clobber_debug: check_env
 	@echo ""
@@ -2657,7 +2657,7 @@ ivmref_runtime_uninstall_debug: check_env
 	@echo ""
 	@echo "***** Running Makefile target ivmref_runtime_uninstall_debug *****"
 	@echo ""
-	cd $(MLE_HOME)/Parts/mediaref/inventor/build/qt/build-ivmref_runtime-Desktop-Debug; make uninstall;
+	if test -f $(MLE_HOME)/Parts/mediaref/inventor/build/qt/build-ivmref_runtime-Desktop-Debug/Makefile; then cd $(MLE_HOME)/Parts/mediaref/inventor/build/qt/build-ivmref_runtime-Desktop-Debug; make uninstall; else echo "Skipping ivmref_runtime_uninstall_debug: $(MLE_HOME)/Parts/mediaref/inventor/build/qt/build-ivmref_runtime-Desktop-Debug has no Makefile."; fi
 
 ivmref_runtime_stage: ivmref_runtime_stage_release ivmref_runtime_stage_debug
 
@@ -2691,7 +2691,7 @@ mleprops_clean_release: check_env
 	@echo ""
 	@echo "***** Running Makefile target mleprops_clean_release *****"
 	@echo ""
-	cd $(MLE_HOME)/Parts/props/qt/build-mleprops-Desktop-Release; make clean;
+	if test -f $(MLE_HOME)/Parts/props/qt/build-mleprops-Desktop-Release/Makefile; then cd $(MLE_HOME)/Parts/props/qt/build-mleprops-Desktop-Release; make clean; else echo "Skipping mleprops_clean_release: $(MLE_HOME)/Parts/props/qt/build-mleprops-Desktop-Release has no Makefile."; fi
 
 mleprops_clobber_release: check_env
 	@echo ""
@@ -2709,7 +2709,7 @@ mleprops_uninstall_release: check_env
 	@echo ""
 	@echo "***** Running Makefile target mleprops_uninstall_release *****"
 	@echo ""
-	cd $(MLE_HOME)/Parts/props/qt/build-mleprops-Desktop-Release; make uninstall;
+	if test -f $(MLE_HOME)/Parts/props/qt/build-mleprops-Desktop-Release/Makefile; then cd $(MLE_HOME)/Parts/props/qt/build-mleprops-Desktop-Release; make uninstall; else echo "Skipping mleprops_uninstall_release: $(MLE_HOME)/Parts/props/qt/build-mleprops-Desktop-Release has no Makefile."; fi
 
 $(MLE_HOME)/Parts/props/qt/build-mleprops-Desktop-Debug/Makefile:
 	@echo ""
@@ -2729,7 +2729,7 @@ mleprops_clean_debug: check_env
 	@echo ""
 	@echo "***** Running Makefile target mleprops_clean_debug *****"
 	@echo ""
-	cd $(MLE_HOME)/Parts/props/qt/build-mleprops-Desktop-Debug; make clean;
+	if test -f $(MLE_HOME)/Parts/props/qt/build-mleprops-Desktop-Debug/Makefile; then cd $(MLE_HOME)/Parts/props/qt/build-mleprops-Desktop-Debug; make clean; else echo "Skipping mleprops_clean_debug: $(MLE_HOME)/Parts/props/qt/build-mleprops-Desktop-Debug has no Makefile."; fi
 
 mleprops_clobber_debug: check_env
 	@echo ""
@@ -2747,7 +2747,7 @@ mleprops_uninstall_debug: check_env
 	@echo ""
 	@echo "***** Running Makefile target mleprops_uninstall_debug *****"
 	@echo ""
-	cd $(MLE_HOME)/Parts/props/qt/build-mleprops-Desktop-Debug; make uninstall;
+	if test -f $(MLE_HOME)/Parts/props/qt/build-mleprops-Desktop-Debug/Makefile; then cd $(MLE_HOME)/Parts/props/qt/build-mleprops-Desktop-Debug; make uninstall; else echo "Skipping mleprops_uninstall_debug: $(MLE_HOME)/Parts/props/qt/build-mleprops-Desktop-Debug has no Makefile."; fi
 
 mleprops_stage: mleprops_stage_release mleprops_stage_debug
 
@@ -2781,7 +2781,7 @@ ivrole_rehearsal_clean_release: check_env
 	@echo ""
 	@echo "***** Running Makefile target ivrole_rehearsal_clean_release *****"
 	@echo ""
-	cd $(MLE_HOME)/Parts/roles/inventor/build/qt/build-ivrole_rehearsal-Desktop-Release; make clean; rm -f ivroles/libivroles.so* MleIv2dImgRole/libMle2dImgRole.so* MleIv2dRole/libMle2dRole.so* MleIv3dRole/libMle3dRole.so*;
+	if test -f $(MLE_HOME)/Parts/roles/inventor/build/qt/build-ivrole_rehearsal-Desktop-Release/Makefile; then cd $(MLE_HOME)/Parts/roles/inventor/build/qt/build-ivrole_rehearsal-Desktop-Release; make clean; rm -f ivroles/libivroles.so* MleIv2dImgRole/libMle2dImgRole.so* MleIv2dRole/libMle2dRole.so* MleIv3dRole/libMle3dRole.so*; else echo "Skipping ivrole_rehearsal_clean_release: $(MLE_HOME)/Parts/roles/inventor/build/qt/build-ivrole_rehearsal-Desktop-Release has no Makefile."; fi
 
 ivrole_rehearsal_clobber_release: check_env
 	@echo ""
@@ -2799,7 +2799,7 @@ ivrole_rehearsal_uninstall_release: check_env
 	@echo ""
 	@echo "***** Running Makefile target ivrole_rehearsal_uninstall_release *****"
 	@echo ""
-	cd $(MLE_HOME)/Parts/roles/inventor/build/qt/build-ivrole_rehearsal-Desktop-Release; make uninstall;
+	if test -f $(MLE_HOME)/Parts/roles/inventor/build/qt/build-ivrole_rehearsal-Desktop-Release/Makefile; then cd $(MLE_HOME)/Parts/roles/inventor/build/qt/build-ivrole_rehearsal-Desktop-Release; make uninstall; else echo "Skipping ivrole_rehearsal_uninstall_release: $(MLE_HOME)/Parts/roles/inventor/build/qt/build-ivrole_rehearsal-Desktop-Release has no Makefile."; fi
 
 $(MLE_HOME)/Parts/roles/inventor/build/qt/build-ivrole_rehearsal-Desktop-Debug/Makefile:
 	@echo ""
@@ -2819,7 +2819,7 @@ ivrole_rehearsal_clean_debug: check_env
 	@echo ""
 	@echo "***** Running Makefile target ivrole_rehearsal_clean_debug *****"
 	@echo ""
-	cd $(MLE_HOME)/Parts/roles/inventor/build/qt/build-ivrole_rehearsal-Desktop-Debug; make clean; rm -f ivroles/libivroles.so* MleIv2dImgRole/libMle2dImgRole.so* MleIv2dRole/libMle2dRole.so* MleIv3dRole/libMle3dRole.so*;
+	if test -f $(MLE_HOME)/Parts/roles/inventor/build/qt/build-ivrole_rehearsal-Desktop-Debug/Makefile; then cd $(MLE_HOME)/Parts/roles/inventor/build/qt/build-ivrole_rehearsal-Desktop-Debug; make clean; rm -f ivroles/libivroles.so* MleIv2dImgRole/libMle2dImgRole.so* MleIv2dRole/libMle2dRole.so* MleIv3dRole/libMle3dRole.so*; else echo "Skipping ivrole_rehearsal_clean_debug: $(MLE_HOME)/Parts/roles/inventor/build/qt/build-ivrole_rehearsal-Desktop-Debug has no Makefile."; fi
 
 ivrole_rehearsal_clobber_debug: check_env
 	@echo ""
@@ -2837,7 +2837,7 @@ ivrole_rehearsal_uninstall_debug: check_env
 	@echo ""
 	@echo "***** Running Makefile target ivrole_rehearsal_uninstall_debug *****"
 	@echo ""
-	cd $(MLE_HOME)/Parts/roles/inventor/build/qt/build-ivrole_rehearsal-Desktop-Debug; make uninstall;
+	if test -f $(MLE_HOME)/Parts/roles/inventor/build/qt/build-ivrole_rehearsal-Desktop-Debug/Makefile; then cd $(MLE_HOME)/Parts/roles/inventor/build/qt/build-ivrole_rehearsal-Desktop-Debug; make uninstall; else echo "Skipping ivrole_rehearsal_uninstall_debug: $(MLE_HOME)/Parts/roles/inventor/build/qt/build-ivrole_rehearsal-Desktop-Debug has no Makefile."; fi
 
 ivrole_rehearsal_stage: ivrole_rehearsal_stage_release ivrole_rehearsal_stage_debug
 
@@ -2869,7 +2869,7 @@ ivrole_inventor_clean_release: check_env
 	@echo ""
 	@echo "***** Running Makefile target ivrole_inventor_clean_release *****"
 	@echo ""
-	cd $(MLE_HOME)/Parts/roles/inventor/build/qt/build-ivrole_inventor-Desktop-Release; make clean; rm -f ivroles/libivroles.so* MleIv2dImgRole/libMle2dImgRole.so* MleIv2dRole/libMle2dRole.so* MleIv3dRole/libMle3dRole.so*;
+	if test -f $(MLE_HOME)/Parts/roles/inventor/build/qt/build-ivrole_inventor-Desktop-Release/Makefile; then cd $(MLE_HOME)/Parts/roles/inventor/build/qt/build-ivrole_inventor-Desktop-Release; make clean; rm -f ivroles/libivroles.so* MleIv2dImgRole/libMle2dImgRole.so* MleIv2dRole/libMle2dRole.so* MleIv3dRole/libMle3dRole.so*; else echo "Skipping ivrole_inventor_clean_release: $(MLE_HOME)/Parts/roles/inventor/build/qt/build-ivrole_inventor-Desktop-Release has no Makefile."; fi
 
 ivrole_inventor_clobber_release: check_env
 	@echo ""
@@ -2887,7 +2887,7 @@ ivrole_inventor_uninstall_release: check_env
 	@echo ""
 	@echo "***** Running Makefile target ivrole_inventor_uninstall_release *****"
 	@echo ""
-	cd $(MLE_HOME)/Parts/roles/inventor/build/qt/build-ivrole_inventor-Desktop-Release; make uninstall;
+	if test -f $(MLE_HOME)/Parts/roles/inventor/build/qt/build-ivrole_inventor-Desktop-Release/Makefile; then cd $(MLE_HOME)/Parts/roles/inventor/build/qt/build-ivrole_inventor-Desktop-Release; make uninstall; else echo "Skipping ivrole_inventor_uninstall_release: $(MLE_HOME)/Parts/roles/inventor/build/qt/build-ivrole_inventor-Desktop-Release has no Makefile."; fi
 
 $(MLE_HOME)/Parts/roles/inventor/build/qt/build-ivrole_inventor-Desktop-Debug/Makefile:
 	@echo ""
@@ -2907,7 +2907,7 @@ ivrole_inventor_clean_debug: check_env
 	@echo ""
 	@echo "***** Running Makefile target ivrole_inventor_clean_debug *****"
 	@echo ""
-	cd $(MLE_HOME)/Parts/roles/inventor/build/qt/build-ivrole_inventor-Desktop-Debug; make clean; rm -f ivroles/libivroles.so* MleIv2dImgRole/libMle2dImgRole.so* MleIv2dRole/libMle2dRole.so* MleIv3dRole/libMle3dRole.so*;
+	if test -f $(MLE_HOME)/Parts/roles/inventor/build/qt/build-ivrole_inventor-Desktop-Debug/Makefile; then cd $(MLE_HOME)/Parts/roles/inventor/build/qt/build-ivrole_inventor-Desktop-Debug; make clean; rm -f ivroles/libivroles.so* MleIv2dImgRole/libMle2dImgRole.so* MleIv2dRole/libMle2dRole.so* MleIv3dRole/libMle3dRole.so*; else echo "Skipping ivrole_inventor_clean_debug: $(MLE_HOME)/Parts/roles/inventor/build/qt/build-ivrole_inventor-Desktop-Debug has no Makefile."; fi
 
 ivrole_inventor_clobber_debug: check_env
 	@echo ""
@@ -2925,7 +2925,7 @@ ivrole_inventor_uninstall_debug: check_env
 	@echo ""
 	@echo "***** Running Makefile target ivrole_inventor_uninstall_debug *****"
 	@echo ""
-	cd $(MLE_HOME)/Parts/roles/inventor/build/qt/build-ivrole_inventor-Desktop-Debug; make uninstall;
+	if test -f $(MLE_HOME)/Parts/roles/inventor/build/qt/build-ivrole_inventor-Desktop-Debug/Makefile; then cd $(MLE_HOME)/Parts/roles/inventor/build/qt/build-ivrole_inventor-Desktop-Debug; make uninstall; else echo "Skipping ivrole_inventor_uninstall_debug: $(MLE_HOME)/Parts/roles/inventor/build/qt/build-ivrole_inventor-Desktop-Debug has no Makefile."; fi
 
 ivrole_inventor_stage: ivrole_inventor_stage_release ivrole_inventor_stage_debug
 
@@ -2957,7 +2957,7 @@ ivrole_runtime_clean_release: check_env
 	@echo ""
 	@echo "***** Running Makefile target ivrole_runtime_clean_release *****"
 	@echo ""
-	cd $(MLE_HOME)/Parts/roles/inventor/build/qt/build-ivrole_runtime-Desktop-Release; make clean; rm -f ivroles/libivroles.so* MleIv2dImgRole/libMle2dImgRole.so* MleIv2dRole/libMle2dRole.so* MleIv3dRole/libMle3dRole.so*;
+	if test -f $(MLE_HOME)/Parts/roles/inventor/build/qt/build-ivrole_runtime-Desktop-Release/Makefile; then cd $(MLE_HOME)/Parts/roles/inventor/build/qt/build-ivrole_runtime-Desktop-Release; make clean; rm -f ivroles/libivroles.so* MleIv2dImgRole/libMle2dImgRole.so* MleIv2dRole/libMle2dRole.so* MleIv3dRole/libMle3dRole.so*; else echo "Skipping ivrole_runtime_clean_release: $(MLE_HOME)/Parts/roles/inventor/build/qt/build-ivrole_runtime-Desktop-Release has no Makefile."; fi
 
 ivrole_runtime_clobber_release: check_env
 	@echo ""
@@ -2975,7 +2975,7 @@ ivrole_runtime_uninstall_release: check_env
 	@echo ""
 	@echo "***** Running Makefile target ivrole_runtime_uninstall_release *****"
 	@echo ""
-	cd $(MLE_HOME)/Parts/roles/inventor/build/qt/build-ivrole_runtime-Desktop-Release; make uninstall;
+	if test -f $(MLE_HOME)/Parts/roles/inventor/build/qt/build-ivrole_runtime-Desktop-Release/Makefile; then cd $(MLE_HOME)/Parts/roles/inventor/build/qt/build-ivrole_runtime-Desktop-Release; make uninstall; else echo "Skipping ivrole_runtime_uninstall_release: $(MLE_HOME)/Parts/roles/inventor/build/qt/build-ivrole_runtime-Desktop-Release has no Makefile."; fi
 
 $(MLE_HOME)/Parts/roles/inventor/build/qt/build-ivrole_runtime-Desktop-Debug/Makefile:
 	@echo ""
@@ -2995,7 +2995,7 @@ ivrole_runtime_clean_debug: check_env
 	@echo ""
 	@echo "***** Running Makefile target ivrole_runtime_clean_debug *****"
 	@echo ""
-	cd $(MLE_HOME)/Parts/roles/inventor/build/qt/build-ivrole_runtime-Desktop-Debug; make clean; rm -f ivroles/libivroles.so* MleIv2dImgRole/libMle2dImgRole.so* MleIv2dRole/libMle2dRole.so* MleIv3dRole/libMle3dRole.so*;
+	if test -f $(MLE_HOME)/Parts/roles/inventor/build/qt/build-ivrole_runtime-Desktop-Debug/Makefile; then cd $(MLE_HOME)/Parts/roles/inventor/build/qt/build-ivrole_runtime-Desktop-Debug; make clean; rm -f ivroles/libivroles.so* MleIv2dImgRole/libMle2dImgRole.so* MleIv2dRole/libMle2dRole.so* MleIv3dRole/libMle3dRole.so*; else echo "Skipping ivrole_runtime_clean_debug: $(MLE_HOME)/Parts/roles/inventor/build/qt/build-ivrole_runtime-Desktop-Debug has no Makefile."; fi
 
 ivrole_runtime_clobber_debug: check_env
 	@echo ""
@@ -3013,7 +3013,7 @@ ivrole_runtime_uninstall_debug: check_env
 	@echo ""
 	@echo "***** Running Makefile target ivrole_runtime_uninstall_debug *****"
 	@echo ""
-	cd $(MLE_HOME)/Parts/roles/inventor/build/qt/build-ivrole_runtime-Desktop-Debug; make uninstall;
+	if test -f $(MLE_HOME)/Parts/roles/inventor/build/qt/build-ivrole_runtime-Desktop-Debug/Makefile; then cd $(MLE_HOME)/Parts/roles/inventor/build/qt/build-ivrole_runtime-Desktop-Debug; make uninstall; else echo "Skipping ivrole_runtime_uninstall_debug: $(MLE_HOME)/Parts/roles/inventor/build/qt/build-ivrole_runtime-Desktop-Debug has no Makefile."; fi
 
 ivrole_runtime_stage: ivrole_runtime_stage_release ivrole_runtime_stage_debug
 
@@ -3047,7 +3047,7 @@ ivactor_rehearsal_clean_release: check_env
 	@echo ""
 	@echo "***** Running Makefile target ivactor_rehearsal_clean_release *****"
 	@echo ""
-	cd $(MLE_HOME)/Parts/actors/inventor/build/qt/build-ivactor_rehearsal-Desktop-Release; make clean; rm -f Mle2dImageActor/libMle2dImageActor.so* Mle3dCameraActor/libMle3dCameraActor.so* MleEscapeActor/libMleEscapeActor.so*;
+	if test -f $(MLE_HOME)/Parts/actors/inventor/build/qt/build-ivactor_rehearsal-Desktop-Release/Makefile; then cd $(MLE_HOME)/Parts/actors/inventor/build/qt/build-ivactor_rehearsal-Desktop-Release; make clean; rm -f Mle2dImageActor/libMle2dImageActor.so* Mle3dCameraActor/libMle3dCameraActor.so* MleEscapeActor/libMleEscapeActor.so*; else echo "Skipping ivactor_rehearsal_clean_release: $(MLE_HOME)/Parts/actors/inventor/build/qt/build-ivactor_rehearsal-Desktop-Release has no Makefile."; fi
 
 ivactor_rehearsal_clobber_release: check_env
 	@echo ""
@@ -3065,7 +3065,7 @@ ivactor_rehearsal_uninstall_release: check_env
 	@echo ""
 	@echo "***** Running Makefile target ivactor_rehearsal_uninstall_release *****"
 	@echo ""
-	cd $(MLE_HOME)/Parts/actors/inventor/build/qt/build-ivactor_rehearsal-Desktop-Release; make uninstall;
+	if test -f $(MLE_HOME)/Parts/actors/inventor/build/qt/build-ivactor_rehearsal-Desktop-Release/Makefile; then cd $(MLE_HOME)/Parts/actors/inventor/build/qt/build-ivactor_rehearsal-Desktop-Release; make uninstall; else echo "Skipping ivactor_rehearsal_uninstall_release: $(MLE_HOME)/Parts/actors/inventor/build/qt/build-ivactor_rehearsal-Desktop-Release has no Makefile."; fi
 
 $(MLE_HOME)/Parts/actors/inventor/build/qt/build-ivactor_rehearsal-Desktop-Debug/Makefile:
 	@echo ""
@@ -3085,7 +3085,7 @@ ivactor_rehearsal_clean_debug: check_env
 	@echo ""
 	@echo "***** Running Makefile target ivactor_rehearsal_clean_debug *****"
 	@echo ""
-	cd $(MLE_HOME)/Parts/actors/inventor/build/qt/build-ivactor_rehearsal-Desktop-Debug; make clean; rm -f Mle2dImageActor/libMle2dImageActor.so* Mle3dCameraActor/libMle3dCameraActor.so* MleEscapeActor/libMleEscapeActor.so*;
+	if test -f $(MLE_HOME)/Parts/actors/inventor/build/qt/build-ivactor_rehearsal-Desktop-Debug/Makefile; then cd $(MLE_HOME)/Parts/actors/inventor/build/qt/build-ivactor_rehearsal-Desktop-Debug; make clean; rm -f Mle2dImageActor/libMle2dImageActor.so* Mle3dCameraActor/libMle3dCameraActor.so* MleEscapeActor/libMleEscapeActor.so*; else echo "Skipping ivactor_rehearsal_clean_debug: $(MLE_HOME)/Parts/actors/inventor/build/qt/build-ivactor_rehearsal-Desktop-Debug has no Makefile."; fi
 
 ivactor_rehearsal_clobber_debug: check_env
 	@echo ""
@@ -3103,7 +3103,7 @@ ivactor_rehearsal_uninstall_debug: check_env
 	@echo ""
 	@echo "***** Running Makefile target ivactor_rehearsal_uninstall_debug *****"
 	@echo ""
-	cd $(MLE_HOME)/Parts/actors/inventor/build/qt/build-ivactor_rehearsal-Desktop-Debug; make uninstall;
+	if test -f $(MLE_HOME)/Parts/actors/inventor/build/qt/build-ivactor_rehearsal-Desktop-Debug/Makefile; then cd $(MLE_HOME)/Parts/actors/inventor/build/qt/build-ivactor_rehearsal-Desktop-Debug; make uninstall; else echo "Skipping ivactor_rehearsal_uninstall_debug: $(MLE_HOME)/Parts/actors/inventor/build/qt/build-ivactor_rehearsal-Desktop-Debug has no Makefile."; fi
 
 ivactor_rehearsal_stage: ivactor_rehearsal_stage_release ivactor_rehearsal_stage_debug
 
@@ -3135,7 +3135,7 @@ ivactor_inventor_clean_release: check_env
 	@echo ""
 	@echo "***** Running Makefile target ivactor_inventor_clean_release *****"
 	@echo ""
-	cd $(MLE_HOME)/Parts/actors/inventor/build/qt/build-ivactor_inventor-Desktop-Release; make clean; rm -f Mle2dImageActor/libMle2dImageActor.so* Mle3dCameraActor/libMle3dCameraActor.so* MleEscapeActor/libMleEscapeActor.so*;
+	if test -f $(MLE_HOME)/Parts/actors/inventor/build/qt/build-ivactor_inventor-Desktop-Release/Makefile; then cd $(MLE_HOME)/Parts/actors/inventor/build/qt/build-ivactor_inventor-Desktop-Release; make clean; rm -f Mle2dImageActor/libMle2dImageActor.so* Mle3dCameraActor/libMle3dCameraActor.so* MleEscapeActor/libMleEscapeActor.so*; else echo "Skipping ivactor_inventor_clean_release: $(MLE_HOME)/Parts/actors/inventor/build/qt/build-ivactor_inventor-Desktop-Release has no Makefile."; fi
 
 ivactor_inventor_clobber_release: check_env
 	@echo ""
@@ -3153,7 +3153,7 @@ ivactor_inventor_uninstall_release: check_env
 	@echo ""
 	@echo "***** Running Makefile target ivactor_inventor_uninstall_release *****"
 	@echo ""
-	cd $(MLE_HOME)/Parts/actors/inventor/build/qt/build-ivactor_inventor-Desktop-Release; make uninstall;
+	if test -f $(MLE_HOME)/Parts/actors/inventor/build/qt/build-ivactor_inventor-Desktop-Release/Makefile; then cd $(MLE_HOME)/Parts/actors/inventor/build/qt/build-ivactor_inventor-Desktop-Release; make uninstall; else echo "Skipping ivactor_inventor_uninstall_release: $(MLE_HOME)/Parts/actors/inventor/build/qt/build-ivactor_inventor-Desktop-Release has no Makefile."; fi
 
 $(MLE_HOME)/Parts/actors/inventor/build/qt/build-ivactor_inventor-Desktop-Debug/Makefile:
 	@echo ""
@@ -3173,7 +3173,7 @@ ivactor_inventor_clean_debug: check_env
 	@echo ""
 	@echo "***** Running Makefile target ivactor_inventor_clean_debug *****"
 	@echo ""
-	cd $(MLE_HOME)/Parts/actors/inventor/build/qt/build-ivactor_inventor-Desktop-Debug; make clean; rm -f Mle2dImageActor/libMle2dImageActor.so* Mle3dCameraActor/libMle3dCameraActor.so* MleEscapeActor/libMleEscapeActor.so*;
+	if test -f $(MLE_HOME)/Parts/actors/inventor/build/qt/build-ivactor_inventor-Desktop-Debug/Makefile; then cd $(MLE_HOME)/Parts/actors/inventor/build/qt/build-ivactor_inventor-Desktop-Debug; make clean; rm -f Mle2dImageActor/libMle2dImageActor.so* Mle3dCameraActor/libMle3dCameraActor.so* MleEscapeActor/libMleEscapeActor.so*; else echo "Skipping ivactor_inventor_clean_debug: $(MLE_HOME)/Parts/actors/inventor/build/qt/build-ivactor_inventor-Desktop-Debug has no Makefile."; fi
 
 ivactor_inventor_clobber_debug: check_env
 	@echo ""
@@ -3191,7 +3191,7 @@ ivactor_inventor_uninstall_debug: check_env
 	@echo ""
 	@echo "***** Running Makefile target ivactor_inventor_uninstall_debug *****"
 	@echo ""
-	cd $(MLE_HOME)/Parts/actors/inventor/build/qt/build-ivactor_inventor-Desktop-Debug; make uninstall;
+	if test -f $(MLE_HOME)/Parts/actors/inventor/build/qt/build-ivactor_inventor-Desktop-Debug/Makefile; then cd $(MLE_HOME)/Parts/actors/inventor/build/qt/build-ivactor_inventor-Desktop-Debug; make uninstall; else echo "Skipping ivactor_inventor_uninstall_debug: $(MLE_HOME)/Parts/actors/inventor/build/qt/build-ivactor_inventor-Desktop-Debug has no Makefile."; fi
 
 ivactor_inventor_stage: ivactor_inventor_stage_release ivactor_inventor_stage_debug
 
@@ -3223,7 +3223,7 @@ ivactor_runtime_clean_release: check_env
 	@echo ""
 	@echo "***** Running Makefile target ivactor_runtime_clean_release *****"
 	@echo ""
-	cd $(MLE_HOME)/Parts/actors/inventor/build/qt/build-ivactor_runtime-Desktop-Release; make clean; rm -f Mle2dImageActor/libMle2dImageActor.so* Mle3dCameraActor/libMle3dCameraActor.so* MleEscapeActor/libMleEscapeActor.so*;
+	if test -f $(MLE_HOME)/Parts/actors/inventor/build/qt/build-ivactor_runtime-Desktop-Release/Makefile; then cd $(MLE_HOME)/Parts/actors/inventor/build/qt/build-ivactor_runtime-Desktop-Release; make clean; rm -f Mle2dImageActor/libMle2dImageActor.so* Mle3dCameraActor/libMle3dCameraActor.so* MleEscapeActor/libMleEscapeActor.so*; else echo "Skipping ivactor_runtime_clean_release: $(MLE_HOME)/Parts/actors/inventor/build/qt/build-ivactor_runtime-Desktop-Release has no Makefile."; fi
 
 ivactor_runtime_clobber_release: check_env
 	@echo ""
@@ -3241,7 +3241,7 @@ ivactor_runtime_uninstall_release: check_env
 	@echo ""
 	@echo "***** Running Makefile target ivactor_runtime_uninstall_release *****"
 	@echo ""
-	cd $(MLE_HOME)/Parts/actors/inventor/build/qt/build-ivactor_runtime-Desktop-Release; make uninstall;
+	if test -f $(MLE_HOME)/Parts/actors/inventor/build/qt/build-ivactor_runtime-Desktop-Release/Makefile; then cd $(MLE_HOME)/Parts/actors/inventor/build/qt/build-ivactor_runtime-Desktop-Release; make uninstall; else echo "Skipping ivactor_runtime_uninstall_release: $(MLE_HOME)/Parts/actors/inventor/build/qt/build-ivactor_runtime-Desktop-Release has no Makefile."; fi
 
 $(MLE_HOME)/Parts/actors/inventor/build/qt/build-ivactor_runtime-Desktop-Debug/Makefile:
 	@echo ""
@@ -3261,7 +3261,7 @@ ivactor_runtime_clean_debug: check_env
 	@echo ""
 	@echo "***** Running Makefile target ivactor_runtime_clean_debug *****"
 	@echo ""
-	cd $(MLE_HOME)/Parts/actors/inventor/build/qt/build-ivactor_runtime-Desktop-Debug; make clean; rm -f Mle2dImageActor/libMle2dImageActor.so* Mle3dCameraActor/libMle3dCameraActor.so* MleEscapeActor/libMleEscapeActor.so*;
+	if test -f $(MLE_HOME)/Parts/actors/inventor/build/qt/build-ivactor_runtime-Desktop-Debug/Makefile; then cd $(MLE_HOME)/Parts/actors/inventor/build/qt/build-ivactor_runtime-Desktop-Debug; make clean; rm -f Mle2dImageActor/libMle2dImageActor.so* Mle3dCameraActor/libMle3dCameraActor.so* MleEscapeActor/libMleEscapeActor.so*; else echo "Skipping ivactor_runtime_clean_debug: $(MLE_HOME)/Parts/actors/inventor/build/qt/build-ivactor_runtime-Desktop-Debug has no Makefile."; fi
 
 ivactor_runtime_clobber_debug: check_env
 	@echo ""
@@ -3279,7 +3279,7 @@ ivactor_runtime_uninstall_debug: check_env
 	@echo ""
 	@echo "***** Running Makefile target ivactor_runtime_uninstall_debug *****"
 	@echo ""
-	cd $(MLE_HOME)/Parts/actors/inventor/build/qt/build-ivactor_runtime-Desktop-Debug; make uninstall;
+	if test -f $(MLE_HOME)/Parts/actors/inventor/build/qt/build-ivactor_runtime-Desktop-Debug/Makefile; then cd $(MLE_HOME)/Parts/actors/inventor/build/qt/build-ivactor_runtime-Desktop-Debug; make uninstall; else echo "Skipping ivactor_runtime_uninstall_debug: $(MLE_HOME)/Parts/actors/inventor/build/qt/build-ivactor_runtime-Desktop-Debug has no Makefile."; fi
 
 ivactor_runtime_stage: ivactor_runtime_stage_release ivactor_runtime_stage_debug
 
@@ -3313,7 +3313,7 @@ libmleatk_rehearsal_clean_release: check_env
 	@echo ""
 	@echo "***** Running Makefile target libmleatk_rehearsal_clean_release *****"
 	@echo ""
-	cd $(MLE_HOME)/ATK/rehearsal/build/qt/build-libmleatk_rehearsal-Desktop-Release; make clean; rm -f libmleatk.so*;
+	if test -f $(MLE_HOME)/ATK/rehearsal/build/qt/build-libmleatk_rehearsal-Desktop-Release/Makefile; then cd $(MLE_HOME)/ATK/rehearsal/build/qt/build-libmleatk_rehearsal-Desktop-Release; make clean; rm -f libmleatk.so*; else echo "Skipping libmleatk_rehearsal_clean_release: $(MLE_HOME)/ATK/rehearsal/build/qt/build-libmleatk_rehearsal-Desktop-Release has no Makefile."; fi
 
 libmleatk_rehearsal_clobber_release: check_env
 	@echo ""
@@ -3331,7 +3331,7 @@ libmleatk_rehearsal_uninstall_release: check_env
 	@echo ""
 	@echo "***** Running Makefile target libmleatk_rehearsal_uninstall_release *****"
 	@echo ""
-	cd $(MLE_HOME)/ATK/rehearsal/build/qt/build-libmleatk_rehearsal-Desktop-Release; make uninstall;
+	if test -f $(MLE_HOME)/ATK/rehearsal/build/qt/build-libmleatk_rehearsal-Desktop-Release/Makefile; then cd $(MLE_HOME)/ATK/rehearsal/build/qt/build-libmleatk_rehearsal-Desktop-Release; make uninstall; else echo "Skipping libmleatk_rehearsal_uninstall_release: $(MLE_HOME)/ATK/rehearsal/build/qt/build-libmleatk_rehearsal-Desktop-Release has no Makefile."; fi
 
 $(MLE_HOME)/ATK/rehearsal/build/qt/build-libmleatk_rehearsal-Desktop-Debug/Makefile:
 	@echo ""
@@ -3351,7 +3351,7 @@ libmleatk_rehearsal_clean_debug: check_env
 	@echo ""
 	@echo "***** Running Makefile target libmleatk_rehearsal_clean_debug *****"
 	@echo ""
-	cd $(MLE_HOME)/ATK/rehearsal/build/qt/build-libmleatk_rehearsal-Desktop-Debug; make clean; rm -f libmleatk.so*;
+	if test -f $(MLE_HOME)/ATK/rehearsal/build/qt/build-libmleatk_rehearsal-Desktop-Debug/Makefile; then cd $(MLE_HOME)/ATK/rehearsal/build/qt/build-libmleatk_rehearsal-Desktop-Debug; make clean; rm -f libmleatk.so*; else echo "Skipping libmleatk_rehearsal_clean_debug: $(MLE_HOME)/ATK/rehearsal/build/qt/build-libmleatk_rehearsal-Desktop-Debug has no Makefile."; fi
 
 libmleatk_rehearsal_clobber_debug: check_env
 	@echo ""
@@ -3369,7 +3369,7 @@ libmleatk_rehearsal_uninstall_debug: check_env
 	@echo ""
 	@echo "***** Running Makefile target libmleatk_rehearsal_uninstall_debug *****"
 	@echo ""
-	cd $(MLE_HOME)/ATK/rehearsal/build/qt/build-libmleatk_rehearsal-Desktop-Debug; make uninstall;
+	if test -f $(MLE_HOME)/ATK/rehearsal/build/qt/build-libmleatk_rehearsal-Desktop-Debug/Makefile; then cd $(MLE_HOME)/ATK/rehearsal/build/qt/build-libmleatk_rehearsal-Desktop-Debug; make uninstall; else echo "Skipping libmleatk_rehearsal_uninstall_debug: $(MLE_HOME)/ATK/rehearsal/build/qt/build-libmleatk_rehearsal-Desktop-Debug has no Makefile."; fi
 
 libmleatk_rehearsal_stage: libmleatk_rehearsal_stage_release libmleatk_rehearsal_stage_debug
 
@@ -3403,7 +3403,7 @@ libmlloaders_rehearsal_clean_release: check_env
 	@echo ""
 	@echo "***** Running Makefile target libmlloaders_rehearsal_clean_release *****"
 	@echo ""
-	cd $(MLE_HOME)/Loaders/build/qt/rehearsal/build-libmlloaders_rehearsal-Desktop-Release; make clean;
+	if test -f $(MLE_HOME)/Loaders/build/qt/rehearsal/build-libmlloaders_rehearsal-Desktop-Release/Makefile; then cd $(MLE_HOME)/Loaders/build/qt/rehearsal/build-libmlloaders_rehearsal-Desktop-Release; make clean; else echo "Skipping libmlloaders_rehearsal_clean_release: $(MLE_HOME)/Loaders/build/qt/rehearsal/build-libmlloaders_rehearsal-Desktop-Release has no Makefile."; fi
 
 libmlloaders_rehearsal_clobber_release: check_env
 	@echo ""
@@ -3421,7 +3421,7 @@ libmlloaders_rehearsal_uninstall_release: check_env
 	@echo ""
 	@echo "***** Running Makefile target libmlloaders_rehearsal_uninstall_release *****"
 	@echo ""
-	cd $(MLE_HOME)/Loaders/build/qt/rehearsal/build-libmlloaders_rehearsal-Desktop-Release; make uninstall;
+	if test -f $(MLE_HOME)/Loaders/build/qt/rehearsal/build-libmlloaders_rehearsal-Desktop-Release/Makefile; then cd $(MLE_HOME)/Loaders/build/qt/rehearsal/build-libmlloaders_rehearsal-Desktop-Release; make uninstall; else echo "Skipping libmlloaders_rehearsal_uninstall_release: $(MLE_HOME)/Loaders/build/qt/rehearsal/build-libmlloaders_rehearsal-Desktop-Release has no Makefile."; fi
 
 $(MLE_HOME)/Loaders/build/qt/rehearsal/build-libmlloaders_rehearsal-Desktop-Debug/Makefile:
 	@echo ""
@@ -3441,7 +3441,7 @@ libmlloaders_rehearsal_clean_debug: check_env
 	@echo ""
 	@echo "***** Running Makefile target libmlloaders_rehearsal_clean_debug *****"
 	@echo ""
-	cd $(MLE_HOME)/Loaders/build/qt/rehearsal/build-libmlloaders_rehearsal-Desktop-Debug; make clean;
+	if test -f $(MLE_HOME)/Loaders/build/qt/rehearsal/build-libmlloaders_rehearsal-Desktop-Debug/Makefile; then cd $(MLE_HOME)/Loaders/build/qt/rehearsal/build-libmlloaders_rehearsal-Desktop-Debug; make clean; else echo "Skipping libmlloaders_rehearsal_clean_debug: $(MLE_HOME)/Loaders/build/qt/rehearsal/build-libmlloaders_rehearsal-Desktop-Debug has no Makefile."; fi
 
 libmlloaders_rehearsal_clobber_debug: check_env
 	@echo ""
@@ -3459,7 +3459,7 @@ libmlloaders_rehearsal_uninstall_debug: check_env
 	@echo ""
 	@echo "***** Running Makefile target libmlloaders_rehearsal_uninstall_debug *****"
 	@echo ""
-	cd $(MLE_HOME)/Loaders/build/qt/rehearsal/build-libmlloaders_rehearsal-Desktop-Debug; make uninstall;
+	if test -f $(MLE_HOME)/Loaders/build/qt/rehearsal/build-libmlloaders_rehearsal-Desktop-Debug/Makefile; then cd $(MLE_HOME)/Loaders/build/qt/rehearsal/build-libmlloaders_rehearsal-Desktop-Debug; make uninstall; else echo "Skipping libmlloaders_rehearsal_uninstall_debug: $(MLE_HOME)/Loaders/build/qt/rehearsal/build-libmlloaders_rehearsal-Desktop-Debug has no Makefile."; fi
 
 libmlloaders_rehearsal_stage: libmlloaders_rehearsal_stage_release libmlloaders_rehearsal_stage_debug
 
@@ -3491,7 +3491,7 @@ libmlloaders_runtime_clean_release: check_env
 	@echo ""
 	@echo "***** Running Makefile target libmlloaders_runtime_clean_release *****"
 	@echo ""
-	cd $(MLE_HOME)/Loaders/build/qt/runtime/build-libmlloaders_runtime-Desktop-Release; make clean;
+	if test -f $(MLE_HOME)/Loaders/build/qt/runtime/build-libmlloaders_runtime-Desktop-Release/Makefile; then cd $(MLE_HOME)/Loaders/build/qt/runtime/build-libmlloaders_runtime-Desktop-Release; make clean; else echo "Skipping libmlloaders_runtime_clean_release: $(MLE_HOME)/Loaders/build/qt/runtime/build-libmlloaders_runtime-Desktop-Release has no Makefile."; fi
 
 libmlloaders_runtime_clobber_release: check_env
 	@echo ""
@@ -3509,7 +3509,7 @@ libmlloaders_runtime_uninstall_release: check_env
 	@echo ""
 	@echo "***** Running Makefile target libmlloaders_runtime_uninstall_release *****"
 	@echo ""
-	cd $(MLE_HOME)/Loaders/build/qt/runtime/build-libmlloaders_runtime-Desktop-Release; make uninstall;
+	if test -f $(MLE_HOME)/Loaders/build/qt/runtime/build-libmlloaders_runtime-Desktop-Release/Makefile; then cd $(MLE_HOME)/Loaders/build/qt/runtime/build-libmlloaders_runtime-Desktop-Release; make uninstall; else echo "Skipping libmlloaders_runtime_uninstall_release: $(MLE_HOME)/Loaders/build/qt/runtime/build-libmlloaders_runtime-Desktop-Release has no Makefile."; fi
 
 $(MLE_HOME)/Loaders/build/qt/runtime/build-libmlloaders_runtime-Desktop-Debug/Makefile:
 	@echo ""
@@ -3529,7 +3529,7 @@ libmlloaders_runtime_clean_debug: check_env
 	@echo ""
 	@echo "***** Running Makefile target libmlloaders_runtime_clean_debug *****"
 	@echo ""
-	cd $(MLE_HOME)/Loaders/build/qt/runtime/build-libmlloaders_runtime-Desktop-Debug; make clean;
+	if test -f $(MLE_HOME)/Loaders/build/qt/runtime/build-libmlloaders_runtime-Desktop-Debug/Makefile; then cd $(MLE_HOME)/Loaders/build/qt/runtime/build-libmlloaders_runtime-Desktop-Debug; make clean; else echo "Skipping libmlloaders_runtime_clean_debug: $(MLE_HOME)/Loaders/build/qt/runtime/build-libmlloaders_runtime-Desktop-Debug has no Makefile."; fi
 
 libmlloaders_runtime_clobber_debug: check_env
 	@echo ""
@@ -3547,7 +3547,7 @@ libmlloaders_runtime_uninstall_debug: check_env
 	@echo ""
 	@echo "***** Running Makefile target libmlloaders_runtime_uninstall_debug *****"
 	@echo ""
-	cd $(MLE_HOME)/Loaders/build/qt/runtime/build-libmlloaders_runtime-Desktop-Debug; make uninstall;
+	if test -f $(MLE_HOME)/Loaders/build/qt/runtime/build-libmlloaders_runtime-Desktop-Debug/Makefile; then cd $(MLE_HOME)/Loaders/build/qt/runtime/build-libmlloaders_runtime-Desktop-Debug; make uninstall; else echo "Skipping libmlloaders_runtime_uninstall_debug: $(MLE_HOME)/Loaders/build/qt/runtime/build-libmlloaders_runtime-Desktop-Debug has no Makefile."; fi
 
 libmlloaders_runtime_stage: libmlloaders_runtime_stage_release libmlloaders_runtime_stage_debug
 
@@ -3579,7 +3579,7 @@ libmlloaders_inventor_clean_release: check_env
 	@echo ""
 	@echo "***** Running Makefile target libmlloaders_inventor_clean_release *****"
 	@echo ""
-	cd $(MLE_HOME)/Loaders/build/qt/inventor/build-libmlloaders_inventor-Desktop-Release; make clean;
+	if test -f $(MLE_HOME)/Loaders/build/qt/inventor/build-libmlloaders_inventor-Desktop-Release/Makefile; then cd $(MLE_HOME)/Loaders/build/qt/inventor/build-libmlloaders_inventor-Desktop-Release; make clean; else echo "Skipping libmlloaders_inventor_clean_release: $(MLE_HOME)/Loaders/build/qt/inventor/build-libmlloaders_inventor-Desktop-Release has no Makefile."; fi
 
 libmlloaders_inventor_clobber_release: check_env
 	@echo ""
@@ -3597,7 +3597,7 @@ libmlloaders_inventor_uninstall_release: check_env
 	@echo ""
 	@echo "***** Running Makefile target libmlloaders_inventor_uninstall_release *****"
 	@echo ""
-	cd $(MLE_HOME)/Loaders/build/qt/inventor/build-libmlloaders_inventor-Desktop-Release; make uninstall;
+	if test -f $(MLE_HOME)/Loaders/build/qt/inventor/build-libmlloaders_inventor-Desktop-Release/Makefile; then cd $(MLE_HOME)/Loaders/build/qt/inventor/build-libmlloaders_inventor-Desktop-Release; make uninstall; else echo "Skipping libmlloaders_inventor_uninstall_release: $(MLE_HOME)/Loaders/build/qt/inventor/build-libmlloaders_inventor-Desktop-Release has no Makefile."; fi
 
 $(MLE_HOME)/Loaders/build/qt/inventor/build-libmlloaders_inventor-Desktop-Debug/Makefile:
 	@echo ""
@@ -3617,7 +3617,7 @@ libmlloaders_inventor_clean_debug: check_env
 	@echo ""
 	@echo "***** Running Makefile target libmlloaders_inventor_clean_debug *****"
 	@echo ""
-	cd $(MLE_HOME)/Loaders/build/qt/inventor/build-libmlloaders_inventor-Desktop-Debug; make clean;
+	if test -f $(MLE_HOME)/Loaders/build/qt/inventor/build-libmlloaders_inventor-Desktop-Debug/Makefile; then cd $(MLE_HOME)/Loaders/build/qt/inventor/build-libmlloaders_inventor-Desktop-Debug; make clean; else echo "Skipping libmlloaders_inventor_clean_debug: $(MLE_HOME)/Loaders/build/qt/inventor/build-libmlloaders_inventor-Desktop-Debug has no Makefile."; fi
 
 libmlloaders_inventor_clobber_debug: check_env
 	@echo ""
@@ -3635,7 +3635,7 @@ libmlloaders_inventor_uninstall_debug: check_env
 	@echo ""
 	@echo "***** Running Makefile target libmlloaders_inventor_uninstall_debug *****"
 	@echo ""
-	cd $(MLE_HOME)/Loaders/build/qt/inventor/build-libmlloaders_inventor-Desktop-Debug; make uninstall;
+	if test -f $(MLE_HOME)/Loaders/build/qt/inventor/build-libmlloaders_inventor-Desktop-Debug/Makefile; then cd $(MLE_HOME)/Loaders/build/qt/inventor/build-libmlloaders_inventor-Desktop-Debug; make uninstall; else echo "Skipping libmlloaders_inventor_uninstall_debug: $(MLE_HOME)/Loaders/build/qt/inventor/build-libmlloaders_inventor-Desktop-Debug has no Makefile."; fi
 
 libmlloaders_inventor_stage: libmlloaders_inventor_stage_release libmlloaders_inventor_stage_debug
 
@@ -3672,7 +3672,7 @@ qtstage_clean_release: check_env
 	@echo ""
 	@echo "***** Running Makefile target qtstage_clean_release *****"
 	@echo ""
-	cd $(MLE_HOME)/Parts/stages/build-mleqtstage-Desktop-Release; make clean;
+	if test -f $(MLE_HOME)/Parts/stages/build-mleqtstage-Desktop-Release/Makefile; then cd $(MLE_HOME)/Parts/stages/build-mleqtstage-Desktop-Release; make clean; else echo "Skipping qtstage_clean_release: $(MLE_HOME)/Parts/stages/build-mleqtstage-Desktop-Release has no Makefile."; fi
 
 qtstage_clobber_release: check_env
 	@echo ""
@@ -3708,7 +3708,7 @@ qtstage_clean_debug: check_env
 	@echo ""
 	@echo "***** Running Makefile target qtstage_clean_debug *****"
 	@echo ""
-	cd $(MLE_HOME)/Parts/stages/build-mleqtstage-Desktop-Debug; make clean;
+	if test -f $(MLE_HOME)/Parts/stages/build-mleqtstage-Desktop-Debug/Makefile; then cd $(MLE_HOME)/Parts/stages/build-mleqtstage-Desktop-Debug; make clean; else echo "Skipping qtstage_clean_debug: $(MLE_HOME)/Parts/stages/build-mleqtstage-Desktop-Debug has no Makefile."; fi
 
 qtstage_clobber_debug: check_env
 	@echo ""
@@ -3763,7 +3763,7 @@ qtset_clean_release: check_env
 	@echo ""
 	@echo "***** Running Makefile target qtset_clean_release *****"
 	@echo ""
-	cd $(MLE_HOME)/Parts/sets/build-mleqtset-Desktop-Release; make clean;
+	if test -f $(MLE_HOME)/Parts/sets/build-mleqtset-Desktop-Release/Makefile; then cd $(MLE_HOME)/Parts/sets/build-mleqtset-Desktop-Release; make clean; else echo "Skipping qtset_clean_release: $(MLE_HOME)/Parts/sets/build-mleqtset-Desktop-Release has no Makefile."; fi
 
 qtset_clobber_release: check_env
 	@echo ""
@@ -3799,7 +3799,7 @@ qtset_clean_debug: check_env
 	@echo ""
 	@echo "***** Running Makefile target qtset_clean_debug *****"
 	@echo ""
-	cd $(MLE_HOME)/Parts/sets/build-mleqtset-Desktop-Debug; make clean;
+	if test -f $(MLE_HOME)/Parts/sets/build-mleqtset-Desktop-Debug/Makefile; then cd $(MLE_HOME)/Parts/sets/build-mleqtset-Desktop-Debug; make clean; else echo "Skipping qtset_clean_debug: $(MLE_HOME)/Parts/sets/build-mleqtset-Desktop-Debug has no Makefile."; fi
 
 qtset_clobber_debug: check_env
 	@echo ""
@@ -3854,7 +3854,7 @@ qtmref_clean_release: check_env
 	@echo ""
 	@echo "***** Running Makefile target qtmref_clean_release *****"
 	@echo ""
-	cd $(MLE_HOME)/Parts/mediaref/build-mleqtmref-Desktop-Release; make clean;
+	if test -f $(MLE_HOME)/Parts/mediaref/build-mleqtmref-Desktop-Release/Makefile; then cd $(MLE_HOME)/Parts/mediaref/build-mleqtmref-Desktop-Release; make clean; else echo "Skipping qtmref_clean_release: $(MLE_HOME)/Parts/mediaref/build-mleqtmref-Desktop-Release has no Makefile."; fi
 
 qtmref_clobber_release: check_env
 	@echo ""
@@ -3890,7 +3890,7 @@ qtmref_clean_debug: check_env
 	@echo ""
 	@echo "***** Running Makefile target qtmref_clean_debug *****"
 	@echo ""
-	cd $(MLE_HOME)/Parts/mediaref/build-mleqtmref-Desktop-Debug; make clean;
+	if test -f $(MLE_HOME)/Parts/mediaref/build-mleqtmref-Desktop-Debug/Makefile; then cd $(MLE_HOME)/Parts/mediaref/build-mleqtmref-Desktop-Debug; make clean; else echo "Skipping qtmref_clean_debug: $(MLE_HOME)/Parts/mediaref/build-mleqtmref-Desktop-Debug has no Makefile."; fi
 
 qtmref_clobber_debug: check_env
 	@echo ""
@@ -3945,7 +3945,7 @@ qtrole_clean_release: check_env
 	@echo ""
 	@echo "***** Running Makefile target qtrole_clean_release *****"
 	@echo ""
-	cd $(MLE_HOME)/Parts/roles/build-mleqtrole-Desktop-Release; make clean;
+	if test -f $(MLE_HOME)/Parts/roles/build-mleqtrole-Desktop-Release/Makefile; then cd $(MLE_HOME)/Parts/roles/build-mleqtrole-Desktop-Release; make clean; else echo "Skipping qtrole_clean_release: $(MLE_HOME)/Parts/roles/build-mleqtrole-Desktop-Release has no Makefile."; fi
 
 qtrole_clobber_release: check_env
 	@echo ""
@@ -3981,7 +3981,7 @@ qtrole_clean_debug: check_env
 	@echo ""
 	@echo "***** Running Makefile target qtrole_clean_debug *****"
 	@echo ""
-	cd $(MLE_HOME)/Parts/roles/build-mleqtrole-Desktop-Debug; make clean;
+	if test -f $(MLE_HOME)/Parts/roles/build-mleqtrole-Desktop-Debug/Makefile; then cd $(MLE_HOME)/Parts/roles/build-mleqtrole-Desktop-Debug; make clean; else echo "Skipping qtrole_clean_debug: $(MLE_HOME)/Parts/roles/build-mleqtrole-Desktop-Debug has no Makefile."; fi
 
 qtrole_clobber_debug: check_env
 	@echo ""
@@ -4055,7 +4055,7 @@ qt_player_clean_release: check_env
 	@echo ""
 	@echo "***** Running Makefile target qt_player_clean_release *****"
 	@echo ""
-	cd $(MLE_HOME)/Players/rehearsal/build/qt/build-mleplayer-Desktop-Release; make clean; rm -f mleplayer;
+	if test -f $(MLE_HOME)/Players/rehearsal/build/qt/build-mleplayer-Desktop-Release/Makefile; then cd $(MLE_HOME)/Players/rehearsal/build/qt/build-mleplayer-Desktop-Release; make clean; rm -f mleplayer; else echo "Skipping qt_player_clean_release: $(MLE_HOME)/Players/rehearsal/build/qt/build-mleplayer-Desktop-Release has no Makefile."; fi
 
 qt_player_clobber_release: check_env
 	@echo ""
@@ -4073,7 +4073,7 @@ qt_player_uninstall_release: check_env
 	@echo ""
 	@echo "***** Running Makefile target qt_player_uninstall_release *****"
 	@echo ""
-	cd $(MLE_HOME)/Players/rehearsal/build/qt/build-mleplayer-Desktop-Release; make uninstall;
+	if test -f $(MLE_HOME)/Players/rehearsal/build/qt/build-mleplayer-Desktop-Release/Makefile; then cd $(MLE_HOME)/Players/rehearsal/build/qt/build-mleplayer-Desktop-Release; make uninstall; else echo "Skipping qt_player_uninstall_release: $(MLE_HOME)/Players/rehearsal/build/qt/build-mleplayer-Desktop-Release has no Makefile."; fi
 
 $(MLE_HOME)/Players/rehearsal/build/qt/build-mleplayer-Desktop-Debug/Makefile:
 	@echo ""
@@ -4093,7 +4093,7 @@ qt_player_clean_debug: check_env
 	@echo ""
 	@echo "***** Running Makefile target qt_player_clean_debug *****"
 	@echo ""
-	cd $(MLE_HOME)/Players/rehearsal/build/qt/build-mleplayer-Desktop-Debug; make clean; rm -f mleplayer;
+	if test -f $(MLE_HOME)/Players/rehearsal/build/qt/build-mleplayer-Desktop-Debug/Makefile; then cd $(MLE_HOME)/Players/rehearsal/build/qt/build-mleplayer-Desktop-Debug; make clean; rm -f mleplayer; else echo "Skipping qt_player_clean_debug: $(MLE_HOME)/Players/rehearsal/build/qt/build-mleplayer-Desktop-Debug has no Makefile."; fi
 
 qt_player_clobber_debug: check_env
 	@echo ""
@@ -4111,7 +4111,7 @@ qt_player_uninstall_debug: check_env
 	@echo ""
 	@echo "***** Running Makefile target qt_player_uninstall_debug *****"
 	@echo ""
-	cd $(MLE_HOME)/Players/rehearsal/build/qt/build-mleplayer-Desktop-Debug; make uninstall;
+	if test -f $(MLE_HOME)/Players/rehearsal/build/qt/build-mleplayer-Desktop-Debug/Makefile; then cd $(MLE_HOME)/Players/rehearsal/build/qt/build-mleplayer-Desktop-Debug; make uninstall; else echo "Skipping qt_player_uninstall_debug: $(MLE_HOME)/Players/rehearsal/build/qt/build-mleplayer-Desktop-Debug has no Makefile."; fi
 
 qt_player_stage: qt_player_stage_release qt_player_stage_debug
 
@@ -4208,7 +4208,7 @@ null_clean_release: check_env
 	@echo ""
 	@echo "***** Running Makefile target null_clean_release *****"
 	@echo ""
-	cd $(MLE_HOME)/Titles/null/qt/build-null-Desktop-Release; make clean;
+	if test -f $(MLE_HOME)/Titles/null/qt/build-null-Desktop-Release/Makefile; then cd $(MLE_HOME)/Titles/null/qt/build-null-Desktop-Release; make clean; else echo "Skipping null_clean_release: $(MLE_HOME)/Titles/null/qt/build-null-Desktop-Release has no Makefile."; fi
 
 null_clobber_release: check_env
 	@echo ""
@@ -4244,7 +4244,7 @@ null_clean_debug: check_env
 	@echo ""
 	@echo "***** Running Makefile target null_clean_debug *****"
 	@echo ""
-	cd $(MLE_HOME)/Titles/null/qt/build-null-Desktop-Debug; make clean;
+	if test -f $(MLE_HOME)/Titles/null/qt/build-null-Desktop-Debug/Makefile; then cd $(MLE_HOME)/Titles/null/qt/build-null-Desktop-Debug; make clean; else echo "Skipping null_clean_debug: $(MLE_HOME)/Titles/null/qt/build-null-Desktop-Debug has no Makefile."; fi
 
 null_clobber_debug: check_env
 	@echo ""
@@ -4296,7 +4296,7 @@ CubeStage_clean_release: check_env
 	@echo ""
 	@echo "***** Running Makefile target helloCube CubeStage_clean_release *****"
 	@echo ""
-	cd $(MLE_HOME)/Titles/helloCube/qt/stages/build-CubeStage-Desktop-Release; make clean;
+	if test -f $(MLE_HOME)/Titles/helloCube/qt/stages/build-CubeStage-Desktop-Release/Makefile; then cd $(MLE_HOME)/Titles/helloCube/qt/stages/build-CubeStage-Desktop-Release; make clean; else echo "Skipping CubeStage_clean_release: $(MLE_HOME)/Titles/helloCube/qt/stages/build-CubeStage-Desktop-Release has no Makefile."; fi
 
 CubeStage_clobber_release: check_env
 	@echo ""
@@ -4314,7 +4314,7 @@ CubeStage_uninstall_release: check_env
 	@echo ""
 	@echo "***** Running Makefile target helloCube CubeStage_uninstall_release *****"
 	@echo ""
-	cd $(MLE_HOME)/Titles/helloCube/qt/stages/build-CubeStage-Desktop-Release; make uninstall;
+	if test -f $(MLE_HOME)/Titles/helloCube/qt/stages/build-CubeStage-Desktop-Release/Makefile; then cd $(MLE_HOME)/Titles/helloCube/qt/stages/build-CubeStage-Desktop-Release; make uninstall; else echo "Skipping CubeStage_uninstall_release: $(MLE_HOME)/Titles/helloCube/qt/stages/build-CubeStage-Desktop-Release has no Makefile."; fi
 
 $(MLE_HOME)/Titles/helloCube/qt/stages/build-CubeStage-Desktop-Debug/Makefile:
 	@echo ""
@@ -4334,7 +4334,7 @@ CubeStage_clean_debug: check_env
 	@echo ""
 	@echo "***** Running Makefile target helloCube CubeStage_clean_debug *****"
 	@echo ""
-	cd $(MLE_HOME)/Titles/helloCube/qt/stages/build-CubeStage-Desktop-Debug; make clean;
+	if test -f $(MLE_HOME)/Titles/helloCube/qt/stages/build-CubeStage-Desktop-Debug/Makefile; then cd $(MLE_HOME)/Titles/helloCube/qt/stages/build-CubeStage-Desktop-Debug; make clean; else echo "Skipping CubeStage_clean_debug: $(MLE_HOME)/Titles/helloCube/qt/stages/build-CubeStage-Desktop-Debug has no Makefile."; fi
 
 CubeStage_clobber_debug: check_env
 	@echo ""
@@ -4352,7 +4352,7 @@ CubeStage_uninstall_debug: check_env
 	@echo ""
 	@echo "***** Running Makefile target helloCube CubeStage_uninstall_debug *****"
 	@echo ""
-	cd $(MLE_HOME)/Titles/helloCube/qt/stages/build-CubeStage-Desktop-Debug; make uninstall;
+	if test -f $(MLE_HOME)/Titles/helloCube/qt/stages/build-CubeStage-Desktop-Debug/Makefile; then cd $(MLE_HOME)/Titles/helloCube/qt/stages/build-CubeStage-Desktop-Debug; make uninstall; else echo "Skipping CubeStage_uninstall_debug: $(MLE_HOME)/Titles/helloCube/qt/stages/build-CubeStage-Desktop-Debug has no Makefile."; fi
 
 CubeStage_stage: CubeStage_stage_release CubeStage_stage_debug
 
@@ -4384,7 +4384,7 @@ CubeSet_clean_release: check_env
 	@echo ""
 	@echo "***** Running Makefile target helloCube CubeSet_clean_release *****"
 	@echo ""
-	cd $(MLE_HOME)/Titles/helloCube/qt/sets/build-CubeSet-Desktop-Release; make clean;
+	if test -f $(MLE_HOME)/Titles/helloCube/qt/sets/build-CubeSet-Desktop-Release/Makefile; then cd $(MLE_HOME)/Titles/helloCube/qt/sets/build-CubeSet-Desktop-Release; make clean; else echo "Skipping CubeSet_clean_release: $(MLE_HOME)/Titles/helloCube/qt/sets/build-CubeSet-Desktop-Release has no Makefile."; fi
 
 CubeSet_clobber_release: check_env
 	@echo ""
@@ -4402,7 +4402,7 @@ CubeSet_uninstall_release: check_env
 	@echo ""
 	@echo "***** Running Makefile target helloCube CubeSet_uninstall_release *****"
 	@echo ""
-	cd $(MLE_HOME)/Titles/helloCube/qt/sets/build-CubeSet-Desktop-Release; make uninstall;
+	if test -f $(MLE_HOME)/Titles/helloCube/qt/sets/build-CubeSet-Desktop-Release/Makefile; then cd $(MLE_HOME)/Titles/helloCube/qt/sets/build-CubeSet-Desktop-Release; make uninstall; else echo "Skipping CubeSet_uninstall_release: $(MLE_HOME)/Titles/helloCube/qt/sets/build-CubeSet-Desktop-Release has no Makefile."; fi
 
 $(MLE_HOME)/Titles/helloCube/qt/sets/build-CubeSet-Desktop-Debug/Makefile:
 	@echo ""
@@ -4422,7 +4422,7 @@ CubeSet_clean_debug: check_env
 	@echo ""
 	@echo "***** Running Makefile target helloCube CubeSet_clean_debug *****"
 	@echo ""
-	cd $(MLE_HOME)/Titles/helloCube/qt/sets/build-CubeSet-Desktop-Debug; make clean;
+	if test -f $(MLE_HOME)/Titles/helloCube/qt/sets/build-CubeSet-Desktop-Debug/Makefile; then cd $(MLE_HOME)/Titles/helloCube/qt/sets/build-CubeSet-Desktop-Debug; make clean; else echo "Skipping CubeSet_clean_debug: $(MLE_HOME)/Titles/helloCube/qt/sets/build-CubeSet-Desktop-Debug has no Makefile."; fi
 
 CubeSet_clobber_debug: check_env
 	@echo ""
@@ -4440,7 +4440,7 @@ CubeSet_uninstall_debug: check_env
 	@echo ""
 	@echo "***** Running Makefile target helloCube CubeSet_uninstall_debug *****"
 	@echo ""
-	cd $(MLE_HOME)/Titles/helloCube/qt/sets/build-CubeSet-Desktop-Debug; make uninstall;
+	if test -f $(MLE_HOME)/Titles/helloCube/qt/sets/build-CubeSet-Desktop-Debug/Makefile; then cd $(MLE_HOME)/Titles/helloCube/qt/sets/build-CubeSet-Desktop-Debug; make uninstall; else echo "Skipping CubeSet_uninstall_debug: $(MLE_HOME)/Titles/helloCube/qt/sets/build-CubeSet-Desktop-Debug has no Makefile."; fi
 
 CubeSet_stage: CubeSet_stage_release CubeSet_stage_debug
 
@@ -4472,7 +4472,7 @@ CubeRole_clean_release: check_env
 	@echo ""
 	@echo "***** Running Makefile target helloCube CubeRole_clean_release *****"
 	@echo ""
-	cd $(MLE_HOME)/Titles/helloCube/qt/roles/build-CubeRole-Desktop-Release; make clean;
+	if test -f $(MLE_HOME)/Titles/helloCube/qt/roles/build-CubeRole-Desktop-Release/Makefile; then cd $(MLE_HOME)/Titles/helloCube/qt/roles/build-CubeRole-Desktop-Release; make clean; else echo "Skipping CubeRole_clean_release: $(MLE_HOME)/Titles/helloCube/qt/roles/build-CubeRole-Desktop-Release has no Makefile."; fi
 
 CubeRole_clobber_release: check_env
 	@echo ""
@@ -4490,7 +4490,7 @@ CubeRole_uninstall_release: check_env
 	@echo ""
 	@echo "***** Running Makefile target helloCube CubeRole_uninstall_release *****"
 	@echo ""
-	cd $(MLE_HOME)/Titles/helloCube/qt/roles/build-CubeRole-Desktop-Release; make uninstall;
+	if test -f $(MLE_HOME)/Titles/helloCube/qt/roles/build-CubeRole-Desktop-Release/Makefile; then cd $(MLE_HOME)/Titles/helloCube/qt/roles/build-CubeRole-Desktop-Release; make uninstall; else echo "Skipping CubeRole_uninstall_release: $(MLE_HOME)/Titles/helloCube/qt/roles/build-CubeRole-Desktop-Release has no Makefile."; fi
 
 $(MLE_HOME)/Titles/helloCube/qt/roles/build-CubeRole-Desktop-Debug/Makefile:
 	@echo ""
@@ -4510,7 +4510,7 @@ CubeRole_clean_debug: check_env
 	@echo ""
 	@echo "***** Running Makefile target helloCube CubeRole_clean_debug *****"
 	@echo ""
-	cd $(MLE_HOME)/Titles/helloCube/qt/roles/build-CubeRole-Desktop-Debug; make clean;
+	if test -f $(MLE_HOME)/Titles/helloCube/qt/roles/build-CubeRole-Desktop-Debug/Makefile; then cd $(MLE_HOME)/Titles/helloCube/qt/roles/build-CubeRole-Desktop-Debug; make clean; else echo "Skipping CubeRole_clean_debug: $(MLE_HOME)/Titles/helloCube/qt/roles/build-CubeRole-Desktop-Debug has no Makefile."; fi
 
 CubeRole_clobber_debug: check_env
 	@echo ""
@@ -4528,7 +4528,7 @@ CubeRole_uninstall_debug: check_env
 	@echo ""
 	@echo "***** Running Makefile target helloCube CubeRole_uninstall_debug *****"
 	@echo ""
-	cd $(MLE_HOME)/Titles/helloCube/qt/roles/build-CubeRole-Desktop-Debug; make uninstall;
+	if test -f $(MLE_HOME)/Titles/helloCube/qt/roles/build-CubeRole-Desktop-Debug/Makefile; then cd $(MLE_HOME)/Titles/helloCube/qt/roles/build-CubeRole-Desktop-Debug; make uninstall; else echo "Skipping CubeRole_uninstall_debug: $(MLE_HOME)/Titles/helloCube/qt/roles/build-CubeRole-Desktop-Debug has no Makefile."; fi
 
 CubeRole_stage: CubeRole_stage_release CubeRole_stage_debug
 
@@ -4560,7 +4560,7 @@ CubeActor_clean_release: check_env
 	@echo ""
 	@echo "***** Running Makefile target helloCube CubeActor_clean_release *****"
 	@echo ""
-	cd $(MLE_HOME)/Titles/helloCube/qt/actors/build-CubeActor-Desktop-Release; make clean;
+	if test -f $(MLE_HOME)/Titles/helloCube/qt/actors/build-CubeActor-Desktop-Release/Makefile; then cd $(MLE_HOME)/Titles/helloCube/qt/actors/build-CubeActor-Desktop-Release; make clean; else echo "Skipping CubeActor_clean_release: $(MLE_HOME)/Titles/helloCube/qt/actors/build-CubeActor-Desktop-Release has no Makefile."; fi
 
 CubeActor_clobber_release: check_env
 	@echo ""
@@ -4578,7 +4578,7 @@ CubeActor_uninstall_release: check_env
 	@echo ""
 	@echo "***** Running Makefile target helloCube CubeActor_uninstall_release *****"
 	@echo ""
-	cd $(MLE_HOME)/Titles/helloCube/qt/actors/build-CubeActor-Desktop-Release; make uninstall;
+	if test -f $(MLE_HOME)/Titles/helloCube/qt/actors/build-CubeActor-Desktop-Release/Makefile; then cd $(MLE_HOME)/Titles/helloCube/qt/actors/build-CubeActor-Desktop-Release; make uninstall; else echo "Skipping CubeActor_uninstall_release: $(MLE_HOME)/Titles/helloCube/qt/actors/build-CubeActor-Desktop-Release has no Makefile."; fi
 
 $(MLE_HOME)/Titles/helloCube/qt/actors/build-CubeActor-Desktop-Debug/Makefile:
 	@echo ""
@@ -4598,7 +4598,7 @@ CubeActor_clean_debug: check_env
 	@echo ""
 	@echo "***** Running Makefile target helloCube CubeActor_clean_debug *****"
 	@echo ""
-	cd $(MLE_HOME)/Titles/helloCube/qt/actors/build-CubeActor-Desktop-Debug; make clean;
+	if test -f $(MLE_HOME)/Titles/helloCube/qt/actors/build-CubeActor-Desktop-Debug/Makefile; then cd $(MLE_HOME)/Titles/helloCube/qt/actors/build-CubeActor-Desktop-Debug; make clean; else echo "Skipping CubeActor_clean_debug: $(MLE_HOME)/Titles/helloCube/qt/actors/build-CubeActor-Desktop-Debug has no Makefile."; fi
 
 CubeActor_clobber_debug: check_env
 	@echo ""
@@ -4616,7 +4616,7 @@ CubeActor_uninstall_debug: check_env
 	@echo ""
 	@echo "***** Running Makefile target helloCube CubeActor_uninstall_debug *****"
 	@echo ""
-	cd $(MLE_HOME)/Titles/helloCube/qt/actors/build-CubeActor-Desktop-Debug; make uninstall;
+	if test -f $(MLE_HOME)/Titles/helloCube/qt/actors/build-CubeActor-Desktop-Debug/Makefile; then cd $(MLE_HOME)/Titles/helloCube/qt/actors/build-CubeActor-Desktop-Debug; make uninstall; else echo "Skipping CubeActor_uninstall_debug: $(MLE_HOME)/Titles/helloCube/qt/actors/build-CubeActor-Desktop-Debug has no Makefile."; fi
 
 CubeActor_stage: CubeActor_stage_release CubeActor_stage_debug
 
@@ -4648,7 +4648,7 @@ helloCube_clean_release: check_env CubeStage_clean_release CubeSet_clean_release
 	@echo ""
 	@echo "***** Running Makefile target helloCube_clean_release *****"
 	@echo ""
-	cd $(MLE_HOME)/Titles/helloCube/qt/build-hellocube-Desktop-Release; make clean;
+	if test -f $(MLE_HOME)/Titles/helloCube/qt/build-hellocube-Desktop-Release/Makefile; then cd $(MLE_HOME)/Titles/helloCube/qt/build-hellocube-Desktop-Release; make clean; else echo "Skipping helloCube_clean_release: $(MLE_HOME)/Titles/helloCube/qt/build-hellocube-Desktop-Release has no Makefile."; fi
 
 helloCube_clobber_release: check_env CubeStage_clobber_release CubeSet_clobber_release CubeRole_clobber_release CubeActor_clobber_release
 	@echo ""
@@ -4666,7 +4666,7 @@ helloCube_uninstall_release: check_env CubeStage_uninstall_release CubeSet_unins
 	@echo ""
 	@echo "***** Running Makefile target helloCube_uninstall_release *****"
 	@echo ""
-	cd $(MLE_HOME)/Titles/helloCube/qt/build-hellocube-Desktop-Release; MLE_ROOT=$(MLE_ROOT) make uninstall;
+	if test -f $(MLE_HOME)/Titles/helloCube/qt/build-hellocube-Desktop-Release/Makefile; then cd $(MLE_HOME)/Titles/helloCube/qt/build-hellocube-Desktop-Release; MLE_ROOT=$(MLE_ROOT) make uninstall; else echo "Skipping helloCube_uninstall_release: $(MLE_HOME)/Titles/helloCube/qt/build-hellocube-Desktop-Release has no Makefile."; fi
 
 $(MLE_HOME)/Titles/helloCube/qt/build-hellocube-Desktop-Debug/Makefile:
 	@echo ""
@@ -4686,7 +4686,7 @@ helloCube_clean_debug: check_env CubeStage_clean_debug CubeSet_clean_debug CubeR
 	@echo ""
 	@echo "***** Running Makefile target helloCube_clean_debug *****"
 	@echo ""
-	cd $(MLE_HOME)/Titles/helloCube/qt/build-hellocube-Desktop-Debug; make clean;
+	if test -f $(MLE_HOME)/Titles/helloCube/qt/build-hellocube-Desktop-Debug/Makefile; then cd $(MLE_HOME)/Titles/helloCube/qt/build-hellocube-Desktop-Debug; make clean; else echo "Skipping helloCube_clean_debug: $(MLE_HOME)/Titles/helloCube/qt/build-hellocube-Desktop-Debug has no Makefile."; fi
 
 helloCube_clobber_debug: check_env CubeStage_clobber_debug CubeSet_clobber_debug CubeRole_clobber_debug CubeActor_clobber_debug
 	@echo ""
@@ -4704,7 +4704,7 @@ helloCube_uninstall_debug: check_env CubeStage_uninstall_debug CubeSet_uninstall
 	@echo ""
 	@echo "***** Running Makefile target helloCube_uninstall_debug *****"
 	@echo ""
-	cd $(MLE_HOME)/Titles/helloCube/qt/build-hellocube-Desktop-Debug; MLE_ROOT=$(MLE_ROOT) make uninstall;
+	if test -f $(MLE_HOME)/Titles/helloCube/qt/build-hellocube-Desktop-Debug/Makefile; then cd $(MLE_HOME)/Titles/helloCube/qt/build-hellocube-Desktop-Debug; MLE_ROOT=$(MLE_ROOT) make uninstall; else echo "Skipping helloCube_uninstall_debug: $(MLE_HOME)/Titles/helloCube/qt/build-hellocube-Desktop-Debug has no Makefile."; fi
 
 helloCube_stage: helloCube_stage_release helloCube_stage_debug
 
@@ -4738,7 +4738,7 @@ mtea_clean_release: check_env
 	@echo ""
 	@echo "***** Running Makefile target mtea_clean_release *****"
 	@echo ""
-	cd $(MLE_HOME)/Titles/mtea/build/qt/build-SpinnerActor-Desktop-Release; make clean;
+	if test -f $(MLE_HOME)/Titles/mtea/build/qt/build-SpinnerActor-Desktop-Release/Makefile; then cd $(MLE_HOME)/Titles/mtea/build/qt/build-SpinnerActor-Desktop-Release; make clean; else echo "Skipping mtea_clean_release: $(MLE_HOME)/Titles/mtea/build/qt/build-SpinnerActor-Desktop-Release has no Makefile."; fi
 
 mtea_clobber_release: check_env
 	@echo ""
@@ -4756,7 +4756,7 @@ mtea_uninstall_release: check_env
 	@echo ""
 	@echo "***** Running Makefile target mtea_uninstall_release *****"
 	@echo ""
-	cd $(MLE_HOME)/Titles/mtea/build/qt/build-SpinnerActor-Desktop-Release; make uninstall;
+	if test -f $(MLE_HOME)/Titles/mtea/build/qt/build-SpinnerActor-Desktop-Release/Makefile; then cd $(MLE_HOME)/Titles/mtea/build/qt/build-SpinnerActor-Desktop-Release; make uninstall; else echo "Skipping mtea_uninstall_release: $(MLE_HOME)/Titles/mtea/build/qt/build-SpinnerActor-Desktop-Release has no Makefile."; fi
 
 $(MLE_HOME)/Titles/mtea/build/qt/build-SpinnerActor-Desktop-Debug/Makefile:
 	@echo ""
@@ -4776,7 +4776,7 @@ mtea_clean_debug: check_env
 	@echo ""
 	@echo "***** Running Makefile target mtea_clean_debug *****"
 	@echo ""
-	cd $(MLE_HOME)/Titles/mtea/build/qt/build-SpinnerActor-Desktop-Debug; make clean;
+	if test -f $(MLE_HOME)/Titles/mtea/build/qt/build-SpinnerActor-Desktop-Debug/Makefile; then cd $(MLE_HOME)/Titles/mtea/build/qt/build-SpinnerActor-Desktop-Debug; make clean; else echo "Skipping mtea_clean_debug: $(MLE_HOME)/Titles/mtea/build/qt/build-SpinnerActor-Desktop-Debug has no Makefile."; fi
 
 mtea_clobber_debug: check_env
 	@echo ""
@@ -4794,7 +4794,7 @@ mtea_uninstall_debug: check_env
 	@echo ""
 	@echo "***** Running Makefile target mtea_uninstall_debug *****"
 	@echo ""
-	cd $(MLE_HOME)/Titles/mtea/build/qt/build-SpinnerActor-Desktop-Debug; make uninstall;
+	if test -f $(MLE_HOME)/Titles/mtea/build/qt/build-SpinnerActor-Desktop-Debug/Makefile; then cd $(MLE_HOME)/Titles/mtea/build/qt/build-SpinnerActor-Desktop-Debug; make uninstall; else echo "Skipping mtea_uninstall_debug: $(MLE_HOME)/Titles/mtea/build/qt/build-SpinnerActor-Desktop-Debug has no Makefile."; fi
 
 mtea_stage: mtea_stage_release mtea_stage_debug
 
