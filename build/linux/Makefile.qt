@@ -2225,6 +2225,7 @@ check_QT_CC:
 	fi
 
 # Make sure the Qt 5 toolchain is found: qmake (of Qt 5), a C++ compiler and make.
+# Print what is used.
 check_qt:
 	@command -v $(QMAKE) >/dev/null 2>&1 || { \
 	echo "***** $(QMAKE) not found. Install the Qt 5 development tools (for example the qtbase5-dev and qt5-qmake packages), or set QMAKE."; \
@@ -2237,13 +2238,22 @@ check_qt:
 	esac
 	@command -v g++ >/dev/null 2>&1 || { echo "***** g++ not found. Install a C++ compiler (for example build-essential)."; exit 1; }
 	@command -v make >/dev/null 2>&1 || { echo "***** make not found."; exit 1; }
+	@echo "Using Qt toolchain:"; \
+	echo "    QMAKE= `command -v $(QMAKE)`"; \
+	echo "    Qt version= `$(QMAKE) -query QT_VERSION`"; \
+	echo "    Qt prefix= `$(QMAKE) -query QT_INSTALL_PREFIX`"; \
+	echo "    g++= `command -v g++` (`g++ -dumpfullversion`)"; \
+	echo "    make= `command -v make`"; \
+	echo "";
 
 # Make sure the Open Inventor libraries and headers (Coin, SoQt and freeimage) are found.
 # The projects look for them in /usr/local, and in the system directories.
+# Print what is used.
 check_inventor:
 	@for lib in Coin SoQt freeimage; do \
-	if ! ( /sbin/ldconfig -p 2>/dev/null || ldconfig -p 2>/dev/null ) | grep -q "lib$$lib\.so" && \
-	   ! ls /usr/local/lib/lib$$lib.so* >/dev/null 2>&1; then \
+	path=`( /sbin/ldconfig -p 2>/dev/null || ldconfig -p 2>/dev/null ) | grep "lib$$lib\.so " | head -1 | sed 's/.*=> //'`; \
+	if test -z "$$path"; then path=`ls /usr/local/lib/lib$$lib.so* 2>/dev/null | head -1`; fi; \
+	if test -z "$$path"; then \
 	echo "***** lib$$lib.so not found. Build and install Coin and SoQt (into /usr/local), and install freeimage."; \
 	exit 1; \
 	fi; \
@@ -2252,6 +2262,15 @@ check_inventor:
 	echo "***** The Inventor headers (Inventor/SoDB.h) were not found in /usr/local/include or /usr/include."; \
 	exit 1; \
 	fi
+	@echo "Using Open Inventor:"; \
+	for lib in Coin SoQt freeimage; do \
+	path=`( /sbin/ldconfig -p 2>/dev/null || ldconfig -p 2>/dev/null ) | grep "lib$$lib\.so " | head -1 | sed 's/.*=> //'`; \
+	if test -z "$$path"; then path=`ls /usr/local/lib/lib$$lib.so* 2>/dev/null | head -1`; fi; \
+	echo "    lib$$lib= $$path"; \
+	done; \
+	if test -f /usr/local/include/Inventor/SoDB.h; then hdr=/usr/local/include; else hdr=/usr/include; fi; \
+	echo "    headers= $$hdr/Inventor"; \
+	echo "";
 
 check_env: check_MLE_HOME check_MLE_ROOT check_MLE_WORKPRINTS
 	@echo "Using Magic Lantern environment:"; \
