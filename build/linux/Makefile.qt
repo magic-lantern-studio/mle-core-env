@@ -52,6 +52,20 @@ install: qt_rehearsal_install mtea_install
 
 uninstall: qt_rehearsal_uninstall mtea_uninstall
 
+# Report the environment, the Qt toolchain and the Open Inventor dependencies.
+# Unlike the build targets, it runs every check even if one fails, and then
+# lists the checks that failed.
+check:
+	@failed=""; \
+	for t in check_env check_qt check_inventor; do \
+	$(MAKE) -s -f $(firstword $(MAKEFILE_LIST)) $$t || failed="$$failed $$t"; \
+	done; \
+	if test -n "$$failed"; then \
+	echo "***** Checks failed:$$failed"; \
+	exit 1; \
+	fi; \
+	echo "All checks passed.";
+
 # Targets for Magic Lantern utility library.
 $(MLE_HOME)/Core/util/qt/build-mlutil-Desktop-Debug/Makefile:
 	@echo ""
@@ -2197,7 +2211,7 @@ titles_install: null_install
 
 titles_uninstall: null_uninstall
 
-.PHONY: check_MLE_HOME check_MLE_ROOT check_MLE_WORKPRINTS check_qt check_inventor
+.PHONY: check check_MLE_HOME check_MLE_ROOT check_MLE_WORKPRINTS check_qt check_inventor
 
 # Make sure environment variables are set.
 check_MLE_HOME:
