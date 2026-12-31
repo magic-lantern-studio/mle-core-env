@@ -1607,7 +1607,7 @@ $(MLE_HOME)/Core/mlert/qt/build-libmlert_inventor-Desktop-Release/Makefile:
 
 libmlert_inventor_stage_release: check_env check_qt $(MLE_HOME)/Core/mlert/qt/build-libmlert_inventor-Desktop-Release/Makefile
 
-libmlert_inventor_release: check_env libmlutil_install_release libmlert_inventor_stage_release
+libmlert_inventor_release: check_env libmlutil_install_release libDWP_install_release libmlert_inventor_stage_release
 	@echo ""
 	@echo "***** Running Makefile target libmlert_inventor_release *****"
 	@echo ""
@@ -1625,7 +1625,7 @@ libmlert_inventor_clobber_release: check_env
 	@echo ""
 	cd $(MLE_HOME)/Core/mlert/qt; rm -rf build-libmlert_inventor-Desktop-Release;
 
-libmlert_inventor_install_release: check_env
+libmlert_inventor_install_release: check_env libmlert_inventor_release
 	@echo ""
 	@echo "***** Running Makefile target libmlert_inventor_install_release *****"
 	@echo ""
@@ -1645,7 +1645,7 @@ $(MLE_HOME)/Core/mlert/qt/build-libmlert_inventor-Desktop-Debug/Makefile:
 
 libmlert_inventor_stage_debug: check_env check_qt $(MLE_HOME)/Core/mlert/qt/build-libmlert_inventor-Desktop-Debug/Makefile
 
-libmlert_inventor_debug: check_env libmlutil_install_debug libmlert_inventor_stage_debug
+libmlert_inventor_debug: check_env libmlutil_install_debug libDWP_install_debug libmlert_inventor_stage_debug
 	@echo ""
 	@echo "***** Running Makefile target libmlert_inventor_debug *****"
 	@echo ""
@@ -1663,7 +1663,7 @@ libmlert_inventor_clobber_debug: check_env
 	@echo ""
 	cd $(MLE_HOME)/Core/mlert/qt; rm -rf build-libmlert_inventor-Desktop-Debug;
 
-libmlert_inventor_install_debug: check_env
+libmlert_inventor_install_debug: check_env libmlert_inventor_debug
 	@echo ""
 	@echo "***** Running Makefile target libmlert_inventor_install_debug *****"
 	@echo ""
@@ -1783,7 +1783,7 @@ $(MLE_HOME)/Core/mlert/qt/build-libmlert_runtime-Desktop-Release/Makefile:
 
 libmlert_runtime_stage_release: check_env check_qt $(MLE_HOME)/Core/mlert/qt/build-libmlert_runtime-Desktop-Release/Makefile
 
-libmlert_runtime_release: check_env libmlutil_install_release libplayprint_install_release libmlloaders_runtime_install_release libmlert_runtime_stage_release
+libmlert_runtime_release: check_env libmlutil_install_release libplayprint_install_release libmlert_runtime_stage_release
 	@echo ""
 	@echo "***** Running Makefile target libmlert_runtime_release *****"
 	@echo ""
@@ -1821,7 +1821,7 @@ $(MLE_HOME)/Core/mlert/qt/build-libmlert_runtime-Desktop-Debug/Makefile:
 
 libmlert_runtime_stage_debug: check_env check_qt $(MLE_HOME)/Core/mlert/qt/build-libmlert_runtime-Desktop-Debug/Makefile
 
-libmlert_runtime_debug: check_env libmlutil_install_debug libplayprint_install_debug libmlloaders_runtime_install_debug libmlert_runtime_stage_debug
+libmlert_runtime_debug: check_env libmlutil_install_debug libplayprint_install_debug libmlert_runtime_stage_debug
 	@echo ""
 	@echo "***** Running Makefile target libmlert_runtime_debug *****"
 	@echo ""
