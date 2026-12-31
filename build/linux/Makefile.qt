@@ -4093,6 +4093,18 @@ loaders_install: libmlloaders_rehearsal_install libmlloaders_runtime_install lib
 
 loaders_uninstall: libmlloaders_rehearsal_uninstall libmlloaders_runtime_uninstall libmlloaders_inventor_uninstall
 
+# Authoring Toolkit (ATK) Targets: the ATK library of each flavor (rehearsal only).
+
+libmleatk: libmleatk_rehearsal
+
+libmleatk_clean: libmleatk_rehearsal_clean
+
+libmleatk_clobber: libmleatk_rehearsal_clobber
+
+libmleatk_install: libmleatk_rehearsal_install
+
+libmleatk_uninstall: libmleatk_rehearsal_uninstall
+
 # Qt Rehearsal Player Targets
 
 qt_rehearsal: libmlutil libmlmath libDWP libDPP mleprops libmlert_rehearsal ivstage_rehearsal ivset_rehearsal ivmref_rehearsal ivrole_rehearsal ivactor_rehearsal libmleatk_rehearsal libmlloaders_rehearsal qt_player
