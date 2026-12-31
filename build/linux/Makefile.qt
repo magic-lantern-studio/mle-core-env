@@ -3481,7 +3481,7 @@ $(MLE_HOME)/Loaders/build/qt/runtime/build-libmlloaders_runtime-Desktop-Release/
 
 libmlloaders_runtime_stage_release: check_env check_qt $(MLE_HOME)/Loaders/build/qt/runtime/build-libmlloaders_runtime-Desktop-Release/Makefile
 
-libmlloaders_runtime_release: check_env libmlutil_install_release libmlmath_install_release libmlloaders_runtime_stage_release
+libmlloaders_runtime_release: check_env libmlutil_install_release libmlmath_install_release libplayprint_install_release libmlloaders_runtime_stage_release
 	@echo ""
 	@echo "***** Running Makefile target libmlloaders_runtime_release *****"
 	@echo ""
@@ -3519,7 +3519,7 @@ $(MLE_HOME)/Loaders/build/qt/runtime/build-libmlloaders_runtime-Desktop-Debug/Ma
 
 libmlloaders_runtime_stage_debug: check_env check_qt $(MLE_HOME)/Loaders/build/qt/runtime/build-libmlloaders_runtime-Desktop-Debug/Makefile
 
-libmlloaders_runtime_debug: check_env libmlutil_install_debug libmlmath_install_debug libmlloaders_runtime_stage_debug
+libmlloaders_runtime_debug: check_env libmlutil_install_debug libmlmath_install_debug libplayprint_install_debug libmlloaders_runtime_stage_debug
 	@echo ""
 	@echo "***** Running Makefile target libmlloaders_runtime_debug *****"
 	@echo ""
@@ -4080,6 +4080,18 @@ parts_clobber: parts_rehearsal_clobber parts_runtime_clobber parts_inventor_clob
 parts_install: parts_rehearsal_install parts_runtime_install parts_inventor_install qt_install
 
 parts_uninstall: parts_rehearsal_uninstall parts_runtime_uninstall parts_inventor_uninstall qt_uninstall
+
+# Loaders Targets: the loader library of each flavor.
+
+loaders: libmlloaders_rehearsal libmlloaders_runtime libmlloaders_inventor
+
+loaders_clean: libmlloaders_rehearsal_clean libmlloaders_runtime_clean libmlloaders_inventor_clean
+
+loaders_clobber: libmlloaders_rehearsal_clobber libmlloaders_runtime_clobber libmlloaders_inventor_clobber
+
+loaders_install: libmlloaders_rehearsal_install libmlloaders_runtime_install libmlloaders_inventor_install
+
+loaders_uninstall: libmlloaders_rehearsal_uninstall libmlloaders_runtime_uninstall libmlloaders_inventor_uninstall
 
 # Qt Rehearsal Player Targets
 
