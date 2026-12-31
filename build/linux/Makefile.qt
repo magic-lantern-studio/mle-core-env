@@ -50,7 +50,10 @@ clobber: qt_rehearsal_clobber mtea_clobber
 
 install: qt_rehearsal_install mtea_install
 
-uninstall: qt_rehearsal_uninstall mtea_uninstall
+# uninstall removes everything that any install target installs, not only what
+# install installs: all three flavors, the standalone Qt parts, the mastering
+# and dump tools and the titles.
+uninstall: qt_rehearsal_uninstall qt_runtime_uninstall qt_inventor_uninstall qt_uninstall master_uninstall titles_uninstall helloCube_uninstall mtea_uninstall
 
 # Report the environment, the Qt toolchain and the Open Inventor dependencies.
 # Unlike the build targets, it runs every check even if one fails, and then
