@@ -2087,7 +2087,7 @@ ivstage_runtime_uninstall_release: check_env
 	@echo ""
 	@echo "***** Running Makefile target ivstage_runtime_uninstall_release *****"
 	@echo ""
-	if test -f $(MLE_HOME)/Parts/stages/inventor/build/qt/build-ivstage_inventor-Desktop-Release/Makefile; then cd $(MLE_HOME)/Parts/stages/inventor/build/qt/build-ivstage_inventor-Desktop-Release; make uninstall; else echo "Skipping ivstage_runtime_uninstall_release: $(MLE_HOME)/Parts/stages/inventor/build/qt/build-ivstage_inventor-Desktop-Release has no Makefile."; fi
+	if test -f $(MLE_HOME)/Parts/stages/inventor/build/qt/build-ivstage_runtime-Desktop-Release/Makefile; then cd $(MLE_HOME)/Parts/stages/inventor/build/qt/build-ivstage_runtime-Desktop-Release; make uninstall; else echo "Skipping ivstage_runtime_uninstall_release: $(MLE_HOME)/Parts/stages/inventor/build/qt/build-ivstage_runtime-Desktop-Release has no Makefile."; fi
 
 $(MLE_HOME)/Parts/stages/inventor/build/qt/build-ivstage_runtime-Desktop-Debug/Makefile:
 	@echo ""
@@ -2125,7 +2125,7 @@ ivstage_runtime_uninstall_debug: check_env
 	@echo ""
 	@echo "***** Running Makefile target ivstage_runtime_uninstall_debug *****"
 	@echo ""
-	if test -f $(MLE_HOME)/Parts/stages/inventor/build/qt/build-ivstage_inventor-Desktop-Debug/Makefile; then cd $(MLE_HOME)/Parts/stages/inventor/build/qt/build-ivstage_inventor-Desktop-Debug; make uninstall; else echo "Skipping ivstage_runtime_uninstall_debug: $(MLE_HOME)/Parts/stages/inventor/build/qt/build-ivstage_inventor-Desktop-Debug has no Makefile."; fi
+	if test -f $(MLE_HOME)/Parts/stages/inventor/build/qt/build-ivstage_runtime-Desktop-Debug/Makefile; then cd $(MLE_HOME)/Parts/stages/inventor/build/qt/build-ivstage_runtime-Desktop-Debug; make uninstall; else echo "Skipping ivstage_runtime_uninstall_debug: $(MLE_HOME)/Parts/stages/inventor/build/qt/build-ivstage_runtime-Desktop-Debug has no Makefile."; fi
 
 ivstage_runtime_stage: ivstage_runtime_stage_release ivstage_runtime_stage_debug
 
@@ -2353,7 +2353,7 @@ ivset_runtime_uninstall_release: check_env
 	@echo ""
 	@echo "***** Running Makefile target ivset_runtime_uninstall_release *****"
 	@echo ""
-	if test -f $(MLE_HOME)/Parts/sets/inventor/build/qt/build-ivset_inventor-Desktop-Release/Makefile; then cd $(MLE_HOME)/Parts/sets/inventor/build/qt/build-ivset_inventor-Desktop-Release; make uninstall; else echo "Skipping ivset_runtime_uninstall_release: $(MLE_HOME)/Parts/sets/inventor/build/qt/build-ivset_inventor-Desktop-Release has no Makefile."; fi
+	if test -f $(MLE_HOME)/Parts/sets/inventor/build/qt/build-ivset_runtime-Desktop-Release/Makefile; then cd $(MLE_HOME)/Parts/sets/inventor/build/qt/build-ivset_runtime-Desktop-Release; make uninstall; else echo "Skipping ivset_runtime_uninstall_release: $(MLE_HOME)/Parts/sets/inventor/build/qt/build-ivset_runtime-Desktop-Release has no Makefile."; fi
 
 $(MLE_HOME)/Parts/sets/inventor/build/qt/build-ivset_runtime-Desktop-Debug/Makefile:
 	@echo ""
@@ -2391,7 +2391,7 @@ ivset_runtime_uninstall_debug: check_env
 	@echo ""
 	@echo "***** Running Makefile target ivset_runtime_uninstall_debug *****"
 	@echo ""
-	if test -f $(MLE_HOME)/Parts/sets/inventor/build/qt/build-ivset_inventor-Desktop-Debug/Makefile; then cd $(MLE_HOME)/Parts/sets/inventor/build/qt/build-ivset_inventor-Desktop-Debug; make uninstall; else echo "Skipping ivset_runtime_uninstall_debug: $(MLE_HOME)/Parts/sets/inventor/build/qt/build-ivset_inventor-Desktop-Debug has no Makefile."; fi
+	if test -f $(MLE_HOME)/Parts/sets/inventor/build/qt/build-ivset_runtime-Desktop-Debug/Makefile; then cd $(MLE_HOME)/Parts/sets/inventor/build/qt/build-ivset_runtime-Desktop-Debug; make uninstall; else echo "Skipping ivset_runtime_uninstall_debug: $(MLE_HOME)/Parts/sets/inventor/build/qt/build-ivset_runtime-Desktop-Debug has no Makefile."; fi
 
 ivset_runtime_stage: ivset_runtime_stage_release ivset_runtime_stage_debug
 
@@ -2415,7 +2415,7 @@ $(MLE_HOME)/Parts/mediaref/inventor/build/qt/build-ivmref_rehearsal-Desktop-Rele
 
 ivmref_rehearsal_stage_release: check_env check_qt check_inventor $(MLE_HOME)/Parts/mediaref/inventor/build/qt/build-ivmref_rehearsal-Desktop-Release/Makefile
 
-ivmref_rehearsal_release: check_env ivmref_rehearsal_stage_release
+ivmref_rehearsal_release: check_env libmlert_rehearsal_install_release ivmref_rehearsal_stage_release
 	@echo ""
 	@echo "***** Running Makefile target ivmref_rehearsal_release *****"
 	@echo ""
@@ -2453,7 +2453,7 @@ $(MLE_HOME)/Parts/mediaref/inventor/build/qt/build-ivmref_rehearsal-Desktop-Debu
 
 ivmref_rehearsal_stage_debug: check_env check_qt check_inventor $(MLE_HOME)/Parts/mediaref/inventor/build/qt/build-ivmref_rehearsal-Desktop-Debug/Makefile
 
-ivmref_rehearsal_debug: check_env ivmref_rehearsal_stage_debug
+ivmref_rehearsal_debug: check_env libmlert_rehearsal_install_debug ivmref_rehearsal_stage_debug
 	@echo ""
 	@echo "***** Running Makefile target ivmref_rehearsal_debug *****"
 	@echo ""
@@ -2503,7 +2503,7 @@ $(MLE_HOME)/Parts/mediaref/inventor/build/qt/build-ivmref_inventor-Desktop-Relea
 
 ivmref_inventor_stage_release: check_env check_qt check_inventor $(MLE_HOME)/Parts/mediaref/inventor/build/qt/build-ivmref_inventor-Desktop-Release/Makefile
 
-ivmref_inventor_release: check_env ivmref_inventor_stage_release
+ivmref_inventor_release: check_env libmlert_inventor_install_release ivmref_inventor_stage_release
 	@echo ""
 	@echo "***** Running Makefile target ivmref_inventor_release *****"
 	@echo ""
@@ -2541,7 +2541,7 @@ $(MLE_HOME)/Parts/mediaref/inventor/build/qt/build-ivmref_inventor-Desktop-Debug
 
 ivmref_inventor_stage_debug: check_env check_qt check_inventor $(MLE_HOME)/Parts/mediaref/inventor/build/qt/build-ivmref_inventor-Desktop-Debug/Makefile
 
-ivmref_inventor_debug: check_env ivmref_inventor_stage_debug
+ivmref_inventor_debug: check_env libmlert_inventor_install_debug ivmref_inventor_stage_debug
 	@echo ""
 	@echo "***** Running Makefile target ivmref_inventor_debug *****"
 	@echo ""
@@ -2591,7 +2591,7 @@ $(MLE_HOME)/Parts/mediaref/inventor/build/qt/build-ivmref_runtime-Desktop-Releas
 
 ivmref_runtime_stage_release: check_env check_qt check_inventor $(MLE_HOME)/Parts/mediaref/inventor/build/qt/build-ivmref_runtime-Desktop-Release/Makefile
 
-ivmref_runtime_release: check_env ivmref_runtime_stage_release
+ivmref_runtime_release: check_env libmlert_runtime_install_release ivmref_runtime_stage_release
 	@echo ""
 	@echo "***** Running Makefile target ivmref_runtime_release *****"
 	@echo ""
@@ -2629,7 +2629,7 @@ $(MLE_HOME)/Parts/mediaref/inventor/build/qt/build-ivmref_runtime-Desktop-Debug/
 
 ivmref_runtime_stage_debug: check_env check_qt check_inventor $(MLE_HOME)/Parts/mediaref/inventor/build/qt/build-ivmref_runtime-Desktop-Debug/Makefile
 
-ivmref_runtime_debug: check_env ivmref_runtime_stage_debug
+ivmref_runtime_debug: check_env libmlert_runtime_install_debug ivmref_runtime_stage_debug
 	@echo ""
 	@echo "***** Running Makefile target ivmref_runtime_debug *****"
 	@echo ""
@@ -2771,7 +2771,7 @@ $(MLE_HOME)/Parts/roles/inventor/build/qt/build-ivrole_rehearsal-Desktop-Release
 
 ivrole_rehearsal_stage_release: check_env check_qt check_inventor $(MLE_HOME)/Parts/roles/inventor/build/qt/build-ivrole_rehearsal-Desktop-Release/Makefile
 
-ivrole_rehearsal_release: check_env mleprops_install_release ivmref_rehearsal_install_release ivrole_rehearsal_stage_release
+ivrole_rehearsal_release: check_env libmlert_rehearsal_install_release mleprops_install_release ivmref_rehearsal_install_release ivrole_rehearsal_stage_release
 	@echo ""
 	@echo "***** Running Makefile target ivrole_rehearsal_release *****"
 	@echo ""
@@ -2809,7 +2809,7 @@ $(MLE_HOME)/Parts/roles/inventor/build/qt/build-ivrole_rehearsal-Desktop-Debug/M
 
 ivrole_rehearsal_stage_debug: check_env check_qt check_inventor $(MLE_HOME)/Parts/roles/inventor/build/qt/build-ivrole_rehearsal-Desktop-Debug/Makefile
 
-ivrole_rehearsal_debug: check_env mleprops_install_debug ivmref_rehearsal_install_debug ivrole_rehearsal_stage_debug
+ivrole_rehearsal_debug: check_env libmlert_rehearsal_install_debug mleprops_install_debug ivmref_rehearsal_install_debug ivrole_rehearsal_stage_debug
 	@echo ""
 	@echo "***** Running Makefile target ivrole_rehearsal_debug *****"
 	@echo ""
@@ -2859,7 +2859,7 @@ $(MLE_HOME)/Parts/roles/inventor/build/qt/build-ivrole_inventor-Desktop-Release/
 
 ivrole_inventor_stage_release: check_env check_qt check_inventor $(MLE_HOME)/Parts/roles/inventor/build/qt/build-ivrole_inventor-Desktop-Release/Makefile
 
-ivrole_inventor_release: check_env mleprops_install_release ivmref_inventor_install_release ivrole_inventor_stage_release
+ivrole_inventor_release: check_env libmlert_inventor_install_release mleprops_install_release ivmref_inventor_install_release ivrole_inventor_stage_release
 	@echo ""
 	@echo "***** Running Makefile target ivrole_inventor_release *****"
 	@echo ""
@@ -2897,7 +2897,7 @@ $(MLE_HOME)/Parts/roles/inventor/build/qt/build-ivrole_inventor-Desktop-Debug/Ma
 
 ivrole_inventor_stage_debug: check_env check_qt check_inventor $(MLE_HOME)/Parts/roles/inventor/build/qt/build-ivrole_inventor-Desktop-Debug/Makefile
 
-ivrole_inventor_debug: check_env mleprops_install_debug ivmref_inventor_install_debug ivrole_inventor_stage_debug
+ivrole_inventor_debug: check_env libmlert_inventor_install_debug mleprops_install_debug ivmref_inventor_install_debug ivrole_inventor_stage_debug
 	@echo ""
 	@echo "***** Running Makefile target ivrole_inventor_debug *****"
 	@echo ""
@@ -2947,7 +2947,7 @@ $(MLE_HOME)/Parts/roles/inventor/build/qt/build-ivrole_runtime-Desktop-Release/M
 
 ivrole_runtime_stage_release: check_env check_qt check_inventor $(MLE_HOME)/Parts/roles/inventor/build/qt/build-ivrole_runtime-Desktop-Release/Makefile
 
-ivrole_runtime_release: check_env mleprops_install_release ivmref_runtime_install_release ivrole_runtime_stage_release
+ivrole_runtime_release: check_env libmlert_runtime_install_release mleprops_install_release ivmref_runtime_install_release ivrole_runtime_stage_release
 	@echo ""
 	@echo "***** Running Makefile target ivrole_runtime_release *****"
 	@echo ""
@@ -2985,7 +2985,7 @@ $(MLE_HOME)/Parts/roles/inventor/build/qt/build-ivrole_runtime-Desktop-Debug/Mak
 
 ivrole_runtime_stage_debug: check_env check_qt check_inventor $(MLE_HOME)/Parts/roles/inventor/build/qt/build-ivrole_runtime-Desktop-Debug/Makefile
 
-ivrole_runtime_debug: check_env mleprops_install_debug ivmref_runtime_install_debug ivrole_runtime_stage_debug
+ivrole_runtime_debug: check_env libmlert_runtime_install_debug mleprops_install_debug ivmref_runtime_install_debug ivrole_runtime_stage_debug
 	@echo ""
 	@echo "***** Running Makefile target ivrole_runtime_debug *****"
 	@echo ""
@@ -3651,9 +3651,6 @@ libmlloaders_inventor: libmlloaders_inventor_release libmlloaders_inventor_debug
 
 # Targets for Magic Lantern Qt Stage.
 
-#	cd $(MLE_HOME)/Parts/stages/qt/build/build-mleqtstage-Desktop-Debug; sudo -Eu $(USER) MLE_ROOT=$(MLE_ROOT) make install;
-	cd $(MLE_HOME)/Parts/stages/build-mleqtstage-Desktop-Debug; MLE_ROOT=$(MLE_ROOT) make install;
-
 $(MLE_HOME)/Parts/stages/build-mleqtstage-Desktop-Release/Makefile:
 	@echo ""
 	@echo "***** Running Makefile target qtstage_release qmake *****"
@@ -3684,11 +3681,15 @@ qtstage_install_release: check_env qtstage_release
 	@echo ""
 	@echo "***** Running Makefile target qtstage_install_release *****"
 	@echo ""
+#	cd $(MLE_HOME)/Parts/stages/qt/build/build-mleqtstage-Desktop-Release; sudo -Eu $(USER) MLE_ROOT=$(MLE_ROOT) make install;
+	cd $(MLE_HOME)/Parts/stages/build-mleqtstage-Desktop-Release; MLE_ROOT=$(MLE_ROOT) make install;
 
 qtstage_uninstall_release: check_env
 	@echo ""
 	@echo "***** Running Makefile target qtstage_uninstall_release *****"
 	@echo ""
+#	cd $(MLE_HOME)/Parts/stages/qt/build/build-mleqtstage-Desktop-Release; sudo -Eu $(USER) MLE_ROOT=$(MLE_ROOT) make uninstall;
+	if test -f $(MLE_HOME)/Parts/stages/build-mleqtstage-Desktop-Release/Makefile; then cd $(MLE_HOME)/Parts/stages/build-mleqtstage-Desktop-Release; MLE_ROOT=$(MLE_ROOT) make uninstall; else echo "Skipping qtstage_uninstall_release: $(MLE_HOME)/Parts/stages/build-mleqtstage-Desktop-Release has no Makefile."; fi
 
 $(MLE_HOME)/Parts/stages/build-mleqtstage-Desktop-Debug/Makefile:
 	@echo ""
@@ -3720,11 +3721,15 @@ qtstage_install_debug: check_env qtstage_debug
 	@echo ""
 	@echo "***** Running Makefile target qtstage_install_debug *****"
 	@echo ""
+#	cd $(MLE_HOME)/Parts/stages/qt/build/build-mleqtstage-Desktop-Debug; sudo -Eu $(USER) MLE_ROOT=$(MLE_ROOT) make install;
+	cd $(MLE_HOME)/Parts/stages/build-mleqtstage-Desktop-Debug; MLE_ROOT=$(MLE_ROOT) make install;
 
 qtstage_uninstall_debug: check_env
 	@echo ""
 	@echo "***** Running Makefile target qtstage_uninstall_debug *****"
 	@echo ""
+#	cd $(MLE_HOME)/Parts/stages/qt/build/build-mleqtstage-Desktop-Debug; sudo -Eu $(USER) MLE_ROOT=$(MLE_ROOT) make uninstall;
+	if test -f $(MLE_HOME)/Parts/stages/build-mleqtstage-Desktop-Debug/Makefile; then cd $(MLE_HOME)/Parts/stages/build-mleqtstage-Desktop-Debug; MLE_ROOT=$(MLE_ROOT) make uninstall; else echo "Skipping qtstage_uninstall_debug: $(MLE_HOME)/Parts/stages/build-mleqtstage-Desktop-Debug has no Makefile."; fi
 
 qtstage_stage: qtstage_stage_release qtstage_stage_debug
 
@@ -3737,13 +3742,8 @@ qtstage_install: qtstage_install_debug qtstage_install_release
 qtstage_uninstall: qtstage_uninstall_release qtstage_uninstall_debug
 
 qtstage: qtstage_release qtstage_debug
-#	cd $(MLE_HOME)/Parts/stages/qt/build/build-mleqtstage-Desktop-Debug; sudo -Eu $(USER) MLE_ROOT=$(MLE_ROOT) make uninstall;
-	cd $(MLE_HOME)/Parts/stages/build-mleqtstage-Desktop-Debug; MLE_ROOT=$(MLE_ROOT) make uninstall;
 
 # Targets for Magic Lantern Qt Set.
-
-#	cd $(MLE_HOME)/Parts/sets/qt/build/build-mleqtset-Desktop-Debug; sudo -Eu $(USER) MLE_ROOT=$(MLE_ROOT) make install;
-	cd $(MLE_HOME)/Parts/sets/build-mleqtset-Desktop-Debug; MLE_ROOT=$(MLE_ROOT) make install;
 
 $(MLE_HOME)/Parts/sets/build-mleqtset-Desktop-Release/Makefile:
 	@echo ""
@@ -3771,15 +3771,19 @@ qtset_clobber_release: check_env
 	@echo ""
 	cd $(MLE_HOME)/Parts/sets; rm -rf build-mleqtset-Desktop-Release;
 
-qtset_install_release: check_env qtstage_release
+qtset_install_release: check_env qtset_release
 	@echo ""
 	@echo "***** Running Makefile target qtset_install_release *****"
 	@echo ""
+#	cd $(MLE_HOME)/Parts/sets/qt/build/build-mleqtset-Desktop-Release; sudo -Eu $(USER) MLE_ROOT=$(MLE_ROOT) make install;
+	cd $(MLE_HOME)/Parts/sets/build-mleqtset-Desktop-Release; MLE_ROOT=$(MLE_ROOT) make install;
 
 qtset_uninstall_release: check_env
 	@echo ""
 	@echo "***** Running Makefile target qtset_uninstall_release *****"
 	@echo ""
+#	cd $(MLE_HOME)/Parts/sets/qt/build/build-mleqtset-Desktop-Release; sudo -Eu $(USER) MLE_ROOT=$(MLE_ROOT) make uninstall;
+	if test -f $(MLE_HOME)/Parts/sets/build-mleqtset-Desktop-Release/Makefile; then cd $(MLE_HOME)/Parts/sets/build-mleqtset-Desktop-Release; MLE_ROOT=$(MLE_ROOT) make uninstall; else echo "Skipping qtset_uninstall_release: $(MLE_HOME)/Parts/sets/build-mleqtset-Desktop-Release has no Makefile."; fi
 
 $(MLE_HOME)/Parts/sets/build-mleqtset-Desktop-Debug/Makefile:
 	@echo ""
@@ -3807,15 +3811,19 @@ qtset_clobber_debug: check_env
 	@echo ""
 	cd $(MLE_HOME)/Parts/sets; rm -rf build-mleqtset-Desktop-Debug;
 
-qtset_install_debug: check_env qtstage_debug
+qtset_install_debug: check_env qtset_debug
 	@echo ""
 	@echo "***** Running Makefile target qtset_install_debug *****"
 	@echo ""
+#	cd $(MLE_HOME)/Parts/sets/qt/build/build-mleqtset-Desktop-Debug; sudo -Eu $(USER) MLE_ROOT=$(MLE_ROOT) make install;
+	cd $(MLE_HOME)/Parts/sets/build-mleqtset-Desktop-Debug; MLE_ROOT=$(MLE_ROOT) make install;
 
 qtset_uninstall_debug: check_env
 	@echo ""
 	@echo "***** Running Makefile target qtset_uninstall_debug *****"
 	@echo ""
+#	cd $(MLE_HOME)/Parts/sets/qt/build/build-mleqtset-Desktop-Debug; sudo -Eu $(USER) MLE_ROOT=$(MLE_ROOT) make uninstall;
+	if test -f $(MLE_HOME)/Parts/sets/build-mleqtset-Desktop-Debug/Makefile; then cd $(MLE_HOME)/Parts/sets/build-mleqtset-Desktop-Debug; MLE_ROOT=$(MLE_ROOT) make uninstall; else echo "Skipping qtset_uninstall_debug: $(MLE_HOME)/Parts/sets/build-mleqtset-Desktop-Debug has no Makefile."; fi
 
 qtset_stage: qtset_stage_release qtset_stage_debug
 
@@ -3828,13 +3836,8 @@ qtset_install: qtset_install_debug qtset_install_release
 qtset_uninstall: qtset_uninstall_release qtset_uninstall_debug
 
 qtset: qtset_release qtset_debug
-#	cd $(MLE_HOME)/Parts/sets/qt/build/build-mleqtset-Desktop-Debug; sudo -Eu $(USER) MLE_ROOT=$(MLE_ROOT) make uninstall;
-	cd $(MLE_HOME)/Parts/sets/build-mleqtset-Desktop-Debug; MLE_ROOT=$(MLE_ROOT) make uninstall;
 
 # Targets for Magic Lantern Qt Mediaref.
-
-#	cd $(MLE_HOME)/Parts/mediaref/qt/build/build-mleqtmref-Desktop-Debug; sudo -Eu $(USER) MLE_ROOT=$(MLE_ROOT) make install;
-	cd $(MLE_HOME)/Parts/mediaref/build-mleqtmref-Desktop-Debug; MLE_ROOT=$(MLE_ROOT) make install;
 
 $(MLE_HOME)/Parts/mediaref/build-mleqtmref-Desktop-Release/Makefile:
 	@echo ""
@@ -3844,7 +3847,7 @@ $(MLE_HOME)/Parts/mediaref/build-mleqtmref-Desktop-Release/Makefile:
 
 qtmref_stage_release: check_env check_qt $(MLE_HOME)/Parts/mediaref/build-mleqtmref-Desktop-Release/Makefile
 
-qtmref_release: check_env qtmref_stage_release
+qtmref_release: check_env qtstage_install_release qtmref_stage_release
 	@echo ""
 	@echo "***** Running Makefile target qtmref_release *****"
 	@echo ""
@@ -3866,11 +3869,15 @@ qtmref_install_release: check_env qtmref_release
 	@echo ""
 	@echo "***** Running Makefile target qtmref_install_release *****"
 	@echo ""
+#	cd $(MLE_HOME)/Parts/mediaref/qt/build/build-mleqtmref-Desktop-Release; sudo -Eu $(USER) MLE_ROOT=$(MLE_ROOT) make install;
+	cd $(MLE_HOME)/Parts/mediaref/build-mleqtmref-Desktop-Release; MLE_ROOT=$(MLE_ROOT) make install;
 
 qtmref_uninstall_release: check_env
 	@echo ""
 	@echo "***** Running Makefile target qtmref_uninstall_release *****"
 	@echo ""
+#	cd $(MLE_HOME)/Parts/mediaref/qt/build/build-mleqtmref-Desktop-Release; sudo -Eu $(USER) MLE_ROOT=$(MLE_ROOT) make uninstall;
+	if test -f $(MLE_HOME)/Parts/mediaref/build-mleqtmref-Desktop-Release/Makefile; then cd $(MLE_HOME)/Parts/mediaref/build-mleqtmref-Desktop-Release; MLE_ROOT=$(MLE_ROOT) make uninstall; else echo "Skipping qtmref_uninstall_release: $(MLE_HOME)/Parts/mediaref/build-mleqtmref-Desktop-Release has no Makefile."; fi
 
 $(MLE_HOME)/Parts/mediaref/build-mleqtmref-Desktop-Debug/Makefile:
 	@echo ""
@@ -3880,7 +3887,7 @@ $(MLE_HOME)/Parts/mediaref/build-mleqtmref-Desktop-Debug/Makefile:
 
 qtmref_stage_debug: check_env check_qt $(MLE_HOME)/Parts/mediaref/build-mleqtmref-Desktop-Debug/Makefile
 
-qtmref_debug: check_env qtmref_stage_debug
+qtmref_debug: check_env qtstage_install_debug qtmref_stage_debug
 	@echo ""
 	@echo "***** Running Makefile target qtmref_debug *****"
 	@echo ""
@@ -3902,11 +3909,15 @@ qtmref_install_debug: check_env qtmref_debug
 	@echo ""
 	@echo "***** Running Makefile target qtmref_install_debug *****"
 	@echo ""
+#	cd $(MLE_HOME)/Parts/mediaref/qt/build/build-mleqtmref-Desktop-Debug; sudo -Eu $(USER) MLE_ROOT=$(MLE_ROOT) make install;
+	cd $(MLE_HOME)/Parts/mediaref/build-mleqtmref-Desktop-Debug; MLE_ROOT=$(MLE_ROOT) make install;
 
 qtmref_uninstall_debug: check_env
 	@echo ""
 	@echo "***** Running Makefile target qtmref_uninstall_debug *****"
 	@echo ""
+#	cd $(MLE_HOME)/Parts/mediaref/qt/build/build-mleqtmref-Desktop-Debug; sudo -Eu $(USER) MLE_ROOT=$(MLE_ROOT) make uninstall;
+	if test -f $(MLE_HOME)/Parts/mediaref/build-mleqtmref-Desktop-Debug/Makefile; then cd $(MLE_HOME)/Parts/mediaref/build-mleqtmref-Desktop-Debug; MLE_ROOT=$(MLE_ROOT) make uninstall; else echo "Skipping qtmref_uninstall_debug: $(MLE_HOME)/Parts/mediaref/build-mleqtmref-Desktop-Debug has no Makefile."; fi
 
 qtmref_stage: qtmref_stage_release qtmref_stage_debug
 
@@ -3919,13 +3930,8 @@ qtmref_install: qtmref_install_debug qtmref_install_release
 qtmref_uninstall: qtmref_uninstall_release qtmref_uninstall_debug
 
 qtmref: qtmref_release qtmref_debug
-#	cd $(MLE_HOME)/Parts/mediaref/qt/build/build-mleqtmref-Desktop-Debug; sudo -Eu $(USER) MLE_ROOT=$(MLE_ROOT) make uninstall;
-	cd $(MLE_HOME)/Parts/mediaref/build-mleqtmref-Desktop-Debug; MLE_ROOT=$(MLE_ROOT) make uninstall;
 
 # Targets for Magic Lantern Qt Role.
-
-#	cd $(MLE_HOME)/Parts/roles/qt/build/build-mleqtrole-Desktop-Debug; sudo -Eu $(USER) MLE_ROOT=$(MLE_ROOT) make install;
-	cd $(MLE_HOME)/Parts/roles/build-mleqtrole-Desktop-Debug; MLE_ROOT=$(MLE_ROOT) make install;
 
 $(MLE_HOME)/Parts/roles/build-mleqtrole-Desktop-Release/Makefile:
 	@echo ""
@@ -3935,7 +3941,7 @@ $(MLE_HOME)/Parts/roles/build-mleqtrole-Desktop-Release/Makefile:
 
 qtrole_stage_release: check_env check_qt $(MLE_HOME)/Parts/roles/build-mleqtrole-Desktop-Release/Makefile
 
-qtrole_release: check_env qtrole_stage_release
+qtrole_release: check_env qtset_install_release qtmref_install_release qtrole_stage_release
 	@echo ""
 	@echo "***** Running Makefile target qtrole_release *****"
 	@echo ""
@@ -3953,15 +3959,19 @@ qtrole_clobber_release: check_env
 	@echo ""
 	cd $(MLE_HOME)/Parts/roles; rm -rf build-mleqtrole-Desktop-Release;
 
-qtrole_install_release: check_env
+qtrole_install_release: check_env qtrole_release
 	@echo ""
 	@echo "***** Running Makefile target qtrole_install_release *****"
 	@echo ""
+#	cd $(MLE_HOME)/Parts/roles/qt/build/build-mleqtrole-Desktop-Release; sudo -Eu $(USER) MLE_ROOT=$(MLE_ROOT) make install;
+	cd $(MLE_HOME)/Parts/roles/build-mleqtrole-Desktop-Release; MLE_ROOT=$(MLE_ROOT) make install;
 
 qtrole_uninstall_release: check_env
 	@echo ""
 	@echo "***** Running Makefile target qtrole_uninstall_release *****"
 	@echo ""
+#	cd $(MLE_HOME)/Parts/roles/qt/build/build-mleqtrole-Desktop-Release; sudo -Eu $(USER) MLE_ROOT=$(MLE_ROOT) make uninstall;
+	if test -f $(MLE_HOME)/Parts/roles/build-mleqtrole-Desktop-Release/Makefile; then cd $(MLE_HOME)/Parts/roles/build-mleqtrole-Desktop-Release; MLE_ROOT=$(MLE_ROOT) make uninstall; else echo "Skipping qtrole_uninstall_release: $(MLE_HOME)/Parts/roles/build-mleqtrole-Desktop-Release has no Makefile."; fi
 
 $(MLE_HOME)/Parts/roles/build-mleqtrole-Desktop-Debug/Makefile:
 	@echo ""
@@ -3971,7 +3981,7 @@ $(MLE_HOME)/Parts/roles/build-mleqtrole-Desktop-Debug/Makefile:
 
 qtrole_stage_debug: check_env check_qt $(MLE_HOME)/Parts/roles/build-mleqtrole-Desktop-Debug/Makefile
 
-qtrole_debug: check_env qtrole_stage_debug
+qtrole_debug: check_env qtset_install_debug qtmref_install_debug qtrole_stage_debug
 	@echo ""
 	@echo "***** Running Makefile target qtrole_debug *****"
 	@echo ""
@@ -3989,15 +3999,19 @@ qtrole_clobber_debug: check_env
 	@echo ""
 	cd $(MLE_HOME)/Parts/roles; rm -rf build-mleqtrole-Desktop-Debug;
 
-qtrole_install_debug: check_env
+qtrole_install_debug: check_env qtrole_debug
 	@echo ""
 	@echo "***** Running Makefile target qtrole_install_debug *****"
 	@echo ""
+#	cd $(MLE_HOME)/Parts/roles/qt/build/build-mleqtrole-Desktop-Debug; sudo -Eu $(USER) MLE_ROOT=$(MLE_ROOT) make install;
+	cd $(MLE_HOME)/Parts/roles/build-mleqtrole-Desktop-Debug; MLE_ROOT=$(MLE_ROOT) make install;
 
 qtrole_uninstall_debug: check_env
 	@echo ""
 	@echo "***** Running Makefile target qtrole_uninstall_debug *****"
 	@echo ""
+#	cd $(MLE_HOME)/Parts/roles/qt/build/build-mleqtrole-Desktop-Debug; sudo -Eu $(USER) MLE_ROOT=$(MLE_ROOT) make uninstall;
+	if test -f $(MLE_HOME)/Parts/roles/build-mleqtrole-Desktop-Debug/Makefile; then cd $(MLE_HOME)/Parts/roles/build-mleqtrole-Desktop-Debug; MLE_ROOT=$(MLE_ROOT) make uninstall; else echo "Skipping qtrole_uninstall_debug: $(MLE_HOME)/Parts/roles/build-mleqtrole-Desktop-Debug has no Makefile."; fi
 
 qtrole_stage: qtrole_stage_release qtrole_stage_debug
 
@@ -4010,8 +4024,6 @@ qtrole_install: qtrole_install_debug qtrole_install_release
 qtrole_uninstall: qtrole_uninstall_release qtrole_uninstall_debug
 
 qtrole: qtrole_release qtrole_debug
-#	cd $(MLE_HOME)/Parts/roles/qt/build/build-mleqtrole-Desktop-Debug; sudo -Eu $(USER) MLE_ROOT=$(MLE_ROOT) make uninstall;
-	cd $(MLE_HOME)/Parts/roles/build-mleqtrole-Desktop-Debug; MLE_ROOT=$(MLE_ROOT) make uninstall;
 
 # Qt Standalone Targets (no Inventor support)
 
@@ -4024,6 +4036,50 @@ qt_clobber: qtstage_clobber qtset_clobber qtmref_clobber qtrole_clobber
 qt_install: qtstage_install qtset_install qtmref_install qtrole_install
 
 qt_uninstall: qtstage_uninstall qtset_uninstall qtmref_uninstall qtrole_uninstall
+
+# Parts Targets: the properties library and the stage, set, media reference, role
+# and actor libraries of each flavor (parts_<flavor>), and all of them with the Qt
+# parts (parts).
+
+parts_rehearsal: mleprops ivstage_rehearsal ivset_rehearsal ivmref_rehearsal ivrole_rehearsal ivactor_rehearsal
+
+parts_rehearsal_clean: mleprops_clean ivstage_rehearsal_clean ivset_rehearsal_clean ivmref_rehearsal_clean ivrole_rehearsal_clean ivactor_rehearsal_clean
+
+parts_rehearsal_clobber: mleprops_clobber ivstage_rehearsal_clobber ivset_rehearsal_clobber ivmref_rehearsal_clobber ivrole_rehearsal_clobber ivactor_rehearsal_clobber
+
+parts_rehearsal_install: mleprops_install ivstage_rehearsal_install ivset_rehearsal_install ivmref_rehearsal_install ivrole_rehearsal_install ivactor_rehearsal_install
+
+parts_rehearsal_uninstall: mleprops_uninstall ivstage_rehearsal_uninstall ivset_rehearsal_uninstall ivmref_rehearsal_uninstall ivrole_rehearsal_uninstall ivactor_rehearsal_uninstall
+
+parts_runtime: mleprops ivstage_runtime ivset_runtime ivmref_runtime ivrole_runtime ivactor_runtime
+
+parts_runtime_clean: mleprops_clean ivstage_runtime_clean ivset_runtime_clean ivmref_runtime_clean ivrole_runtime_clean ivactor_runtime_clean
+
+parts_runtime_clobber: mleprops_clobber ivstage_runtime_clobber ivset_runtime_clobber ivmref_runtime_clobber ivrole_runtime_clobber ivactor_runtime_clobber
+
+parts_runtime_install: mleprops_install ivstage_runtime_install ivset_runtime_install ivmref_runtime_install ivrole_runtime_install ivactor_runtime_install
+
+parts_runtime_uninstall: mleprops_uninstall ivstage_runtime_uninstall ivset_runtime_uninstall ivmref_runtime_uninstall ivrole_runtime_uninstall ivactor_runtime_uninstall
+
+parts_inventor: mleprops ivstage_inventor ivset_inventor ivmref_inventor ivrole_inventor ivactor_inventor
+
+parts_inventor_clean: mleprops_clean ivstage_inventor_clean ivset_inventor_clean ivmref_inventor_clean ivrole_inventor_clean ivactor_inventor_clean
+
+parts_inventor_clobber: mleprops_clobber ivstage_inventor_clobber ivset_inventor_clobber ivmref_inventor_clobber ivrole_inventor_clobber ivactor_inventor_clobber
+
+parts_inventor_install: mleprops_install ivstage_inventor_install ivset_inventor_install ivmref_inventor_install ivrole_inventor_install ivactor_inventor_install
+
+parts_inventor_uninstall: mleprops_uninstall ivstage_inventor_uninstall ivset_inventor_uninstall ivmref_inventor_uninstall ivrole_inventor_uninstall ivactor_inventor_uninstall
+
+parts: parts_rehearsal parts_runtime parts_inventor qt
+
+parts_clean: parts_rehearsal_clean parts_runtime_clean parts_inventor_clean qt_clean
+
+parts_clobber: parts_rehearsal_clobber parts_runtime_clobber parts_inventor_clobber qt_clobber
+
+parts_install: parts_rehearsal_install parts_runtime_install parts_inventor_install qt_install
+
+parts_uninstall: parts_rehearsal_uninstall parts_runtime_uninstall parts_inventor_uninstall qt_uninstall
 
 # Qt Rehearsal Player Targets
 
@@ -4187,9 +4243,6 @@ master_uninstall: libDPPGen_uninstall gentables_uninstall gengroup_uninstall gen
 
 # The simple Null title which does nothing.
 
-#	cd $(MLE_HOME)/Titles/null/qt/build/build-null-Desktop-Debug; sudo -Eu $(USER) MLE_ROOT=$(MLE_ROOT) make install;
-	cd $(MLE_HOME)/Titles/null/qt/build-null-Desktop-Debug; MLE_ROOT=$(MLE_ROOT) make install;
-
 $(MLE_HOME)/Titles/null/qt/build-null-Desktop-Release/Makefile:
 	@echo ""
 	@echo "***** Running Makefile target null_release qmake *****"
@@ -4220,11 +4273,15 @@ null_install_release: check_env qt_install_release null_release
 	@echo ""
 	@echo "***** Running Makefile target null_install_release *****"
 	@echo ""
+#	cd $(MLE_HOME)/Titles/null/qt/build/build-null-Desktop-Release; sudo -Eu $(USER) MLE_ROOT=$(MLE_ROOT) make install;
+	cd $(MLE_HOME)/Titles/null/qt/build-null-Desktop-Release; MLE_ROOT=$(MLE_ROOT) make install;
 
 null_uninstall_release: check_env
 	@echo ""
 	@echo "***** Running Makefile target null_uninstall_release *****"
 	@echo ""
+#	cd $(MLE_HOME)/Titles/null/qt/build/build-null-Desktop-Release; sudo -Eu $(USER) MLE_ROOT=$(MLE_ROOT) make uninstall;
+	if test -f $(MLE_HOME)/Titles/null/qt/build-null-Desktop-Release/Makefile; then cd $(MLE_HOME)/Titles/null/qt/build-null-Desktop-Release; MLE_ROOT=$(MLE_ROOT) make uninstall; else echo "Skipping null_uninstall_release: $(MLE_HOME)/Titles/null/qt/build-null-Desktop-Release has no Makefile."; fi
 
 $(MLE_HOME)/Titles/null/qt/build-null-Desktop-Debug/Makefile:
 	@echo ""
@@ -4256,11 +4313,15 @@ null_install_debug: check_env qt_install_debug null_debug
 	@echo ""
 	@echo "***** Running Makefile target null_install_debug *****"
 	@echo ""
+#	cd $(MLE_HOME)/Titles/null/qt/build/build-null-Desktop-Debug; sudo -Eu $(USER) MLE_ROOT=$(MLE_ROOT) make install;
+	cd $(MLE_HOME)/Titles/null/qt/build-null-Desktop-Debug; MLE_ROOT=$(MLE_ROOT) make install;
 
 null_uninstall_debug: check_env
 	@echo ""
 	@echo "***** Running Makefile target null_uninstall_debug *****"
 	@echo ""
+#	cd $(MLE_HOME)/Titles/null/qt/build/build-null-Desktop-Debug; sudo -Eu $(USER) MLE_ROOT=$(MLE_ROOT) make uninstall;
+	if test -f $(MLE_HOME)/Titles/null/qt/build-null-Desktop-Debug/Makefile; then cd $(MLE_HOME)/Titles/null/qt/build-null-Desktop-Debug; MLE_ROOT=$(MLE_ROOT) make uninstall; else echo "Skipping null_uninstall_debug: $(MLE_HOME)/Titles/null/qt/build-null-Desktop-Debug has no Makefile."; fi
 
 null_stage: null_stage_release null_stage_debug
 
@@ -4273,8 +4334,6 @@ null_install: null_install_debug null_install_release
 null_uninstall: null_uninstall_release null_uninstall_debug
 
 null: null_release null_debug
-#	cd $(MLE_HOME)/Titles/null/qt/build/build-null-Desktop-Debug; sudo -Eu $(USER) MLE_ROOT=$(MLE_ROOT) make uninstall;
-	cd $(MLE_HOME)/Titles/null/qt/build-null-Desktop-Debug; MLE_ROOT=$(MLE_ROOT) make uninstall;
 
 # The HelloCube title which displays a simple cube.
 
