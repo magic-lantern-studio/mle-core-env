@@ -40,6 +40,17 @@ QMAKE ?= qmake
 # The qmake projects use MLE_ROOT, which must reach every qmake and make that runs.
 export MLE_ROOT
 
+# qmake puts every installed header that a source file includes into the
+# dependencies of the Makefile that it generates, even when an #ifdef keeps the
+# compiler from including it. When such a header is uninstalled later, make stops
+# with "No rule to make target <header>". The stage targets use this to delete
+# a Makefile that depends on a header that is gone, so that qmake generates it
+# again. (The rm line has no $(MAKE), so make -n only prints it.)
+define regenerate_if_stale
+@mf=$(1)/Makefile; if test -f $$mf && ! grep -oE '^[[:space:]]+$(MLE_ROOT)/include/[^ ]*\.h' $$mf | sed 's/^[[:space:]]*//' | sort -u | (while read f; do test -e "$$f" || exit 1; done); then echo "Regenerating $$mf: it depends on a header that is no longer installed."; rm -f $$mf; fi
+@$(MAKE) -s -f $(firstword $(MAKEFILE_LIST)) $(1)/Makefile
+endef
+
 # Uber targets.
 #   studio build includes sdk
 all: qt_rehearsal mtea
@@ -48,11 +59,10 @@ clean: qt_rehearsal_clean mtea_clean
 
 clobber: qt_rehearsal_clobber mtea_clobber
 
-install: qt_rehearsal_install mtea_install
+install: qt_rehearsal_install qt_runtime_install qt_inventor_install qt_install master_install titles_install helloCube_install mtea_install
 
-# uninstall removes everything that any install target installs, not only what
-# install installs: all three flavors, the standalone Qt parts, the mastering
-# and dump tools and the titles.
+# install builds and installs everything, and uninstall removes it all: all three
+# flavors, the standalone Qt parts, the mastering and dump tools and the titles.
 uninstall: qt_rehearsal_uninstall qt_runtime_uninstall qt_inventor_uninstall qt_uninstall master_uninstall titles_uninstall helloCube_uninstall mtea_uninstall
 
 # Report the environment, the Qt toolchain and the Open Inventor dependencies.
@@ -90,6 +100,7 @@ $(MLE_HOME)/Core/util/qt/build-mlutil-Desktop-Release/Makefile:
 	mkdir -p $(MLE_HOME)/Core/util/qt/build-mlutil-Desktop-Release && cd $(MLE_HOME)/Core/util/qt/build-mlutil-Desktop-Release && $(QMAKE) $(MLE_HOME)/Core/util/qt/mlutil/mlutil.pro -spec linux-g++ CONFIG+=release;
 
 libmlutil_stage_release: check_env check_qt $(MLE_HOME)/Core/util/qt/build-mlutil-Desktop-Release/Makefile
+	$(call regenerate_if_stale,$(MLE_HOME)/Core/util/qt/build-mlutil-Desktop-Release)
 
 libmlutil_release: check_env libmlutil_stage_release
 	@echo ""
@@ -128,6 +139,7 @@ $(MLE_HOME)/Core/util/qt/build-mlutil-Desktop-Debug/Makefile:
 	mkdir -p $(MLE_HOME)/Core/util/qt/build-mlutil-Desktop-Debug && cd $(MLE_HOME)/Core/util/qt/build-mlutil-Desktop-Debug && $(QMAKE) $(MLE_HOME)/Core/util/qt/mlutil/mlutil.pro -spec linux-g++ CONFIG+=debug;
 
 libmlutil_stage_debug: check_env check_qt $(MLE_HOME)/Core/util/qt/build-mlutil-Desktop-Debug/Makefile
+	$(call regenerate_if_stale,$(MLE_HOME)/Core/util/qt/build-mlutil-Desktop-Debug)
 
 libmlutil_debug: check_env libmlutil_stage_debug
 	@echo ""
@@ -179,6 +191,7 @@ $(MLE_HOME)/Core/math/qt/build-mlmath-Desktop-Release/Makefile:
 	mkdir -p $(MLE_HOME)/Core/math/qt/build-mlmath-Desktop-Release && cd $(MLE_HOME)/Core/math/qt/build-mlmath-Desktop-Release && $(QMAKE) $(MLE_HOME)/Core/math/qt/mlmath/mlmath.pro -spec linux-g++ CONFIG+=release;
 
 libmlmath_stage_release: check_env check_qt $(MLE_HOME)/Core/math/qt/build-mlmath-Desktop-Release/Makefile
+	$(call regenerate_if_stale,$(MLE_HOME)/Core/math/qt/build-mlmath-Desktop-Release)
 
 libmlmath_release: check_env libmlutil_install_release libmlmath_stage_release
 	@echo ""
@@ -217,6 +230,7 @@ $(MLE_HOME)/Core/math/qt/build-mlmath-Desktop-Debug/Makefile:
 	mkdir -p $(MLE_HOME)/Core/math/qt/build-mlmath-Desktop-Debug && cd $(MLE_HOME)/Core/math/qt/build-mlmath-Desktop-Debug && $(QMAKE) $(MLE_HOME)/Core/math/qt/mlmath/mlmath.pro -spec linux-g++ CONFIG+=debug;
 
 libmlmath_stage_debug: check_env check_qt $(MLE_HOME)/Core/math/qt/build-mlmath-Desktop-Debug/Makefile
+	$(call regenerate_if_stale,$(MLE_HOME)/Core/math/qt/build-mlmath-Desktop-Debug)
 
 libmlmath_debug: check_env libmlutil_install_debug libmlmath_stage_debug
 	@echo ""
@@ -268,6 +282,7 @@ $(MLE_HOME)/DigitalWorkprint/lib/qt/build-DWP-Desktop-Release/Makefile:
 	mkdir -p $(MLE_HOME)/DigitalWorkprint/lib/qt/build-DWP-Desktop-Release && cd $(MLE_HOME)/DigitalWorkprint/lib/qt/build-DWP-Desktop-Release && $(QMAKE) $(MLE_HOME)/DigitalWorkprint/lib/qt/DWP/DWP.pro -spec linux-g++ CONFIG+=release;
 
 libDWP_stage_release: check_env check_qt $(MLE_HOME)/DigitalWorkprint/lib/qt/build-DWP-Desktop-Release/Makefile
+	$(call regenerate_if_stale,$(MLE_HOME)/DigitalWorkprint/lib/qt/build-DWP-Desktop-Release)
 
 libDWP_release: check_env libmlutil_install_release libmlmath_install_release libDWP_stage_release
 	@echo ""
@@ -306,6 +321,7 @@ $(MLE_HOME)/DigitalWorkprint/lib/qt/build-DWP-Desktop-Debug/Makefile:
 	mkdir -p $(MLE_HOME)/DigitalWorkprint/lib/qt/build-DWP-Desktop-Debug && cd $(MLE_HOME)/DigitalWorkprint/lib/qt/build-DWP-Desktop-Debug && $(QMAKE) $(MLE_HOME)/DigitalWorkprint/lib/qt/DWP/DWP.pro -spec linux-g++ CONFIG+=debug;
 
 libDWP_stage_debug: check_env check_qt $(MLE_HOME)/DigitalWorkprint/lib/qt/build-DWP-Desktop-Debug/Makefile
+	$(call regenerate_if_stale,$(MLE_HOME)/DigitalWorkprint/lib/qt/build-DWP-Desktop-Debug)
 
 libDWP_debug: check_env libmlutil_install_debug libmlmath_install_debug libDWP_stage_debug
 	@echo ""
@@ -357,6 +373,7 @@ $(MLE_HOME)/DigitalPlayprint/lib/qt/build-DPP-Desktop-Release/Makefile:
 	mkdir -p $(MLE_HOME)/DigitalPlayprint/lib/qt/build-DPP-Desktop-Release && cd $(MLE_HOME)/DigitalPlayprint/lib/qt/build-DPP-Desktop-Release && $(QMAKE) $(MLE_HOME)/DigitalPlayprint/lib/qt/DPP/DPP.pro -spec linux-g++ CONFIG+=release;
 
 libDPP_stage_release: check_env check_qt $(MLE_HOME)/DigitalPlayprint/lib/qt/build-DPP-Desktop-Release/Makefile
+	$(call regenerate_if_stale,$(MLE_HOME)/DigitalPlayprint/lib/qt/build-DPP-Desktop-Release)
 
 libDPP_release: check_env libmlutil_install_release libmlmath_install_release libDWP_install_release libDPP_stage_release
 	@echo ""
@@ -395,6 +412,7 @@ $(MLE_HOME)/DigitalPlayprint/lib/qt/build-DPP-Desktop-Debug/Makefile:
 	mkdir -p $(MLE_HOME)/DigitalPlayprint/lib/qt/build-DPP-Desktop-Debug && cd $(MLE_HOME)/DigitalPlayprint/lib/qt/build-DPP-Desktop-Debug && $(QMAKE) $(MLE_HOME)/DigitalPlayprint/lib/qt/DPP/DPP.pro -spec linux-g++ CONFIG+=debug;
 
 libDPP_stage_debug: check_env check_qt $(MLE_HOME)/DigitalPlayprint/lib/qt/build-DPP-Desktop-Debug/Makefile
+	$(call regenerate_if_stale,$(MLE_HOME)/DigitalPlayprint/lib/qt/build-DPP-Desktop-Debug)
 
 libDPP_debug: check_env libmlutil_install_debug libmlmath_install_debug libDWP_install_debug libDPP_stage_debug
 	@echo ""
@@ -446,6 +464,7 @@ $(MLE_HOME)/DigitalPlayprint/master/qt/build-DPPGen-Desktop-Release/Makefile:
 	mkdir -p $(MLE_HOME)/DigitalPlayprint/master/qt/build-DPPGen-Desktop-Release && cd $(MLE_HOME)/DigitalPlayprint/master/qt/build-DPPGen-Desktop-Release && $(QMAKE) $(MLE_HOME)/DigitalPlayprint/master/qt/DPPGen/DPPGen.pro -spec linux-g++ CONFIG+=release;
 
 libDPPGen_stage_release: check_env check_qt $(MLE_HOME)/DigitalPlayprint/master/qt/build-DPPGen-Desktop-Release/Makefile
+	$(call regenerate_if_stale,$(MLE_HOME)/DigitalPlayprint/master/qt/build-DPPGen-Desktop-Release)
 
 libDPPGen_release: check_env libmlutil_install_release libmlmath_install_release libDWP_install_release libDPP_install_release libDPPGen_stage_release
 	@echo ""
@@ -484,6 +503,7 @@ $(MLE_HOME)/DigitalPlayprint/master/qt/build-DPPGen-Desktop-Debug/Makefile:
 	mkdir -p $(MLE_HOME)/DigitalPlayprint/master/qt/build-DPPGen-Desktop-Debug && cd $(MLE_HOME)/DigitalPlayprint/master/qt/build-DPPGen-Desktop-Debug && $(QMAKE) $(MLE_HOME)/DigitalPlayprint/master/qt/DPPGen/DPPGen.pro -spec linux-g++ CONFIG+=debug;
 
 libDPPGen_stage_debug: check_env check_qt $(MLE_HOME)/DigitalPlayprint/master/qt/build-DPPGen-Desktop-Debug/Makefile
+	$(call regenerate_if_stale,$(MLE_HOME)/DigitalPlayprint/master/qt/build-DPPGen-Desktop-Debug)
 
 libDPPGen_debug: check_env libmlutil_install_debug libmlmath_install_debug libDWP_install_debug libDPP_install_debug libDPPGen_stage_debug
 	@echo ""
@@ -535,6 +555,7 @@ $(MLE_HOME)/DigitalPlayprint/master/qt/build-gentables-Desktop-Release/Makefile:
 	mkdir -p $(MLE_HOME)/DigitalPlayprint/master/qt/build-gentables-Desktop-Release && cd $(MLE_HOME)/DigitalPlayprint/master/qt/build-gentables-Desktop-Release && $(QMAKE) $(MLE_HOME)/DigitalPlayprint/master/qt/gentables/gentables.pro -spec linux-g++ CONFIG+=release;
 
 gentables_stage_release: check_env check_qt $(MLE_HOME)/DigitalPlayprint/master/qt/build-gentables-Desktop-Release/Makefile
+	$(call regenerate_if_stale,$(MLE_HOME)/DigitalPlayprint/master/qt/build-gentables-Desktop-Release)
 
 gentables_release: check_env libDPP_install_release libDPPGen_install_release gentables_stage_release
 	@echo ""
@@ -573,6 +594,7 @@ $(MLE_HOME)/DigitalPlayprint/master/qt/build-gentables-Desktop-Debug/Makefile:
 	mkdir -p $(MLE_HOME)/DigitalPlayprint/master/qt/build-gentables-Desktop-Debug && cd $(MLE_HOME)/DigitalPlayprint/master/qt/build-gentables-Desktop-Debug && $(QMAKE) $(MLE_HOME)/DigitalPlayprint/master/qt/gentables/gentables.pro -spec linux-g++ CONFIG+=debug;
 
 gentables_stage_debug: check_env check_qt $(MLE_HOME)/DigitalPlayprint/master/qt/build-gentables-Desktop-Debug/Makefile
+	$(call regenerate_if_stale,$(MLE_HOME)/DigitalPlayprint/master/qt/build-gentables-Desktop-Debug)
 
 gentables_debug: check_env libDPP_install_debug libDPPGen_install_debug gentables_stage_debug
 	@echo ""
@@ -624,6 +646,7 @@ $(MLE_HOME)/DigitalPlayprint/master/qt/build-gengroup-Desktop-Release/Makefile:
 	mkdir -p $(MLE_HOME)/DigitalPlayprint/master/qt/build-gengroup-Desktop-Release && cd $(MLE_HOME)/DigitalPlayprint/master/qt/build-gengroup-Desktop-Release && $(QMAKE) $(MLE_HOME)/DigitalPlayprint/master/qt/gengroup/gengroup.pro -spec linux-g++ CONFIG+=release;
 
 gengroup_stage_release: check_env check_qt $(MLE_HOME)/DigitalPlayprint/master/qt/build-gengroup-Desktop-Release/Makefile
+	$(call regenerate_if_stale,$(MLE_HOME)/DigitalPlayprint/master/qt/build-gengroup-Desktop-Release)
 
 gengroup_release: check_env libDPP_install_release libDPPGen_install_release libplayprint_install_release gengroup_stage_release
 	@echo ""
@@ -662,6 +685,7 @@ $(MLE_HOME)/DigitalPlayprint/master/qt/build-gengroup-Desktop-Debug/Makefile:
 	mkdir -p $(MLE_HOME)/DigitalPlayprint/master/qt/build-gengroup-Desktop-Debug && cd $(MLE_HOME)/DigitalPlayprint/master/qt/build-gengroup-Desktop-Debug && $(QMAKE) $(MLE_HOME)/DigitalPlayprint/master/qt/gengroup/gengroup.pro -spec linux-g++ CONFIG+=debug;
 
 gengroup_stage_debug: check_env check_qt $(MLE_HOME)/DigitalPlayprint/master/qt/build-gengroup-Desktop-Debug/Makefile
+	$(call regenerate_if_stale,$(MLE_HOME)/DigitalPlayprint/master/qt/build-gengroup-Desktop-Debug)
 
 gengroup_debug: check_env libDPP_install_debug libDPPGen_install_debug libplayprint_install_debug gengroup_stage_debug
 	@echo ""
@@ -713,6 +737,7 @@ $(MLE_HOME)/DigitalPlayprint/master/qt/build-genscene-Desktop-Release/Makefile:
 	mkdir -p $(MLE_HOME)/DigitalPlayprint/master/qt/build-genscene-Desktop-Release && cd $(MLE_HOME)/DigitalPlayprint/master/qt/build-genscene-Desktop-Release && $(QMAKE) $(MLE_HOME)/DigitalPlayprint/master/qt/genscene/genscene.pro -spec linux-g++ CONFIG+=release;
 
 genscene_stage_release: check_env check_qt $(MLE_HOME)/DigitalPlayprint/master/qt/build-genscene-Desktop-Release/Makefile
+	$(call regenerate_if_stale,$(MLE_HOME)/DigitalPlayprint/master/qt/build-genscene-Desktop-Release)
 
 genscene_release: check_env libDPP_install_release libDPPGen_install_release genscene_stage_release
 	@echo ""
@@ -751,6 +776,7 @@ $(MLE_HOME)/DigitalPlayprint/master/qt/build-genscene-Desktop-Debug/Makefile:
 	mkdir -p $(MLE_HOME)/DigitalPlayprint/master/qt/build-genscene-Desktop-Debug && cd $(MLE_HOME)/DigitalPlayprint/master/qt/build-genscene-Desktop-Debug && $(QMAKE) $(MLE_HOME)/DigitalPlayprint/master/qt/genscene/genscene.pro -spec linux-g++ CONFIG+=debug;
 
 genscene_stage_debug: check_env check_qt $(MLE_HOME)/DigitalPlayprint/master/qt/build-genscene-Desktop-Debug/Makefile
+	$(call regenerate_if_stale,$(MLE_HOME)/DigitalPlayprint/master/qt/build-genscene-Desktop-Debug)
 
 genscene_debug: check_env libDPP_install_debug libDPPGen_install_debug genscene_stage_debug
 	@echo ""
@@ -802,6 +828,7 @@ $(MLE_HOME)/DigitalPlayprint/master/qt/build-genmedia-Desktop-Release/Makefile:
 	mkdir -p $(MLE_HOME)/DigitalPlayprint/master/qt/build-genmedia-Desktop-Release && cd $(MLE_HOME)/DigitalPlayprint/master/qt/build-genmedia-Desktop-Release && $(QMAKE) $(MLE_HOME)/DigitalPlayprint/master/qt/genmedia/genmedia.pro -spec linux-g++ CONFIG+=release;
 
 genmedia_stage_release: check_env check_qt $(MLE_HOME)/DigitalPlayprint/master/qt/build-genmedia-Desktop-Release/Makefile
+	$(call regenerate_if_stale,$(MLE_HOME)/DigitalPlayprint/master/qt/build-genmedia-Desktop-Release)
 
 genmedia_release: check_env libDPP_install_release libDPPGen_install_release genmedia_stage_release
 	@echo ""
@@ -840,6 +867,7 @@ $(MLE_HOME)/DigitalPlayprint/master/qt/build-genmedia-Desktop-Debug/Makefile:
 	mkdir -p $(MLE_HOME)/DigitalPlayprint/master/qt/build-genmedia-Desktop-Debug && cd $(MLE_HOME)/DigitalPlayprint/master/qt/build-genmedia-Desktop-Debug && $(QMAKE) $(MLE_HOME)/DigitalPlayprint/master/qt/genmedia/genmedia.pro -spec linux-g++ CONFIG+=debug;
 
 genmedia_stage_debug: check_env check_qt $(MLE_HOME)/DigitalPlayprint/master/qt/build-genmedia-Desktop-Debug/Makefile
+	$(call regenerate_if_stale,$(MLE_HOME)/DigitalPlayprint/master/qt/build-genmedia-Desktop-Debug)
 
 genmedia_debug: check_env libDPP_install_debug libDPPGen_install_debug genmedia_stage_debug
 	@echo ""
@@ -891,6 +919,7 @@ $(MLE_HOME)/DigitalPlayprint/master/qt/build-genmakefile-Desktop-Release/Makefil
 	mkdir -p $(MLE_HOME)/DigitalPlayprint/master/qt/build-genmakefile-Desktop-Release && cd $(MLE_HOME)/DigitalPlayprint/master/qt/build-genmakefile-Desktop-Release && $(QMAKE) $(MLE_HOME)/DigitalPlayprint/master/qt/genmakefile/genmakefile.pro -spec linux-g++ CONFIG+=release;
 
 genmakefile_stage_release: check_env check_qt $(MLE_HOME)/DigitalPlayprint/master/qt/build-genmakefile-Desktop-Release/Makefile
+	$(call regenerate_if_stale,$(MLE_HOME)/DigitalPlayprint/master/qt/build-genmakefile-Desktop-Release)
 
 genmakefile_release: check_env libDPP_install_release libDPPGen_install_release genmakefile_stage_release
 	@echo ""
@@ -929,6 +958,7 @@ $(MLE_HOME)/DigitalPlayprint/master/qt/build-genmakefile-Desktop-Debug/Makefile:
 	mkdir -p $(MLE_HOME)/DigitalPlayprint/master/qt/build-genmakefile-Desktop-Debug && cd $(MLE_HOME)/DigitalPlayprint/master/qt/build-genmakefile-Desktop-Debug && $(QMAKE) $(MLE_HOME)/DigitalPlayprint/master/qt/genmakefile/genmakefile.pro -spec linux-g++ CONFIG+=debug;
 
 genmakefile_stage_debug: check_env check_qt $(MLE_HOME)/DigitalPlayprint/master/qt/build-genmakefile-Desktop-Debug/Makefile
+	$(call regenerate_if_stale,$(MLE_HOME)/DigitalPlayprint/master/qt/build-genmakefile-Desktop-Debug)
 
 genmakefile_debug: check_env libDPP_install_debug libDPPGen_install_debug genmakefile_stage_debug
 	@echo ""
@@ -980,6 +1010,7 @@ $(MLE_HOME)/DigitalPlayprint/master/qt/build-genppscript-Desktop-Release/Makefil
 	mkdir -p $(MLE_HOME)/DigitalPlayprint/master/qt/build-genppscript-Desktop-Release && cd $(MLE_HOME)/DigitalPlayprint/master/qt/build-genppscript-Desktop-Release && $(QMAKE) $(MLE_HOME)/DigitalPlayprint/master/qt/genppscript/genppscript.pro -spec linux-g++ CONFIG+=release;
 
 genppscript_stage_release: check_env check_qt $(MLE_HOME)/DigitalPlayprint/master/qt/build-genppscript-Desktop-Release/Makefile
+	$(call regenerate_if_stale,$(MLE_HOME)/DigitalPlayprint/master/qt/build-genppscript-Desktop-Release)
 
 genppscript_release: check_env libDPP_install_release libDPPGen_install_release genppscript_stage_release
 	@echo ""
@@ -1018,6 +1049,7 @@ $(MLE_HOME)/DigitalPlayprint/master/qt/build-genppscript-Desktop-Debug/Makefile:
 	mkdir -p $(MLE_HOME)/DigitalPlayprint/master/qt/build-genppscript-Desktop-Debug && cd $(MLE_HOME)/DigitalPlayprint/master/qt/build-genppscript-Desktop-Debug && $(QMAKE) $(MLE_HOME)/DigitalPlayprint/master/qt/genppscript/genppscript.pro -spec linux-g++ CONFIG+=debug;
 
 genppscript_stage_debug: check_env check_qt $(MLE_HOME)/DigitalPlayprint/master/qt/build-genppscript-Desktop-Debug/Makefile
+	$(call regenerate_if_stale,$(MLE_HOME)/DigitalPlayprint/master/qt/build-genppscript-Desktop-Debug)
 
 genppscript_debug: check_env libDPP_install_debug libDPPGen_install_debug genppscript_stage_debug
 	@echo ""
@@ -1070,6 +1102,7 @@ $(MLE_HOME)/DigitalPlayprint/master/qt/build-gendpp-Desktop-Release/Makefile:
 	mkdir -p $(MLE_HOME)/DigitalPlayprint/master/qt/build-gendpp-Desktop-Release && cd $(MLE_HOME)/DigitalPlayprint/master/qt/build-gendpp-Desktop-Release && $(QMAKE) $(MLE_HOME)/DigitalPlayprint/master/qt/gendpp/gendpp.pro -spec linux-g++ CONFIG+=release;
 
 gendpp_stage_release: check_env check_qt $(MLE_HOME)/DigitalPlayprint/master/qt/build-gendpp-Desktop-Release/Makefile
+	$(call regenerate_if_stale,$(MLE_HOME)/DigitalPlayprint/master/qt/build-gendpp-Desktop-Release)
 
 gendpp_release: check_env libDPP_install_release libDPPGen_install_release gendpp_stage_release
 	@echo ""
@@ -1108,6 +1141,7 @@ $(MLE_HOME)/DigitalPlayprint/master/qt/build-gendpp-Desktop-Debug/Makefile:
 	mkdir -p $(MLE_HOME)/DigitalPlayprint/master/qt/build-gendpp-Desktop-Debug && cd $(MLE_HOME)/DigitalPlayprint/master/qt/build-gendpp-Desktop-Debug && $(QMAKE) $(MLE_HOME)/DigitalPlayprint/master/qt/gendpp/gendpp.pro -spec linux-g++ CONFIG+=debug;
 
 gendpp_stage_debug: check_env check_qt $(MLE_HOME)/DigitalPlayprint/master/qt/build-gendpp-Desktop-Debug/Makefile
+	$(call regenerate_if_stale,$(MLE_HOME)/DigitalPlayprint/master/qt/build-gendpp-Desktop-Debug)
 
 gendpp_debug: check_env libDPP_install_debug libDPPGen_install_debug gendpp_stage_debug
 	@echo ""
@@ -1160,6 +1194,7 @@ $(MLE_HOME)/DigitalPlayprint/master/qt/build-dumpgroup-Desktop-Release/Makefile:
 	mkdir -p $(MLE_HOME)/DigitalPlayprint/master/qt/build-dumpgroup-Desktop-Release && cd $(MLE_HOME)/DigitalPlayprint/master/qt/build-dumpgroup-Desktop-Release && $(QMAKE) $(MLE_HOME)/DigitalPlayprint/master/qt/dumpgroup/dumpgroup.pro -spec linux-g++ CONFIG+=release;
 
 dumpgroup_stage_release: check_env check_qt $(MLE_HOME)/DigitalPlayprint/master/qt/build-dumpgroup-Desktop-Release/Makefile
+	$(call regenerate_if_stale,$(MLE_HOME)/DigitalPlayprint/master/qt/build-dumpgroup-Desktop-Release)
 
 dumpgroup_release: check_env libDPP_install_release libDPPGen_install_release dumpgroup_stage_release
 	@echo ""
@@ -1198,6 +1233,7 @@ $(MLE_HOME)/DigitalPlayprint/master/qt/build-dumpgroup-Desktop-Debug/Makefile:
 	mkdir -p $(MLE_HOME)/DigitalPlayprint/master/qt/build-dumpgroup-Desktop-Debug && cd $(MLE_HOME)/DigitalPlayprint/master/qt/build-dumpgroup-Desktop-Debug && $(QMAKE) $(MLE_HOME)/DigitalPlayprint/master/qt/dumpgroup/dumpgroup.pro -spec linux-g++ CONFIG+=debug;
 
 dumpgroup_stage_debug: check_env check_qt $(MLE_HOME)/DigitalPlayprint/master/qt/build-dumpgroup-Desktop-Debug/Makefile
+	$(call regenerate_if_stale,$(MLE_HOME)/DigitalPlayprint/master/qt/build-dumpgroup-Desktop-Debug)
 
 dumpgroup_debug: check_env libDPP_install_debug libDPPGen_install_debug dumpgroup_stage_debug
 	@echo ""
@@ -1250,6 +1286,7 @@ $(MLE_HOME)/DigitalPlayprint/master/qt/build-dumpscene-Desktop-Release/Makefile:
 	mkdir -p $(MLE_HOME)/DigitalPlayprint/master/qt/build-dumpscene-Desktop-Release && cd $(MLE_HOME)/DigitalPlayprint/master/qt/build-dumpscene-Desktop-Release && $(QMAKE) $(MLE_HOME)/DigitalPlayprint/master/qt/dumpscene/dumpscene.pro -spec linux-g++ CONFIG+=release;
 
 dumpscene_stage_release: check_env check_qt $(MLE_HOME)/DigitalPlayprint/master/qt/build-dumpscene-Desktop-Release/Makefile
+	$(call regenerate_if_stale,$(MLE_HOME)/DigitalPlayprint/master/qt/build-dumpscene-Desktop-Release)
 
 dumpscene_release: check_env libDPP_install_release libDPPGen_install_release dumpscene_stage_release
 	@echo ""
@@ -1288,6 +1325,7 @@ $(MLE_HOME)/DigitalPlayprint/master/qt/build-dumpscene-Desktop-Debug/Makefile:
 	mkdir -p $(MLE_HOME)/DigitalPlayprint/master/qt/build-dumpscene-Desktop-Debug && cd $(MLE_HOME)/DigitalPlayprint/master/qt/build-dumpscene-Desktop-Debug && $(QMAKE) $(MLE_HOME)/DigitalPlayprint/master/qt/dumpscene/dumpscene.pro -spec linux-g++ CONFIG+=debug;
 
 dumpscene_stage_debug: check_env check_qt $(MLE_HOME)/DigitalPlayprint/master/qt/build-dumpscene-Desktop-Debug/Makefile
+	$(call regenerate_if_stale,$(MLE_HOME)/DigitalPlayprint/master/qt/build-dumpscene-Desktop-Debug)
 
 dumpscene_debug: check_env libDPP_install_debug libDPPGen_install_debug dumpscene_stage_debug
 	@echo ""
@@ -1340,6 +1378,7 @@ $(MLE_HOME)/DigitalPlayprint/master/qt/build-dumpmedia-Desktop-Release/Makefile:
 	mkdir -p $(MLE_HOME)/DigitalPlayprint/master/qt/build-dumpmedia-Desktop-Release && cd $(MLE_HOME)/DigitalPlayprint/master/qt/build-dumpmedia-Desktop-Release && $(QMAKE) $(MLE_HOME)/DigitalPlayprint/master/qt/dumpmedia/dumpmedia.pro -spec linux-g++ CONFIG+=release;
 
 dumpmedia_stage_release: check_env check_qt $(MLE_HOME)/DigitalPlayprint/master/qt/build-dumpmedia-Desktop-Release/Makefile
+	$(call regenerate_if_stale,$(MLE_HOME)/DigitalPlayprint/master/qt/build-dumpmedia-Desktop-Release)
 
 dumpmedia_release: check_env libDPP_install_release libDPPGen_install_release dumpmedia_stage_release
 	@echo ""
@@ -1378,6 +1417,7 @@ $(MLE_HOME)/DigitalPlayprint/master/qt/build-dumpmedia-Desktop-Debug/Makefile:
 	mkdir -p $(MLE_HOME)/DigitalPlayprint/master/qt/build-dumpmedia-Desktop-Debug && cd $(MLE_HOME)/DigitalPlayprint/master/qt/build-dumpmedia-Desktop-Debug && $(QMAKE) $(MLE_HOME)/DigitalPlayprint/master/qt/dumpmedia/dumpmedia.pro -spec linux-g++ CONFIG+=debug;
 
 dumpmedia_stage_debug: check_env check_qt $(MLE_HOME)/DigitalPlayprint/master/qt/build-dumpmedia-Desktop-Debug/Makefile
+	$(call regenerate_if_stale,$(MLE_HOME)/DigitalPlayprint/master/qt/build-dumpmedia-Desktop-Debug)
 
 dumpmedia_debug: check_env libDPP_install_debug libDPPGen_install_debug dumpmedia_stage_debug
 	@echo ""
@@ -1430,6 +1470,7 @@ $(MLE_HOME)/DigitalPlayprint/master/qt/build-dumpdpp-Desktop-Release/Makefile:
 	mkdir -p $(MLE_HOME)/DigitalPlayprint/master/qt/build-dumpdpp-Desktop-Release && cd $(MLE_HOME)/DigitalPlayprint/master/qt/build-dumpdpp-Desktop-Release && $(QMAKE) $(MLE_HOME)/DigitalPlayprint/master/qt/dumpdpp/dumpdpp.pro -spec linux-g++ CONFIG+=release;
 
 dumpdpp_stage_release: check_env check_qt $(MLE_HOME)/DigitalPlayprint/master/qt/build-dumpdpp-Desktop-Release/Makefile
+	$(call regenerate_if_stale,$(MLE_HOME)/DigitalPlayprint/master/qt/build-dumpdpp-Desktop-Release)
 
 dumpdpp_release: check_env libDPP_install_release libDPPGen_install_release dumpdpp_stage_release
 	@echo ""
@@ -1468,6 +1509,7 @@ $(MLE_HOME)/DigitalPlayprint/master/qt/build-dumpdpp-Desktop-Debug/Makefile:
 	mkdir -p $(MLE_HOME)/DigitalPlayprint/master/qt/build-dumpdpp-Desktop-Debug && cd $(MLE_HOME)/DigitalPlayprint/master/qt/build-dumpdpp-Desktop-Debug && $(QMAKE) $(MLE_HOME)/DigitalPlayprint/master/qt/dumpdpp/dumpdpp.pro -spec linux-g++ CONFIG+=debug;
 
 dumpdpp_stage_debug: check_env check_qt $(MLE_HOME)/DigitalPlayprint/master/qt/build-dumpdpp-Desktop-Debug/Makefile
+	$(call regenerate_if_stale,$(MLE_HOME)/DigitalPlayprint/master/qt/build-dumpdpp-Desktop-Debug)
 
 dumpdpp_debug: check_env libDPP_install_debug libDPPGen_install_debug dumpdpp_stage_debug
 	@echo ""
@@ -1520,6 +1562,7 @@ $(MLE_HOME)/DigitalPlayprint/runtime/qt/build-playprint-Desktop-Release/Makefile
 	mkdir -p $(MLE_HOME)/DigitalPlayprint/runtime/qt/build-playprint-Desktop-Release && cd $(MLE_HOME)/DigitalPlayprint/runtime/qt/build-playprint-Desktop-Release && $(QMAKE) $(MLE_HOME)/DigitalPlayprint/runtime/qt/playprint/playprint.pro -spec linux-g++ CONFIG+=release;
 
 libplayprint_stage_release: check_env check_qt $(MLE_HOME)/DigitalPlayprint/runtime/qt/build-playprint-Desktop-Release/Makefile
+	$(call regenerate_if_stale,$(MLE_HOME)/DigitalPlayprint/runtime/qt/build-playprint-Desktop-Release)
 
 libplayprint_release: check_env libDPP_install_release libDPPGen_install_release libplayprint_stage_release
 	@echo ""
@@ -1558,6 +1601,7 @@ $(MLE_HOME)/DigitalPlayprint/runtime/qt/build-playprint-Desktop-Debug/Makefile:
 	mkdir -p $(MLE_HOME)/DigitalPlayprint/runtime/qt/build-playprint-Desktop-Debug && cd $(MLE_HOME)/DigitalPlayprint/runtime/qt/build-playprint-Desktop-Debug && $(QMAKE) $(MLE_HOME)/DigitalPlayprint/runtime/qt/playprint/playprint.pro -spec linux-g++ CONFIG+=debug;
 
 libplayprint_stage_debug: check_env check_qt $(MLE_HOME)/DigitalPlayprint/runtime/qt/build-playprint-Desktop-Debug/Makefile
+	$(call regenerate_if_stale,$(MLE_HOME)/DigitalPlayprint/runtime/qt/build-playprint-Desktop-Debug)
 
 libplayprint_debug: check_env libDPP_install_debug libDPPGen_install_debug libplayprint_stage_debug
 	@echo ""
@@ -1609,6 +1653,7 @@ $(MLE_HOME)/Core/mlert/qt/build-libmlert_inventor-Desktop-Release/Makefile:
 	mkdir -p $(MLE_HOME)/Core/mlert/qt/build-libmlert_inventor-Desktop-Release && cd $(MLE_HOME)/Core/mlert/qt/build-libmlert_inventor-Desktop-Release && $(QMAKE) $(MLE_HOME)/Core/mlert/qt/libmlert_inventor/libmlert_inventor.pro -spec linux-g++ CONFIG+=release;
 
 libmlert_inventor_stage_release: check_env check_qt $(MLE_HOME)/Core/mlert/qt/build-libmlert_inventor-Desktop-Release/Makefile
+	$(call regenerate_if_stale,$(MLE_HOME)/Core/mlert/qt/build-libmlert_inventor-Desktop-Release)
 
 libmlert_inventor_release: check_env libmlutil_install_release libDWP_install_release libmlert_inventor_stage_release
 	@echo ""
@@ -1647,6 +1692,7 @@ $(MLE_HOME)/Core/mlert/qt/build-libmlert_inventor-Desktop-Debug/Makefile:
 	mkdir -p $(MLE_HOME)/Core/mlert/qt/build-libmlert_inventor-Desktop-Debug && cd $(MLE_HOME)/Core/mlert/qt/build-libmlert_inventor-Desktop-Debug && $(QMAKE) $(MLE_HOME)/Core/mlert/qt/libmlert_inventor/libmlert_inventor.pro -spec linux-g++ CONFIG+=debug;
 
 libmlert_inventor_stage_debug: check_env check_qt $(MLE_HOME)/Core/mlert/qt/build-libmlert_inventor-Desktop-Debug/Makefile
+	$(call regenerate_if_stale,$(MLE_HOME)/Core/mlert/qt/build-libmlert_inventor-Desktop-Debug)
 
 libmlert_inventor_debug: check_env libmlutil_install_debug libDWP_install_debug libmlert_inventor_stage_debug
 	@echo ""
@@ -1697,6 +1743,7 @@ $(MLE_HOME)/Core/mlert/qt/build-libmlert_rehearsal-Desktop-Release/Makefile:
 	mkdir -p $(MLE_HOME)/Core/mlert/qt/build-libmlert_rehearsal-Desktop-Release && cd $(MLE_HOME)/Core/mlert/qt/build-libmlert_rehearsal-Desktop-Release && $(QMAKE) $(MLE_HOME)/Core/mlert/qt/libmlert_rehearsal/libmlert_rehearsal.pro -spec linux-g++ CONFIG+=release;
 
 libmlert_rehearsal_stage_release: check_env check_qt $(MLE_HOME)/Core/mlert/qt/build-libmlert_rehearsal-Desktop-Release/Makefile
+	$(call regenerate_if_stale,$(MLE_HOME)/Core/mlert/qt/build-libmlert_rehearsal-Desktop-Release)
 
 libmlert_rehearsal_release: check_env libmlutil_install_release libDWP_install_release libmlert_rehearsal_stage_release
 	@echo ""
@@ -1735,6 +1782,7 @@ $(MLE_HOME)/Core/mlert/qt/build-libmlert_rehearsal-Desktop-Debug/Makefile:
 	mkdir -p $(MLE_HOME)/Core/mlert/qt/build-libmlert_rehearsal-Desktop-Debug && cd $(MLE_HOME)/Core/mlert/qt/build-libmlert_rehearsal-Desktop-Debug && $(QMAKE) $(MLE_HOME)/Core/mlert/qt/libmlert_rehearsal/libmlert_rehearsal.pro -spec linux-g++ CONFIG+=debug;
 
 libmlert_rehearsal_stage_debug: check_env check_qt $(MLE_HOME)/Core/mlert/qt/build-libmlert_rehearsal-Desktop-Debug/Makefile
+	$(call regenerate_if_stale,$(MLE_HOME)/Core/mlert/qt/build-libmlert_rehearsal-Desktop-Debug)
 
 libmlert_rehearsal_debug: check_env libmlutil_install_debug libDWP_install_debug libmlert_rehearsal_stage_debug
 	@echo ""
@@ -1785,6 +1833,7 @@ $(MLE_HOME)/Core/mlert/qt/build-libmlert_runtime-Desktop-Release/Makefile:
 	mkdir -p $(MLE_HOME)/Core/mlert/qt/build-libmlert_runtime-Desktop-Release && cd $(MLE_HOME)/Core/mlert/qt/build-libmlert_runtime-Desktop-Release && $(QMAKE) $(MLE_HOME)/Core/mlert/qt/libmlert_runtime/libmlert_runtime.pro -spec linux-g++ CONFIG+=release;
 
 libmlert_runtime_stage_release: check_env check_qt $(MLE_HOME)/Core/mlert/qt/build-libmlert_runtime-Desktop-Release/Makefile
+	$(call regenerate_if_stale,$(MLE_HOME)/Core/mlert/qt/build-libmlert_runtime-Desktop-Release)
 
 libmlert_runtime_release: check_env libmlutil_install_release libplayprint_install_release libmlert_runtime_stage_release
 	@echo ""
@@ -1823,6 +1872,7 @@ $(MLE_HOME)/Core/mlert/qt/build-libmlert_runtime-Desktop-Debug/Makefile:
 	mkdir -p $(MLE_HOME)/Core/mlert/qt/build-libmlert_runtime-Desktop-Debug && cd $(MLE_HOME)/Core/mlert/qt/build-libmlert_runtime-Desktop-Debug && $(QMAKE) $(MLE_HOME)/Core/mlert/qt/libmlert_runtime/libmlert_runtime.pro -spec linux-g++ CONFIG+=debug;
 
 libmlert_runtime_stage_debug: check_env check_qt $(MLE_HOME)/Core/mlert/qt/build-libmlert_runtime-Desktop-Debug/Makefile
+	$(call regenerate_if_stale,$(MLE_HOME)/Core/mlert/qt/build-libmlert_runtime-Desktop-Debug)
 
 libmlert_runtime_debug: check_env libmlutil_install_debug libplayprint_install_debug libmlert_runtime_stage_debug
 	@echo ""
@@ -1885,6 +1935,7 @@ $(MLE_HOME)/Parts/stages/inventor/build/qt/build-ivstage_rehearsal-Desktop-Relea
 	mkdir -p $(MLE_HOME)/Parts/stages/inventor/build/qt/build-ivstage_rehearsal-Desktop-Release && cd $(MLE_HOME)/Parts/stages/inventor/build/qt/build-ivstage_rehearsal-Desktop-Release && $(QMAKE) $(MLE_HOME)/Parts/stages/inventor/build/qt/ivstage_rehearsal/ivstage_rehearsal.pro -spec linux-g++ CONFIG+=release;
 
 ivstage_rehearsal_stage_release: check_env check_qt check_inventor $(MLE_HOME)/Parts/stages/inventor/build/qt/build-ivstage_rehearsal-Desktop-Release/Makefile
+	$(call regenerate_if_stale,$(MLE_HOME)/Parts/stages/inventor/build/qt/build-ivstage_rehearsal-Desktop-Release)
 
 ivstage_rehearsal_release: check_env libmlert_rehearsal_install_release mleprops_install_release ivstage_rehearsal_stage_release
 	@echo ""
@@ -1923,6 +1974,7 @@ $(MLE_HOME)/Parts/stages/inventor/build/qt/build-ivstage_rehearsal-Desktop-Debug
 	mkdir -p $(MLE_HOME)/Parts/stages/inventor/build/qt/build-ivstage_rehearsal-Desktop-Debug && cd $(MLE_HOME)/Parts/stages/inventor/build/qt/build-ivstage_rehearsal-Desktop-Debug && $(QMAKE) $(MLE_HOME)/Parts/stages/inventor/build/qt/ivstage_rehearsal/ivstage_rehearsal.pro -spec linux-g++ CONFIG+=debug;
 
 ivstage_rehearsal_stage_debug: check_env check_qt check_inventor $(MLE_HOME)/Parts/stages/inventor/build/qt/build-ivstage_rehearsal-Desktop-Debug/Makefile
+	$(call regenerate_if_stale,$(MLE_HOME)/Parts/stages/inventor/build/qt/build-ivstage_rehearsal-Desktop-Debug)
 
 ivstage_rehearsal_debug: check_env libmlert_rehearsal_install_debug mleprops_install_debug ivstage_rehearsal_stage_debug
 	@echo ""
@@ -1973,6 +2025,7 @@ $(MLE_HOME)/Parts/stages/inventor/build/qt/build-ivstage_inventor-Desktop-Releas
 	mkdir -p $(MLE_HOME)/Parts/stages/inventor/build/qt/build-ivstage_inventor-Desktop-Release && cd $(MLE_HOME)/Parts/stages/inventor/build/qt/build-ivstage_inventor-Desktop-Release && $(QMAKE) $(MLE_HOME)/Parts/stages/inventor/build/qt/ivstage_inventor/ivstage_inventor.pro -spec linux-g++ CONFIG+=release;
 
 ivstage_inventor_stage_release: check_env check_qt check_inventor $(MLE_HOME)/Parts/stages/inventor/build/qt/build-ivstage_inventor-Desktop-Release/Makefile
+	$(call regenerate_if_stale,$(MLE_HOME)/Parts/stages/inventor/build/qt/build-ivstage_inventor-Desktop-Release)
 
 ivstage_inventor_release: check_env libmlert_inventor_install_release mleprops_install_release ivstage_inventor_stage_release
 	@echo ""
@@ -2011,6 +2064,7 @@ $(MLE_HOME)/Parts/stages/inventor/build/qt/build-ivstage_inventor-Desktop-Debug/
 	mkdir -p $(MLE_HOME)/Parts/stages/inventor/build/qt/build-ivstage_inventor-Desktop-Debug && cd $(MLE_HOME)/Parts/stages/inventor/build/qt/build-ivstage_inventor-Desktop-Debug && $(QMAKE) $(MLE_HOME)/Parts/stages/inventor/build/qt/ivstage_inventor/ivstage_inventor.pro -spec linux-g++ CONFIG+=debug;
 
 ivstage_inventor_stage_debug: check_env check_qt check_inventor $(MLE_HOME)/Parts/stages/inventor/build/qt/build-ivstage_inventor-Desktop-Debug/Makefile
+	$(call regenerate_if_stale,$(MLE_HOME)/Parts/stages/inventor/build/qt/build-ivstage_inventor-Desktop-Debug)
 
 ivstage_inventor_debug: check_env libmlert_inventor_install_debug mleprops_install_debug ivstage_inventor_stage_debug
 	@echo ""
@@ -2061,6 +2115,7 @@ $(MLE_HOME)/Parts/stages/inventor/build/qt/build-ivstage_runtime-Desktop-Release
 	mkdir -p $(MLE_HOME)/Parts/stages/inventor/build/qt/build-ivstage_runtime-Desktop-Release && cd $(MLE_HOME)/Parts/stages/inventor/build/qt/build-ivstage_runtime-Desktop-Release && $(QMAKE) $(MLE_HOME)/Parts/stages/inventor/build/qt/ivstage_runtime/ivstage_runtime.pro -spec linux-g++ CONFIG+=release;
 
 ivstage_runtime_stage_release: check_env check_qt check_inventor $(MLE_HOME)/Parts/stages/inventor/build/qt/build-ivstage_runtime-Desktop-Release/Makefile
+	$(call regenerate_if_stale,$(MLE_HOME)/Parts/stages/inventor/build/qt/build-ivstage_runtime-Desktop-Release)
 
 ivstage_runtime_release: check_env libmlert_runtime_install_release mleprops_install_release ivstage_runtime_stage_release
 	@echo ""
@@ -2099,6 +2154,7 @@ $(MLE_HOME)/Parts/stages/inventor/build/qt/build-ivstage_runtime-Desktop-Debug/M
 	mkdir -p $(MLE_HOME)/Parts/stages/inventor/build/qt/build-ivstage_runtime-Desktop-Debug && cd $(MLE_HOME)/Parts/stages/inventor/build/qt/build-ivstage_runtime-Desktop-Debug && $(QMAKE) $(MLE_HOME)/Parts/stages/inventor/build/qt/ivstage_runtime/ivstage_runtime.pro -spec linux-g++ CONFIG+=debug;
 
 ivstage_runtime_stage_debug: check_env check_qt check_inventor $(MLE_HOME)/Parts/stages/inventor/build/qt/build-ivstage_runtime-Desktop-Debug/Makefile
+	$(call regenerate_if_stale,$(MLE_HOME)/Parts/stages/inventor/build/qt/build-ivstage_runtime-Desktop-Debug)
 
 ivstage_runtime_debug: check_env libmlert_runtime_install_debug mleprops_install_debug ivstage_runtime_stage_debug
 	@echo ""
@@ -2151,6 +2207,7 @@ $(MLE_HOME)/Parts/sets/inventor/build/qt/build-ivset_rehearsal-Desktop-Release/M
 	mkdir -p $(MLE_HOME)/Parts/sets/inventor/build/qt/build-ivset_rehearsal-Desktop-Release && cd $(MLE_HOME)/Parts/sets/inventor/build/qt/build-ivset_rehearsal-Desktop-Release && $(QMAKE) $(MLE_HOME)/Parts/sets/inventor/build/qt/ivset_rehearsal/ivset_rehearsal.pro -spec linux-g++ CONFIG+=release;
 
 ivset_rehearsal_stage_release: check_env check_qt check_inventor $(MLE_HOME)/Parts/sets/inventor/build/qt/build-ivset_rehearsal-Desktop-Release/Makefile
+	$(call regenerate_if_stale,$(MLE_HOME)/Parts/sets/inventor/build/qt/build-ivset_rehearsal-Desktop-Release)
 
 ivset_rehearsal_release: check_env libmlert_rehearsal_install_release ivset_rehearsal_stage_release
 	@echo ""
@@ -2189,6 +2246,7 @@ $(MLE_HOME)/Parts/sets/inventor/build/qt/build-ivset_rehearsal-Desktop-Debug/Mak
 	mkdir -p $(MLE_HOME)/Parts/sets/inventor/build/qt/build-ivset_rehearsal-Desktop-Debug && cd $(MLE_HOME)/Parts/sets/inventor/build/qt/build-ivset_rehearsal-Desktop-Debug && $(QMAKE) $(MLE_HOME)/Parts/sets/inventor/build/qt/ivset_rehearsal/ivset_rehearsal.pro -spec linux-g++ CONFIG+=debug;
 
 ivset_rehearsal_stage_debug: check_env check_qt check_inventor $(MLE_HOME)/Parts/sets/inventor/build/qt/build-ivset_rehearsal-Desktop-Debug/Makefile
+	$(call regenerate_if_stale,$(MLE_HOME)/Parts/sets/inventor/build/qt/build-ivset_rehearsal-Desktop-Debug)
 
 ivset_rehearsal_debug: check_env libmlert_rehearsal_install_debug ivset_rehearsal_stage_debug
 	@echo ""
@@ -2239,6 +2297,7 @@ $(MLE_HOME)/Parts/sets/inventor/build/qt/build-ivset_inventor-Desktop-Release/Ma
 	mkdir -p $(MLE_HOME)/Parts/sets/inventor/build/qt/build-ivset_inventor-Desktop-Release && cd $(MLE_HOME)/Parts/sets/inventor/build/qt/build-ivset_inventor-Desktop-Release && $(QMAKE) $(MLE_HOME)/Parts/sets/inventor/build/qt/ivset_inventor/ivset_inventor.pro -spec linux-g++ CONFIG+=release;
 
 ivset_inventor_stage_release: check_env check_qt check_inventor $(MLE_HOME)/Parts/sets/inventor/build/qt/build-ivset_inventor-Desktop-Release/Makefile
+	$(call regenerate_if_stale,$(MLE_HOME)/Parts/sets/inventor/build/qt/build-ivset_inventor-Desktop-Release)
 
 ivset_inventor_release: check_env libmlert_inventor_install_release ivset_inventor_stage_release
 	@echo ""
@@ -2277,6 +2336,7 @@ $(MLE_HOME)/Parts/sets/inventor/build/qt/build-ivset_inventor-Desktop-Debug/Make
 	mkdir -p $(MLE_HOME)/Parts/sets/inventor/build/qt/build-ivset_inventor-Desktop-Debug && cd $(MLE_HOME)/Parts/sets/inventor/build/qt/build-ivset_inventor-Desktop-Debug && $(QMAKE) $(MLE_HOME)/Parts/sets/inventor/build/qt/ivset_inventor/ivset_inventor.pro -spec linux-g++ CONFIG+=debug;
 
 ivset_inventor_stage_debug: check_env check_qt check_inventor $(MLE_HOME)/Parts/sets/inventor/build/qt/build-ivset_inventor-Desktop-Debug/Makefile
+	$(call regenerate_if_stale,$(MLE_HOME)/Parts/sets/inventor/build/qt/build-ivset_inventor-Desktop-Debug)
 
 ivset_inventor_debug: check_env libmlert_inventor_install_debug ivset_inventor_stage_debug
 	@echo ""
@@ -2327,6 +2387,7 @@ $(MLE_HOME)/Parts/sets/inventor/build/qt/build-ivset_runtime-Desktop-Release/Mak
 	mkdir -p $(MLE_HOME)/Parts/sets/inventor/build/qt/build-ivset_runtime-Desktop-Release && cd $(MLE_HOME)/Parts/sets/inventor/build/qt/build-ivset_runtime-Desktop-Release && $(QMAKE) $(MLE_HOME)/Parts/sets/inventor/build/qt/ivset_runtime/ivset_runtime.pro -spec linux-g++ CONFIG+=release;
 
 ivset_runtime_stage_release: check_env check_qt check_inventor $(MLE_HOME)/Parts/sets/inventor/build/qt/build-ivset_runtime-Desktop-Release/Makefile
+	$(call regenerate_if_stale,$(MLE_HOME)/Parts/sets/inventor/build/qt/build-ivset_runtime-Desktop-Release)
 
 ivset_runtime_release: check_env libmlert_runtime_install_release ivset_runtime_stage_release
 	@echo ""
@@ -2365,6 +2426,7 @@ $(MLE_HOME)/Parts/sets/inventor/build/qt/build-ivset_runtime-Desktop-Debug/Makef
 	mkdir -p $(MLE_HOME)/Parts/sets/inventor/build/qt/build-ivset_runtime-Desktop-Debug && cd $(MLE_HOME)/Parts/sets/inventor/build/qt/build-ivset_runtime-Desktop-Debug && $(QMAKE) $(MLE_HOME)/Parts/sets/inventor/build/qt/ivset_runtime/ivset_runtime.pro -spec linux-g++ CONFIG+=debug;
 
 ivset_runtime_stage_debug: check_env check_qt check_inventor $(MLE_HOME)/Parts/sets/inventor/build/qt/build-ivset_runtime-Desktop-Debug/Makefile
+	$(call regenerate_if_stale,$(MLE_HOME)/Parts/sets/inventor/build/qt/build-ivset_runtime-Desktop-Debug)
 
 ivset_runtime_debug: check_env libmlert_runtime_install_debug ivset_runtime_stage_debug
 	@echo ""
@@ -2417,6 +2479,7 @@ $(MLE_HOME)/Parts/mediaref/inventor/build/qt/build-ivmref_rehearsal-Desktop-Rele
 	mkdir -p $(MLE_HOME)/Parts/mediaref/inventor/build/qt/build-ivmref_rehearsal-Desktop-Release && cd $(MLE_HOME)/Parts/mediaref/inventor/build/qt/build-ivmref_rehearsal-Desktop-Release && $(QMAKE) $(MLE_HOME)/Parts/mediaref/inventor/build/qt/ivmref_rehearsal/ivmref_rehearsal.pro -spec linux-g++ CONFIG+=release;
 
 ivmref_rehearsal_stage_release: check_env check_qt check_inventor $(MLE_HOME)/Parts/mediaref/inventor/build/qt/build-ivmref_rehearsal-Desktop-Release/Makefile
+	$(call regenerate_if_stale,$(MLE_HOME)/Parts/mediaref/inventor/build/qt/build-ivmref_rehearsal-Desktop-Release)
 
 ivmref_rehearsal_release: check_env libmlert_rehearsal_install_release ivmref_rehearsal_stage_release
 	@echo ""
@@ -2455,6 +2518,7 @@ $(MLE_HOME)/Parts/mediaref/inventor/build/qt/build-ivmref_rehearsal-Desktop-Debu
 	mkdir -p $(MLE_HOME)/Parts/mediaref/inventor/build/qt/build-ivmref_rehearsal-Desktop-Debug && cd $(MLE_HOME)/Parts/mediaref/inventor/build/qt/build-ivmref_rehearsal-Desktop-Debug && $(QMAKE) $(MLE_HOME)/Parts/mediaref/inventor/build/qt/ivmref_rehearsal/ivmref_rehearsal.pro -spec linux-g++ CONFIG+=debug;
 
 ivmref_rehearsal_stage_debug: check_env check_qt check_inventor $(MLE_HOME)/Parts/mediaref/inventor/build/qt/build-ivmref_rehearsal-Desktop-Debug/Makefile
+	$(call regenerate_if_stale,$(MLE_HOME)/Parts/mediaref/inventor/build/qt/build-ivmref_rehearsal-Desktop-Debug)
 
 ivmref_rehearsal_debug: check_env libmlert_rehearsal_install_debug ivmref_rehearsal_stage_debug
 	@echo ""
@@ -2505,6 +2569,7 @@ $(MLE_HOME)/Parts/mediaref/inventor/build/qt/build-ivmref_inventor-Desktop-Relea
 	mkdir -p $(MLE_HOME)/Parts/mediaref/inventor/build/qt/build-ivmref_inventor-Desktop-Release && cd $(MLE_HOME)/Parts/mediaref/inventor/build/qt/build-ivmref_inventor-Desktop-Release && $(QMAKE) $(MLE_HOME)/Parts/mediaref/inventor/build/qt/ivmref_inventor/ivmref_inventor.pro -spec linux-g++ CONFIG+=release;
 
 ivmref_inventor_stage_release: check_env check_qt check_inventor $(MLE_HOME)/Parts/mediaref/inventor/build/qt/build-ivmref_inventor-Desktop-Release/Makefile
+	$(call regenerate_if_stale,$(MLE_HOME)/Parts/mediaref/inventor/build/qt/build-ivmref_inventor-Desktop-Release)
 
 ivmref_inventor_release: check_env libmlert_inventor_install_release ivmref_inventor_stage_release
 	@echo ""
@@ -2543,6 +2608,7 @@ $(MLE_HOME)/Parts/mediaref/inventor/build/qt/build-ivmref_inventor-Desktop-Debug
 	mkdir -p $(MLE_HOME)/Parts/mediaref/inventor/build/qt/build-ivmref_inventor-Desktop-Debug && cd $(MLE_HOME)/Parts/mediaref/inventor/build/qt/build-ivmref_inventor-Desktop-Debug && $(QMAKE) $(MLE_HOME)/Parts/mediaref/inventor/build/qt/ivmref_inventor/ivmref_inventor.pro -spec linux-g++ CONFIG+=debug;
 
 ivmref_inventor_stage_debug: check_env check_qt check_inventor $(MLE_HOME)/Parts/mediaref/inventor/build/qt/build-ivmref_inventor-Desktop-Debug/Makefile
+	$(call regenerate_if_stale,$(MLE_HOME)/Parts/mediaref/inventor/build/qt/build-ivmref_inventor-Desktop-Debug)
 
 ivmref_inventor_debug: check_env libmlert_inventor_install_debug ivmref_inventor_stage_debug
 	@echo ""
@@ -2593,6 +2659,7 @@ $(MLE_HOME)/Parts/mediaref/inventor/build/qt/build-ivmref_runtime-Desktop-Releas
 	mkdir -p $(MLE_HOME)/Parts/mediaref/inventor/build/qt/build-ivmref_runtime-Desktop-Release && cd $(MLE_HOME)/Parts/mediaref/inventor/build/qt/build-ivmref_runtime-Desktop-Release && $(QMAKE) $(MLE_HOME)/Parts/mediaref/inventor/build/qt/ivmref_runtime/ivmref_runtime.pro -spec linux-g++ CONFIG+=release;
 
 ivmref_runtime_stage_release: check_env check_qt check_inventor $(MLE_HOME)/Parts/mediaref/inventor/build/qt/build-ivmref_runtime-Desktop-Release/Makefile
+	$(call regenerate_if_stale,$(MLE_HOME)/Parts/mediaref/inventor/build/qt/build-ivmref_runtime-Desktop-Release)
 
 ivmref_runtime_release: check_env libmlert_runtime_install_release ivmref_runtime_stage_release
 	@echo ""
@@ -2631,6 +2698,7 @@ $(MLE_HOME)/Parts/mediaref/inventor/build/qt/build-ivmref_runtime-Desktop-Debug/
 	mkdir -p $(MLE_HOME)/Parts/mediaref/inventor/build/qt/build-ivmref_runtime-Desktop-Debug && cd $(MLE_HOME)/Parts/mediaref/inventor/build/qt/build-ivmref_runtime-Desktop-Debug && $(QMAKE) $(MLE_HOME)/Parts/mediaref/inventor/build/qt/ivmref_runtime/ivmref_runtime.pro -spec linux-g++ CONFIG+=debug;
 
 ivmref_runtime_stage_debug: check_env check_qt check_inventor $(MLE_HOME)/Parts/mediaref/inventor/build/qt/build-ivmref_runtime-Desktop-Debug/Makefile
+	$(call regenerate_if_stale,$(MLE_HOME)/Parts/mediaref/inventor/build/qt/build-ivmref_runtime-Desktop-Debug)
 
 ivmref_runtime_debug: check_env libmlert_runtime_install_debug ivmref_runtime_stage_debug
 	@echo ""
@@ -2683,6 +2751,7 @@ $(MLE_HOME)/Parts/props/qt/build-mleprops-Desktop-Release/Makefile:
 	mkdir -p $(MLE_HOME)/Parts/props/qt/build-mleprops-Desktop-Release && cd $(MLE_HOME)/Parts/props/qt/build-mleprops-Desktop-Release && $(QMAKE) $(MLE_HOME)/Parts/props/qt/mleprops/mleprops.pro -spec linux-g++ CONFIG+=release;
 
 mleprops_stage_release: check_env check_qt $(MLE_HOME)/Parts/props/qt/build-mleprops-Desktop-Release/Makefile
+	$(call regenerate_if_stale,$(MLE_HOME)/Parts/props/qt/build-mleprops-Desktop-Release)
 
 mleprops_release: check_env mleprops_stage_release
 	@echo ""
@@ -2721,6 +2790,7 @@ $(MLE_HOME)/Parts/props/qt/build-mleprops-Desktop-Debug/Makefile:
 	mkdir -p $(MLE_HOME)/Parts/props/qt/build-mleprops-Desktop-Debug && cd $(MLE_HOME)/Parts/props/qt/build-mleprops-Desktop-Debug && $(QMAKE) $(MLE_HOME)/Parts/props/qt/mleprops/mleprops.pro -spec linux-g++ CONFIG+=debug;
 
 mleprops_stage_debug: check_env check_qt $(MLE_HOME)/Parts/props/qt/build-mleprops-Desktop-Debug/Makefile
+	$(call regenerate_if_stale,$(MLE_HOME)/Parts/props/qt/build-mleprops-Desktop-Debug)
 
 mleprops_debug: check_env mleprops_stage_debug
 	@echo ""
@@ -2773,6 +2843,7 @@ $(MLE_HOME)/Parts/roles/inventor/build/qt/build-ivrole_rehearsal-Desktop-Release
 	mkdir -p $(MLE_HOME)/Parts/roles/inventor/build/qt/build-ivrole_rehearsal-Desktop-Release && cd $(MLE_HOME)/Parts/roles/inventor/build/qt/build-ivrole_rehearsal-Desktop-Release && $(QMAKE) $(MLE_HOME)/Parts/roles/inventor/build/qt/ivrole_rehearsal/ivrole_rehearsal.pro -spec linux-g++ CONFIG+=release;
 
 ivrole_rehearsal_stage_release: check_env check_qt check_inventor $(MLE_HOME)/Parts/roles/inventor/build/qt/build-ivrole_rehearsal-Desktop-Release/Makefile
+	$(call regenerate_if_stale,$(MLE_HOME)/Parts/roles/inventor/build/qt/build-ivrole_rehearsal-Desktop-Release)
 
 ivrole_rehearsal_release: check_env libmlert_rehearsal_install_release mleprops_install_release ivmref_rehearsal_install_release ivrole_rehearsal_stage_release
 	@echo ""
@@ -2811,6 +2882,7 @@ $(MLE_HOME)/Parts/roles/inventor/build/qt/build-ivrole_rehearsal-Desktop-Debug/M
 	mkdir -p $(MLE_HOME)/Parts/roles/inventor/build/qt/build-ivrole_rehearsal-Desktop-Debug && cd $(MLE_HOME)/Parts/roles/inventor/build/qt/build-ivrole_rehearsal-Desktop-Debug && $(QMAKE) $(MLE_HOME)/Parts/roles/inventor/build/qt/ivrole_rehearsal/ivrole_rehearsal.pro -spec linux-g++ CONFIG+=debug;
 
 ivrole_rehearsal_stage_debug: check_env check_qt check_inventor $(MLE_HOME)/Parts/roles/inventor/build/qt/build-ivrole_rehearsal-Desktop-Debug/Makefile
+	$(call regenerate_if_stale,$(MLE_HOME)/Parts/roles/inventor/build/qt/build-ivrole_rehearsal-Desktop-Debug)
 
 ivrole_rehearsal_debug: check_env libmlert_rehearsal_install_debug mleprops_install_debug ivmref_rehearsal_install_debug ivrole_rehearsal_stage_debug
 	@echo ""
@@ -2861,6 +2933,7 @@ $(MLE_HOME)/Parts/roles/inventor/build/qt/build-ivrole_inventor-Desktop-Release/
 	mkdir -p $(MLE_HOME)/Parts/roles/inventor/build/qt/build-ivrole_inventor-Desktop-Release && cd $(MLE_HOME)/Parts/roles/inventor/build/qt/build-ivrole_inventor-Desktop-Release && $(QMAKE) $(MLE_HOME)/Parts/roles/inventor/build/qt/ivrole_inventor/ivrole_inventor.pro -spec linux-g++ CONFIG+=release;
 
 ivrole_inventor_stage_release: check_env check_qt check_inventor $(MLE_HOME)/Parts/roles/inventor/build/qt/build-ivrole_inventor-Desktop-Release/Makefile
+	$(call regenerate_if_stale,$(MLE_HOME)/Parts/roles/inventor/build/qt/build-ivrole_inventor-Desktop-Release)
 
 ivrole_inventor_release: check_env libmlert_inventor_install_release mleprops_install_release ivmref_inventor_install_release ivrole_inventor_stage_release
 	@echo ""
@@ -2899,6 +2972,7 @@ $(MLE_HOME)/Parts/roles/inventor/build/qt/build-ivrole_inventor-Desktop-Debug/Ma
 	mkdir -p $(MLE_HOME)/Parts/roles/inventor/build/qt/build-ivrole_inventor-Desktop-Debug && cd $(MLE_HOME)/Parts/roles/inventor/build/qt/build-ivrole_inventor-Desktop-Debug && $(QMAKE) $(MLE_HOME)/Parts/roles/inventor/build/qt/ivrole_inventor/ivrole_inventor.pro -spec linux-g++ CONFIG+=debug;
 
 ivrole_inventor_stage_debug: check_env check_qt check_inventor $(MLE_HOME)/Parts/roles/inventor/build/qt/build-ivrole_inventor-Desktop-Debug/Makefile
+	$(call regenerate_if_stale,$(MLE_HOME)/Parts/roles/inventor/build/qt/build-ivrole_inventor-Desktop-Debug)
 
 ivrole_inventor_debug: check_env libmlert_inventor_install_debug mleprops_install_debug ivmref_inventor_install_debug ivrole_inventor_stage_debug
 	@echo ""
@@ -2949,6 +3023,7 @@ $(MLE_HOME)/Parts/roles/inventor/build/qt/build-ivrole_runtime-Desktop-Release/M
 	mkdir -p $(MLE_HOME)/Parts/roles/inventor/build/qt/build-ivrole_runtime-Desktop-Release && cd $(MLE_HOME)/Parts/roles/inventor/build/qt/build-ivrole_runtime-Desktop-Release && $(QMAKE) $(MLE_HOME)/Parts/roles/inventor/build/qt/ivrole_runtime/ivrole_runtime.pro -spec linux-g++ CONFIG+=release;
 
 ivrole_runtime_stage_release: check_env check_qt check_inventor $(MLE_HOME)/Parts/roles/inventor/build/qt/build-ivrole_runtime-Desktop-Release/Makefile
+	$(call regenerate_if_stale,$(MLE_HOME)/Parts/roles/inventor/build/qt/build-ivrole_runtime-Desktop-Release)
 
 ivrole_runtime_release: check_env libmlert_runtime_install_release mleprops_install_release ivmref_runtime_install_release ivrole_runtime_stage_release
 	@echo ""
@@ -2987,6 +3062,7 @@ $(MLE_HOME)/Parts/roles/inventor/build/qt/build-ivrole_runtime-Desktop-Debug/Mak
 	mkdir -p $(MLE_HOME)/Parts/roles/inventor/build/qt/build-ivrole_runtime-Desktop-Debug && cd $(MLE_HOME)/Parts/roles/inventor/build/qt/build-ivrole_runtime-Desktop-Debug && $(QMAKE) $(MLE_HOME)/Parts/roles/inventor/build/qt/ivrole_runtime/ivrole_runtime.pro -spec linux-g++ CONFIG+=debug;
 
 ivrole_runtime_stage_debug: check_env check_qt check_inventor $(MLE_HOME)/Parts/roles/inventor/build/qt/build-ivrole_runtime-Desktop-Debug/Makefile
+	$(call regenerate_if_stale,$(MLE_HOME)/Parts/roles/inventor/build/qt/build-ivrole_runtime-Desktop-Debug)
 
 ivrole_runtime_debug: check_env libmlert_runtime_install_debug mleprops_install_debug ivmref_runtime_install_debug ivrole_runtime_stage_debug
 	@echo ""
@@ -3039,6 +3115,7 @@ $(MLE_HOME)/Parts/actors/inventor/build/qt/build-ivactor_rehearsal-Desktop-Relea
 	mkdir -p $(MLE_HOME)/Parts/actors/inventor/build/qt/build-ivactor_rehearsal-Desktop-Release && cd $(MLE_HOME)/Parts/actors/inventor/build/qt/build-ivactor_rehearsal-Desktop-Release && $(QMAKE) $(MLE_HOME)/Parts/actors/inventor/build/qt/ivactor_rehearsal/ivactor_rehearsal.pro -spec linux-g++ CONFIG+=release;
 
 ivactor_rehearsal_stage_release: check_env check_qt check_inventor $(MLE_HOME)/Parts/actors/inventor/build/qt/build-ivactor_rehearsal-Desktop-Release/Makefile
+	$(call regenerate_if_stale,$(MLE_HOME)/Parts/actors/inventor/build/qt/build-ivactor_rehearsal-Desktop-Release)
 
 ivactor_rehearsal_release: check_env ivrole_rehearsal_install_release ivactor_rehearsal_stage_release
 	@echo ""
@@ -3077,6 +3154,7 @@ $(MLE_HOME)/Parts/actors/inventor/build/qt/build-ivactor_rehearsal-Desktop-Debug
 	mkdir -p $(MLE_HOME)/Parts/actors/inventor/build/qt/build-ivactor_rehearsal-Desktop-Debug && cd $(MLE_HOME)/Parts/actors/inventor/build/qt/build-ivactor_rehearsal-Desktop-Debug && $(QMAKE) $(MLE_HOME)/Parts/actors/inventor/build/qt/ivactor_rehearsal/ivactor_rehearsal.pro -spec linux-g++ CONFIG+=debug;
 
 ivactor_rehearsal_stage_debug: check_env check_qt check_inventor $(MLE_HOME)/Parts/actors/inventor/build/qt/build-ivactor_rehearsal-Desktop-Debug/Makefile
+	$(call regenerate_if_stale,$(MLE_HOME)/Parts/actors/inventor/build/qt/build-ivactor_rehearsal-Desktop-Debug)
 
 ivactor_rehearsal_debug: check_env ivrole_rehearsal_install_debug ivactor_rehearsal_stage_debug
 	@echo ""
@@ -3127,6 +3205,7 @@ $(MLE_HOME)/Parts/actors/inventor/build/qt/build-ivactor_inventor-Desktop-Releas
 	mkdir -p $(MLE_HOME)/Parts/actors/inventor/build/qt/build-ivactor_inventor-Desktop-Release && cd $(MLE_HOME)/Parts/actors/inventor/build/qt/build-ivactor_inventor-Desktop-Release && $(QMAKE) $(MLE_HOME)/Parts/actors/inventor/build/qt/ivactor_inventor/ivactor_inventor.pro -spec linux-g++ CONFIG+=release;
 
 ivactor_inventor_stage_release: check_env check_qt check_inventor $(MLE_HOME)/Parts/actors/inventor/build/qt/build-ivactor_inventor-Desktop-Release/Makefile
+	$(call regenerate_if_stale,$(MLE_HOME)/Parts/actors/inventor/build/qt/build-ivactor_inventor-Desktop-Release)
 
 ivactor_inventor_release: check_env ivrole_inventor_install_release ivactor_inventor_stage_release
 	@echo ""
@@ -3165,6 +3244,7 @@ $(MLE_HOME)/Parts/actors/inventor/build/qt/build-ivactor_inventor-Desktop-Debug/
 	mkdir -p $(MLE_HOME)/Parts/actors/inventor/build/qt/build-ivactor_inventor-Desktop-Debug && cd $(MLE_HOME)/Parts/actors/inventor/build/qt/build-ivactor_inventor-Desktop-Debug && $(QMAKE) $(MLE_HOME)/Parts/actors/inventor/build/qt/ivactor_inventor/ivactor_inventor.pro -spec linux-g++ CONFIG+=debug;
 
 ivactor_inventor_stage_debug: check_env check_qt check_inventor $(MLE_HOME)/Parts/actors/inventor/build/qt/build-ivactor_inventor-Desktop-Debug/Makefile
+	$(call regenerate_if_stale,$(MLE_HOME)/Parts/actors/inventor/build/qt/build-ivactor_inventor-Desktop-Debug)
 
 ivactor_inventor_debug: check_env ivrole_inventor_install_debug ivactor_inventor_stage_debug
 	@echo ""
@@ -3215,6 +3295,7 @@ $(MLE_HOME)/Parts/actors/inventor/build/qt/build-ivactor_runtime-Desktop-Release
 	mkdir -p $(MLE_HOME)/Parts/actors/inventor/build/qt/build-ivactor_runtime-Desktop-Release && cd $(MLE_HOME)/Parts/actors/inventor/build/qt/build-ivactor_runtime-Desktop-Release && $(QMAKE) $(MLE_HOME)/Parts/actors/inventor/build/qt/ivactor_runtime/ivactor_runtime.pro -spec linux-g++ CONFIG+=release;
 
 ivactor_runtime_stage_release: check_env check_qt check_inventor $(MLE_HOME)/Parts/actors/inventor/build/qt/build-ivactor_runtime-Desktop-Release/Makefile
+	$(call regenerate_if_stale,$(MLE_HOME)/Parts/actors/inventor/build/qt/build-ivactor_runtime-Desktop-Release)
 
 ivactor_runtime_release: check_env ivrole_runtime_install_release ivactor_runtime_stage_release
 	@echo ""
@@ -3253,6 +3334,7 @@ $(MLE_HOME)/Parts/actors/inventor/build/qt/build-ivactor_runtime-Desktop-Debug/M
 	mkdir -p $(MLE_HOME)/Parts/actors/inventor/build/qt/build-ivactor_runtime-Desktop-Debug && cd $(MLE_HOME)/Parts/actors/inventor/build/qt/build-ivactor_runtime-Desktop-Debug && $(QMAKE) $(MLE_HOME)/Parts/actors/inventor/build/qt/ivactor_runtime/ivactor_runtime.pro -spec linux-g++ CONFIG+=debug;
 
 ivactor_runtime_stage_debug: check_env check_qt check_inventor $(MLE_HOME)/Parts/actors/inventor/build/qt/build-ivactor_runtime-Desktop-Debug/Makefile
+	$(call regenerate_if_stale,$(MLE_HOME)/Parts/actors/inventor/build/qt/build-ivactor_runtime-Desktop-Debug)
 
 ivactor_runtime_debug: check_env ivrole_runtime_install_debug ivactor_runtime_stage_debug
 	@echo ""
@@ -3305,6 +3387,7 @@ $(MLE_HOME)/ATK/rehearsal/build/qt/build-libmleatk_rehearsal-Desktop-Release/Mak
 	mkdir -p $(MLE_HOME)/ATK/rehearsal/build/qt/build-libmleatk_rehearsal-Desktop-Release && cd $(MLE_HOME)/ATK/rehearsal/build/qt/build-libmleatk_rehearsal-Desktop-Release && $(QMAKE) $(MLE_HOME)/ATK/rehearsal/build/qt/libmleatk_rehearsal/libmleatk_rehearsal.pro -spec linux-g++ CONFIG+=release;
 
 libmleatk_rehearsal_stage_release: check_env check_qt $(MLE_HOME)/ATK/rehearsal/build/qt/build-libmleatk_rehearsal-Desktop-Release/Makefile
+	$(call regenerate_if_stale,$(MLE_HOME)/ATK/rehearsal/build/qt/build-libmleatk_rehearsal-Desktop-Release)
 
 libmleatk_rehearsal_release: check_env libmlutil_install_release libmlmath_install_release libDWP_install_release ivset_rehearsal_install_release ivrole_rehearsal_install_release libmleatk_rehearsal_stage_release
 	@echo ""
@@ -3343,6 +3426,7 @@ $(MLE_HOME)/ATK/rehearsal/build/qt/build-libmleatk_rehearsal-Desktop-Debug/Makef
 	mkdir -p $(MLE_HOME)/ATK/rehearsal/build/qt/build-libmleatk_rehearsal-Desktop-Debug && cd $(MLE_HOME)/ATK/rehearsal/build/qt/build-libmleatk_rehearsal-Desktop-Debug && $(QMAKE) $(MLE_HOME)/ATK/rehearsal/build/qt/libmleatk_rehearsal/libmleatk_rehearsal.pro -spec linux-g++ CONFIG+=debug;
 
 libmleatk_rehearsal_stage_debug: check_env check_qt $(MLE_HOME)/ATK/rehearsal/build/qt/build-libmleatk_rehearsal-Desktop-Debug/Makefile
+	$(call regenerate_if_stale,$(MLE_HOME)/ATK/rehearsal/build/qt/build-libmleatk_rehearsal-Desktop-Debug)
 
 libmleatk_rehearsal_debug: check_env libmlutil_install_debug libmlmath_install_debug libDWP_install_debug ivset_rehearsal_install_debug ivrole_rehearsal_install_debug libmleatk_rehearsal_stage_debug
 	@echo ""
@@ -3395,6 +3479,7 @@ $(MLE_HOME)/Loaders/build/qt/rehearsal/build-libmlloaders_rehearsal-Desktop-Rele
 	mkdir -p $(MLE_HOME)/Loaders/build/qt/rehearsal/build-libmlloaders_rehearsal-Desktop-Release && cd $(MLE_HOME)/Loaders/build/qt/rehearsal/build-libmlloaders_rehearsal-Desktop-Release && $(QMAKE) $(MLE_HOME)/Loaders/build/qt/rehearsal/libmlloaders_rehearsal/libmlloaders_rehearsal.pro -spec linux-g++ CONFIG+=release;
 
 libmlloaders_rehearsal_stage_release: check_env check_qt $(MLE_HOME)/Loaders/build/qt/rehearsal/build-libmlloaders_rehearsal-Desktop-Release/Makefile
+	$(call regenerate_if_stale,$(MLE_HOME)/Loaders/build/qt/rehearsal/build-libmlloaders_rehearsal-Desktop-Release)
 
 libmlloaders_rehearsal_release: check_env libmlutil_install_release libmlmath_install_release libDWP_install_release libmleatk_rehearsal_install_release libmlloaders_rehearsal_stage_release
 	@echo ""
@@ -3433,6 +3518,7 @@ $(MLE_HOME)/Loaders/build/qt/rehearsal/build-libmlloaders_rehearsal-Desktop-Debu
 	mkdir -p $(MLE_HOME)/Loaders/build/qt/rehearsal/build-libmlloaders_rehearsal-Desktop-Debug && cd $(MLE_HOME)/Loaders/build/qt/rehearsal/build-libmlloaders_rehearsal-Desktop-Debug && $(QMAKE) $(MLE_HOME)/Loaders/build/qt/rehearsal/libmlloaders_rehearsal/libmlloaders_rehearsal.pro -spec linux-g++ CONFIG+=debug;
 
 libmlloaders_rehearsal_stage_debug: check_env check_qt $(MLE_HOME)/Loaders/build/qt/rehearsal/build-libmlloaders_rehearsal-Desktop-Debug/Makefile
+	$(call regenerate_if_stale,$(MLE_HOME)/Loaders/build/qt/rehearsal/build-libmlloaders_rehearsal-Desktop-Debug)
 
 libmlloaders_rehearsal_debug: check_env libmlutil_install_debug libmlmath_install_debug libDWP_install_debug libmleatk_rehearsal_install_debug libmlloaders_rehearsal_stage_debug
 	@echo ""
@@ -3483,6 +3569,7 @@ $(MLE_HOME)/Loaders/build/qt/runtime/build-libmlloaders_runtime-Desktop-Release/
 	mkdir -p $(MLE_HOME)/Loaders/build/qt/runtime/build-libmlloaders_runtime-Desktop-Release && cd $(MLE_HOME)/Loaders/build/qt/runtime/build-libmlloaders_runtime-Desktop-Release && $(QMAKE) $(MLE_HOME)/Loaders/build/qt/runtime/libmlloaders_runtime/libmlloaders_runtime.pro -spec linux-g++ CONFIG+=release;
 
 libmlloaders_runtime_stage_release: check_env check_qt $(MLE_HOME)/Loaders/build/qt/runtime/build-libmlloaders_runtime-Desktop-Release/Makefile
+	$(call regenerate_if_stale,$(MLE_HOME)/Loaders/build/qt/runtime/build-libmlloaders_runtime-Desktop-Release)
 
 libmlloaders_runtime_release: check_env libmlutil_install_release libmlmath_install_release libplayprint_install_release libmlloaders_runtime_stage_release
 	@echo ""
@@ -3521,6 +3608,7 @@ $(MLE_HOME)/Loaders/build/qt/runtime/build-libmlloaders_runtime-Desktop-Debug/Ma
 	mkdir -p $(MLE_HOME)/Loaders/build/qt/runtime/build-libmlloaders_runtime-Desktop-Debug && cd $(MLE_HOME)/Loaders/build/qt/runtime/build-libmlloaders_runtime-Desktop-Debug && $(QMAKE) $(MLE_HOME)/Loaders/build/qt/runtime/libmlloaders_runtime/libmlloaders_runtime.pro -spec linux-g++ CONFIG+=debug;
 
 libmlloaders_runtime_stage_debug: check_env check_qt $(MLE_HOME)/Loaders/build/qt/runtime/build-libmlloaders_runtime-Desktop-Debug/Makefile
+	$(call regenerate_if_stale,$(MLE_HOME)/Loaders/build/qt/runtime/build-libmlloaders_runtime-Desktop-Debug)
 
 libmlloaders_runtime_debug: check_env libmlutil_install_debug libmlmath_install_debug libplayprint_install_debug libmlloaders_runtime_stage_debug
 	@echo ""
@@ -3571,6 +3659,7 @@ $(MLE_HOME)/Loaders/build/qt/inventor/build-libmlloaders_inventor-Desktop-Releas
 	mkdir -p $(MLE_HOME)/Loaders/build/qt/inventor/build-libmlloaders_inventor-Desktop-Release && cd $(MLE_HOME)/Loaders/build/qt/inventor/build-libmlloaders_inventor-Desktop-Release && $(QMAKE) $(MLE_HOME)/Loaders/build/qt/inventor/libmlloaders_inventor/libmlloaders_inventor.pro -spec linux-g++ CONFIG+=release;
 
 libmlloaders_inventor_stage_release: check_env check_qt $(MLE_HOME)/Loaders/build/qt/inventor/build-libmlloaders_inventor-Desktop-Release/Makefile
+	$(call regenerate_if_stale,$(MLE_HOME)/Loaders/build/qt/inventor/build-libmlloaders_inventor-Desktop-Release)
 
 libmlloaders_inventor_release: check_env libmlutil_install_release libmlmath_install_release libDWP_install_release libmlloaders_inventor_stage_release
 	@echo ""
@@ -3609,6 +3698,7 @@ $(MLE_HOME)/Loaders/build/qt/inventor/build-libmlloaders_inventor-Desktop-Debug/
 	mkdir -p $(MLE_HOME)/Loaders/build/qt/inventor/build-libmlloaders_inventor-Desktop-Debug && cd $(MLE_HOME)/Loaders/build/qt/inventor/build-libmlloaders_inventor-Desktop-Debug && $(QMAKE) $(MLE_HOME)/Loaders/build/qt/inventor/libmlloaders_inventor/libmlloaders_inventor.pro -spec linux-g++ CONFIG+=debug;
 
 libmlloaders_inventor_stage_debug: check_env check_qt $(MLE_HOME)/Loaders/build/qt/inventor/build-libmlloaders_inventor-Desktop-Debug/Makefile
+	$(call regenerate_if_stale,$(MLE_HOME)/Loaders/build/qt/inventor/build-libmlloaders_inventor-Desktop-Debug)
 
 libmlloaders_inventor_debug: check_env libmlutil_install_debug libmlmath_install_debug libDWP_install_debug libmlloaders_inventor_stage_debug
 	@echo ""
@@ -3661,6 +3751,7 @@ $(MLE_HOME)/Parts/stages/build-mleqtstage-Desktop-Release/Makefile:
 	mkdir -p $(MLE_HOME)/Parts/stages/build-mleqtstage-Desktop-Release && cd $(MLE_HOME)/Parts/stages/build-mleqtstage-Desktop-Release && $(QMAKE) $(MLE_HOME)/Parts/stages/qt/mleqtstage.pro -spec linux-g++ CONFIG+=release;
 
 qtstage_stage_release: check_env check_qt $(MLE_HOME)/Parts/stages/build-mleqtstage-Desktop-Release/Makefile
+	$(call regenerate_if_stale,$(MLE_HOME)/Parts/stages/build-mleqtstage-Desktop-Release)
 
 qtstage_release: check_env libmlert_runtime_install_release qtstage_stage_release
 	@echo ""
@@ -3701,6 +3792,7 @@ $(MLE_HOME)/Parts/stages/build-mleqtstage-Desktop-Debug/Makefile:
 	mkdir -p $(MLE_HOME)/Parts/stages/build-mleqtstage-Desktop-Debug && cd $(MLE_HOME)/Parts/stages/build-mleqtstage-Desktop-Debug && $(QMAKE) $(MLE_HOME)/Parts/stages/qt/mleqtstage.pro -spec linux-g++ CONFIG+=debug;
 
 qtstage_stage_debug: check_env check_qt $(MLE_HOME)/Parts/stages/build-mleqtstage-Desktop-Debug/Makefile
+	$(call regenerate_if_stale,$(MLE_HOME)/Parts/stages/build-mleqtstage-Desktop-Debug)
 
 qtstage_debug: check_env libmlert_runtime_install_debug qtstage_stage_debug
 	@echo ""
@@ -3755,6 +3847,7 @@ $(MLE_HOME)/Parts/sets/build-mleqtset-Desktop-Release/Makefile:
 	mkdir -p $(MLE_HOME)/Parts/sets/build-mleqtset-Desktop-Release && cd $(MLE_HOME)/Parts/sets/build-mleqtset-Desktop-Release && $(QMAKE) $(MLE_HOME)/Parts/sets/qt/mleqtset.pro -spec linux-g++ CONFIG+=release;
 
 qtset_stage_release: check_env check_qt $(MLE_HOME)/Parts/sets/build-mleqtset-Desktop-Release/Makefile
+	$(call regenerate_if_stale,$(MLE_HOME)/Parts/sets/build-mleqtset-Desktop-Release)
 
 qtset_release: check_env qtstage_install_release qtset_stage_release
 	@echo ""
@@ -3795,6 +3888,7 @@ $(MLE_HOME)/Parts/sets/build-mleqtset-Desktop-Debug/Makefile:
 	mkdir -p $(MLE_HOME)/Parts/sets/build-mleqtset-Desktop-Debug && cd $(MLE_HOME)/Parts/sets/build-mleqtset-Desktop-Debug && $(QMAKE) $(MLE_HOME)/Parts/sets/qt/mleqtset.pro -spec linux-g++ CONFIG+=debug;
 
 qtset_stage_debug: check_env check_qt $(MLE_HOME)/Parts/sets/build-mleqtset-Desktop-Debug/Makefile
+	$(call regenerate_if_stale,$(MLE_HOME)/Parts/sets/build-mleqtset-Desktop-Debug)
 
 qtset_debug: check_env qtstage_install_debug qtset_stage_debug
 	@echo ""
@@ -3849,6 +3943,7 @@ $(MLE_HOME)/Parts/mediaref/build-mleqtmref-Desktop-Release/Makefile:
 	mkdir -p $(MLE_HOME)/Parts/mediaref/build-mleqtmref-Desktop-Release && cd $(MLE_HOME)/Parts/mediaref/build-mleqtmref-Desktop-Release && $(QMAKE) $(MLE_HOME)/Parts/mediaref/qt/mleqtmref.pro -spec linux-g++ CONFIG+=release;
 
 qtmref_stage_release: check_env check_qt $(MLE_HOME)/Parts/mediaref/build-mleqtmref-Desktop-Release/Makefile
+	$(call regenerate_if_stale,$(MLE_HOME)/Parts/mediaref/build-mleqtmref-Desktop-Release)
 
 qtmref_release: check_env qtstage_install_release qtmref_stage_release
 	@echo ""
@@ -3889,6 +3984,7 @@ $(MLE_HOME)/Parts/mediaref/build-mleqtmref-Desktop-Debug/Makefile:
 	mkdir -p $(MLE_HOME)/Parts/mediaref/build-mleqtmref-Desktop-Debug && cd $(MLE_HOME)/Parts/mediaref/build-mleqtmref-Desktop-Debug && $(QMAKE) $(MLE_HOME)/Parts/mediaref/qt/mleqtmref.pro -spec linux-g++ CONFIG+=debug;
 
 qtmref_stage_debug: check_env check_qt $(MLE_HOME)/Parts/mediaref/build-mleqtmref-Desktop-Debug/Makefile
+	$(call regenerate_if_stale,$(MLE_HOME)/Parts/mediaref/build-mleqtmref-Desktop-Debug)
 
 qtmref_debug: check_env qtstage_install_debug qtmref_stage_debug
 	@echo ""
@@ -3943,6 +4039,7 @@ $(MLE_HOME)/Parts/roles/build-mleqtrole-Desktop-Release/Makefile:
 	mkdir -p $(MLE_HOME)/Parts/roles/build-mleqtrole-Desktop-Release && cd $(MLE_HOME)/Parts/roles/build-mleqtrole-Desktop-Release && $(QMAKE) $(MLE_HOME)/Parts/roles/qt/mleqtrole.pro -spec linux-g++ CONFIG+=release;
 
 qtrole_stage_release: check_env check_qt $(MLE_HOME)/Parts/roles/build-mleqtrole-Desktop-Release/Makefile
+	$(call regenerate_if_stale,$(MLE_HOME)/Parts/roles/build-mleqtrole-Desktop-Release)
 
 qtrole_release: check_env qtset_install_release qtmref_install_release qtrole_stage_release
 	@echo ""
@@ -3983,6 +4080,7 @@ $(MLE_HOME)/Parts/roles/build-mleqtrole-Desktop-Debug/Makefile:
 	mkdir -p $(MLE_HOME)/Parts/roles/build-mleqtrole-Desktop-Debug && cd $(MLE_HOME)/Parts/roles/build-mleqtrole-Desktop-Debug && $(QMAKE) $(MLE_HOME)/Parts/roles/qt/mleqtrole.pro -spec linux-g++ CONFIG+=debug;
 
 qtrole_stage_debug: check_env check_qt $(MLE_HOME)/Parts/roles/build-mleqtrole-Desktop-Debug/Makefile
+	$(call regenerate_if_stale,$(MLE_HOME)/Parts/roles/build-mleqtrole-Desktop-Debug)
 
 qtrole_debug: check_env qtset_install_debug qtmref_install_debug qtrole_stage_debug
 	@echo ""
@@ -4127,6 +4225,7 @@ $(MLE_HOME)/Players/rehearsal/build/qt/build-mleplayer-Desktop-Release/Makefile:
 	mkdir -p $(MLE_HOME)/Players/rehearsal/build/qt/build-mleplayer-Desktop-Release && cd $(MLE_HOME)/Players/rehearsal/build/qt/build-mleplayer-Desktop-Release && $(QMAKE) $(MLE_HOME)/Players/rehearsal/build/qt/mleplayer/mleplayer.pro -spec linux-g++ CONFIG+=release;
 
 qt_player_stage_release: check_env check_qt check_inventor $(MLE_HOME)/Players/rehearsal/build/qt/build-mleplayer-Desktop-Release/Makefile
+	$(call regenerate_if_stale,$(MLE_HOME)/Players/rehearsal/build/qt/build-mleplayer-Desktop-Release)
 
 qt_player_release: check_env ivstage_rehearsal_install_release libmlloaders_rehearsal_install_release qt_player_stage_release
 	@echo ""
@@ -4165,6 +4264,7 @@ $(MLE_HOME)/Players/rehearsal/build/qt/build-mleplayer-Desktop-Debug/Makefile:
 	mkdir -p $(MLE_HOME)/Players/rehearsal/build/qt/build-mleplayer-Desktop-Debug && cd $(MLE_HOME)/Players/rehearsal/build/qt/build-mleplayer-Desktop-Debug && $(QMAKE) $(MLE_HOME)/Players/rehearsal/build/qt/mleplayer/mleplayer.pro -spec linux-g++ CONFIG+=debug;
 
 qt_player_stage_debug: check_env check_qt check_inventor $(MLE_HOME)/Players/rehearsal/build/qt/build-mleplayer-Desktop-Debug/Makefile
+	$(call regenerate_if_stale,$(MLE_HOME)/Players/rehearsal/build/qt/build-mleplayer-Desktop-Debug)
 
 qt_player_debug: check_env ivstage_rehearsal_install_debug libmlloaders_rehearsal_install_debug qt_player_stage_debug
 	@echo ""
@@ -4277,6 +4377,7 @@ $(MLE_HOME)/Titles/null/qt/build-null-Desktop-Release/Makefile:
 	mkdir -p $(MLE_HOME)/Titles/null/qt/build-null-Desktop-Release && cd $(MLE_HOME)/Titles/null/qt/build-null-Desktop-Release && $(QMAKE) $(MLE_HOME)/Titles/null/qt/null/null.pro -spec linux-g++ CONFIG+=release;
 
 null_stage_release: check_env check_qt $(MLE_HOME)/Titles/null/qt/build-null-Desktop-Release/Makefile
+	$(call regenerate_if_stale,$(MLE_HOME)/Titles/null/qt/build-null-Desktop-Release)
 
 null_release: check_env qt_release null_stage_release
 	@echo ""
@@ -4317,6 +4418,7 @@ $(MLE_HOME)/Titles/null/qt/build-null-Desktop-Debug/Makefile:
 	mkdir -p $(MLE_HOME)/Titles/null/qt/build-null-Desktop-Debug && cd $(MLE_HOME)/Titles/null/qt/build-null-Desktop-Debug && $(QMAKE) $(MLE_HOME)/Titles/null/qt/null/null.pro -spec linux-g++ CONFIG+=debug;
 
 null_stage_debug: check_env check_qt $(MLE_HOME)/Titles/null/qt/build-null-Desktop-Debug/Makefile
+	$(call regenerate_if_stale,$(MLE_HOME)/Titles/null/qt/build-null-Desktop-Debug)
 
 null_debug: check_env qt_debug null_stage_debug
 	@echo ""
@@ -4371,6 +4473,7 @@ $(MLE_HOME)/Titles/helloCube/qt/stages/build-CubeStage-Desktop-Release/Makefile:
 	mkdir -p $(MLE_HOME)/Titles/helloCube/qt/stages/build-CubeStage-Desktop-Release && cd $(MLE_HOME)/Titles/helloCube/qt/stages/build-CubeStage-Desktop-Release && $(QMAKE) $(MLE_HOME)/Titles/helloCube/qt/stages/CubeStage/CubeStage.pro -spec linux-g++ CONFIG+=release;
 
 CubeStage_stage_release: check_env check_qt $(MLE_HOME)/Titles/helloCube/qt/stages/build-CubeStage-Desktop-Release/Makefile
+	$(call regenerate_if_stale,$(MLE_HOME)/Titles/helloCube/qt/stages/build-CubeStage-Desktop-Release)
 
 CubeStage_release: check_env sdk_inventor_install_release CubeStage_stage_release
 	@echo ""
@@ -4409,6 +4512,7 @@ $(MLE_HOME)/Titles/helloCube/qt/stages/build-CubeStage-Desktop-Debug/Makefile:
 	mkdir -p $(MLE_HOME)/Titles/helloCube/qt/stages/build-CubeStage-Desktop-Debug && cd $(MLE_HOME)/Titles/helloCube/qt/stages/build-CubeStage-Desktop-Debug && $(QMAKE) $(MLE_HOME)/Titles/helloCube/qt/stages/CubeStage/CubeStage.pro -spec linux-g++ CONFIG+=debug;
 
 CubeStage_stage_debug: check_env check_qt $(MLE_HOME)/Titles/helloCube/qt/stages/build-CubeStage-Desktop-Debug/Makefile
+	$(call regenerate_if_stale,$(MLE_HOME)/Titles/helloCube/qt/stages/build-CubeStage-Desktop-Debug)
 
 CubeStage_debug: check_env sdk_inventor_install_debug CubeStage_stage_debug
 	@echo ""
@@ -4459,6 +4563,7 @@ $(MLE_HOME)/Titles/helloCube/qt/sets/build-CubeSet-Desktop-Release/Makefile:
 	mkdir -p $(MLE_HOME)/Titles/helloCube/qt/sets/build-CubeSet-Desktop-Release && cd $(MLE_HOME)/Titles/helloCube/qt/sets/build-CubeSet-Desktop-Release && $(QMAKE) $(MLE_HOME)/Titles/helloCube/qt/sets/CubeSet/CubeSet.pro -spec linux-g++ CONFIG+=release;
 
 CubeSet_stage_release: check_env check_qt $(MLE_HOME)/Titles/helloCube/qt/sets/build-CubeSet-Desktop-Release/Makefile
+	$(call regenerate_if_stale,$(MLE_HOME)/Titles/helloCube/qt/sets/build-CubeSet-Desktop-Release)
 
 CubeSet_release: check_env CubeRole_install_release CubeSet_stage_release
 	@echo ""
@@ -4497,6 +4602,7 @@ $(MLE_HOME)/Titles/helloCube/qt/sets/build-CubeSet-Desktop-Debug/Makefile:
 	mkdir -p $(MLE_HOME)/Titles/helloCube/qt/sets/build-CubeSet-Desktop-Debug && cd $(MLE_HOME)/Titles/helloCube/qt/sets/build-CubeSet-Desktop-Debug && $(QMAKE) $(MLE_HOME)/Titles/helloCube/qt/sets/CubeSet/CubeSet.pro -spec linux-g++ CONFIG+=debug;
 
 CubeSet_stage_debug: check_env check_qt $(MLE_HOME)/Titles/helloCube/qt/sets/build-CubeSet-Desktop-Debug/Makefile
+	$(call regenerate_if_stale,$(MLE_HOME)/Titles/helloCube/qt/sets/build-CubeSet-Desktop-Debug)
 
 CubeSet_debug: check_env CubeRole_install_debug CubeSet_stage_debug
 	@echo ""
@@ -4547,6 +4653,7 @@ $(MLE_HOME)/Titles/helloCube/qt/roles/build-CubeRole-Desktop-Release/Makefile:
 	mkdir -p $(MLE_HOME)/Titles/helloCube/qt/roles/build-CubeRole-Desktop-Release && cd $(MLE_HOME)/Titles/helloCube/qt/roles/build-CubeRole-Desktop-Release && $(QMAKE) $(MLE_HOME)/Titles/helloCube/qt/roles/CubeRole/CubeRole.pro -spec linux-g++ CONFIG+=release;
 
 CubeRole_stage_release: check_env check_qt $(MLE_HOME)/Titles/helloCube/qt/roles/build-CubeRole-Desktop-Release/Makefile
+	$(call regenerate_if_stale,$(MLE_HOME)/Titles/helloCube/qt/roles/build-CubeRole-Desktop-Release)
 
 CubeRole_release: check_env sdk_inventor_install_release CubeRole_stage_release
 	@echo ""
@@ -4585,6 +4692,7 @@ $(MLE_HOME)/Titles/helloCube/qt/roles/build-CubeRole-Desktop-Debug/Makefile:
 	mkdir -p $(MLE_HOME)/Titles/helloCube/qt/roles/build-CubeRole-Desktop-Debug && cd $(MLE_HOME)/Titles/helloCube/qt/roles/build-CubeRole-Desktop-Debug && $(QMAKE) $(MLE_HOME)/Titles/helloCube/qt/roles/CubeRole/CubeRole.pro -spec linux-g++ CONFIG+=debug;
 
 CubeRole_stage_debug: check_env check_qt $(MLE_HOME)/Titles/helloCube/qt/roles/build-CubeRole-Desktop-Debug/Makefile
+	$(call regenerate_if_stale,$(MLE_HOME)/Titles/helloCube/qt/roles/build-CubeRole-Desktop-Debug)
 
 CubeRole_debug: check_env sdk_inventor_install_debug CubeRole_stage_debug
 	@echo ""
@@ -4635,6 +4743,7 @@ $(MLE_HOME)/Titles/helloCube/qt/actors/build-CubeActor-Desktop-Release/Makefile:
 	mkdir -p $(MLE_HOME)/Titles/helloCube/qt/actors/build-CubeActor-Desktop-Release && cd $(MLE_HOME)/Titles/helloCube/qt/actors/build-CubeActor-Desktop-Release && $(QMAKE) $(MLE_HOME)/Titles/helloCube/qt/actors/CubeActor/CubeActor.pro -spec linux-g++ CONFIG+=release;
 
 CubeActor_stage_release: check_env check_qt $(MLE_HOME)/Titles/helloCube/qt/actors/build-CubeActor-Desktop-Release/Makefile
+	$(call regenerate_if_stale,$(MLE_HOME)/Titles/helloCube/qt/actors/build-CubeActor-Desktop-Release)
 
 CubeActor_release: check_env CubeRole_install_release CubeActor_stage_release
 	@echo ""
@@ -4673,6 +4782,7 @@ $(MLE_HOME)/Titles/helloCube/qt/actors/build-CubeActor-Desktop-Debug/Makefile:
 	mkdir -p $(MLE_HOME)/Titles/helloCube/qt/actors/build-CubeActor-Desktop-Debug && cd $(MLE_HOME)/Titles/helloCube/qt/actors/build-CubeActor-Desktop-Debug && $(QMAKE) $(MLE_HOME)/Titles/helloCube/qt/actors/CubeActor/CubeActor.pro -spec linux-g++ CONFIG+=debug;
 
 CubeActor_stage_debug: check_env check_qt $(MLE_HOME)/Titles/helloCube/qt/actors/build-CubeActor-Desktop-Debug/Makefile
+	$(call regenerate_if_stale,$(MLE_HOME)/Titles/helloCube/qt/actors/build-CubeActor-Desktop-Debug)
 
 CubeActor_debug: check_env CubeRole_install_debug CubeActor_stage_debug
 	@echo ""
@@ -4723,6 +4833,7 @@ $(MLE_HOME)/Titles/helloCube/qt/build-hellocube-Desktop-Release/Makefile:
 	mkdir -p $(MLE_HOME)/Titles/helloCube/qt/build-hellocube-Desktop-Release && cd $(MLE_HOME)/Titles/helloCube/qt/build-hellocube-Desktop-Release && $(QMAKE) $(MLE_HOME)/Titles/helloCube/qt/hellocube/hellocube.pro -spec linux-g++ CONFIG+=release;
 
 helloCube_stage_release: check_env check_qt check_inventor $(MLE_HOME)/Titles/helloCube/qt/build-hellocube-Desktop-Release/Makefile
+	$(call regenerate_if_stale,$(MLE_HOME)/Titles/helloCube/qt/build-hellocube-Desktop-Release)
 
 helloCube_release: check_env CubeStage_install_release CubeRole_install_release CubeSet_install_release CubeActor_install_release helloCube_stage_release
 	@echo ""
@@ -4761,6 +4872,7 @@ $(MLE_HOME)/Titles/helloCube/qt/build-hellocube-Desktop-Debug/Makefile:
 	mkdir -p $(MLE_HOME)/Titles/helloCube/qt/build-hellocube-Desktop-Debug && cd $(MLE_HOME)/Titles/helloCube/qt/build-hellocube-Desktop-Debug && $(QMAKE) $(MLE_HOME)/Titles/helloCube/qt/hellocube/hellocube.pro -spec linux-g++ CONFIG+=debug;
 
 helloCube_stage_debug: check_env check_qt check_inventor $(MLE_HOME)/Titles/helloCube/qt/build-hellocube-Desktop-Debug/Makefile
+	$(call regenerate_if_stale,$(MLE_HOME)/Titles/helloCube/qt/build-hellocube-Desktop-Debug)
 
 helloCube_debug: check_env CubeStage_install_debug CubeRole_install_debug CubeSet_install_debug CubeActor_install_debug helloCube_stage_debug
 	@echo ""
@@ -4813,6 +4925,7 @@ $(MLE_HOME)/Titles/mtea/build/qt/build-SpinnerActor-Desktop-Release/Makefile:
 	mkdir -p $(MLE_HOME)/Titles/mtea/build/qt/build-SpinnerActor-Desktop-Release && cd $(MLE_HOME)/Titles/mtea/build/qt/build-SpinnerActor-Desktop-Release && $(QMAKE) $(MLE_HOME)/Titles/mtea/build/qt/SpinnerActor/SpinnerActor.pro -spec linux-g++ CONFIG+=release;
 
 mtea_stage_release: check_env check_qt $(MLE_HOME)/Titles/mtea/build/qt/build-SpinnerActor-Desktop-Release/Makefile
+	$(call regenerate_if_stale,$(MLE_HOME)/Titles/mtea/build/qt/build-SpinnerActor-Desktop-Release)
 
 mtea_release: check_env mtea_stage_release
 	@echo ""
@@ -4851,6 +4964,7 @@ $(MLE_HOME)/Titles/mtea/build/qt/build-SpinnerActor-Desktop-Debug/Makefile:
 	mkdir -p $(MLE_HOME)/Titles/mtea/build/qt/build-SpinnerActor-Desktop-Debug && cd $(MLE_HOME)/Titles/mtea/build/qt/build-SpinnerActor-Desktop-Debug && $(QMAKE) $(MLE_HOME)/Titles/mtea/build/qt/SpinnerActor/SpinnerActor.pro -spec linux-g++ CONFIG+=debug;
 
 mtea_stage_debug: check_env check_qt $(MLE_HOME)/Titles/mtea/build/qt/build-SpinnerActor-Desktop-Debug/Makefile
+	$(call regenerate_if_stale,$(MLE_HOME)/Titles/mtea/build/qt/build-SpinnerActor-Desktop-Debug)
 
 mtea_debug: check_env mtea_stage_debug
 	@echo ""
